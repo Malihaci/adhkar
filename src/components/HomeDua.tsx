@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { pickDuaOfTheMoment } from "@/data/dua-du-moment";
 
@@ -25,6 +25,11 @@ export function HomeDua({ now, isDay }: { now: Date; isDay: boolean }) {
           {item.kind === "dua" ? "Doua du moment" : "Hadith du moment"}
           <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} />
         </span>
+        {item.reason && (
+          <span className="mt-1 inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold normal-case tracking-normal text-primary">
+            {item.reason}
+          </span>
+        )}
         <span
           lang="ar"
           dir="rtl"
@@ -59,17 +64,44 @@ export function HomeDua({ now, isDay }: { now: Date; isDay: boolean }) {
       </button>
       <div className="mt-2 flex items-center justify-between gap-2 border-t border-border/60 pt-1.5">
         <p className="min-w-0 text-[11px] text-muted-foreground">{item.source}</p>
-        <button
-          type="button"
-          onClick={() => {
-            setOffset((o) => o + 1);
-            setOpen(false);
-          }}
-          className="shrink-0 rounded-full border border-border bg-background/60 px-3 py-1 text-[12px] font-semibold text-primary active:scale-95"
-        >
-          Une autre
-        </button>
+        <div className="flex shrink-0 items-center gap-1">
+          <button
+            type="button"
+            aria-label="Précédent"
+            onClick={() => {
+              setOffset((o) => o - 1);
+              setOpen(false);
+            }}
+            className="grid size-9 place-items-center rounded-full border border-border bg-background/60 text-primary active:scale-95"
+          >
+            <ChevronLeft className="size-5" />
+          </button>
+          <button
+            type="button"
+            aria-label="Suivant"
+            onClick={() => {
+              setOffset((o) => o + 1);
+              setOpen(false);
+            }}
+            className="grid size-9 place-items-center rounded-full border border-border bg-background/60 text-primary active:scale-95"
+          >
+            <ChevronRight className="size-5" />
+          </button>
+        </div>
       </div>
+      {item.actions && item.actions.length > 0 && (
+        <div className="mt-3 rounded-xl border border-primary/20 bg-primary/5 px-3 py-2.5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">À mettre en pratique</p>
+          <ul className="mt-1.5 space-y-1 text-[13px] leading-snug text-foreground">
+            {item.actions.map((a) => (
+              <li key={a} className="flex gap-2">
+                <span aria-hidden className="mt-[7px] size-1.5 shrink-0 rounded-full bg-primary" />
+                <span>{a}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {item.dua && (
         <button
           type="button"
