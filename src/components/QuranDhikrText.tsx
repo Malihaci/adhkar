@@ -1,4 +1,5 @@
 import { AyahText } from "@/components/AyahText";
+import { QuranRefLink } from "@/components/QuranRefLink";
 import { quranDhikrView } from "@/lib/quranDhikr";
 import type { Dhikr } from "@/data/adhkar";
 
@@ -18,7 +19,9 @@ export function QuranDhikrText({
   return (
     <div className="space-y-2">
       <AyahText text={view.arabic} className={className} />
-      <p className="text-center text-xs font-semibold text-gold">{view.ref}</p>
+      <p className="text-center text-xs font-semibold text-gold">
+        <QuranRefLink verseKey={dhikr.verseKeys![0]}>{view.ref}</QuranRefLink>
+      </p>
     </div>
   );
 }

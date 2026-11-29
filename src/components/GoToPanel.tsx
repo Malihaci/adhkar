@@ -81,9 +81,44 @@ function ArLine({ text, className }: { text: string; className?: string }) {
   );
 }
 
-/** Ligne dépliable : titre + références, puis Début et Fin l'un sous l'autre
- * (une ligne chacun, texte arabe en gras aligné à droite). Chaque ligne ouvre
- * la page et met l'āyah en surbrillance. */
+/** Une extrémité (début ou fin) : étiquette, āyah, page en pastille, premiers mots. */
+function Edge({
+  kind,
+  ayah,
+  page,
+  text,
+  onClick,
+}: {
+  kind: "start" | "end";
+  ayah: string;
+  page: number;
+  text: string;
+  onClick: () => void;
+}) {
+  const start = kind === "start";
+  return (
+    <button
+      onClick={onClick}
+      className={cn(
+        "flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-left transition active:scale-[0.99]",
+        start ? "border-primary/25 bg-primary/5 hover:bg-primary/10" : "border-gold/40 bg-gold/10 hover:bg-gold/20",
+      )}
+    >
+      <span className="w-[5.6rem] shrink-0">
+        <span className={cn("block text-[11px] font-bold uppercase tracking-wide", start ? "text-primary" : "text-gold")}>
+          {start ? "Début" : "Fin"}
+        </span>
+        <span className="block text-sm font-semibold tabular-nums text-foreground">{ayah}</span>
+        <span className="mt-0.5 inline-block rounded-full bg-background px-2 py-px text-[11px] font-bold tabular-nums text-foreground shadow-sm ring-1 ring-border">
+          p. {page}
+        </span>
+      </span>
+      <ArLine text={text} className="text-xl font-bold" />
+    </button>
+  );
+}
+
+/** Ligne dépliable : titre + références, puis Début et Fin encadrés l'un sous l'autre. */
 function BoundRow({
   title,
   sub,
@@ -105,45 +140,30 @@ function BoundRow({
   go: (page: number, mark?: string) => void;
   children?: ReactNode;
 }) {
-  const line = "flex w-full items-center gap-2 rounded-lg px-1 py-0.5 text-left transition hover:bg-muted/60";
   return (
-    <li className={cn("rounded-xl border border-border", current && "border-gold bg-gold/10")}>
-      <div className="flex items-stretch">
-        <button
-          onClick={onToggle}
-          aria-expanded={isOpen}
-          aria-label={isOpen ? `Replier ${title}` : `Déplier ${title}`}
-          className="grid w-9 shrink-0 place-items-start pt-3 text-muted-foreground"
-        >
-          <ChevronDown className={cn("mx-auto size-4 transition", !isOpen && "-rotate-90")} />
-        </button>
-        <div className="min-w-0 flex-1 py-2 pr-2">
-          <button onClick={onToggle} className="block w-full text-left">
-            <span className="block text-sm font-bold">{title}</span>
-            <span className="block text-[11px] tabular-nums text-muted-foreground">{sub}</span>
-          </button>
-          <div className="mt-1">
-            <button onClick={() => go(start[1], start[0])} className={line}>
-              <span className="w-[4.6rem] shrink-0 text-[11px] font-semibold tabular-nums text-muted-foreground">
-                Début · {start[0]}
-              </span>
-              <ArLine text={start[2]} className="text-[15px] font-bold" />
-            </button>
-            <button onClick={() => go(end[4], end[3])} className={line}>
-              <span className="w-[4.6rem] shrink-0 text-[11px] font-semibold tabular-nums text-muted-foreground">
-                Fin · {end[3]}
-              </span>
-              <ArLine text={end[5]} className="text-[15px] font-bold" />
-            </button>
-          </div>
-        </div>
+    <li className={cn("rounded-2xl border bg-background shadow-sm", current ? "border-gold bg-gold/10" : "border-border")}>
+      <button
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        aria-label={isOpen ? `Replier ${title}` : `Déplier ${title}`}
+        className="flex w-full items-center gap-2 px-3 py-3 text-left"
+      >
+        <ChevronDown className={cn("size-5 shrink-0 text-muted-foreground transition", !isOpen && "-rotate-90")} />
+        <span className="min-w-0 flex-1">
+          <span className="block text-base font-bold">{title}</span>
+          <span className="block text-xs tabular-nums text-muted-foreground">{sub}</span>
+        </span>
+      </button>
+      <div className="space-y-1.5 px-3 pb-3">
+        <Edge kind="start" ayah={start[0]} page={start[1]} text={start[2]} onClick={() => go(start[1], start[0])} />
+        <Edge kind="end" ayah={end[3]} page={end[4]} text={end[5]} onClick={() => go(end[4], end[3])} />
       </div>
-      {isOpen && children && <div className="px-2 pb-2">{children}</div>}
+      {isOpen && children && <div className="px-3 pb-3">{children}</div>}
     </li>
   );
 }
 
-/** Un hizb : début/fin + ses quatre quarts. */
+/** Un hizb : début/fin (avec pages) + ses quatre quarts, chacun avec début et fin. */
 function HizbNode({
   h,
   withJuz,
@@ -166,7 +186,7 @@ function HizbNode({
   return (
     <BoundRow
       title={`Hizb ${h}`}
-      sub={`${withJuz ? `Juz ${Math.ceil(h / 2)} · ` : ""}${first[0]} → ${last[3]}`}
+      sub={`${withJuz ? `Juz ${Math.ceil(h / 2)} · ` : ""}${first[0]} p. ${first[1]} → ${last[3]} p. ${last[4]}`}
       start={first}
       end={last}
       current={h === current}
@@ -174,27 +194,25 @@ function HizbNode({
       onToggle={() => toggle(`h${h}`)}
       go={go}
     >
-      <ul className="border-l-2 border-border pl-2">
+      <ul className="space-y-2 border-l-2 border-gold/50 pl-2.5">
         {[1, 2, 3, 4].map((k) => {
           const r = (h - 1) * 4 + k;
           const b = RUB_BOUNDS[r - 1];
           return (
-            <li key={k}>
-              <button
-                onClick={() => go(b[1], b[0])}
-                className={cn(
-                  "flex w-full items-center justify-between gap-3 rounded-lg px-2 py-1 text-left text-xs transition hover:bg-muted",
-                  r === rub && "bg-gold/20",
-                )}
-              >
-                <span className="w-[5.4rem] shrink-0">
-                  <span className="block text-sm font-bold">{k}/4</span>
-                  <span className="block text-[11px] tabular-nums text-muted-foreground">
-                    {b[0]} → {b[3]}
-                  </span>
+            <li
+              key={k}
+              className={cn("rounded-xl border p-2", r === rub ? "border-gold bg-gold/15" : "border-border bg-card")}
+            >
+              <p className="mb-1.5 flex items-baseline gap-2 px-1">
+                <span className="text-sm font-bold">{k}/4</span>
+                <span className="text-xs tabular-nums text-muted-foreground">
+                  {b[0]} p. {b[1]} → {b[3]} p. {b[4]}
                 </span>
-                <ArLine text={b[2]} className="text-[15px] font-bold" />
-              </button>
+              </p>
+              <div className="space-y-1.5">
+                <Edge kind="start" ayah={b[0]} page={b[1]} text={b[2]} onClick={() => go(b[1], b[0])} />
+                <Edge kind="end" ayah={b[3]} page={b[4]} text={b[5]} onClick={() => go(b[4], b[3])} />
+              </div>
             </li>
           );
         })}
@@ -387,7 +405,7 @@ export function GoToPanel({
         )}
 
         {tab === "hizb" && (
-          <ul className="space-y-1.5 pb-4">
+          <ul className="space-y-3 pb-4">
             {Array.from({ length: 60 }, (_, i) => i + 1).map((h) => (
               <HizbNode key={h} h={h} withJuz current={hizb} rub={rub} open={open} toggle={toggle} go={go} />
             ))}
@@ -395,7 +413,7 @@ export function GoToPanel({
         )}
 
         {tab === "juz" && (
-          <ul className="space-y-1.5 pb-4">
+          <ul className="space-y-3 pb-4">
             {Array.from({ length: 30 }, (_, i) => i + 1).map((j) => {
               const first = RUB_BOUNDS[(j - 1) * 8];
               const last = RUB_BOUNDS[j * 8 - 1];
@@ -403,7 +421,7 @@ export function GoToPanel({
                 <BoundRow
                   key={j}
                   title={`Juz ${j}`}
-                  sub={`${first[0]} → ${last[3]}`}
+                  sub={`${first[0]} p. ${first[1]} → ${last[3]} p. ${last[4]}`}
                   start={first}
                   end={last}
                   current={j === juz}
@@ -411,7 +429,7 @@ export function GoToPanel({
                   onToggle={() => toggle(`j${j}`)}
                   go={go}
                 >
-                  <ul className="space-y-1.5 border-l-2 border-border pl-2">
+                  <ul className="space-y-3 border-l-2 border-border pl-2.5">
                     {[1, 2].map((k) => (
                       <HizbNode key={k} h={(j - 1) * 2 + k} current={hizb} rub={rub} open={open} toggle={toggle} go={go} />
                     ))}

@@ -725,15 +725,20 @@ function TaList({
           )}
           {fr ? (
             <>
-              <AutoTranslate cacheKey={`ta517:${it.id}`} text={it.originalText} />
               {it.question && (
-                <div className="mt-2 text-primary">
+                <div className="mb-3 font-semibold text-primary">
                   <AutoTranslate cacheKey={`ta517q:${it.id}`} text={it.question} />
                 </div>
               )}
+              <AutoTranslate cacheKey={`ta517:${it.id}`} text={it.originalText} />
             </>
           ) : (
             <>
+              {it.question && (
+                <p lang="ar" dir="rtl" className="mb-3 text-right font-naskh text-base font-semibold leading-[2] text-primary">
+                  {it.question}
+                </p>
+              )}
               {it.quote && (
                 <p lang="ar" dir="rtl" className="mb-2 font-naskh text-right text-lg leading-[2] text-muted-foreground">
                   {it.quote}
@@ -742,11 +747,6 @@ function TaList({
               <p lang="ar" dir="rtl" className="whitespace-pre-line text-right font-naskh text-[1.15rem] font-medium leading-[2.1] text-foreground">
                 {it.originalText}
               </p>
-              {it.question && (
-                <p lang="ar" dir="rtl" className="mt-2 text-right font-naskh text-base leading-[2] text-primary">
-                  {it.question}
-                </p>
-              )}
             </>
           )}
           {checkable && (

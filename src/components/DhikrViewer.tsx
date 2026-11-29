@@ -18,6 +18,7 @@ import {
   X, BookOpen, ArrowLeft } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { BookText } from "@/components/BookText";
+import { QuranRefLink } from "@/components/QuranRefLink";
 import { QuranDhikrText } from "@/components/QuranDhikrText";
 import { SourceInfo } from "@/components/SourceInfo";
 
@@ -307,7 +308,11 @@ export function DhikrViewer({
               {dhikr.title}
             </h1>
             {dhikr.category === "dua_coran" && quranRefLabel(dhikr.reference) && (
-              <p className="mt-0.5 text-xs font-semibold text-gold">{quranRefLabel(dhikr.reference)}</p>
+              <p className="mt-0.5 text-xs font-semibold text-gold">
+                <QuranRefLink verseKey={dhikr.verseKeys?.[0] ?? dhikr.reference.match(/Coran (d+:d+)/)?.[1] ?? "1:1"}>
+                  {quranRefLabel(dhikr.reference)}
+                </QuranRefLink>
+              </p>
             )}
           </div>
           <div className="flex shrink-0 items-center gap-1">

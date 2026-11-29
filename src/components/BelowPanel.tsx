@@ -135,13 +135,48 @@ export function BelowPanel({
   const drag = useRef<{ y: number; h: number } | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  // L'āyah suivie vient se placer en haut de la liste.
+  const firstKey = verseKeys[0];
+  const lastPage = useRef<string | undefined>(undefined);
+  const lastKey = useRef<string | undefined>(undefined);
+
+  // L'āyah suivie vient se placer en haut de la liste. Les āyāt se chargent
+  // au fil de l'eau (la hauteur change) : on réaligne tant que le contenu bouge,
+  // et on repart tout en haut dès que la page change.
   useEffect(() => {
     const box = listRef.current;
     if (!box || collapsed) return;
-    const el = box.querySelector<HTMLElement>(`[data-k="${verseKey}"]`);
-    if (el) box.scrollTo({ top: Math.max(0, el.offsetTop - box.offsetTop), behavior: "smooth" });
-  }, [verseKey, collapsed, verseKeys.length]);
+    const pageChanged = lastPage.current !== firstKey;
+    lastPage.current = firstKey;
+    const keyChanged = lastKey.current !== verseKey;
+    lastKey.current = verseKey;
+    const place = (smooth: boolean) => {
+      const el = box.querySelector<HTMLElement>(`[data-k="${verseKey}"]`);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+      box.scrollTo({ top: Math.max(0, top), behavior: smooth ? "smooth" : "auto" });
+    };
+    if (pageChanged) box.scrollTo({ top: 0, behavior: "auto" });
+    place(!pageChanged && keyChanged);
+    const inner = box.firstElementChild;
+    if (!inner || typeof ResizeObserver === "undefined") return;
+    let userTouched = false;
+    const stop = () => {
+      userTouched = true;
+    };
+    box.addEventListener("pointerdown", stop, { once: true });
+    box.addEventListener("wheel", stop, { once: true });
+    const ro = new ResizeObserver(() => {
+      if (!userTouched) place(false);
+    });
+    ro.observe(inner);
+    const t = window.setTimeout(() => ro.disconnect(), 1800);
+    return () => {
+      window.clearTimeout(t);
+      ro.disconnect();
+      box.removeEventListener("pointerdown", stop);
+      box.removeEventListener("wheel", stop);
+    };
+  }, [verseKey, firstKey, collapsed, verseKeys.length]);
 
   useEffect(() => {
     try {
