@@ -104,6 +104,62 @@ const HASAD_FATIHA: EtudeContent[] = [
     "(صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضالين) من أسباب الثبات تأمل أحوال الصالحين للاقتداء، ودركات الضالين للحذر!",
     "« Le chemin de ceux que Tu as comblés de bienfaits, non de ceux qui ont encouru Ta colère ni des égarés » : l'une des causes de la fermeté est de considérer la situation des gens vertueux pour les imiter, et les abîmes des égarés pour s'en garder.",
   ),
+  // — Citations de savants relayées par le site (le relayeur est indiqué) —
+  hasad(
+    11, 3, "2", "ابن القيم (نقلاً عن بلال الفارس)",
+    "ما أجمل هذا التعريف! قال ابن القيم: قلب العبد لا يزال يهيم في أودية القلق حتى يعرف ربه حقاً.",
+    "Quelle belle définition ! Ibn al-Qayyim a dit : le cœur du serviteur ne cesse d'errer dans les vallées de l'inquiétude jusqu'à ce qu'il connaisse vraiment son Seigneur.",
+  ),
+  hasad(
+    12, 4, "4", "ابن القيم (نقلاً عن بلال الفارس، بتصرف)",
+    "صفات الجلال أخص باسم الله، وصفات التدبير أخص باسم الرب، وصفات الإحسان أخص باسم الرحمن، ومعاني أسمائه تدور عليها.",
+    "Les attributs de majesté se rattachent plus particulièrement au nom « Allah », les attributs de gouvernance au nom « Rabb », les attributs de bienfaisance au nom « Ar-Raḥmān » ; et le sens de Ses noms tourne autour d'eux. (Ibn al-Qayyim, cité en substance.)",
+  ),
+  hasad(
+    13, 5, "3", "ابن تيمية (نقلاً عن بلال الفارس)",
+    "قال ابن تيمية: من أراد السعادة الأبدية فليلزم عتبة العبودية.",
+    "Ibn Taymiyya a dit : celui qui veut le bonheur éternel, qu'il s'attache au seuil de la servitude envers Allah.",
+  ),
+  hasad(
+    14, 5, "13", "ابن تيمية (نقلاً عن عبد العزيز العبد اللطيف)",
+    "(إياك نعبد وإياك نستعين) ما لم يكن بالله لا يكون، وما لم يكن لله لا ينفع ولا يدوم.",
+    "« Iyyāka naʿbudu wa iyyāka nastaʿīn » : ce qui n'est pas par Allah n'existe pas, et ce qui n'est pas pour Allah ne profite ni ne dure. (Ibn Taymiyya.)",
+  ),
+  hasad(
+    15, 5, "28", "ابن القيم (نقلاً عن نايف الفيصل)",
+    "أفضل علاج للرياء ﴿إِيَّاكَ نَعْبُدُ﴾ وللكبر ﴿وَإِيَّاكَ نَسْتَعِينُ﴾.",
+    "Le meilleur remède contre l'ostentation (riyāʾ) est « C'est Toi seul que nous adorons », et contre l'orgueil « et c'est de Toi seul que nous demandons secours ». (Ibn al-Qayyim.)",
+  ),
+  hasad(
+    16, 5, "58", "ابن كثير",
+    "﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾ فالأول تبرؤ من الشرك، والثاني تبرؤ من الحول والقوة.",
+    "« C'est Toi seul que nous adorons et c'est de Toi seul que nous demandons secours » : le premier membre est un désaveu du polythéisme, le second un désaveu de toute force et puissance propres. (Ibn Kathīr.)",
+  ),
+  hasad(
+    17, 5, "37", "ابن كثير",
+    "تحول الكلام من الغيبة إلى المواجهة بكاف الخطاب وهو مناسب، لأنه لما أثنى على الله فكأنه اقترب وحضر بين يدي الله تعالى.",
+    "Le discours passe de la troisième personne à l'adresse directe par le « kāf » du « Toi » ; c'est approprié, car en louant Allah, le serviteur s'est comme approché et se tient en Sa présence. (Ibn Kathīr, à propos des āyāt 2 à 5.)",
+  ),
+  hasad(
+    18, 6, "32", "ابن القيم",
+    "(اهدنا الصراط المستقيم) حاجة الإنسان إلى هداية الله له مقرونة بأنفاسه، وهي أعظم حاجة للعبد.",
+    "« Guide-nous sur le droit chemin » : le besoin qu'a l'homme de la guidée d'Allah est lié à chacun de ses souffles ; c'est le plus grand besoin du serviteur. (Ibn al-Qayyim.)",
+  ),
+  hasad(
+    19, 6, "34", "ابن القيم",
+    "(اهدنا الصراط المستقيم) بيان أن العبد لا سبيل له إلى سعادته إلا باستقامته على الصراط المستقيم، وأنه لا سبيل له إلى الاستقامة إلا بهداية ربه له، كما لا سبيل له إلى عبادته إلا بمعونته.",
+    "Cette demande montre que le serviteur n'a aucun chemin vers son bonheur sinon par la droiture sur le droit chemin, et aucun chemin vers cette droiture sinon par la guidée de son Seigneur, comme il n'a aucun chemin vers Son adoration sinon par Son aide. (Ibn al-Qayyim.)",
+  ),
+  hasad(
+    20, 6, "17", "ابن تيمية (نقلاً عن عبد الملك القاسم)",
+    "فهذا الدعاء أفضل الأدعية وأوجبها على الخلق، فإنه يجمع صلاح العبد في الدين والدنيا والآخرة.",
+    "Cette invocation est la meilleure des invocations et la plus obligatoire pour les créatures, car elle réunit le bien du serviteur dans la religion, ici-bas et dans l'au-delà. (Ibn Taymiyya.)",
+  ),
+  hasad(
+    21, 6, "13", "ابن تيمية (نقلاً عن روائع القرآن)",
+    "الصراط المستقيم: أن يفعل العبد في كل وقت ما أُمر به في ذلك الوقت من علم وعمل، ولا يفعل ما نُهي عنه.",
+    "Le droit chemin consiste, pour le serviteur, à accomplir à chaque moment ce qui lui est alors ordonné, en science et en action, et à ne pas faire ce qui lui est interdit. (Ibn Taymiyya.)",
+  ),
 ];
 
 export const AL_FATIHA_CONTENT: EtudeContent[] = [
