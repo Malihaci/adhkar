@@ -33,6 +33,7 @@
  */
 
 import type { EtudeContent } from "@/lib/etude-content";
+import { HASAD_BAQARA } from "@/data/hasad-baqara";
 
 const EDITORIAL_SOURCE = "القرآن تدبر وعمل";
 const SOURCE_TITLE = "القرآن تدبر وعمل — مركز المنهاج للإشراف والتدريب التربوي";
@@ -1072,4 +1073,5 @@ export const AL_BAQARA_CONTENT: EtudeContent[] = [
     sourceStatus: "needs_review",
     translationStatus: "draft",
   },
+  ...HASAD_BAQARA,
 ];
