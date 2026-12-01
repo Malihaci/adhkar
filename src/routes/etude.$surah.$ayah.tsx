@@ -257,14 +257,16 @@ function EtudePage() {
   const tawjihatLocal = onlyThisAyah(getEtudeContent(verseKey, "tawjihat"));
   // Source 517 : points qui citent cette āyah (seule ou dans un groupe d'āyāt) ;
   // sans rien de tel, repli sur les points de la page, étiquetés comme tels.
-  const forAyah = (category: "tadabbur" | "amal" | "tawjihat", fallbackToPage: boolean) => {
+  // Comme sur la page du livre : d'abord les points qui visent cette āyah, puis
+  // les autres points de la même page (chacun étiqueté avec sa propre āyah).
+  const forAyah = (category: "tadabbur" | "amal" | "tawjihat") => {
     const hits = itemsForAyah(taPage, category, ayah);
-    return hits.length || !fallbackToPage ? hits : pageLevelItems(taPage, category);
+    const rest = pageLevelItems(taPage, category).filter((i) => !hits.includes(i));
+    return [...hits, ...rest];
   };
-  // Méditer : uniquement les waqafat tadabburiya qui visent CETTE āyah (pas de repli sur la page).
-  const taTadabbur = meditateItems.length ? [] : forAyah("tadabbur", false);
-  const taAmal = agirItems.length ? [] : forAyah("amal", true);
-  const taTawjihat = tawjihatLocal.length ? [] : forAyah("tawjihat", false);
+  const taTadabbur = meditateItems.length ? [] : forAyah("tadabbur");
+  const taAmal = agirItems.length ? [] : forAyah("amal");
+  const taTawjihat = tawjihatLocal.length ? [] : forAyah("tawjihat");
   const plusCount: Record<string, number> = {
     lesson: lessonItems.length + (mkHasLessons ? 1 : 0),
     tadabbur: meditateItems.length + taTadabbur.length,

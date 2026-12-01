@@ -2242,6 +2242,7 @@ function MushafPage() {
             onSelect={(k) => setSelected([k])}
             onHeight={setBelowH}
             onSourceChange={(src) => updateQuran({ belowSource: src })}
+            verseArabic={Object.fromEntries((verses ?? []).map((v) => [v.key, v.arabic]))}
             bottomOffset={`calc(${barFolded ? "2.75rem" : "4.5rem"} + env(safe-area-inset-bottom))`}
           />
         </>

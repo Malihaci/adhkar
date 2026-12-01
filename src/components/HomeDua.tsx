@@ -34,7 +34,7 @@ export function HomeDua({ now, isDay }: { now: Date; isDay: boolean }) {
           lang="ar"
           dir="rtl"
           className={cn(
-            "mt-1 block text-center font-arabic text-[1.2rem] leading-[1.9] text-foreground",
+            "mt-1 block py-2 text-center font-arabic text-[1.2rem] leading-[2.2] text-foreground",
             !open && "line-clamp-2",
           )}
         >
@@ -115,7 +115,7 @@ export function HomeDua({ now, isDay }: { now: Date; isDay: boolean }) {
             lang="ar"
             dir="rtl"
             className={cn(
-              "mt-1 block text-center font-arabic text-[1.15rem] leading-[1.9] text-foreground",
+              "mt-1 block py-2 text-center font-arabic text-[1.15rem] leading-[2.2] text-foreground",
               !open && "line-clamp-2",
             )}
           >

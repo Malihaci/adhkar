@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, ChevronUp, Sparkles } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Copy, Sparkles } from "lucide-react";
 import { ChoiceSelect } from "@/components/ChoiceSelect";
 import { BELOW_SOURCES, fetchBelowText, belowSourceInfo } from "@/lib/belowContent";
 import type { BelowSource, ReadingSize } from "@/lib/preferences";
@@ -113,6 +113,7 @@ export function BelowPanel({
   onSelect,
   onHeight,
   onSourceChange,
+  verseArabic,
   bottomOffset = "0px",
 }: {
   /** Toutes les āyāt de la page (dans l'ordre). */
@@ -126,6 +127,8 @@ export function BelowPanel({
   onHeight: (px: number) => void;
   /** Change la source (tafsir, traduction…) directement depuis le volet. */
   onSourceChange?: (s: BelowSource) => void;
+  /** Texte arabe de chaque āyah de la page, pour la copie (āyah + tafsir). */
+  verseArabic?: Record<string, string>;
   /** Hauteur de la barre du bas fixe : le volet descend jusqu'au bord de l'écran derrière elle (fond opaque), le texte garde ce padding interne. */
   bottomOffset?: string;
 }) {
@@ -134,6 +137,37 @@ export function BelowPanel({
   const [collapsed, setCollapsed] = useState(false);
   const drag = useRef<{ y: number; h: number } | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const qc = useQueryClient();
+  const [copied, setCopied] = useState(false);
+
+  /** Copie l'āyah suivie avec le texte de la source affichée (tafsir, traduction…). */
+  const copyCurrent = async () => {
+    const [sn, an] = verseKey.split(":").map(Number);
+    let body = "";
+    try {
+      body = await qc.fetchQuery({
+        queryKey: ["below", source, sn, an],
+        queryFn: () => fetchBelowText(source, sn, an),
+        staleTime: Infinity,
+      });
+    } catch {
+      /* texte indisponible : on copie au moins l'āyah */
+    }
+    const ayah = verseArabic?.[verseKey];
+    const text = [
+      ayah ? `${verseKey}\n${ayah}` : verseKey,
+      body ? `${info?.label ?? ""} :\n${body}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.prompt("Copiez le texte :", text);
+    }
+  };
 
   const firstKey = verseKeys[0];
   const lastPage = useRef<string | undefined>(undefined);
@@ -253,6 +287,15 @@ export function BelowPanel({
             <span className="truncate text-xs text-muted-foreground">{info?.label}</span>
           )}
         </div>
+        <button
+          type="button"
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={() => void copyCurrent()}
+          aria-label="Copier l'āyah avec son texte"
+          className="mt-1 grid size-8 shrink-0 place-items-center rounded-full text-primary hover:bg-muted"
+        >
+          {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+        </button>
         <Link
           to="/etude/$surah/$ayah"
           params={{ surah: verseKey.split(":")[0], ayah: verseKey.split(":")[1] }}

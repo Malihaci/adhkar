@@ -22,6 +22,90 @@ import type { EtudeContent } from "@/lib/etude-content";
 const EDITORIAL_SOURCE = "القرآن تدبر وعمل";
 const SOURCE_TITLE = "القرآن تدبر وعمل — مركز المنهاج للإشراف والتدريب التربوي";
 
+/**
+ * Tadabbur choisis sur « حصاد التدبر » (https://7a9ad.com/fatiha/, © موقع حصاد),
+ * repris avec l'accord de l'utilisateur de l'application. Texte arabe tel que
+ * publié (ponctuation nettoyée), auteur cité tel qu'indiqué sur le site.
+ * Traductions françaises : brouillons de l'application, à relire.
+ */
+const HASAD_SOURCE = "حصاد التدبر — موقع حصاد";
+const HASAD_EDITORIAL = "موقع حصاد (7a9ad.com)";
+const hasad = (
+  n: number,
+  ayah: number,
+  entry: string,
+  author: string,
+  textAr: string,
+  translationFr: string,
+): EtudeContent => ({
+  id: `hasad-1-${ayah}-${n}`,
+  category: "tadabbur",
+  scopeType: "verse",
+  verseKey: `1:${ayah}`,
+  contentOrigin: "source_quote",
+  textAr,
+  translationFr,
+  sourceTitle: HASAD_SOURCE,
+  sourceAuthor: author,
+  editorialSource: HASAD_EDITORIAL,
+  sourceReference: `Fātiha, āyah ${ayah}, entrée ${entry}`,
+  sourceStatus: "needs_review",
+  translationStatus: "draft",
+});
+
+const HASAD_FATIHA: EtudeContent[] = [
+  hasad(
+    1, 2, "29", "عقيل الشمري",
+    "(الحمد لله) لم يقل (المدح لله) لأن المدح ثناء مجرد، أما (الحمد) فثناء معه محبة وإجلال وتعظيم، (فالحمد) أليق بالله وأكمل وأعمق.",
+    "« Al-ḥamdu li-llāh » : il n'a pas dit « la louange (madḥ) est à Allah », car le madḥ est un éloge sans plus, alors que le ḥamd est un éloge accompagné d'amour, de vénération et de magnification ; le ḥamd convient donc mieux à Allah, il est plus complet et plus profond.",
+  ),
+  hasad(
+    2, 2, "30", "عقيل الشمري",
+    "(الحمد لله) لم يقل (الشكر لله) لأن الشكر يكون فقط مقابل نعمة، أما (الحمد) فيكون حتى ولو لم تكن هناك نعمة، (فالحمد) أعلى وأرفع.",
+    "« Al-ḥamdu li-llāh » : il n'a pas dit « le remerciement (shukr) est à Allah », car le shukr n'a lieu qu'en échange d'un bienfait, alors que le ḥamd a lieu même sans bienfait ; le ḥamd est donc plus élevé.",
+  ),
+  hasad(
+    3, 3, "8", "عقيل الشمري",
+    "(الرحمن الرحيم) ذكر صفتين، بينما ذكر للتهديد صفة واحدة (مالك يوم الدين) ليبين أن رحمته أوسع وأقرب.",
+    "« Ar-Raḥmān ar-Raḥīm » : deux attributs sont mentionnés, alors que pour la menace un seul l'est (« Maître du Jour de la Rétribution »), afin de montrer que Sa miséricorde est plus vaste et plus proche.",
+  ),
+  hasad(
+    4, 3, "4", "بلال الفارس",
+    "(الرحمن الرحيم) أرأيت رحمة أمك بك؟ والله لله بك منها أرحم!",
+    "« Ar-Raḥmān ar-Raḥīm » : as-tu vu la tendresse de ta mère pour toi ? Par Allah, Allah est plus miséricordieux envers toi qu'elle !",
+  ),
+  hasad(
+    5, 4, "3", "بلال الفارس",
+    "الله يستحق الحمد لأنه (مالك يوم الدين) يضع فيه الموازين بالقسط، وينصر المظلوم، ويعذب الظالم، وهذا من تمام عدله وسلطانه.",
+    "Allah mérite la louange parce qu'Il est « le Maître du Jour de la Rétribution » : Il y dresse les balances avec justice, secourt l'opprimé et châtie l'injuste, ce qui relève de la perfection de Sa justice et de Sa souveraineté.",
+  ),
+  hasad(
+    6, 5, "4", "بلال الفارس",
+    "(إياك نعبد وإياك نستعين) عهد مهيب، تعاهد به ربك في كل ركعة، أن لا تعبد سواه، فهل يليق بقلبك بعدها أن يلتفت إلى غيره؟",
+    "« Iyyāka naʿbudu wa iyyāka nastaʿīn » : un pacte solennel que tu conclus avec ton Seigneur à chaque rakʿa, celui de ne rien adorer d'autre que Lui. Convient-il ensuite à ton cœur de se tourner vers autre que Lui ?",
+  ),
+  hasad(
+    7, 5, "5", "بلال الفارس",
+    "(إياك نعبد وإياك نستعين) هل عزمت يوماً على الصيام أو القيام ثم كسلت؟ لعلك اطمأننت لحولك فقعد بك! استعن على عبادة الله بالله.",
+    "« Iyyāka naʿbudu wa iyyāka nastaʿīn » : t'est-il arrivé de te résoudre à jeûner ou à prier la nuit, puis de te relâcher ? Peut-être t'es-tu reposé sur ta propre force et elle t'a fait défaut. Demande l'aide d'Allah pour L'adorer.",
+  ),
+  hasad(
+    8, 6, "3", "بلال الفارس",
+    "(اهدنا الصراط المستقيم) الهداية ضربان: دلالة، ثم توفيق، فاستشعرهما في دعائك، أن يدلك الله على الحق، ثم يوفقك للقيام به.",
+    "« Ihdinā ṣ-ṣirāṭ al-mustaqīm » : la guidée est de deux sortes : l'indication, puis la réussite (tawfīq). Aie-les présentes à l'esprit dans ton invocation : qu'Allah t'indique la vérité, puis te donne de la mettre en pratique.",
+  ),
+  hasad(
+    9, 6, "4", "بلال الفارس",
+    "(اهدنا الصراط المستقيم) الأصل هو الاستقامة، وإذا حاد العبد عن الجادة، فإن الاستغفار يعيده: ﴿فَاسْتَقِيمُوا إِلَيْهِ وَاسْتَغْفِرُوهُ﴾.",
+    "« Ihdinā ṣ-ṣirāṭ al-mustaqīm » : l'état de base est la droiture ; si le serviteur s'écarte du chemin, la demande de pardon le ramène : « Soyez droits envers Lui et implorez Son pardon » (Fuṣṣilat, 41:6).",
+  ),
+  hasad(
+    10, 7, "5", "بلال الفارس",
+    "(صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضالين) من أسباب الثبات تأمل أحوال الصالحين للاقتداء، ودركات الضالين للحذر!",
+    "« Le chemin de ceux que Tu as comblés de bienfaits, non de ceux qui ont encouru Ta colère ni des égarés » : l'une des causes de la fermeté est de considérer la situation des gens vertueux pour les imiter, et les abîmes des égarés pour s'en garder.",
+  ),
+];
+
 export const AL_FATIHA_CONTENT: EtudeContent[] = [
   // --- الوقفات التدبرية (Méditer) ---
   {
@@ -307,4 +391,5 @@ export const AL_FATIHA_CONTENT: EtudeContent[] = [
     sourceStatus: "needs_review",
     translationStatus: "draft",
   },
+  ...HASAD_FATIHA,
 ];
