@@ -1,0 +1,34 @@
+# NurMaLiHa (dépôt `adhkar`)
+
+PWA Coran + Adhkār en français. TanStack Start / React 19 / Tailwind v4. Déployée sur Vercel (https://adhkar-gamma.vercel.app) depuis la branche `main`. L'auteur travaille avec Vercel uniquement.
+
+## Façon de travailler
+- Répondre en français, court et honnête : dire ce qui est fait, ce qui n'est pas vérifié sur téléphone, ce qui reste.
+- L'utilisateur envoie de petites corrections une par une. Je corrige chacune, puis **commit + push sur `main` uniquement quand il dit « Go »**.
+- Ne jamais commiter `maquettes/` (dates réelles du cycle), `scripts/corpus/` ni `scripts/fetch-tadabbur-517.mjs` sans demande explicite. Ajouter les fichiers par chemin (`git add src`), jamais `git add .`.
+- Messages de commit en français, style `feat(zone): …`.
+- Ne pas supprimer de fichier sans demander (ex. `PlusButton.tsx`, inutilisé).
+
+## Contenu religieux (règle la plus importante)
+- Sources authentiques uniquement : Coran, Bukhārī, Muslim ; autres recueils avec leur degré indiqué (ḥasan, etc.). Écarter les hadiths faibles.
+- Toujours indiquer la source et l'auteur cité. Ne jamais inventer ni reformuler un texte attribué à un savant ; une citation relayée par quelqu'un d'autre est signalée comme telle.
+- Les traductions françaises faites par moi sont marquées « brouillon » (`translationStatus: "draft"`) ; l'utilisateur doit les relire.
+- Texte arabe avec harakāt complets ; ne jamais les couper (CSS : `leading` ≥ 2, pas de `line-clamp` sans padding).
+- Contenu tiers (ex. site حصاد) : seulement ce que l'utilisateur autorise, avec auteur + site indiqués.
+- Hors ligne : les contenus clés sont dans le code (`src/data/`), pas chargés à distance.
+
+## Commandes
+- Vérification : `npx tsc --noEmit -p .` (rien d'autre n'est lancé d'habitude).
+- Dev : `preview_start` avec la config de `.claude/launch.json` (jamais de serveur lancé via Bash).
+- Rien n'est vérifié sur appareil tant que l'utilisateur ne l'a pas testé : le dire.
+
+## Où est quoi
+- `src/routes/` : pages (Coran `quran.page.$page.tsx`, étude d'une āyah `etude.$surah.$ayah.tsx`, compteur `compteur.$dhikrId.tsx`, `adhkar-adab.tsx`…).
+- `src/data/` : contenus (`adhkar-livre-2.ts` = livre d'adhkār par chapitre ; `al-fatiha-content.ts` / `al-baqara-content.ts` = tadabbur/amal locaux relus ; `dua-du-moment.ts` = doua/hadith de l'accueil ; `salawat.ts` ; `rub-bounds.ts` = 240 quarts avec pages).
+- `src/lib/etude-content.ts` : modèle des contenus d'étude ; `src/lib/tadabbur-amal.ts` : source « القرآن تدبر وعمل » (517) par page, rattachement par citation.
+- `src/components/` : `BelowPanel.tsx` (volet tafsīr sous le Mushaf), `GoToPanel.tsx` (Aller à…), `HomeDua.tsx`.
+
+## Pièges connus
+- Heredoc Bash : `\n` devient un vrai retour ligne. Pour du code avec échappements, utiliser les outils Write/Edit.
+- Les avertissements « LF will be replaced by CRLF » sont sans conséquence.
+- Ne jamais mentionner Lovable (plus utilisé ; `AGENTS.md` supprimé).
