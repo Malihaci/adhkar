@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bell, BookMarked, Share2, Clock, Compass, Download, Flower2, Heart, Search, Settings, Sparkles, X, type LucideIcon } from "lucide-react";
+import { Bell, BookMarked, BookOpen, Share2, Clock, Compass, Download, Flower2, Heart, Search, Settings, Sparkles, X, type LucideIcon } from "lucide-react";
 import { useInstallPrompt } from "@/lib/pwaInstall";
 import { sharePage } from "@/lib/pageShare";
 
@@ -36,6 +36,7 @@ export function PlusSheet({
       ? [{ to: "/install" as const, label: "Installer l'application", icon: Download }]
       : []),
     { to: "/favoris" as const, label: "Favoris", icon: Heart },
+    { to: "/hadith" as const, label: "Hadiths d'Al-Bukhārī", icon: BookOpen },
     { to: "/tadabbur" as const, label: "Comprendre — Tadabbur", icon: Sparkles },
     { to: "/horaires" as const, label: "Horaires de prière", icon: Clock },
     { to: "/qibla" as const, label: "Qibla", icon: Compass },
