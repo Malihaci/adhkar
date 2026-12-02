@@ -4,6 +4,7 @@ import { morningAdhkar, eveningAdhkar } from "@/data/adhkar";
 import { useDailyProgress } from "@/lib/storage";
 import { HomeHero } from "@/components/HomeHero";
 import { HomeDua } from "@/components/HomeDua";
+import { HomeHadith } from "@/components/HomeHadith";
 import { HomeFasting } from "@/components/HomeFasting";
 import { InstallBanner } from "@/components/InstallBanner";
 import { HomeToday } from "@/components/HomeToday";
@@ -79,7 +80,8 @@ function Index() {
         </div>
 
         {/* Hadith / doua du moment : secondaire, sous les actions du jour. */}
-        <HomeDua now={period.now} isDay={period.isDay} />
+        <HomeDua now={period.now} />
+        <HomeHadith now={period.now} />
 
       </div>
 

@@ -81,6 +81,8 @@ export function fastNotice(now: Date): FastNotice | null {
     if (!kind) continue;
     const info = INFOS[kind];
     if (off > Math.max(1, info.ahead)) continue;
+    // Lundi / jeudi : l'annonce disparaît à 9h le jour même.
+    if (kind === "lundi-jeudi" && off === 0 && now.getHours() >= 9) continue;
     // Priorité : le plus proche d'abord, puis le plus important.
     if (!best || off < best.inDays || (off === best.inDays && info.rank > best.rank)) {
       best = { kind, ...info, inDays: off, key: `${kind}:${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}` };

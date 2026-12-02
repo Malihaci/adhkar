@@ -1,18 +1,31 @@
 import { useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { pickDuaOfTheMoment } from "@/data/dua-du-moment";
+import { duaListFor } from "@/data/dua-du-moment";
 
-/** Doua / hadith authentique du moment, sous l'en-tête. Replié par défaut
- * (arabe + source) pour ne pas allonger l'accueil ; un tap affiche la
- * traduction et l'explication (quand la dire / ce que cela signifie). */
-export function HomeDua({ now, isDay }: { now: Date; isDay: boolean }) {
+/** Libellé du jour, ex. « Mercredi ». */
+function weekdayLabel(now: Date): string {
+  const name = now.toLocaleDateString("fr-FR", { weekday: "long" });
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+/** Doua du jour : choisie selon le moment et le jour (vendredi : prière sur le Prophète ﷺ).
+ * Uniquement des invocations ; les hadiths ont leur bloc. Replié par défaut ;
+ * les flèches parcourent la liste du moment. */
+export function HomeDua({ now }: { now: Date }) {
   const [open, setOpen] = useState(false);
   const [offset, setOffset] = useState(0);
-  const item = pickDuaOfTheMoment(now, isDay, offset);
+  const list = duaListFor(now).filter((d) => d.kind === "dua");
+  const n = list.length;
+  const index = ((offset % n) + n) % n;
+  const item = list[index];
+  const go = (step: number) => {
+    setOffset((o) => o + step);
+    setOpen(false);
+  };
   return (
     <section
-      aria-label={item.kind === "dua" ? "Doua du moment" : "Hadith du moment"}
+      aria-label="Doua du jour"
       className="rounded-2xl border border-border/60 bg-muted/40 px-4 py-3"
     >
       <button
@@ -21,9 +34,12 @@ export function HomeDua({ now, isDay }: { now: Date; isDay: boolean }) {
         aria-expanded={open}
         className="block w-full text-left"
       >
-        <span className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          {item.kind === "dua" ? "Doua du moment" : "Hadith du moment"}
-          <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} />
+        <span className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          <span>Doua du jour · {weekdayLabel(now)}</span>
+          <span className="flex shrink-0 items-center gap-2 font-normal tabular-nums">
+            {index + 1} / {n}
+            <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} />
+          </span>
         </span>
         {item.reason && (
           <span className="mt-1 inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold normal-case tracking-normal text-primary">
@@ -54,9 +70,7 @@ export function HomeDua({ now, isDay }: { now: Date; isDay: boolean }) {
               </p>
             )}
             <p>
-              <span className="font-semibold text-foreground">
-                {item.kind === "dua" ? "Quand la dire et contexte : " : "Contexte et moment : "}
-              </span>
+              <span className="font-semibold text-foreground">Quand la dire et contexte : </span>
               <span className="text-muted-foreground">{item.note}</span>
             </p>
           </div>
@@ -67,22 +81,16 @@ export function HomeDua({ now, isDay }: { now: Date; isDay: boolean }) {
         <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
-            aria-label="Précédent"
-            onClick={() => {
-              setOffset((o) => o - 1);
-              setOpen(false);
-            }}
+            aria-label="Doua précédente"
+            onClick={() => go(-1)}
             className="grid size-9 place-items-center rounded-full border border-border bg-background/60 text-primary active:scale-95"
           >
             <ChevronLeft className="size-5" />
           </button>
           <button
             type="button"
-            aria-label="Suivant"
-            onClick={() => {
-              setOffset((o) => o + 1);
-              setOpen(false);
-            }}
+            aria-label="Doua suivante"
+            onClick={() => go(1)}
             className="grid size-9 place-items-center rounded-full border border-border bg-background/60 text-primary active:scale-95"
           >
             <ChevronRight className="size-5" />
@@ -101,33 +109,6 @@ export function HomeDua({ now, isDay }: { now: Date; isDay: boolean }) {
             ))}
           </ul>
         </div>
-      )}
-      {item.dua && (
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          className="mt-3 block w-full rounded-xl bg-background/70 px-3 py-2.5 text-left"
-        >
-          <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gold">
-            Doua associée
-          </span>
-          <span
-            lang="ar"
-            dir="rtl"
-            className={cn(
-              "mt-1 block py-2 text-center font-arabic text-[1.15rem] leading-[2.2] text-foreground",
-              !open && "line-clamp-2",
-            )}
-          >
-            {item.dua.arabic}
-          </span>
-          {open && (
-            <>
-              <span className="mt-1 block text-[13px] leading-snug text-foreground">{item.dua.french}</span>
-              <span className="mt-1.5 block text-[11px] text-muted-foreground">{item.dua.source}</span>
-            </>
-          )}
-        </button>
       )}
     </section>
   );

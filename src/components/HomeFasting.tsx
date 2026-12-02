@@ -5,15 +5,29 @@ import { readJSON, writeJSON } from "@/lib/storage";
 
 const KEY = "adhkar:fast-dismissed";
 
-function when(n: FastNotice): { head: string; line: string } {
+/** Libellé complet de l'annonce, ex. « Demain · Jeudi » ou « Demain · Lundi et jeudi ». */
+function when(n: FastNotice, now: Date): { label: string; line: string } {
+  if (n.kind === "lundi-jeudi") {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + n.inDays);
+    const name = d.toLocaleDateString("fr-FR", { weekday: "long" });
+    const day = name.charAt(0).toUpperCase() + name.slice(1);
+    if (n.inDays === 0) return { label: `Aujourd'hui · ${day}`, line: "Il serait bien de jeûner aujourd'hui." };
+    return {
+      label: `Demain · ${day}`,
+      line: "Il serait bien de jeûner demain. Pensez à l'intention avant le Fajr.",
+    };
+  }
   if (n.inDays === 0)
     return {
-      head: "Aujourd'hui",
+      label: `Aujourd'hui · ${n.title}`,
       line: "Il est recommandé de jeûner. Faites l'intention avant le Fajr.",
     };
   if (n.inDays === 1)
-    return { head: "Demain", line: "Il serait bien de jeûner demain. Pensez à l'intention avant le Fajr." };
-  return { head: `Dans ${n.inDays} jours`, line: "À prévoir : jeûne recommandé." };
+    return {
+      label: `Demain · ${n.title}`,
+      line: "Il serait bien de jeûner demain. Pensez à l'intention avant le Fajr.",
+    };
+  return { label: `Dans ${n.inDays} jours · ${n.title}`, line: "À prévoir : jeûne recommandé." };
 }
 
 /** Rappel des jours de jeûne recommandés : quelques jours avant, la veille, le jour même. */
@@ -25,7 +39,7 @@ export function HomeFasting({ now }: { now: Date }) {
     setNotice(n && !dismissed.includes(`${n.key}@${n.inDays}`) ? n : null);
   }, [now.toDateString()]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!notice) return null;
-  const w = when(notice);
+  const w = when(notice, now);
   const dismiss = () => {
     const list = readJSON<string[]>(KEY, []).slice(-30);
     writeJSON(KEY, [...list, `${notice.key}@${notice.inDays}`]);
@@ -41,7 +55,7 @@ export function HomeFasting({ now }: { now: Date }) {
       </span>
       <div className="min-w-0 flex-1 pr-6">
         <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          {w.head} · {notice.title}
+          {w.label}
         </p>
         <p className="mt-0.5 text-[13px] font-semibold leading-snug text-foreground">{w.line}</p>
         <p className="mt-1 text-xs leading-snug text-muted-foreground">{notice.text}</p>
