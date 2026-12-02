@@ -8,7 +8,6 @@ import { HomeHadith } from "@/components/HomeHadith";
 import { HomeFasting } from "@/components/HomeFasting";
 import { InstallBanner } from "@/components/InstallBanner";
 import { HomeToday } from "@/components/HomeToday";
-import { HomeCalm } from "@/components/HomeCalm";
 import { ResumeReadingCard } from "@/components/ResumeReadingCard";
 import { useDayPeriod } from "@/lib/dayPeriod";
 import { NextPrayerWidget } from "@/components/NextPrayerWidget";
@@ -76,7 +75,6 @@ function Index() {
               <ResumeReadingCard />
             </div>
           </section>
-          <HomeCalm />
         </div>
 
         {/* Hadith / doua du moment : secondaire, sous les actions du jour. */}
