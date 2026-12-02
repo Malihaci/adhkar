@@ -99,6 +99,9 @@ export function PlusSheet({
             </Link>
           ))}
         </div>
+        <p className="mt-5 px-3 text-[10px] leading-snug text-muted-foreground/70">
+          Hadiths d'Al-Bukhārī : textes arabe et français, Fawza Ahmed (Hadith API). Traducteur français non identifié.
+        </p>
       </div>
     </div>
   );
