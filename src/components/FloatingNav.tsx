@@ -6,7 +6,7 @@ export interface NavItem {
   key: string;
   label: string;
   icon: ComponentType<{ className?: string; strokeWidth?: number }>;
-  to?: "/" | "/horaires";
+  to?: "/" | "/hadith";
   onClick?: () => void;
   active?: boolean;
   disabled?: boolean;

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
-import { Home, BookOpen, Sparkles, Clock, MoreHorizontal } from "lucide-react";
+import { Home, BookOpen, Sparkles, ScrollText, MoreHorizontal } from "lucide-react";
 import { FloatingNav, type NavItem } from "@/components/FloatingNav";
 import { readJSON, type DailyProgress } from "@/lib/storage";
 import { morningAdhkar, eveningAdhkar } from "@/data/adhkar";
@@ -63,8 +63,8 @@ export function BottomNav() {
   const items: NavItem[] = [
     { key: "accueil", to: "/", label: "Accueil", icon: Home, active: pathname === "/" },
     { key: "coran", label: "Coran", icon: BookOpen, onClick: openCoran },
+    { key: "hadith", to: "/hadith", label: "Hadith", icon: ScrollText, active: pathname.startsWith("/hadith") },
     { key: "adhkar", label: "Adhkār", icon: Sparkles, onClick: openAdhkar },
-    { key: "horaires", to: "/horaires", label: "Horaires", icon: Clock, active: pathname.startsWith("/horaires") },
     { key: "plus", label: "Plus", icon: MoreHorizontal, onClick: () => setSheet("plus") },
   ];
 
