@@ -6,6 +6,7 @@ import { HomeHero } from "@/components/HomeHero";
 import { HomeDua } from "@/components/HomeDua";
 import { HomeHadith } from "@/components/HomeHadith";
 import { HomeFasting } from "@/components/HomeFasting";
+import { HomeIftar } from "@/components/HomeIftar";
 import { InstallBanner } from "@/components/InstallBanner";
 import { HomeToday } from "@/components/HomeToday";
 import { ResumeReadingCard } from "@/components/ResumeReadingCard";
@@ -60,6 +61,7 @@ function Index() {
         <InstallBanner />
         <NextPrayerWidget />
         <HomeFasting now={period.now} />
+        <HomeIftar />
         {/* À faire aujourd'hui : défis, dhikr du moment, Lecture du jour, reprise
             du Coran. La section disparaît s'il n'y a rien à faire ; l'état calme
             prend alors sa place. */}
