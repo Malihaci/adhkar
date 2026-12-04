@@ -36,7 +36,7 @@ export function PlusSheet({
       ? [{ to: "/install" as const, label: "Installer l'application", icon: Download }]
       : []),
     { to: "/favoris" as const, label: "Favoris", icon: Heart },
-    { to: "/hadith" as const, label: "Hadiths d'Al-Bukhārī", icon: BookOpen },
+    { to: "/hadith" as const, label: "Hadiths (Al-Bukhārī, Muslim)", icon: BookOpen },
     { to: "/tadabbur" as const, label: "Comprendre — Tadabbur", icon: Sparkles },
     { to: "/horaires" as const, label: "Horaires de prière", icon: Clock },
     { to: "/qibla" as const, label: "Qibla", icon: Compass },
@@ -101,7 +101,7 @@ export function PlusSheet({
           ))}
         </div>
         <p className="mt-5 px-3 text-[10px] leading-snug text-muted-foreground/70">
-          Hadiths d'Al-Bukhārī : textes arabe et français, Fawza Ahmed (Hadith API). Traducteur français non identifié.
+          Hadiths d'Al-Bukhārī et de Muslim : textes arabe et français, Fawza Ahmed (Hadith API). Traducteur français non identifié.
         </p>
       </div>
     </div>

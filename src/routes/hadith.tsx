@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/AppShell";
-import { loadBukhari, type BukhariHadith } from "@/lib/bukhari";
+import { loadHadithBook, type HadithBook, type HadithEntry } from "@/lib/hadith-books";
 
 export const Route = createFileRoute("/hadith")({
   head: () => ({
     meta: [
-      { title: "Hadiths d'Al-Bukhārī" },
+      { title: "Hadiths — Al-Bukhārī et Muslim" },
       {
         name: "description",
-        content: "Liste des hadiths d'Al-Bukhārī, avec texte arabe et traduction française, à chercher par numéro.",
+        content: "Hadiths authentiques d'Al-Bukhārī et de Muslim, avec texte arabe et traduction française, à chercher par numéro.",
       },
     ],
   }),
@@ -18,17 +18,25 @@ export const Route = createFileRoute("/hadith")({
 
 const PAGE = 40;
 
+const BOOKS: { id: HadithBook; label: string; subtitle: string }[] = [
+  { id: "bukhari", label: "Al-Bukhārī", subtitle: "صحيح البخاري" },
+  { id: "muslim", label: "Muslim", subtitle: "صحيح مسلم" },
+];
+
 function HadithPage() {
-  const [list, setList] = useState<BukhariHadith[] | null>(null);
+  const [book, setBook] = useState<HadithBook>("bukhari");
+  const [list, setList] = useState<HadithEntry[] | null>(null);
   const [q, setQ] = useState("");
   const [shown, setShown] = useState(PAGE);
+
   useEffect(() => {
     let alive = true;
-    loadBukhari().then((l) => alive && setList(l));
+    setList(null);
+    loadHadithBook(book).then((l) => alive && setList(l));
     return () => {
       alive = false;
     };
-  }, []);
+  }, [book]);
 
   const filtered = useMemo(() => {
     if (!list) return [];
@@ -37,9 +45,35 @@ function HadithPage() {
     return list.filter((h) => h.n === n);
   }, [list, q]);
 
+  const current = BOOKS.find((b) => b.id === book)!;
+
   return (
-    <AppShell title="Hadiths d'Al-Bukhārī" subtitle="صحيح البخاري">
+    <AppShell title="Hadiths" subtitle={current.subtitle}>
       <div className="space-y-4">
+        <div role="tablist" aria-label="Recueil" className="grid grid-cols-2 gap-2">
+          {BOOKS.map((b) => (
+            <button
+              key={b.id}
+              type="button"
+              role="tab"
+              aria-selected={book === b.id}
+              onClick={() => {
+                setBook(b.id);
+                setQ("");
+                setShown(PAGE);
+              }}
+              className={
+                "h-10 rounded-xl text-sm font-semibold transition " +
+                (book === b.id
+                  ? "bg-primary text-primary-foreground"
+                  : "border border-border bg-background text-foreground")
+              }
+            >
+              {b.label}
+            </button>
+          ))}
+        </div>
+
         <label className="block">
           <span className="text-xs font-semibold text-muted-foreground">Chercher par numéro</span>
           <input
@@ -58,7 +92,9 @@ function HadithPage() {
 
         {filtered.slice(0, shown).map((h) => (
           <article key={h.n} className="rounded-2xl border border-border/60 bg-card px-4 py-4 space-y-3">
-            <p className="text-xs font-semibold text-foreground">Al-Bukhārī {h.n}</p>
+            <p className="text-xs font-semibold text-foreground">
+              {current.label} {h.n}
+            </p>
             <p lang="ar" dir="rtl" className="font-arabic text-[1.15rem] leading-[2.2] text-foreground">
               {h.ar}
             </p>
