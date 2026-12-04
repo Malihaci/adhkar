@@ -13,6 +13,11 @@ export interface HadithEntry {
   ar: string;
   /** Traduction française (source ci-dessus). */
   fr: string;
+  /** Renseignés seulement pour les 40 hadiths d'an-Nawawī. */
+  source?: string;
+  grade?: string | null;
+  lesson?: string;
+  action?: string;
 }
 
 const cache: Partial<Record<HadithBook, Promise<HadithEntry[]>>> = {};

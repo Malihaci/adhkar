@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/AppShell";
-import { loadHadithBook, type HadithBook, type HadithEntry } from "@/lib/hadith-books";
+import { loadHadithBook, type HadithEntry } from "@/lib/hadith-books";
+import { NAWAWI_40 } from "@/data/nawawi-40";
 
 export const Route = createFileRoute("/hadith")({
   head: () => ({
@@ -18,19 +19,26 @@ export const Route = createFileRoute("/hadith")({
 
 const PAGE = 40;
 
-const BOOKS: { id: HadithBook; label: string; subtitle: string }[] = [
+type BookId = "bukhari" | "muslim" | "nawawi";
+
+const BOOKS: { id: BookId; label: string; subtitle: string }[] = [
   { id: "bukhari", label: "Al-Bukhārī", subtitle: "صحيح البخاري" },
   { id: "muslim", label: "Muslim", subtitle: "صحيح مسلم" },
+  { id: "nawawi", label: "Nawawī (40)", subtitle: "الأربعون النووية" },
 ];
 
 function HadithPage() {
-  const [book, setBook] = useState<HadithBook>("bukhari");
+  const [book, setBook] = useState<BookId>("bukhari");
   const [list, setList] = useState<HadithEntry[] | null>(null);
   const [q, setQ] = useState("");
   const [shown, setShown] = useState(PAGE);
 
   useEffect(() => {
     let alive = true;
+    if (book === "nawawi") {
+      setList(NAWAWI_40);
+      return;
+    }
     setList(null);
     loadHadithBook(book).then((l) => alive && setList(l));
     return () => {
@@ -99,6 +107,25 @@ function HadithPage() {
               {h.ar}
             </p>
             <p className="text-[13px] leading-snug text-foreground">{h.fr}</p>
+            {h.lesson && (
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Explication</p>
+                <p className="mt-1 text-[13px] leading-snug text-foreground">{h.lesson}</p>
+              </div>
+            )}
+            {h.action && (
+              <div className="rounded-xl border border-primary/20 bg-primary/5 px-3 py-2.5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">À mettre en pratique</p>
+                <p className="mt-1 text-[13px] leading-snug text-foreground">{h.action}</p>
+              </div>
+            )}
+            {h.source && (
+              <p className="text-[11px] text-muted-foreground">
+                Source : {h.source}
+                {h.grade ? ` · ${h.grade}` : ""}
+                {h.lesson ? " · explication et action : brouillon à relire" : ""}
+              </p>
+            )}
           </article>
         ))}
 
