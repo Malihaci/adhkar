@@ -4,6 +4,7 @@ import { BookOpen, Bookmark, ChevronLeft, PencilLine, Search } from "lucide-reac
 import { useLocalState } from "@/lib/storage";
 import { fetchChapters } from "@/lib/mushaf";
 import { getSurahIntro } from "@/data/surah-intro";
+import { SOURATE_GUIDES, type GuideExcerpt, type SourateGuide } from "@/data/sourate-guide";
 import { Card, Loading } from "@/routes/tadabbur";
 
 export const Route = createFileRoute("/sourate/$surah")({
@@ -27,6 +28,8 @@ function SouratePage() {
   const chapterMeta = chapters?.find((c) => c.id === surah);
 
   const intro = getSurahIntro(surah);
+  /** Guide détaillé (nuzūl, axes, leçons), quand il existe : remplace la traduction des versets. */
+  const guide = SOURATE_GUIDES[surah];
 
   const goToMushaf = (page?: number) => {
     if (!chapterMeta) return;
@@ -116,7 +119,9 @@ function SouratePage() {
             </div>
           )}
 
-          {intro?.facts.map((fact) => (
+          {guide && <GuideView guide={guide} />}
+
+          {!guide && intro?.facts.map((fact) => (
             <Card key={fact.label}>
               <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">{fact.label}</p>
               <p className="text-[0.95rem] leading-[1.85] text-foreground/90">{fact.textFr}</p>
@@ -129,6 +134,64 @@ function SouratePage() {
           ))}
         </div>
       </div>
+    </div>
+  );
+}
+
+function ExcerptCard({ item }: { item: GuideExcerpt }) {
+  return (
+    <Card>
+      <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">{item.title}</p>
+      <p className="mb-2 text-[11px] text-muted-foreground">Versets {item.ayat}</p>
+      <p lang="ar" dir="rtl" className="py-2 text-center font-arabic text-[1.15rem] leading-[2.2] text-foreground">
+        {item.ar}
+      </p>
+      <p className="mt-2 text-[0.95rem] leading-[1.85] text-foreground/90">{item.fr}</p>
+      <p className="mt-3 border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
+        Source : {item.source} · brouillon à relire
+      </p>
+    </Card>
+  );
+}
+
+function GuideView({ guide }: { guide: SourateGuide }) {
+  return (
+    <div className="space-y-4">
+      <section className="space-y-2">
+        <h2 className="px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          Contexte de révélation (asbāb al-nuzūl)
+        </h2>
+        {guide.nuzul.map((item) => (
+          <ExcerptCard key={item.title} item={item} />
+        ))}
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          Grands axes
+        </h2>
+        {guide.axes.map((item) => (
+          <ExcerptCard key={item.title + item.ayat} item={item} />
+        ))}
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          Leçons à retenir
+        </h2>
+        <Card>
+          <ul className="space-y-2.5">
+            {guide.lessons.map((l) => (
+              <li key={l.fr} className="text-[0.95rem] leading-[1.85] text-foreground/90">
+                — {l.fr}
+                <span className="block text-[11px] text-muted-foreground">
+                  Versets {l.ayat} · {l.source} · brouillon à relire
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      </section>
     </div>
   );
 }
