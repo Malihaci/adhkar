@@ -5,6 +5,7 @@ import { useLocalState } from "@/lib/storage";
 import { fetchChapters } from "@/lib/mushaf";
 import { getSurahIntro } from "@/data/surah-intro";
 import { SOURATE_GUIDES, type GuideExcerpt, type SourateGuide } from "@/data/sourate-guide";
+import { SOURATE_GUIDES_EXTRA } from "@/data/sourate-guide-extra";
 import { Card, Loading } from "@/routes/tadabbur";
 
 export const Route = createFileRoute("/sourate/$surah")({
@@ -29,7 +30,7 @@ function SouratePage() {
 
   const intro = getSurahIntro(surah);
   /** Guide détaillé (nuzūl, axes, leçons), quand il existe : remplace la traduction des versets. */
-  const guide = SOURATE_GUIDES[surah];
+  const guide = SOURATE_GUIDES[surah] ?? SOURATE_GUIDES_EXTRA[surah];
 
   const goToMushaf = (page?: number) => {
     if (!chapterMeta) return;
