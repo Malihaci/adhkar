@@ -16,6 +16,9 @@ import urllib.request
 
 BASE = "https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir"
 
+# Livre fourni par l'utilisateur (autorisation donnée) : pages du PDF, texte lu sur les images.
+BOOK = "أول مرة أتدبر القرآن (عادل محمد خليل) ، ص. "
+
 
 def fetch(edition, surah):
     url = f"{BASE}/{edition}/{surah}.json"
@@ -184,11 +187,25 @@ guide = {
             "source": SAADI,
         },
     ],
+    "theme": "الاستسلام لأمر الله وشرعه",
+    "themeFr": "Le thème central : la soumission à l'ordre d'Allah et à Sa législation.",
+    "bookAxes": [
+        {"ar": "تعظيم مكانة النبي ﷺ عند الله وعلو منزلته", "fr": "La place élevée du Prophète ﷺ auprès d'Allah : on ne l'appelle pas sans respect, Allah et Ses anges prient sur lui, il est le modèle à suivre ; ne pas lui nuire, et menace contre ceux qui le blessent.", "ayat": "1, 21, 28, 45, 50, 53, 56, 57, 69", "source": BOOK + "150"},
+        {"ar": "الأمر الإلهي بالتقوى", "fr": "L'ordre de craindre Allah, adressé au Prophète ﷺ, aux épouses des croyants et à l'ensemble des croyants.", "ayat": "1, 55, 70", "source": BOOK + "150"},
+        {"ar": "الاستسلام التام لأوامر الله تعالى", "fr": "La soumission totale aux ordres d'Allah : lors de la coalition, lors du choix offert aux épouses du Prophète ﷺ entre Allah, Son Messager et la parure de la vie d'ici-bas ; refus de tout autre choix une fois la décision divine connue ; ce qu'Allah a prescrit à Son Prophète ﷺ ; la révélation du voile.", "ayat": "22, 28, 29, 36, 38, 59", "source": BOOK + "150"},
+        {"ar": "إبطال العادات القديمة والالتزام بمنهج الله سبحانه", "fr": "Abolir les coutumes anciennes et s'engager dans la voie d'Allah : l'abolition de l'adoption, l'interdiction de l'étalage de la parure comme à l'époque préislamique, et les règles pour entrer dans les maisons du Prophète ﷺ.", "ayat": "4, 5, 33, 53", "source": BOOK + "150-151"},
+        {"ar": "المساواة بين الرجل والمرأة في التكاليف الشرعية", "fr": "L'égalité entre l'homme et la femme dans les obligations religieuses.", "ayat": "35", "source": BOOK + "151"},
+        {"ar": "شهادة الله تعالى للمؤمنين", "fr": "Allah témoigne en faveur des croyants qui ont tenu leur engagement.", "ayat": "23", "source": BOOK + "151"},
+        {"ar": "وعيد الكافرين بالعذاب الشديد", "fr": "La menace d'un châtiment sévère pour les mécréants.", "ayat": "64, 68", "source": BOOK + "151"},
+        {"ar": "بيان ثقل المسؤولية الشرعية، ورفض السماوات والأرض والجبال حملها، وإقدام الإنسان على حملها", "fr": "Le poids de la responsabilité religieuse : les cieux, la terre et les montagnes ont refusé de la porter, et l'être humain s'en est chargé.", "ayat": "72", "source": BOOK + "151"},
+        {"ar": "بيان حكمة الله سبحانه من الرسالة", "fr": "La sagesse d'Allah dans la mission prophétique, à travers la responsabilité confiée à l'être humain.", "ayat": "73", "source": BOOK + "151"},
+    ],
     "lessons": [
-        {"fr": "Suivre le Messager ﷺ dans tous les domaines : c'est là que se trouve la force.", "ayat": "21, 36", "source": SAADI + " ; " + QAYYIM},
-        {"fr": "Garder l'adab avec le Prophète ﷺ, ses paroles et sa maison.", "ayat": "53", "source": SAADI},
-        {"fr": "Prier sur le Prophète ﷺ et le saluer, car Allah et Ses anges le louent.", "ayat": "56", "source": SAADI + " ; " + KATHIR},
-        {"fr": "Porter l'amanah : accomplir les ordres et s'éloigner des interdits, en secret comme en public.", "ayat": "72", "source": SAADI},
+        {"ar": "الذنب الوحيد الذي ذكره الله في القرآن، ولم يقترفه أحد قط هو «نكاح أمهات المؤمنين»، وذلك لأنهن أزواج النبي ﷺ في الجنة، فحرم الله نكاحهن بعده، صونا لمقامه.", "fr": "Le livre rapporte que le seul péché cité dans le Coran, et que personne n'a jamais commis, est d'épouser les mères des croyants : ce sont les épouses du Prophète ﷺ dans le Paradis, et Allah a interdit leur mariage après lui pour préserver son rang.", "ayat": "53", "source": BOOK + "151"},
+        {"ar": "من أهم عوامل تثبيت القلب عند الشدائد (حسن الظن بالله).", "fr": "L'un des principaux appuis pour tenir ferme dans l'épreuve : le bon sentiment envers Allah.", "ayat": "22", "source": BOOK + "151"},
+        {"ar": "قال الفضيل بن عياض (رحمه الله): إذا كان الأنبياء عليهم السلام سَيُسألون عن صدقهم يوم القيامة، فكيف بنا؟ (اللهم استرنا ولا تفضحنا).", "fr": "Al-Fuḍayl ibn ʿIyāḍ : si les prophètes seront interrogés sur leur sincérité le Jour de la résurrection, qu'en sera-t-il de nous ? Qu'Allah nous couvre et ne nous démasque pas.", "ayat": "", "source": BOOK + "152"},
+        {"ar": "قال القرطبي (رحمه الله): في الآية دليل على جواز ترك إنفاذ الوعيد، والدليل هو بقاء المنافقين مع النبي ﷺ حتى مات. والمعروف من أهل الفضل إتمام وعْدهم، وتأخير وعيدهم.", "fr": "Al-Qurṭubī : le verset montre qu'il est permis de ne pas exécuter une menace aussitôt ; la preuve est que les hypocrites sont restés avec le Prophète ﷺ jusqu'à sa mort. Chez les gens de vertu, on tient sa promesse et on diffère sa menace.", "ayat": "60", "source": BOOK + "152"},
+        {"ar": "قال تعالى عن زيد: كان يقال (زيد بن محمد)، فلما حرّم الله التبنّي قالوا: زيد بن حارثة، فلما علِم الله وخشته بنزع هذا الشرف منه، عوّضه وشرّفه بخصيصة لم يَخُص بها أحد من أصحاب النبي ﷺ، وهي أنه سماه باسمه في القرآن.", "fr": "Zayd : on l'appelait « Zayd ibn Muḥammad ». Quand Allah a interdit l'adoption, il est devenu « Zayd ibn Ḥāritha ». Allah l'a dédommagé de ce titre par un honneur que nul autre Compagnon n'a reçu : son nom est cité dans le Coran. (Ibn al-Qayyim, At-Tafsīr al-Qayyim.)", "ayat": "37", "source": BOOK + "152 ; Ibn al-Qayyim"},
     ],
 }
 
@@ -205,10 +222,10 @@ ts = (
     " * Généré par scripts/build-sourate-guide.py (pilote : sourate 33).\n"
     " */\n"
     "export interface GuideExcerpt { title: string; ayat: string; ar: string; fr: string; source: string }\n"
-    "export interface GuideLesson { fr: string; ayat: string; source: string }\n"
+    "export interface GuideLesson { ar: string; fr: string; ayat: string; source: string }\n"
     "export interface SourateGuide {\n"
     "  surah: number;\n  name: string;\n  meaning: string;\n"
-    "  nuzul: GuideExcerpt[];\n  axes: GuideExcerpt[];\n  lessons: GuideLesson[];\n"
+    "  theme: string;\n  themeFr: string;\n  nuzul: GuideExcerpt[];\n  bookAxes: GuideLesson[];\n  axes: GuideExcerpt[];\n  lessons: GuideLesson[];\n"
     "}\n\n"
     "export const SOURATE_GUIDES: Record<number, SourateGuide> = {\n"
     "  33: "

@@ -154,9 +154,34 @@ function ExcerptCard({ item }: { item: GuideExcerpt }) {
   );
 }
 
+function BookItem({ ar, fr, ayat, source }: { ar: string; fr: string; ayat: string; source: string }) {
+  return (
+    <Card>
+      <p lang="ar" dir="rtl" className="font-arabic text-[1.05rem] leading-[2.1] text-foreground">
+        {ar}
+      </p>
+      <p className="mt-2 text-[0.95rem] leading-[1.85] text-foreground/90">{fr}</p>
+      <p className="mt-3 border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
+        {ayat ? `Versets ${ayat} · ` : ""}Source : {source} · brouillon à relire
+      </p>
+    </Card>
+  );
+}
+
 function GuideView({ guide }: { guide: SourateGuide }) {
   return (
     <div className="space-y-4">
+      <Card>
+        <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">Thème central</p>
+        <p lang="ar" dir="rtl" className="font-arabic text-[1.05rem] leading-[2.1] text-foreground">
+          {guide.theme}
+        </p>
+        <p className="mt-2 text-[0.95rem] leading-[1.85] text-foreground/90">{guide.themeFr}</p>
+        <p className="mt-3 border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
+          Source : أول مرة أتدبر القرآن (عادل محمد خليل) · brouillon à relire
+        </p>
+      </Card>
+
       <section className="space-y-2">
         <h2 className="px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Contexte de révélation (asbāb al-nuzūl)
@@ -168,7 +193,16 @@ function GuideView({ guide }: { guide: SourateGuide }) {
 
       <section className="space-y-2">
         <h2 className="px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          Grands axes
+          Grands axes de la sourate
+        </h2>
+        {guide.bookAxes.map((item) => (
+          <BookItem key={item.ar} {...item} />
+        ))}
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+          Éclairages des tafsīrs
         </h2>
         {guide.axes.map((item) => (
           <ExcerptCard key={item.title + item.ayat} item={item} />
@@ -179,18 +213,9 @@ function GuideView({ guide }: { guide: SourateGuide }) {
         <h2 className="px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Leçons à retenir
         </h2>
-        <Card>
-          <ul className="space-y-2.5">
-            {guide.lessons.map((l) => (
-              <li key={l.fr} className="text-[0.95rem] leading-[1.85] text-foreground/90">
-                — {l.fr}
-                <span className="block text-[11px] text-muted-foreground">
-                  Versets {l.ayat} · {l.source} · brouillon à relire
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Card>
+        {guide.lessons.map((l) => (
+          <BookItem key={l.ar} ar={l.ar} fr={l.fr} ayat={l.ayat} source={l.source} />
+        ))}
       </section>
     </div>
   );
