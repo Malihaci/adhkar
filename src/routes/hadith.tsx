@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/AppShell";
+import { HadithText } from "@/components/HadithText";
 import { loadHadithBook, type HadithEntry } from "@/lib/hadith-books";
 import { NAWAWI_40 } from "@/data/nawawi-40";
 import { HADITHS_AUTRES } from "@/data/hadiths-autres";
@@ -118,9 +119,11 @@ function HadithPage() {
                   : `${current.label} ${h.n}`)}
             </p>
             <p lang="ar" dir="rtl" className="font-arabic text-[1.15rem] leading-[2.2] text-foreground">
-              {h.ar}
+              <HadithText text={h.ar} lang="ar" whole={book === "autres"} />
             </p>
-            <p className="text-[13px] leading-snug text-foreground">{h.fr}</p>
+            <p className="text-[13px] leading-snug text-foreground">
+              <HadithText text={h.fr} lang="fr" whole={book === "autres"} />
+            </p>
             {h.lesson && (
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Explication</p>
