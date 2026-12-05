@@ -53,8 +53,11 @@ function HadithPage() {
     if (!list) return [];
     const n = Number(q);
     if (q.trim() === "" || !Number.isFinite(n)) return list;
+    // Muslim : on cherche dans la numérotation de ʿAbd al-Bāqī (celle des livres),
+    // qui regroupe parfois plusieurs versions sous un même numéro.
+    if (book === "muslim") return list.filter((h) => h.ref !== undefined && Math.trunc(Number(h.ref)) === n);
     return list.filter((h) => h.n === n);
-  }, [list, q]);
+  }, [list, q, book]);
 
   const current = BOOKS.find((b) => b.id === book)!;
 
@@ -87,7 +90,9 @@ function HadithPage() {
         </div>
 
         <label className="block">
-          <span className="text-xs font-semibold text-muted-foreground">Chercher par numéro</span>
+          <span className="text-xs font-semibold text-muted-foreground">
+            Chercher par numéro{book === "muslim" ? " (numérotation de ʿAbd al-Bāqī)" : ""}
+          </span>
           <input
             inputMode="numeric"
             value={q}
@@ -95,7 +100,7 @@ function HadithPage() {
               setQ(e.target.value);
               setShown(PAGE);
             }}
-            placeholder="Ex. 1"
+            placeholder={book === "muslim" ? "Ex. 1162" : "Ex. 1"}
             className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2 text-sm"
           />
         </label>
@@ -105,7 +110,12 @@ function HadithPage() {
         {filtered.slice(0, shown).map((h) => (
           <article key={h.n} className="rounded-2xl border border-border/60 bg-card px-4 py-4 space-y-3">
             <p className="text-xs font-semibold text-foreground">
-              {h.label ?? `${current.label} ${h.n}`}
+              {h.label ??
+                (book === "muslim"
+                  ? h.ref
+                    ? `Muslim ${h.ref.split(".")[0]}`
+                    : "Muslim · introduction"
+                  : `${current.label} ${h.n}`)}
             </p>
             <p lang="ar" dir="rtl" className="font-arabic text-[1.15rem] leading-[2.2] text-foreground">
               {h.ar}
@@ -144,6 +154,11 @@ function HadithPage() {
         )}
 
         {list && filtered.length === 0 && <p className="text-sm text-muted-foreground">Aucun hadith à ce numéro.</p>}
+        {book === "muslim" && q.trim() !== "" && filtered.length > 1 && (
+          <p className="text-xs text-muted-foreground">
+            {filtered.length} versions rapportées sous ce numéro dans Ṣaḥīḥ Muslim.
+          </p>
+        )}
 
         <p className="pt-2 text-[10px] leading-snug text-muted-foreground/70">
           {book === "autres"

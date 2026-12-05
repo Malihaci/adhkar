@@ -13,6 +13,9 @@ export interface HadithEntry {
   ar: string;
   /** Traduction française (source ci-dessus). */
   fr: string;
+  /** Muslim seulement : numéro de Muḥammad Fuʾād ʿAbd al-Bāqī, celui cité dans les
+   * livres (ex. « 1162.01 » : hadith 1162, 1re version) ; absent pour l'introduction. */
+  ref?: string;
   /** Titre de la carte quand il diffère de « Recueil n° » (onglet « Autres »). */
   label?: string;
   /** Renseignés seulement pour les 40 hadiths d'an-Nawawī et l'onglet « Autres ». */
@@ -29,9 +32,9 @@ export function loadHadithBook(book: HadithBook): Promise<HadithEntry[]> {
     cache[book] = fetch(`/data/${book}.json`)
       .then((r) => {
         if (!r.ok) throw new Error(book);
-        return r.json() as Promise<{ hadiths: [number, string, string][] }>;
+        return r.json() as Promise<{ hadiths: [number, string, string, string?][] }>;
       })
-      .then((j) => j.hadiths.map(([n, ar, fr]) => ({ n, ar, fr })))
+      .then((j) => j.hadiths.map(([n, ar, fr, ref]) => (ref ? { n, ar, fr, ref } : { n, ar, fr })))
       .catch(() => {
         delete cache[book]; // on réessaiera à la prochaine visite
         return [];
