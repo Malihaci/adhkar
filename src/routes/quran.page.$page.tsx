@@ -181,6 +181,10 @@ function MushafPage() {
   // `search.r` (lien partagé) prévaut sur la préférence centrale, elle-même
   // le repli par défaut — jamais un retour silencieux au 1er récitateur.
   const reciterId = getReciter(search.r ?? prefs.quran.reciterId).id;
+  // Le `r` de l'adresse n'est recopié d'une page à l'autre que s'il vient d'un
+  // lien partagé (différent de la préférence). Sinon, une fois écrit dans
+  // l'adresse, il bloquait tout changement de récitateur jusqu'à la fermeture.
+  const carryR = search.r && search.r !== prefs.quran.reciterId ? search.r : undefined;
 
   const { data: layout, isPending } = useQuery({
     queryKey: ["mushaf-layout", page],
@@ -873,7 +877,7 @@ function MushafPage() {
       navigate({
         to: "/quran/page/$page",
         params: { page: String(targetPage) },
-        search: { r: reciterId, sel: key },
+        search: { r: carryR, sel: key },
       });
     } catch {
       /* le panneau reste ouvert, l'utilisateur peut réessayer */
@@ -897,7 +901,7 @@ function MushafPage() {
     navigate({
       to: "/quran/page/$page",
       params: { page: String(clampPage(targetPage)) },
-      search: { r: reciterId },
+      search: { r: carryR },
     });
   };
 
@@ -1508,7 +1512,7 @@ function MushafPage() {
       // La navigation normale (précédent/suivant, clavier, swipe) doit
       // continuer à traverser toute la portion "Mon Wird" partagée — jamais
       // perdre `shared`/`end` en cours de route (§3/§4 partage Wird).
-      search: { r: reciterId, shared: search.shared, end: search.end },
+      search: { r: carryR, shared: search.shared, end: search.end },
     });
 
   /** Références "toujours à jour" pour les raccourcis clavier : l'effet qui
@@ -2428,8 +2432,19 @@ function MushafPage() {
                   <span className="mb-1 block text-xs text-muted-foreground">Récitant</span>
                   <ChoiceSelect
                     title="Récitant"
-                    value={prefs.quran.reciterId}
-                    onChange={(v) => updateQuran({ reciterId: v })}
+                    value={reciterId}
+                    onChange={(v) => {
+                      updateQuran({ reciterId: v });
+                      // Retire le récitateur imposé par l'adresse : le choix s'applique tout de suite.
+                      if (search.r) {
+                        navigate({
+                          to: "/quran/page/$page",
+                          params: { page: String(page) },
+                          search: { ...search, r: undefined },
+                          replace: true,
+                        });
+                      }
+                    }}
                   >
                     {RECITERS.map((r) => (
                       <option key={r.id} value={r.id}>
