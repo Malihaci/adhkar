@@ -2712,7 +2712,12 @@ function SearchPanel({
   const [shownCount, setShownCount] = useState(SEARCH_PAGE);
   const [history, setHistory] = useState<string[]>([]);
   useEffect(() => setHistory(loadSearchHistory()), []);
-  const [voiceLang, setVoiceLang] = useState<VoiceLang>("ar-SA");
+  // Dictée sans choix de langue : celle du texte déjà tapé, sinon celle de la
+  // dernière recherche, sinon l'arabe (le navigateur ne détecte pas la langue parlée).
+  const voiceLang: VoiceLang = (() => {
+    const ref = raw.trim() || history[0] || "";
+    return ref && !isArabicQuery(ref) ? "fr-FR" : "ar-SA";
+  })();
   const voice = useVoiceInput((text) => setRaw(spokenToQuery(text)));
 
   useEffect(() => {
@@ -2864,7 +2869,8 @@ function SearchPanel({
         </div>
 
         <div className="shrink-0 px-4 pb-3 pt-3">
-          <div className="relative">
+          <div className="flex items-center gap-2">
+          <div className="relative min-w-0 flex-1">
             <Search className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <input
               autoFocus
@@ -2876,7 +2882,7 @@ function SearchPanel({
               }}
               placeholder="Rechercher dans le Coran…"
               aria-label="Rechercher dans le Coran"
-              className="h-12 w-full rounded-full border border-border bg-background pl-12 pr-11 font-arabic text-[17px] outline-none transition placeholder:text-right placeholder:font-sans placeholder:text-[14px] placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
+              className="h-12 w-full rounded-full border border-border bg-background pl-12 pr-11 font-arabic text-[17px] outline-none transition placeholder:font-sans placeholder:text-[14px] placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
             {raw && (
               <button
@@ -2889,39 +2895,21 @@ function SearchPanel({
             )}
           </div>
           {voice.supported && (
-            <div className="mt-2 flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => (voice.listening ? voice.stop() : voice.start(voiceLang))}
-                aria-label={voice.listening ? "Arrêter la dictée" : "Rechercher en parlant"}
-                className={cn(
-                  "flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full border text-sm font-semibold transition active:scale-[0.98]",
-                  voice.listening
-                    ? "animate-pulse border-red-500 bg-red-500 text-white"
-                    : "border-border bg-background text-foreground",
-                )}
-              >
-                <Mic className="size-4 shrink-0" />
-                <span className="truncate">{voice.listening ? "Je vous écoute…" : "Parler pour chercher"}</span>
-              </button>
-              <div className="flex shrink-0 rounded-full bg-muted p-1 text-xs font-bold">
-                {(["ar-SA", "fr-FR"] as const).map((l) => (
-                  <button
-                    key={l}
-                    type="button"
-                    onClick={() => setVoiceLang(l)}
-                    disabled={voice.listening}
-                    className={cn(
-                      "rounded-full px-3 py-2 transition",
-                      voiceLang === l ? "bg-background shadow-sm" : "text-muted-foreground",
-                    )}
-                  >
-                    {l === "ar-SA" ? "عربي" : "FR"}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={() => (voice.listening ? voice.stop() : voice.start(voiceLang))}
+              aria-label={voice.listening ? "Arrêter la dictée" : "Rechercher en parlant"}
+              className={cn(
+                "grid size-12 shrink-0 place-items-center rounded-full border transition active:scale-95",
+                voice.listening
+                  ? "animate-pulse border-red-500 bg-red-500 text-white"
+                  : "border-border bg-background text-foreground",
+              )}
+            >
+              <Mic className="size-5" />
+            </button>
           )}
+          </div>
           {voice.error && (
             <p role="alert" className="mt-2 rounded-xl bg-destructive/10 px-3 py-2 text-xs text-destructive">
               {voice.error}
