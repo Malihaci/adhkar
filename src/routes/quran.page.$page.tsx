@@ -2915,9 +2915,14 @@ function SearchPanel({
               {voice.error}
             </p>
           )}
-          <p className="mt-1.5 px-1 text-[11px] text-muted-foreground/70">
-            Arabe ou français, détecté tout seul — ex. كتب عليكم القتال · ô hommes · sourate Fatir ô hommes · 2:255 · Page 42
-          </p>
+          <ul className="mt-1.5 space-y-0.5 px-1 text-[11px] leading-snug text-muted-foreground/70">
+            <li>Arabe ou français, détecté tout seul.</li>
+            <li>
+              Un verset : « <span lang="ar" dir="rtl">كتب عليكم القتال</span> » ou « ô hommes »
+            </li>
+            <li>Dans une sourate : « Fatir ô hommes »</li>
+            <li>Une āyah précise : « 2:255 » (sourate 2, āyah 255) · une page : « page 42 »</li>
+          </ul>
         </div>
 
         {toast && (
