@@ -961,7 +961,7 @@ function MushafPage() {
       const fr = await fetchHamidullahAyah(s, a)
         .then((h) => h?.translation)
         .catch(() => undefined);
-      return [`﴿${v.arabic}﴾`, fr ? `« ${fr} » (trad. Muhammad Hamidullah)` : null, ref]
+      return [`﴿${v.arabic}﴾`, fr ? `« ${fr} »` : null, ref]
         .filter(Boolean)
         .join("\n\n");
     };
