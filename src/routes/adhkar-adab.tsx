@@ -19,6 +19,7 @@ import { LIVRE_SOURCE_NOTE, LIVRE_TITLE } from "@/data/adhkar-livre";
 import { LIVRE_CHAPTERS, LIVRE_THEMES } from "@/data/adhkar-livre-2";
 import { livreAll } from "@/data/livre-book";
 import { useSmartBack } from "@/lib/nav";
+import { SearchElsewhere } from "@/components/SearchElsewhere";
 import { ADHKAR_GROUPS, GROUPED_THEMES, RUQYA_TYPES, findDhikr, groupById, naturalList, normalizeText, searchAdhkar } from "@/lib/adhkarIndex";
 
 export const Route = createFileRoute("/adhkar-adab")({
@@ -32,7 +33,8 @@ export const Route = createFileRoute("/adhkar-adab")({
       },
     ],
   }),
-  validateSearch: (search: Record<string, unknown>): { c?: string; t?: string; i?: number; g?: string; d?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { c?: string; t?: string; i?: number; g?: string; d?: string; q?: string } => ({
+    q: typeof search["q"] === "string" ? (search["q"] as string) : undefined,
     g: typeof search["g"] === "string" ? (search["g"] as string) : undefined,
     d: typeof search["d"] === "string" ? (search["d"] as string) : undefined,
     c: typeof search["c"] === "string" ? (search["c"] as string) : undefined,
@@ -83,9 +85,9 @@ const THEME_ICONS: Record<string, LucideIcon> = {
 
 
 function AdhkarAdabPage() {
-  const { c, t, i, g, d } = Route.useSearch();
+  const { c, t, i, g, d, q: initialQuery } = Route.useSearch();
   const goBack = useSmartBack("/");
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery ?? "");
   const [showNote, setShowNote] = useState(false);
 
   const theme = t && t !== "all" ? t : null;
@@ -289,6 +291,9 @@ function AdhkarAdabPage() {
               Aucun résultat.
             </li>
           )}
+          <li>
+            <SearchElsewhere query={query} current="adhkar" />
+          </li>
         </ul>
       ) : (
         t !== undefined && (

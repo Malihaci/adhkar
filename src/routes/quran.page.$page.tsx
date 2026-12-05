@@ -26,6 +26,7 @@ import {
   X,
 } from "lucide-react";
 import { fetchHamidullahAyah } from "@/lib/hamidullah";
+import { SearchElsewhere } from "@/components/SearchElsewhere";
 import { ayahCopyText, copyAsync, findSurahsByName, foldFrVerses, isArabicQuery, loadHamidullahAll, searchFr, splitSurahPrefix } from "@/lib/search-fr";
 import { isStandaloneDisplay } from "@/lib/pwaInstall";
 import { spokenToQuery, useVoiceInput, type VoiceLang } from "@/lib/voiceSearch";
@@ -80,6 +81,8 @@ import { cn } from "@/lib/utils";
 
 interface Search {
   r?: string;
+  /** Recherche à ouvrir à l'arrivée (« Chercher aussi dans le Coran »). */
+  q?: string;
   sel?: string;
   /** Āyah mise en évidence (vert) à l'arrivée depuis « Aller à… » : début d'un juz, hizb ou quart. */
   mark?: string;
@@ -112,6 +115,7 @@ let lastSearchSession: SearchSession | null = null;
 export const Route = createFileRoute("/quran/page/$page")({
   validateSearch: (s: Record<string, unknown>): Search => ({
     r: typeof s.r === "string" ? s.r : undefined,
+    q: typeof s.q === "string" && s.q.trim() ? s.q : undefined,
     sel: typeof s.sel === "string" ? s.sel : undefined,
     mark: typeof s.mark === "string" ? s.mark : undefined,
     end: typeof s.end === "string" || typeof s.end === "number" ? Number(s.end) : undefined,
@@ -220,7 +224,7 @@ function MushafPage() {
   useEffect(() => {
     setSelected([]);
   }, [page]);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(() => !!search.q);
   const [searchNavigating, setSearchNavigating] = useState<string | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
   /** `document.fullscreenEnabled` n'existe pas côté serveur (SSR) : rester à
@@ -2225,11 +2229,15 @@ function MushafPage() {
 
       {searchOpen && (
         <SearchPanel
+          initialQuery={search.q}
           chapters={chapters ?? []}
           navigatingKey={searchNavigating}
           onSelectVerse={(k, ctx) => void goToSearchResult(k, ctx)}
           onGoToPage={goToPageDirect}
-          onClose={() => setSearchOpen(false)}
+          onClose={() => {
+            setSearchOpen(false);
+            if (search.q) setSearchParam({ q: undefined });
+          }}
         />
       )}
 
@@ -2695,20 +2703,22 @@ function Highlighted({ text, ranges }: { text: string; ranges: [number, number][
 }
 
 function SearchPanel({
+  initialQuery,
   chapters,
   navigatingKey,
   onSelectVerse,
   onGoToPage,
   onClose,
 }: {
+  initialQuery?: string;
   chapters: Chapter[];
   navigatingKey: string | null;
   onSelectVerse: (key: string, ctx?: { query: string; keys: string[] }) => void;
   onGoToPage: (page: number) => void;
   onClose: () => void;
 }) {
-  const [raw, setRaw] = useState("");
-  const [query, setQuery] = useState("");
+  const [raw, setRaw] = useState(initialQuery ?? "");
+  const [query, setQuery] = useState(initialQuery?.trim() ?? "");
   const [shownCount, setShownCount] = useState(SEARCH_PAGE);
   const [history, setHistory] = useState<string[]>([]);
   useEffect(() => setHistory(loadSearchHistory()), []);
@@ -2780,9 +2790,10 @@ function SearchPanel({
     // Nom de sourate en tête → seulement les āyāt de cette sourate. Sans le mot
     // « sourate », si rien n'y correspond, le premier mot était sans doute un mot
     // du verset : recherche sur tout le Coran.
-    if (!scoped.surah) return run(query);
+    if (!scoped.surah) return run(scoped.text);
     const inSurah = run(scoped.text, scoped.surah);
-    return inSurah.length || scoped.explicit ? inSurah : run(query);
+    // requête nettoyée (sans « verset »…), sans découper de nom de sourate
+    return inSurah.length || scoped.explicit ? inSurah : run(splitSurahPrefix(query, []).text);
   }, [foldedAr, foldedFr, query, isReference, isAr, scoped]);
 
   // Groupé par sourate, dans l'ordre du Coran.
@@ -3193,6 +3204,7 @@ function SearchPanel({
               )}
             </>
           )}
+          {!isReference && <SearchElsewhere query={query} current="coran" />}
         </div>
       </div>
     </div>

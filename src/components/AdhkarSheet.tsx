@@ -23,6 +23,7 @@ import {
 import { HUB_COLORS, HubCardBody, hubCardClass } from "@/components/HubCard";
 import { useLocalState } from "@/lib/storage";
 import { searchAdhkar } from "@/lib/adhkarIndex";
+import { SearchElsewhere } from "@/components/SearchElsewhere";
 
 /**
  * Menu Adhkār : recherche (FR/AR), Matin/Soir en deux lignes fines, Favoris
@@ -142,6 +143,9 @@ export function AdhkarSheet({
                 Aucun résultat.
               </li>
             )}
+            <li>
+              <SearchElsewhere query={query} current="adhkar" onNavigate={onClose} />
+            </li>
           </ul>
         ) : (
           <>

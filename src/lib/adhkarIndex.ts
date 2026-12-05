@@ -10,19 +10,9 @@ import { LIVRE_THEMES } from "@/data/adhkar-livre-2";
 import { livreAll } from "@/data/livre-book";
 import { RUQYA_TYPES } from "@/data/adhkar-ruqya";
 
-/** Minuscules, sans accents latins ; arabe sans voyelles/tatwīl, alif et yā' unifiés. */
-export function normalizeText(s: string): string {
-  return s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[ـً-ٰٟۖ-ۭ]/g, "")
-    .replace(/[أإآٱ]/g, "ا")
-    .replace(/ى/g, "ي")
-    .replace(/ة/g, "ه")
-    .replace(/\s+/g, " ")
-    .trim();
-}
+import { normalizeText } from "@/lib/normalize";
+
+export { normalizeText };
 
 export interface AdhkarGroup {
   id: string;
@@ -120,7 +110,8 @@ const haystack = new Map<string, string>(
 export function searchAdhkar(query: string, limit = 60): Dhikr[] {
   const q = normalizeText(query);
   if (!q) return [];
-  const words = q.split(" ");
+  // « الصوم » trouve aussi « صوم », « بصوم », « صومه »…
+  const words = q.split(" ").map((w) => (/^ال[\u0621-\u064A]{3,}$/.test(w) ? w.slice(2) : w));
   const out: Dhikr[] = [];
   const seenText = new Set<string>();
   for (const d of SEARCHABLE) {

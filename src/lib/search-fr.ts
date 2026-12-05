@@ -145,7 +145,15 @@ export function splitSurahPrefix(
   raw: string,
   chapters: Chapter[],
 ): { surah?: number; text: string; explicit?: boolean } {
-  const q = raw.trim();
+  // Mots de liaison sans valeur pour la recherche (« verset indigent sourate fatir »).
+  let toks = raw
+    .trim()
+    .split(/\s+/)
+    .filter((w) => w && !/^(verset|versets|ayah|aya|ayat|āyah|āyāt|آية|الآية|اية|الاية)$/iu.test(w));
+  // « … sourate Fatir » en fin de phrase : ramené en tête.
+  const k = toks.findIndex((w) => /^(sourate|surah|sura|surat|سورة|سوره)$/iu.test(w));
+  if (k > 0) toks = [...toks.slice(k), ...toks.slice(0, k)];
+  const q = toks.join(" ");
   if (!chapters.length) return { text: q };
   // Mot « sourate » facultatif : « Fatir ô hommes » marche aussi.
   const m = q.match(/^(?:sourate|surah|sura|surat|سورة|سوره)\s+(.+)$/iu);

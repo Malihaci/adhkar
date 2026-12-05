@@ -5,8 +5,13 @@ import { HadithText } from "@/components/HadithText";
 import { loadHadithBook, type HadithEntry } from "@/lib/hadith-books";
 import { NAWAWI_40 } from "@/data/nawawi-40";
 import { HADITHS_AUTRES } from "@/data/hadiths-autres";
+import { SearchElsewhere } from "@/components/SearchElsewhere";
+import { normalizeText } from "@/lib/normalize";
 
 export const Route = createFileRoute("/hadith")({
+  validateSearch: (s: Record<string, unknown>): { q?: string } => ({
+    q: typeof s.q === "string" && s.q.trim() ? s.q : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Hadiths — Al-Bukhārī et Muslim" },
@@ -34,7 +39,8 @@ const BOOKS: { id: BookId; label: string }[] = [
 function HadithPage() {
   const [book, setBook] = useState<BookId>("bukhari");
   const [list, setList] = useState<HadithEntry[] | null>(null);
-  const [q, setQ] = useState("");
+  const { q: initialQ } = Route.useSearch();
+  const [q, setQ] = useState(initialQ ?? "");
   const [shown, setShown] = useState(PAGE);
 
   useEffect(() => {
@@ -50,15 +56,34 @@ function HadithPage() {
     };
   }, [book]);
 
+  const isNumber = /^\s*\d+\s*$/.test(q);
+  // Texte cherchable (arabe + français, sans voyelles ni accents), calculé une
+  // fois par recueil, seulement quand on cherche un mot.
+  const wantText = q.trim().length >= 2 && !isNumber;
+  const haystacks = useMemo(
+    () => (list && wantText ? list.map((h) => normalizeText(`${h.ar} ${h.fr}`)) : null),
+    [list, wantText],
+  );
+
   const filtered = useMemo(() => {
     if (!list) return [];
-    const n = Number(q);
-    if (q.trim() === "" || !Number.isFinite(n)) return list;
-    // Muslim : on cherche dans la numérotation de ʿAbd al-Bāqī (celle des livres),
-    // qui regroupe parfois plusieurs versions sous un même numéro.
-    if (book === "muslim") return list.filter((h) => h.ref !== undefined && Math.trunc(Number(h.ref)) === n);
-    return list.filter((h) => h.n === n);
-  }, [list, q, book]);
+    if (q.trim() === "") return list;
+    if (isNumber) {
+      const n = Number(q);
+      // Muslim : on cherche dans la numérotation de ʿAbd al-Bāqī (celle des livres),
+      // qui regroupe parfois plusieurs versions sous un même numéro.
+      if (book === "muslim") return list.filter((h) => h.ref !== undefined && Math.trunc(Number(h.ref)) === n);
+      return list.filter((h) => h.n === n);
+    }
+    if (!haystacks) return [];
+    // Mot ou phrase, en arabe ou en français : chaque mot doit être présent.
+    // « الصوم » trouve aussi « صوم », « بصوم »…
+    const words = normalizeText(q)
+      .split(" ")
+      .filter(Boolean)
+      .map((w) => (/^ال[\u0621-\u064A]{3,}$/.test(w) ? w.slice(2) : w));
+    return list.filter((_, i) => words.every((w) => haystacks[i].includes(w)));
+  }, [list, q, book, isNumber, haystacks]);
 
   const current = BOOKS.find((b) => b.id === book)!;
 
@@ -92,16 +117,16 @@ function HadithPage() {
 
         <label className="block">
           <span className="text-xs font-semibold text-muted-foreground">
-            Chercher par numéro{book === "muslim" ? " (numérotation de ʿAbd al-Bāqī)" : ""}
+            Chercher par numéro{book === "muslim" ? " (numérotation de ʿAbd al-Bāqī)" : ""} ou par mot, en arabe ou en français
           </span>
           <input
-            inputMode="numeric"
             value={q}
+            dir={/[\u0600-\u06FF]/.test(q) ? "rtl" : "ltr"}
             onChange={(e) => {
               setQ(e.target.value);
               setShown(PAGE);
             }}
-            placeholder={book === "muslim" ? "Ex. 1162" : "Ex. 1"}
+            placeholder={book === "muslim" ? "Ex. 1162 · الصوم · jeûne" : "Ex. 1 · الصوم · jeûne"}
             className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2 text-sm"
           />
         </label>
@@ -156,8 +181,18 @@ function HadithPage() {
           </button>
         )}
 
-        {list && filtered.length === 0 && <p className="text-sm text-muted-foreground">Aucun hadith à ce numéro.</p>}
-        {book === "muslim" && q.trim() !== "" && filtered.length > 1 && (
+        {list && filtered.length === 0 && (
+          <p className="text-sm text-muted-foreground">
+            {isNumber ? "Aucun hadith à ce numéro." : `Aucun hadith trouvé dans ${current.label}. Essayez un autre recueil.`}
+          </p>
+        )}
+        {list && wantText && filtered.length > 0 && (
+          <p className="text-xs text-muted-foreground">
+            {filtered.length} hadith{filtered.length > 1 ? "s" : ""} dans {current.label}.
+          </p>
+        )}
+        {wantText && <SearchElsewhere query={q} current="hadith" />}
+        {book === "muslim" && isNumber && filtered.length > 1 && (
           <p className="text-xs text-muted-foreground">
             {filtered.length} versions rapportées sous ce numéro dans Ṣaḥīḥ Muslim.
           </p>
