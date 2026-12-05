@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { Check, Download, Share2, SquarePlus } from "lucide-react";
+import { Check, Download, MoreVertical, RotateCw, Share2, SquarePlus } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { detectPlatform, isStandaloneDisplay, useInstallPrompt } from "@/lib/pwaInstall";
 
@@ -102,14 +102,22 @@ function InstallPage() {
               </Step>
             </div>
           ) : (
-            <div>
-              <p className="font-display text-lg font-semibold text-foreground">
-                Installation non disponible ici
+            // Chrome ne propose plus l'installation sur cette page (déjà tentée,
+            // refusée, ou évènement non reçu) : on donne la marche à suivre.
+            <div className="space-y-3 text-left">
+              <p className="text-center font-display text-lg font-semibold text-foreground">
+                Installer depuis Chrome
               </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Ouvrez ce lien dans Chrome pour installer l'application, ou utilisez
-                directement {INSTALL_URL.replace("https://", "")} dans votre navigateur.
-              </p>
+              <Step n={1} icon={<RotateCw className="size-4" />}>
+                Rechargez cette page, puis touchez à nouveau <strong>Installer l'application</strong>.
+              </Step>
+              <Step n={2} icon={<MoreVertical className="size-4" />}>
+                Sinon, ouvrez le menu <strong>⋮</strong> de Chrome et touchez{" "}
+                <strong>Installer l'application</strong> (ou <strong>Ajouter à l'écran d'accueil</strong>).
+              </Step>
+              <Step n={3} icon={<Check className="size-4" />}>
+                L'icône NurMaLiHa apparaît dans la liste de vos applications.
+              </Step>
             </div>
           )}
         </div>

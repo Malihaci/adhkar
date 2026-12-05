@@ -57,6 +57,9 @@ function Index() {
     <AppShell title="Accueil" homeHeader>
       {hydrated && !prefs.onboarded && <OnboardingModal />}
       <div className="space-y-3">
+        <p lang="ar" dir="rtl" className="pt-1 text-center font-arabic text-[0.95rem] leading-[2.2] text-muted-foreground">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
         <HomeHero />
         <InstallBanner />
         <NextPrayerWidget />
