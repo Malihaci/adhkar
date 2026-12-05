@@ -26,7 +26,7 @@ import {
   X,
 } from "lucide-react";
 import { fetchHamidullahAyah } from "@/lib/hamidullah";
-import { findSurahsByName, foldFrVerses, isArabicQuery, loadHamidullahAll, searchFr, splitSurahPrefix } from "@/lib/search-fr";
+import { ayahCopyText, copyAsync, findSurahsByName, foldFrVerses, isArabicQuery, loadHamidullahAll, searchFr, splitSurahPrefix } from "@/lib/search-fr";
 import { isStandaloneDisplay } from "@/lib/pwaInstall";
 import { spokenToQuery, useVoiceInput, type VoiceLang } from "@/lib/voiceSearch";
 import { useKahfChallenge } from "@/lib/kahfChallenge";
@@ -953,41 +953,9 @@ function MushafPage() {
   const copySelectedVerse = async () => {
     const v = verses?.find((x) => x.key === selKey);
     if (!v) return;
-    const [s, a] = v.key.split(":").map(Number);
-    const meta = chapters?.find((c) => c.id === s);
-    const ref = meta
-      ? `Sourate ${meta.nameSimple} (${meta.nameArabic}) — sourate ${s}, āyah ${a}`
-      : `Sourate ${s}, āyah ${a}`;
-    const build = async () => {
-      const fr = await fetchHamidullahAyah(s, a)
-        .then((h) => h?.translation)
-        .catch(() => undefined);
-      return [`﴿${v.arabic}﴾`, fr ? `« ${fr} »` : null, ref]
-        .filter(Boolean)
-        .join("\n\n");
-    };
-    try {
-      // La traduction est chargée après le geste : ClipboardItem garde la
-      // permission de copie pendant ce temps (sinon refus sur certains navigateurs).
-      if (typeof ClipboardItem !== "undefined" && navigator.clipboard.write) {
-        await navigator.clipboard.write([
-          new ClipboardItem({
-            "text/plain": build().then((t) => new Blob([t], { type: "text/plain" })),
-          }),
-        ]);
-      } else {
-        await navigator.clipboard.writeText(await build());
-      }
+    if (await copyAsync(() => ayahCopyText(v.key, v.arabic, chapters ?? []))) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      try {
-        await navigator.clipboard.writeText(await build());
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1800);
-      } catch {
-        /* refusé */
-      }
     }
   };
 
@@ -2781,7 +2749,7 @@ function SearchPanel({
     queryKey: ["quran-full-text"],
     queryFn: fetchFullQuranText,
     staleTime: Infinity,
-    enabled: query.length >= 2 && !isReference && isAr,
+    enabled: query.length >= 2 && !isReference,
   });
   const { data: frText, isFetching: fetchingFr, isError: errorFr } = useQuery({
     queryKey: ["hamidullah-full-text"],
@@ -2854,18 +2822,14 @@ function SearchPanel({
     setToast(m);
     window.setTimeout(() => setToast(""), 1600);
   };
-  const resultText = (key: string, text: string, name?: string) =>
-    `${text}\n\n${name ? name + " — " : ""}${key}`;
-  const copyResult = async (key: string, text: string, name?: string) => {
-    try {
-      await navigator.clipboard.writeText(resultText(key, text, name));
-      flash("Copié");
-    } catch {
-      /* refusé */
-    }
+  // Même format que « Copier » dans le Mushaf : arabe + traduction + référence.
+  const arabicOf = (key: string) => fullText?.find((v) => v.key === key)?.text;
+  const resultText = (key: string) => ayahCopyText(key, arabicOf(key), chapters);
+  const copyResult = async (key: string) => {
+    if (await copyAsync(() => resultText(key))) flash("Copié");
   };
-  const shareResult = async (key: string, text: string, name?: string) => {
-    const t = resultText(key, text, name);
+  const shareResult = async (key: string) => {
+    const t = await resultText(key);
     try {
       if (navigator.share) await navigator.share({ text: t });
       else {
@@ -2896,7 +2860,7 @@ function SearchPanel({
             <Search className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <input
               autoFocus
-              dir="auto"
+              dir={isArabicQuery(raw) ? "rtl" : "ltr"}
               value={raw}
               onChange={(e) => setRaw(e.target.value)}
               onKeyDown={(e) => {
@@ -3173,14 +3137,14 @@ function SearchPanel({
                               </span>
                               <span className="flex items-center">
                                 <button
-                                  onClick={() => copyResult(r.key, r.text, meta?.nameFrench)}
+                                  onClick={() => copyResult(r.key)}
                                   aria-label="Copier l'āyah"
                                   className="grid size-8 place-items-center rounded-full hover:bg-muted"
                                 >
                                   <Copy className="size-3.5" />
                                 </button>
                                 <button
-                                  onClick={() => shareResult(r.key, r.text, meta?.nameFrench)}
+                                  onClick={() => shareResult(r.key)}
                                   aria-label="Partager l'āyah"
                                   className="grid size-8 place-items-center rounded-full hover:bg-muted"
                                 >

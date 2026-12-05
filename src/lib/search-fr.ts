@@ -188,3 +188,40 @@ export function findSurahsByName(raw: string, chapters: Chapter[]): Chapter[] {
     })
     .slice(0, 5);
 }
+
+/**
+ * Texte copié/partagé pour une āyah : arabe ﴿…﴾, traduction de Hamidullah « … »,
+ * puis sourate (nom, numéro) et numéro de l'āyah. Traduction lue dans le fichier
+ * local (hors ligne) ; si elle manque, arabe + référence seulement.
+ */
+export async function ayahCopyText(key: string, arabic: string | undefined, chapters: Chapter[]): Promise<string> {
+  const [s, a] = key.split(":").map(Number);
+  const meta = chapters.find((c) => c.id === s);
+  const ref = meta
+    ? `Sourate ${meta.nameSimple} (${meta.nameArabic}) — sourate ${s}, āyah ${a}`
+    : `Sourate ${s}, āyah ${a}`;
+  const fr = await loadHamidullahAll()
+    .then((list) => list.find((v) => v.key === key)?.text)
+    .catch(() => undefined);
+  return [arabic ? `﴿${arabic}﴾` : null, fr ? `« ${fr} »` : null, ref].filter(Boolean).join("\n\n");
+}
+
+/** Copie un texte préparé de façon asynchrone sans perdre l'autorisation du geste. */
+export async function copyAsync(build: () => Promise<string>): Promise<boolean> {
+  try {
+    if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
+      await navigator.clipboard.write([
+        new ClipboardItem({ "text/plain": build().then((t) => new Blob([t], { type: "text/plain" })) }),
+      ]);
+      return true;
+    }
+  } catch {
+    /* repli ci-dessous */
+  }
+  try {
+    await navigator.clipboard.writeText(await build());
+    return true;
+  } catch {
+    return false;
+  }
+}
