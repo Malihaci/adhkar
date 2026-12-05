@@ -200,7 +200,7 @@ function CalendrierPage() {
 
   if (!grid || !selected || !today || !sel) {
     return (
-      <AppShell title="Calendrier" subtitle="التقويم">
+      <AppShell title="Calendrier" titleAr="التقويم" hideSettings>
         <div className="surface-card p-8 text-center text-sm text-muted-foreground">Chargement…</div>
       </AppShell>
     );
@@ -234,7 +234,7 @@ function CalendrierPage() {
   const hadiths = sel.events.flatMap((e) => e.hadiths).filter((h, i, all) => all.findIndex((x) => x.ar === h.ar) === i);
 
   return (
-    <AppShell title="Calendrier" subtitle="التقويم">
+    <AppShell title="Calendrier" titleAr="التقويم" hideSettings>
       <div className="space-y-4">
         {/* En-tête : mois affiché, puis la date de l'autre calendrier pour le jour choisi. */}
         <div className="flex items-center justify-between gap-2">
@@ -263,60 +263,6 @@ function CalendrierPage() {
           >
             <ChevronRight className="size-5" />
           </button>
-        </div>
-
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex rounded-full bg-muted p-1" role="group" aria-label="Calendrier affiché">
-            {(
-              [
-                ["greg", "Grégorien"],
-                ["hijri", "Hégirien"],
-              ] as const
-            ).map(([m, label]) => (
-              <button
-                key={m}
-                type="button"
-                aria-pressed={mode === m}
-                onClick={() => {
-                  setMode(m);
-                  setAnchor(selected);
-                }}
-                className={cn(
-                  "h-9 rounded-full px-3.5 text-sm font-semibold transition",
-                  mode === m ? "bg-card text-primary shadow-sm" : "text-muted-foreground",
-                )}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={goToday}
-            className="h-9 rounded-full border border-border px-3.5 text-sm font-semibold text-foreground"
-          >
-            Aujourd'hui
-          </button>
-        </div>
-
-        {/* Légende */}
-        <div className="space-y-1.5 text-xs text-muted-foreground">
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            {BG_ORDER.map((b) => (
-              <span key={b} className="flex items-center gap-1.5">
-                <span className={cn("h-3 w-4 rounded", BG_CLASS[b])} />
-                {CAL_TAG_LABELS[b]}
-              </span>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            {DOT_ORDER.map((k) => (
-              <span key={k} className="flex items-center gap-1.5">
-                <span className={cn("size-2 rounded-full", DOT_CLASS[k])} />
-                {CAL_TAG_LABELS[k]}
-              </span>
-            ))}
-          </div>
         </div>
 
         {/* Grille */}
@@ -367,6 +313,60 @@ function CalendrierPage() {
                 </button>
               );
             })}
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex rounded-full bg-muted p-1" role="group" aria-label="Calendrier affiché">
+            {(
+              [
+                ["greg", "Grégorien"],
+                ["hijri", "Hégirien"],
+              ] as const
+            ).map(([m, label]) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={mode === m}
+                onClick={() => {
+                  setMode(m);
+                  setAnchor(selected);
+                }}
+                className={cn(
+                  "h-9 rounded-full px-3.5 text-sm font-semibold transition",
+                  mode === m ? "bg-card text-primary shadow-sm" : "text-muted-foreground",
+                )}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={goToday}
+            className="h-9 rounded-full border border-border px-3.5 text-sm font-semibold text-foreground"
+          >
+            Aujourd'hui
+          </button>
+        </div>
+
+        {/* Légende */}
+        <div className="space-y-1.5 px-1 text-xs text-muted-foreground">
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            {BG_ORDER.map((b) => (
+              <span key={b} className="flex items-center gap-1.5">
+                <span className={cn("h-3 w-4 rounded", BG_CLASS[b])} />
+                {CAL_TAG_LABELS[b]}
+              </span>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            {DOT_ORDER.map((k) => (
+              <span key={k} className="flex items-center gap-1.5">
+                <span className={cn("size-2 rounded-full", DOT_CLASS[k])} />
+                {CAL_TAG_LABELS[k]}
+              </span>
+            ))}
           </div>
         </div>
 

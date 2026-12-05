@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { CalendarDays } from "lucide-react";
 import { gregorianFr, hijriFr } from "@/lib/dateFr";
 
 /**
@@ -16,16 +17,25 @@ export function HomeHero() {
   }, []);
   const hijri = now ? hijriFr(now) : "";
   return (
-    <header className="px-1 pb-1 pt-2">
+    <header className="flex items-start justify-between gap-3 px-1 pb-1 pt-2">
       {/* Salutation retirée : seule la basmala (en haut de l'accueil) reste. */}
-      <p className="min-h-[1.25rem] text-sm font-semibold text-foreground/80">
-        {now ? gregorianFr(now) : ""}
-      </p>
-      {hijri && (
-        <Link to="/calendrier" className="block text-[13.5px] font-semibold text-primary">
-          {hijri}
-        </Link>
-      )}
+      <div className="min-w-0">
+        <p className="min-h-[1.25rem] text-sm font-semibold text-foreground/80">
+          {now ? gregorianFr(now) : ""}
+        </p>
+        {hijri && (
+          <Link to="/calendrier" className="block text-[13.5px] font-semibold text-primary">
+            {hijri}
+          </Link>
+        )}
+      </div>
+      <Link
+        to="/calendrier"
+        aria-label="Ouvrir le calendrier"
+        className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-card text-primary transition active:scale-95"
+      >
+        <CalendarDays className="size-5" />
+      </Link>
     </header>
   );
 }

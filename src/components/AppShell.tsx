@@ -6,6 +6,8 @@ import type { ReactNode } from "react";
 interface Props {
   title: string;
   subtitle?: string;
+  /** Titre arabe affiché à droite, sur la même ligne que le titre. */
+  titleAr?: string;
   children: ReactNode;
   /** Accueil : aucun bandeau du haut (la basmala est dans l'illustration de la
    * page) et aucune barre de navigation du bas (les accès sont sur la page). */
@@ -25,6 +27,7 @@ interface Props {
 export function AppShell({
   title,
   subtitle,
+  titleAr,
   children,
   homeHeader,
   hideSettings,
@@ -51,6 +54,11 @@ export function AppShell({
                 <h1 className="truncate font-display text-2xl font-semibold">{title}</h1>
                 {subtitle && <p className="mt-0.5 text-sm text-muted-foreground">{subtitle}</p>}
               </div>
+              {titleAr && (
+                <p lang="ar" dir="rtl" className="shrink-0 font-arabic text-xl leading-[2] text-muted-foreground">
+                  {titleAr}
+                </p>
+              )}
               {!hideSettings && (
                 <Link
                   to={settingsHref}
