@@ -364,6 +364,9 @@ export function DhikrViewer({
               )}
             >
               {dhikr.translation}
+              {dhikr.translationStatus === "draft" && (
+                <span className="mt-1 block text-xs text-muted-foreground">Traduction brouillon, à relire.</span>
+              )}
             </p>
           )}
         </div>

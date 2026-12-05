@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { duaListFor, type DuaMoment } from "@/data/dua-du-moment";
+import { pickForThisVisit } from "@/lib/rotation";
 
 /** Formules de dhikr (louange, remémoration) qui ne sont pas des douas. */
 const DHIKR_IDS = new Set(["hawqala", "hasbunallah"]);
@@ -11,26 +12,34 @@ function isDhikr(d: DuaMoment): boolean {
   return DHIKR_IDS.has(d.id) || (!!d.category && d.category !== "dua_coran");
 }
 
-/** Doua du jour : choisie selon le moment (vendredi : prière sur le Prophète ﷺ).
- * Tout le bloc se replie et se déploie avec la flèche du titre ; les flèches
- * précédente et suivante sont en bas du bloc. */
+/** Doua / dhikr du moment : change à chaque ouverture de l'application, en
+ * montrant d'abord ce qui a sa place maintenant et pas encore vu (vendredi :
+ * prière sur le Prophète ﷺ). Tout le bloc se replie et se déploie avec la
+ * flèche du titre ; les flèches précédente et suivante sont en bas du bloc. */
 export function HomeDua({ now }: { now: Date }) {
   const [open, setOpen] = useState(true);
   const [offset, setOffset] = useState(0);
+  const [startId, setStartId] = useState<string | null>(null);
   const list = duaListFor(now).filter((d) => d.kind === "dua");
   const n = list.length;
-  if (n === 0) return null;
-  const item = list[((offset % n) + n) % n];
+  // Choix fait une fois au montage (lecture du stockage local, côté client).
+  useEffect(() => {
+    const ids = duaListFor(new Date()).filter((d) => d.kind === "dua").map((d) => d.id);
+    setStartId(ids[pickForThisVisit("dua", ids)] ?? null);
+  }, []);
+  if (n === 0 || startId === null) return null;
+  const start = Math.max(0, list.findIndex((d) => d.id === startId));
+  const item = list[(((start + offset) % n) + n) % n];
   const dhikr = isDhikr(item);
   return (
-    <section aria-label={dhikr ? "Dhikr du jour" : "Doua du jour"} className="rounded-2xl border border-border/60 bg-muted/40 px-4 py-3">
+    <section aria-label={dhikr ? "Dhikr du moment" : "Doua du moment"} className="rounded-2xl border border-border/60 bg-muted/40 px-4 py-3">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className="flex w-full items-center justify-between gap-2 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground"
       >
-        <span>{dhikr ? "Dhikr du jour" : "Doua du jour"}</span>
+        <span>{dhikr ? "Dhikr du moment" : "Doua du moment"}</span>
         <ChevronDown className={cn("size-4 shrink-0 transition-transform", open && "rotate-180")} />
       </button>
 
