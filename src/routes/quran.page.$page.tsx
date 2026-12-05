@@ -946,19 +946,47 @@ function MushafPage() {
    * française validée (Hamidullah, même source que partout ailleurs) +
    * sourate + numéro + lien existant — jamais de Tafsir/mérite/texte généré.
    */
-  /** COPIER = exactement les couches affichées. Ici : Mushaf (arabe) → référence
-   * + arabe seulement (Français/Phonétique basculent vers le lecteur ayah par
-   * ayah, jamais dans cette vue). Sélection native d'une partie du texte
-   * inchangée (appui long). */
+  /** COPIER : āyah en arabe + traduction de Hamidullah + sourate (nom, numéro) et
+   * numéro de l'āyah. Sans réseau ni traduction en cache : arabe + référence.
+   * Sélection native d'une partie du texte inchangée (appui long). */
   const copySelectedVerse = async () => {
     const v = verses?.find((x) => x.key === selKey);
     if (!v) return;
+    const [s, a] = v.key.split(":").map(Number);
+    const meta = chapters?.find((c) => c.id === s);
+    const ref = meta
+      ? `Sourate ${meta.nameSimple} (${meta.nameArabic}) — sourate ${s}, āyah ${a}`
+      : `Sourate ${s}, āyah ${a}`;
+    const build = async () => {
+      const fr = await fetchHamidullahAyah(s, a)
+        .then((h) => h?.translation)
+        .catch(() => undefined);
+      return [`﴿${v.arabic}﴾`, fr ? `« ${fr} » (trad. Muhammad Hamidullah)` : null, ref]
+        .filter(Boolean)
+        .join("\n\n");
+    };
     try {
-      await navigator.clipboard.writeText(`${v.key}\n\n${v.arabic}`);
+      // La traduction est chargée après le geste : ClipboardItem garde la
+      // permission de copie pendant ce temps (sinon refus sur certains navigateurs).
+      if (typeof ClipboardItem !== "undefined" && navigator.clipboard.write) {
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            "text/plain": build().then((t) => new Blob([t], { type: "text/plain" })),
+          }),
+        ]);
+      } else {
+        await navigator.clipboard.writeText(await build());
+      }
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      /* refusé */
+      try {
+        await navigator.clipboard.writeText(await build());
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 1800);
+      } catch {
+        /* refusé */
+      }
     }
   };
 
