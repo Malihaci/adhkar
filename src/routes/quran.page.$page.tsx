@@ -2764,12 +2764,20 @@ function SearchPanel({
   const isError = isAr ? errorAr : errorFr;
   const results = useMemo(() => {
     if (isReference || query.length < 2) return [];
-    if (isAr) {
-      if (!foldedAr) return [];
-      const list = searchLocal(scoped.text, foldedAr);
-      return scoped.surah ? list.filter((r) => r.surah === scoped.surah) : list;
-    }
-    return foldedFr ? searchFr(scoped.text, foldedFr, scoped.surah) : [];
+    const run = (text: string, surah?: number) => {
+      if (isAr) {
+        if (!foldedAr) return [];
+        const list = searchLocal(text, foldedAr);
+        return surah ? list.filter((r) => r.surah === surah) : list;
+      }
+      return foldedFr ? searchFr(text, foldedFr, surah) : [];
+    };
+    // Nom de sourate en tête → seulement les āyāt de cette sourate. Sans le mot
+    // « sourate », si rien n'y correspond, le premier mot était sans doute un mot
+    // du verset : recherche sur tout le Coran.
+    if (!scoped.surah) return run(query);
+    const inSurah = run(scoped.text, scoped.surah);
+    return inSurah.length || scoped.explicit ? inSurah : run(query);
   }, [foldedAr, foldedFr, query, isReference, isAr, scoped]);
 
   // Groupé par sourate, dans l'ordre du Coran.

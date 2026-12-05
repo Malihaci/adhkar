@@ -141,22 +141,37 @@ const arabicLetters = (s: string) =>
  * « sourate Fatir ô hommes… » / « سورة فاطر يا أيها الناس » : retire le nom de
  * sourate en tête et renvoie la sourate visée. Sans nom reconnu : requête inchangée.
  */
-export function splitSurahPrefix(raw: string, chapters: Chapter[]): { surah?: number; text: string } {
-  const m = raw.trim().match(/^(?:sourate|surah|sura|surat|سورة|سوره)\s+(.+)$/iu);
-  if (!m || !chapters.length) return { text: raw.trim() };
-  const tokens = m[1].split(/\s+/);
+export function splitSurahPrefix(
+  raw: string,
+  chapters: Chapter[],
+): { surah?: number; text: string; explicit?: boolean } {
+  const q = raw.trim();
+  if (!chapters.length) return { text: q };
+  // Mot « sourate » facultatif : « Fatir ô hommes » marche aussi.
+  const m = q.match(/^(?:sourate|surah|sura|surat|سورة|سوره)\s+(.+)$/iu);
+  const explicit = !!m;
+  const tokens = (m ? m[1] : q).split(/\s+/);
   for (let n = Math.min(3, tokens.length - 1); n >= 1; n--) {
     const name = tokens.slice(0, n).join(" ");
-    const lat = latin(name).replace(ARTICLE_LAT, "");
-    const ar = arabicLetters(name);
-    const c = chapters.find((ch) => {
-      if (isArabicQuery(name)) return arabicLetters(ch.nameArabic) === ar;
-      const simple = latin(ch.nameSimple).replace(ARTICLE_LAT, "");
-      return !!lat && (simple === lat || latin(ch.nameFrench) === latin(name));
-    });
-    if (c) return { surah: c.id, text: tokens.slice(n).join(" ") };
+    let c: Chapter | undefined;
+    if (explicit && /^\d{1,3}$/.test(name)) c = chapters.find((ch) => ch.id === Number(name));
+    else if (isArabicQuery(name)) {
+      const ar = arabicLetters(name.replace(/\s+/g, ""));
+      c = chapters.find((ch) => arabicLetters(ch.nameArabic.replace(/\s+/g, "")) === ar);
+    } else {
+      const lat = latin(name).replace(ARTICLE_LAT, "");
+      c = chapters.find((ch) => {
+        const simple = latin(ch.nameSimple).replace(ARTICLE_LAT, "");
+        if (!lat) return false;
+        // « baqara » = « Al-Baqarah » (h final omis)
+        if (simple === lat || (lat.length >= 4 && simple.startsWith(lat) && simple.length - lat.length <= 1)) return true;
+        // nom français (« la vache ») seulement après « sourate » : trop proche des mots du texte
+        return explicit && latin(ch.nameFrench) === latin(name);
+      });
+    }
+    if (c) return { surah: c.id, text: tokens.slice(n).join(" "), explicit };
   }
-  return { text: raw.trim() };
+  return { text: q };
 }
 
 const ARTICLE_LAT = /^(adh|ash|les|al|an|ar|as|at|ad|az|le|la|l)(?=[a-z]{3})/;
