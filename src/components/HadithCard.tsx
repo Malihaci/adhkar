@@ -34,6 +34,11 @@ export function HadithCard({ h, dua }: { h: HadithCourt; dua?: HadithDua }) {
         <p className="mt-1 text-[13px] leading-snug text-foreground">{h.action}</p>
       </div>
 
+      <p className="text-[11px] leading-snug text-muted-foreground">
+        Explication, « Quand » et action : rédigées par l'application, sans source savante —
+        brouillon à relire.
+      </p>
+
       {dua && (
         <div className="rounded-xl bg-background/70 px-3 py-2.5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gold">Doua associée</p>
