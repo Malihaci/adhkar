@@ -19,7 +19,7 @@ import { LIVRE_SOURCE_NOTE, LIVRE_TITLE } from "@/data/adhkar-livre";
 import { LIVRE_CHAPTERS, LIVRE_THEMES } from "@/data/adhkar-livre-2";
 import { livreAll } from "@/data/livre-book";
 import { useSmartBack } from "@/lib/nav";
-import { ADHKAR_GROUPS, GROUPED_THEMES, findDhikr, groupById, naturalList, normalizeText, searchAdhkar } from "@/lib/adhkarIndex";
+import { ADHKAR_GROUPS, GROUPED_THEMES, RUQYA_TYPES, findDhikr, groupById, naturalList, normalizeText, searchAdhkar } from "@/lib/adhkarIndex";
 
 export const Route = createFileRoute("/adhkar-adab")({
   head: () => ({
@@ -101,6 +101,49 @@ function AdhkarAdabPage() {
   }, [theme]);
 
   const startAt = i !== undefined && Number.isFinite(i) ? i : 0;
+
+  // Ruqya : choix entre les 3 types (complète, Coran, duʿāʾ).
+  if (g === "ruqya" && i === undefined) {
+    return (
+      <div className="mx-auto min-h-[100dvh] max-w-2xl bg-background px-4 pb-28 pt-4">
+        <header className="mb-4 flex items-center gap-3">
+          <button
+            type="button"
+            onClick={goBack}
+            aria-label="Retour"
+            className="grid size-10 shrink-0 place-items-center rounded-full border border-border"
+          >
+            <ArrowLeft className="size-5" />
+          </button>
+          <div className="min-w-0">
+            <h1 className="font-display text-xl font-semibold">Ruqya</h1>
+            <p lang="ar" dir="rtl" className="font-arabic text-sm leading-[2] text-muted-foreground">
+              الرقية الشرعية
+            </p>
+          </div>
+        </header>
+        <ul className="space-y-3">
+          {RUQYA_TYPES.map((rt) => (
+            <li key={rt.id}>
+              <Link
+                to="/adhkar-adab"
+                search={{ g: rt.id }}
+                className="surface-card block rounded-2xl px-4 py-4 transition hover:border-primary/40"
+              >
+                <span lang="ar" dir="rtl" className="block font-arabic text-xl leading-[2] text-primary">
+                  {rt.ar}
+                </span>
+                <span className="mt-1 flex items-center justify-between gap-3 text-sm">
+                  <span className="font-medium text-foreground">{rt.label}</span>
+                  <span className="shrink-0 text-xs text-muted-foreground">{rt.list.length} textes</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
 
   // Regroupement (Maison, Prière) : un seul parcours, on enchaîne sans sortir.
   const group = groupById(g);

@@ -8,7 +8,7 @@ import type { Dhikr } from "@/data/adhkar";
 import { ALL_ADHKAR, apresPriereAdhkar, coucherAdhkar, sortieAdhkar, voyageAdhkar } from "@/data/adhkar-occasions";
 import { LIVRE_THEMES } from "@/data/adhkar-livre-2";
 import { livreAll } from "@/data/livre-book";
-import { ruqyaAdhkar } from "@/data/adhkar-ruqya";
+import { RUQYA_TYPES } from "@/data/adhkar-ruqya";
 
 /** Minuscules, sans accents latins ; arabe sans voyelles/tatwīl, alif et yā' unifiés. */
 export function normalizeText(s: string): string {
@@ -51,7 +51,9 @@ const themes = (...ts: string[]) => ts.flatMap(livreTheme);
  * ici (plus de tuile séparée). Un tap ouvre directement la lecture, sans liste.
  */
 export const ADHKAR_GROUPS: AdhkarGroup[] = [
-  { id: "ruqya", label: "Ruqya", ar: "الرقية الشرعية", list: ruqyaAdhkar },
+  // Tuile « Ruqya » : ouvre le choix des 3 types (voir RUQYA_TYPES) ; la
+  // liste complète sert au compte et à « continuer » après une recherche.
+  { id: "ruqya", label: "Ruqya", ar: "الرقية الشرعية", list: RUQYA_TYPES[0].list },
   {
     id: "maison",
     label: "Maison",
@@ -89,7 +91,10 @@ export const GROUPED_THEMES = new Set(
   ["maison","libas","nadafa","purification","priere","ibadat","voyage","hajj","sommeil","reves","repas","tamam","maladie","epreuve","janaza","relations","societe","mara","mariage","haqqkhalq","assemblee","kalam","akhlaq","sifat","interdits","dhikr","generaux","haqqallah","merites","liqa","nature","matinsoir"],
 );
 
-export const groupById = (id: string | undefined) => ADHKAR_GROUPS.find((g) => g.id === id);
+export const groupById = (id: string | undefined) =>
+  ADHKAR_GROUPS.find((g) => g.id === id) ?? RUQYA_TYPES.find((g) => g.id === id);
+
+export { RUQYA_TYPES };
 
 /** Tout ce qui est cherchable, sans doublon d'id. */
 const SEARCHABLE: Dhikr[] = (() => {

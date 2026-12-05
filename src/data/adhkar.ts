@@ -43,6 +43,8 @@ export interface Dhikr {
   evidenceSummaryFr?: string;
   sourceIds?: string[];
   validationStatus?: "verified_source" | "needs_review";
+  /** "draft" : traduction française faite par Claude, à relire (affichée comme telle). */
+  translationStatus?: "draft";
   /**
    * Renseigné UNIQUEMENT quand ce dhikr est un texte coranique exact (ex.
    * Āyat al-Kursī, Al-Ikhlāṣ, Al-Falaq, An-Nās) : verseKeys exacts, dans
