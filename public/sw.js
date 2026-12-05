@@ -13,7 +13,7 @@
 //    hors ligne est stocké par l'application dans AUDIO_CACHE et lu via des
 //    URL blob (voir src/lib/offline.ts).
 // Changer VERSION nettoie les anciens caches (AUDIO_CACHE est conservé).
-const VERSION = "v19";
+const VERSION = "v20";
 const SHELL = `adhkar-shell-${VERSION}`;
 const ASSETS = `adhkar-assets-${VERSION}`;
 const DATA = `adhkar-data-${VERSION}`;
@@ -202,6 +202,7 @@ self.addEventListener("fetch", (event) => {
     }
     if (
       url.pathname.startsWith("/tafsir/") ||
+      url.pathname === "/data/hamidullah.json" ||
       url.pathname.startsWith("/icon-") ||
       url.pathname === "/favicon.ico" ||
       url.pathname === "/manifest.webmanifest" ||

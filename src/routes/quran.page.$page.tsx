@@ -26,6 +26,7 @@ import {
   X,
 } from "lucide-react";
 import { fetchHamidullahAyah } from "@/lib/hamidullah";
+import { foldFrVerses, isArabicQuery, loadHamidullahAll, searchFr, splitSurahPrefix } from "@/lib/search-fr";
 import { isStandaloneDisplay } from "@/lib/pwaInstall";
 import { spokenToQuery, useVoiceInput, type VoiceLang } from "@/lib/voiceSearch";
 import { useKahfChallenge } from "@/lib/kahfChallenge";
@@ -2769,18 +2770,38 @@ function SearchPanel({
   );
   const isReference = parsed.kind !== "text";
 
+  // Langue détectée automatiquement : une lettre arabe → texte arabe, sinon
+  // traduction française (Hamidullah). « sourate Fatir … » limite à la sourate.
+  const isAr = isArabicQuery(query);
+  const scoped = useMemo(() => splitSurahPrefix(query, chapters), [query, chapters]);
+
   // Texte complet du Coran : un seul téléchargement (mis en cache).
-  const { data: fullText, isFetching, isError } = useQuery({
+  const { data: fullText, isFetching: fetchingAr, isError: errorAr } = useQuery({
     queryKey: ["quran-full-text"],
     queryFn: fetchFullQuranText,
     staleTime: Infinity,
-    enabled: query.length >= 2 && !isReference,
+    enabled: query.length >= 2 && !isReference && isAr,
   });
-  const folded = useMemo(() => (fullText ? foldVerses(fullText) : null), [fullText]);
-  const results = useMemo(
-    () => (folded && !isReference && query.length >= 2 ? searchLocal(query, folded) : []),
-    [folded, query, isReference],
-  );
+  const { data: frText, isFetching: fetchingFr, isError: errorFr } = useQuery({
+    queryKey: ["hamidullah-full-text"],
+    queryFn: loadHamidullahAll,
+    staleTime: Infinity,
+    enabled: query.length >= 2 && !isReference && !isAr,
+  });
+  const foldedAr = useMemo(() => (fullText ? foldVerses(fullText) : null), [fullText]);
+  const foldedFr = useMemo(() => (frText ? foldFrVerses(frText) : null), [frText]);
+  const folded = isAr ? foldedAr : foldedFr;
+  const isFetching = isAr ? fetchingAr : fetchingFr;
+  const isError = isAr ? errorAr : errorFr;
+  const results = useMemo(() => {
+    if (isReference || query.length < 2) return [];
+    if (isAr) {
+      if (!foldedAr) return [];
+      const list = searchLocal(scoped.text, foldedAr);
+      return scoped.surah ? list.filter((r) => r.surah === scoped.surah) : list;
+    }
+    return foldedFr ? searchFr(scoped.text, foldedFr, scoped.surah) : [];
+  }, [foldedAr, foldedFr, query, isReference, isAr, scoped]);
 
   // Groupé par sourate, dans l'ordre du Coran.
   const groups = useMemo(() => {
@@ -2874,8 +2895,7 @@ function SearchPanel({
             <Search className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <input
               autoFocus
-              dir="rtl"
-              lang="ar"
+              dir="auto"
               value={raw}
               onChange={(e) => setRaw(e.target.value)}
               onKeyDown={(e) => {
@@ -2883,7 +2903,7 @@ function SearchPanel({
               }}
               placeholder="Rechercher dans le Coran…"
               aria-label="Rechercher dans le Coran"
-              className="h-12 w-full rounded-full border border-border bg-background pl-12 pr-11 text-right font-arabic text-[17px] outline-none transition placeholder:text-right placeholder:font-sans placeholder:text-[14px] placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
+              className="h-12 w-full rounded-full border border-border bg-background pl-12 pr-11 font-arabic text-[17px] outline-none transition placeholder:text-right placeholder:font-sans placeholder:text-[14px] placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
             {raw && (
               <button
@@ -2935,7 +2955,7 @@ function SearchPanel({
             </p>
           )}
           <p className="mt-1.5 px-1 text-[11px] text-muted-foreground/70">
-            Mot ou phrase exacte, ayah ou page — ex. كتب عليكم القتال · 2:255 · Page 42
+            Arabe ou français, détecté tout seul — ex. كتب عليكم القتال · ô hommes · sourate Fatir ô hommes · 2:255 · Page 42
           </p>
         </div>
 
@@ -3146,14 +3166,20 @@ function SearchPanel({
                               disabled={!!navigatingKey}
                               className="w-full px-4 pb-3 pt-0.5 text-left disabled:opacity-60"
                             >
-                              <p
-                                lang="ar"
-                                dir="rtl"
-                                style={{ fontFamily: '"Noto Naskh Arabic", "Amiri", serif' }}
-                                className="text-[1.08rem] leading-[1.85] text-foreground"
-                              >
-                                <Highlighted text={r.text} ranges={r.ranges} />
-                              </p>
+                              {isAr ? (
+                                <p
+                                  lang="ar"
+                                  dir="rtl"
+                                  style={{ fontFamily: '"Noto Naskh Arabic", "Amiri", serif' }}
+                                  className="text-[1.08rem] leading-[1.85] text-foreground"
+                                >
+                                  <Highlighted text={r.text} ranges={r.ranges} />
+                                </p>
+                              ) : (
+                                <p lang="fr" className="text-[0.95rem] leading-relaxed text-foreground">
+                                  <Highlighted text={r.text} ranges={r.ranges} />
+                                </p>
+                              )}
                             </button>
                           </div>
                         </li>
