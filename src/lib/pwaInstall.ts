@@ -63,12 +63,20 @@ export function useInstallPrompt() {
   }, []);
 
   const promptInstall = async (): Promise<boolean> => {
-    if (!deferredPrompt) return false;
-    await deferredPrompt.prompt();
-    const choice = await deferredPrompt.userChoice;
+    const ev = deferredPrompt;
+    if (!ev) return false;
+    // Un évènement d'installation ne sert qu'une fois : on le libère avant
+    // d'appeler prompt(). Sinon, après un essai raté, chaque clic échouait
+    // en silence avec le même évènement périmé.
     deferredPrompt = null;
     notify();
-    return choice.outcome === "accepted";
+    try {
+      await ev.prompt();
+      const choice = await ev.userChoice;
+      return choice.outcome === "accepted";
+    } catch {
+      return false;
+    }
   };
 
   return {

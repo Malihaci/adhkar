@@ -14,6 +14,7 @@ const KEY = "adhkar:install-banner";
 export function InstallBanner() {
   const { canInstall, promptInstall } = useInstallPrompt();
   const [show, setShow] = useState(false);
+  const [attempted, setAttempted] = useState(false);
   const [platform, setPlatform] = useState<"ios" | "android" | "desktop">("desktop");
   useEffect(() => {
     if (isStandaloneDisplay()) return;
@@ -28,7 +29,7 @@ export function InstallBanner() {
   };
 
   if (!show) return null;
-  if (platform !== "ios" && !canInstall) return null;
+  if (platform !== "ios" && !canInstall && !attempted) return null;
 
   return (
     <section aria-label="Installer l'application" className="relative rounded-2xl border border-primary/30 bg-primary/10 px-4 py-3">
@@ -48,13 +49,14 @@ export function InstallBanner() {
         <button
           type="button"
           onClick={async () => {
+            setAttempted(true);
             if (await promptInstall()) setShow(false);
           }}
           className="mt-2 inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground active:scale-95"
         >
           <Download className="size-4" /> Installer
         </button>
-      ) : (
+      ) : platform === "ios" ? (
         <ol className="mt-2 space-y-1.5 text-xs text-foreground">
           <li className="flex items-center gap-2">
             <span className="grid size-6 place-items-center rounded-full bg-card">
@@ -69,6 +71,11 @@ export function InstallBanner() {
             Puis « Sur l'écran d'accueil »
           </li>
         </ol>
+      ) : (
+        <p className="mt-2 text-xs leading-snug text-foreground">
+          L'installation n'a pas démarré depuis ce bouton. Rechargez la page puis réessayez. Sinon, ouvrez le menu ⋮ de
+          Chrome et touchez « Installer l'application ».
+        </p>
       )}
     </section>
   );
