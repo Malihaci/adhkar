@@ -26,7 +26,7 @@ import {
   X,
 } from "lucide-react";
 import { fetchHamidullahAyah } from "@/lib/hamidullah";
-import { foldFrVerses, isArabicQuery, loadHamidullahAll, searchFr, splitSurahPrefix } from "@/lib/search-fr";
+import { findSurahsByName, foldFrVerses, isArabicQuery, loadHamidullahAll, searchFr, splitSurahPrefix } from "@/lib/search-fr";
 import { isStandaloneDisplay } from "@/lib/pwaInstall";
 import { spokenToQuery, useVoiceInput, type VoiceLang } from "@/lib/voiceSearch";
 import { useKahfChallenge } from "@/lib/kahfChallenge";
@@ -2773,6 +2773,7 @@ function SearchPanel({
   // Langue détectée automatiquement : une lettre arabe → texte arabe, sinon
   // traduction française (Hamidullah). « sourate Fatir … » limite à la sourate.
   const isAr = isArabicQuery(query);
+  const surahHits = useMemo(() => findSurahsByName(raw, chapters), [raw, chapters]);
   const scoped = useMemo(() => splitSurahPrefix(query, chapters), [query, chapters]);
 
   // Texte complet du Coran : un seul téléchargement (mis en cache).
@@ -2965,6 +2966,33 @@ function SearchPanel({
           </p>
         )}
         <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6">
+          {surahHits.length > 0 && parsed.kind !== "ayah" && (
+            <ul className="mb-3 space-y-1.5">
+              {surahHits.map((c) => (
+                <li key={c.id}>
+                  <button
+                    onClick={() => {
+                      remember(raw);
+                      onGoToPage(c.pages[0]);
+                    }}
+                    className="flex w-full items-center justify-between gap-3 rounded-2xl border border-primary/40 bg-primary/5 px-4 py-2.5 text-left transition hover:bg-primary/10"
+                  >
+                    <span className="min-w-0">
+                      <span className="block truncate text-sm font-semibold text-foreground">
+                        Sourate {c.id}. {c.nameSimple}
+                      </span>
+                      <span className="block truncate text-xs text-muted-foreground">
+                        {c.nameFrench} · {c.versesCount} āyāt · page {c.pages[0]}
+                      </span>
+                    </span>
+                    <span lang="ar" dir="rtl" className="shrink-0 font-arabic text-lg leading-[2] text-foreground">
+                      {c.nameArabic}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
           {parsed.kind === "ayah" ? (
             <button
               onClick={() => {
@@ -3074,7 +3102,9 @@ function SearchPanel({
               Recherche indisponible pour le moment. Réessayez.
             </p>
           ) : results.length === 0 ? (
-            <p className="py-10 text-center text-sm text-muted-foreground">Aucun résultat pour « {query} ».</p>
+            surahHits.length > 0 ? null : (
+              <p className="py-10 text-center text-sm text-muted-foreground">Aucun résultat pour « {query} ».</p>
+            )
           ) : (
             <>
               <div className="mb-3 rounded-2xl border border-border/60 bg-background p-3">

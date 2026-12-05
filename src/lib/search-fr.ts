@@ -147,14 +147,44 @@ export function splitSurahPrefix(raw: string, chapters: Chapter[]): { surah?: nu
   const tokens = m[1].split(/\s+/);
   for (let n = Math.min(3, tokens.length - 1); n >= 1; n--) {
     const name = tokens.slice(0, n).join(" ");
-    const lat = latin(name).replace(/^(al|an|ar|as|at|ad|adh|az|ash)(?=[a-z]{3})/, "");
+    const lat = latin(name).replace(ARTICLE_LAT, "");
     const ar = arabicLetters(name);
     const c = chapters.find((ch) => {
       if (isArabicQuery(name)) return arabicLetters(ch.nameArabic) === ar;
-      const simple = latin(ch.nameSimple).replace(/^(al|an|ar|as|at|ad|adh|az|ash)(?=[a-z]{3})/, "");
+      const simple = latin(ch.nameSimple).replace(ARTICLE_LAT, "");
       return !!lat && (simple === lat || latin(ch.nameFrench) === latin(name));
     });
     if (c) return { surah: c.id, text: tokens.slice(n).join(" ") };
   }
   return { text: raw.trim() };
+}
+
+const ARTICLE_LAT = /^(adh|ash|les|al|an|ar|as|at|ad|az|le|la|l)(?=[a-z]{3})/;
+
+/**
+ * Sourates dont le nom commence par la requête (« fatir », « sourate Fatir »,
+ * « la vache », « فاطر », « سورة البقرة », « sourate 35 »). Au plus 5.
+ */
+export function findSurahsByName(raw: string, chapters: Chapter[]): Chapter[] {
+  const q = raw.trim().replace(/^(?:sourate|surah|sura|surat|سورة|سوره)\s*/iu, "").trim();
+  if (!q || !chapters.length) return [];
+  const prefixed = q !== raw.trim();
+  if (/^\d{1,3}$/.test(q)) {
+    const c = prefixed ? chapters.find((ch) => ch.id === Number(q)) : undefined;
+    return c ? [c] : [];
+  }
+  if (isArabicQuery(q)) {
+    const a = arabicLetters(q.replace(/\s+/g, ""));
+    if (a.length < 2) return [];
+    return chapters.filter((c) => arabicLetters(c.nameArabic.replace(/\s+/g, "")).startsWith(a)).slice(0, 5);
+  }
+  const l = latin(q).replace(ARTICLE_LAT, "");
+  if (l.length < 3) return [];
+  return chapters
+    .filter((c) => {
+      const simple = latin(c.nameSimple).replace(ARTICLE_LAT, "");
+      const fr = latin(c.nameFrench).replace(ARTICLE_LAT, "");
+      return simple.startsWith(l) || fr.startsWith(l);
+    })
+    .slice(0, 5);
 }
