@@ -13,7 +13,9 @@ export interface HadithEntry {
   ar: string;
   /** Traduction française (source ci-dessus). */
   fr: string;
-  /** Renseignés seulement pour les 40 hadiths d'an-Nawawī. */
+  /** Titre de la carte quand il diffère de « Recueil n° » (onglet « Autres »). */
+  label?: string;
+  /** Renseignés seulement pour les 40 hadiths d'an-Nawawī et l'onglet « Autres ». */
   source?: string;
   grade?: string | null;
   lesson?: string;

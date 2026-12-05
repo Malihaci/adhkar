@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/AppShell";
 import { loadHadithBook, type HadithEntry } from "@/lib/hadith-books";
 import { NAWAWI_40 } from "@/data/nawawi-40";
+import { HADITHS_AUTRES } from "@/data/hadiths-autres";
 
 export const Route = createFileRoute("/hadith")({
   head: () => ({
@@ -19,12 +20,14 @@ export const Route = createFileRoute("/hadith")({
 
 const PAGE = 40;
 
-type BookId = "bukhari" | "muslim" | "nawawi";
+type BookId = "bukhari" | "muslim" | "nawawi" | "autres";
 
-const BOOKS: { id: BookId; label: string; subtitle: string }[] = [
-  { id: "bukhari", label: "Al-Bukhārī", subtitle: "صحيح البخاري" },
-  { id: "muslim", label: "Muslim", subtitle: "صحيح مسلم" },
-  { id: "nawawi", label: "Nawawī (40)", subtitle: "الأربعون النووية" },
+/** Les 4 onglets tiennent sur une seule ligne (écran de 390 px). */
+const BOOKS: { id: BookId; label: string }[] = [
+  { id: "bukhari", label: "Al-Bukhārī" },
+  { id: "muslim", label: "Muslim" },
+  { id: "nawawi", label: "Nawawī" },
+  { id: "autres", label: "Autres" },
 ];
 
 function HadithPage() {
@@ -35,8 +38,8 @@ function HadithPage() {
 
   useEffect(() => {
     let alive = true;
-    if (book === "nawawi") {
-      setList(NAWAWI_40);
+    if (book === "nawawi" || book === "autres") {
+      setList(book === "nawawi" ? NAWAWI_40 : HADITHS_AUTRES);
       return;
     }
     setList(null);
@@ -56,9 +59,10 @@ function HadithPage() {
   const current = BOOKS.find((b) => b.id === book)!;
 
   return (
-    <AppShell title="Hadiths" subtitle={current.subtitle}>
+    // ⚙️ retirée de cet écran : les réglages restent dans Plus › Paramètres.
+    <AppShell title="Hadiths" hideSettings>
       <div className="space-y-4">
-        <div role="tablist" aria-label="Recueil" className="grid grid-cols-2 gap-2">
+        <div role="tablist" aria-label="Recueil" className="grid grid-cols-4 gap-1.5">
           {BOOKS.map((b) => (
             <button
               key={b.id}
@@ -71,7 +75,7 @@ function HadithPage() {
                 setShown(PAGE);
               }}
               className={
-                "h-10 rounded-xl text-sm font-semibold transition " +
+                "h-10 min-w-0 truncate rounded-xl px-1 text-[13px] font-semibold transition " +
                 (book === b.id
                   ? "bg-primary text-primary-foreground"
                   : "border border-border bg-background text-foreground")
@@ -101,7 +105,7 @@ function HadithPage() {
         {filtered.slice(0, shown).map((h) => (
           <article key={h.n} className="rounded-2xl border border-border/60 bg-card px-4 py-4 space-y-3">
             <p className="text-xs font-semibold text-foreground">
-              {current.label} {h.n}
+              {h.label ?? `${current.label} ${h.n}`}
             </p>
             <p lang="ar" dir="rtl" className="font-arabic text-[1.15rem] leading-[2.2] text-foreground">
               {h.ar}
@@ -142,7 +146,9 @@ function HadithPage() {
         {list && filtered.length === 0 && <p className="text-sm text-muted-foreground">Aucun hadith à ce numéro.</p>}
 
         <p className="pt-2 text-[10px] leading-snug text-muted-foreground/70">
-          Textes arabe et français : Fawza Ahmed (Hadith API). Traducteur français non identifié.
+          {book === "autres"
+            ? "Onglet « Autres » : recueil et degré indiqués sous chaque hadith ; traduction française fournie par l'utilisateur."
+            : "Textes arabe et français : Fawza Ahmed (Hadith API). Traducteur français non identifié."}
         </p>
       </div>
     </AppShell>
