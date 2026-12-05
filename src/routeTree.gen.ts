@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdhkarAdabRouteImport } from './routes/adhkar-adab'
 import { Route as ApresPriereRouteImport } from './routes/apres-priere'
+import { Route as CalendrierRouteImport } from './routes/calendrier'
 import { Route as CoucherRouteImport } from './routes/coucher'
 import { Route as CycleRouteImport } from './routes/cycle'
 import { Route as DuasCoranRouteImport } from './routes/duas-coran'
@@ -62,6 +63,11 @@ const AdhkarAdabRoute = AdhkarAdabRouteImport.update({
 const ApresPriereRoute = ApresPriereRouteImport.update({
   id: '/apres-priere',
   path: '/apres-priere',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendrierRoute = CalendrierRouteImport.update({
+  id: '/calendrier',
+  path: '/calendrier',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CoucherRoute = CoucherRouteImport.update({
@@ -249,6 +255,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/adhkar-adab': typeof AdhkarAdabRoute
   '/apres-priere': typeof ApresPriereRoute
+  '/calendrier': typeof CalendrierRoute
   '/coucher': typeof CoucherRoute
   '/cycle': typeof CycleRoute
   '/duas-coran': typeof DuasCoranRoute
@@ -290,6 +297,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/adhkar-adab': typeof AdhkarAdabRoute
   '/apres-priere': typeof ApresPriereRoute
+  '/calendrier': typeof CalendrierRoute
   '/coucher': typeof CoucherRoute
   '/cycle': typeof CycleRoute
   '/duas-coran': typeof DuasCoranRoute
@@ -332,6 +340,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/adhkar-adab': typeof AdhkarAdabRoute
   '/apres-priere': typeof ApresPriereRoute
+  '/calendrier': typeof CalendrierRoute
   '/coucher': typeof CoucherRoute
   '/cycle': typeof CycleRoute
   '/duas-coran': typeof DuasCoranRoute
@@ -375,6 +384,7 @@ export interface FileRouteTypes {
     | '/'
     | '/adhkar-adab'
     | '/apres-priere'
+    | '/calendrier'
     | '/coucher'
     | '/cycle'
     | '/duas-coran'
@@ -416,6 +426,7 @@ export interface FileRouteTypes {
     | '/'
     | '/adhkar-adab'
     | '/apres-priere'
+    | '/calendrier'
     | '/coucher'
     | '/cycle'
     | '/duas-coran'
@@ -457,6 +468,7 @@ export interface FileRouteTypes {
     | '/'
     | '/adhkar-adab'
     | '/apres-priere'
+    | '/calendrier'
     | '/coucher'
     | '/cycle'
     | '/duas-coran'
@@ -499,6 +511,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdhkarAdabRoute: typeof AdhkarAdabRoute
   ApresPriereRoute: typeof ApresPriereRoute
+  CalendrierRoute: typeof CalendrierRoute
   CoucherRoute: typeof CoucherRoute
   CycleRoute: typeof CycleRoute
   DuasCoranRoute: typeof DuasCoranRoute
@@ -554,6 +567,13 @@ declare module '@tanstack/react-router' {
       path: '/apres-priere'
       fullPath: '/apres-priere'
       preLoaderRoute: typeof ApresPriereRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendrier': {
+      id: '/calendrier'
+      path: '/calendrier'
+      fullPath: '/calendrier'
+      preLoaderRoute: typeof CalendrierRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/coucher': {
@@ -853,6 +873,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdhkarAdabRoute: AdhkarAdabRoute,
   ApresPriereRoute: ApresPriereRoute,
+  CalendrierRoute: CalendrierRoute,
   CoucherRoute: CoucherRoute,
   CycleRoute: CycleRoute,
   DuasCoranRoute: DuasCoranRoute,

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bell, BookMarked, BookOpen, Share2, Clock, Compass, Download, Flower2, Heart, Search, Settings, Sparkles, X, type LucideIcon } from "lucide-react";
+import { Bell, BookMarked, BookOpen, CalendarDays, Share2, Clock, Compass, Download, Flower2, Heart, Search, Settings, Sparkles, X, type LucideIcon } from "lucide-react";
 import { useInstallPrompt } from "@/lib/pwaInstall";
 import { sharePage } from "@/lib/pageShare";
 
@@ -39,6 +39,7 @@ export function PlusSheet({
     { to: "/hadith" as const, label: "Hadiths (Al-Bukhārī, Muslim)", icon: BookOpen },
     { to: "/tadabbur" as const, label: "Comprendre — Tadabbur", icon: Sparkles },
     { to: "/horaires" as const, label: "Horaires de prière", icon: Clock },
+    { to: "/calendrier" as const, label: "Calendrier hégirien", icon: CalendarDays },
     { to: "/qibla" as const, label: "Qibla", icon: Compass },
     { to: "/cycle" as const, label: "Mon cycle", icon: Flower2 },
     { to: "/rappels" as const, label: "Mes rappels", icon: Bell },

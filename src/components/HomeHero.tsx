@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { gregorianFr, hijriFr } from "@/lib/dateFr";
 
 /**
  * En-tête d'accueil : le salām, puis la date du jour en français (grégorienne),
- * et la date hijri écrite en français. Les dates ne sont lues qu'après le
+ * et la date hijri écrite en français (lien vers le calendrier). Les dates ne sont lues qu'après le
  * montage (même rendu serveur/client, pas de décalage d'hydratation).
  */
 export function HomeHero() {
@@ -22,7 +23,11 @@ export function HomeHero() {
       <p className="mt-1 min-h-[1.25rem] text-sm font-semibold text-foreground/80">
         {now ? gregorianFr(now) : ""}
       </p>
-      {hijri && <p className="text-[13.5px] font-semibold text-primary">{hijri}</p>}
+      {hijri && (
+        <Link to="/calendrier" className="block text-[13.5px] font-semibold text-primary">
+          {hijri}
+        </Link>
+      )}
     </header>
   );
 }
