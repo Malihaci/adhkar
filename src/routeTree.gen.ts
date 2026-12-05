@@ -32,6 +32,7 @@ import { Route as SortieRouteImport } from './routes/sortie'
 import { Route as TadabburRouteImport } from './routes/tadabbur'
 import { Route as VoyageRouteImport } from './routes/voyage'
 import { Route as HadithRouteImport } from './routes/hadith'
+import { Route as EcouteSouratesRouteImport } from './routes/ecoute-sourates'
 import { Route as WirdRouteImport } from './routes/wird'
 import { Route as ApiChallengesRouteImport } from './routes/api.challenges'
 import { Route as ChallengeIdRouteImport } from './routes/challenge.$id'
@@ -159,6 +160,11 @@ const HadithRoute = HadithRouteImport.update({
   path: '/hadith',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EcouteSouratesRoute = EcouteSouratesRouteImport.update({
+  id: '/ecoute-sourates',
+  path: '/ecoute-sourates',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VoyageRoute = VoyageRouteImport.update({
   id: '/voyage',
   path: '/voyage',
@@ -269,6 +275,7 @@ export interface FileRoutesByFullPath {
   '/tadabbur': typeof TadabburRoute
   '/voyage': typeof VoyageRoute
   '/hadith': typeof HadithRoute
+  '/ecoute-sourates': typeof EcouteSouratesRoute
   '/wird': typeof WirdRoute
   '/api/challenges': typeof ApiChallengesRouteWithChildren
   '/challenge/$id': typeof ChallengeIdRoute
@@ -310,6 +317,7 @@ export interface FileRoutesByTo {
   '/tadabbur': typeof TadabburRoute
   '/voyage': typeof VoyageRoute
   '/hadith': typeof HadithRoute
+  '/ecoute-sourates': typeof EcouteSouratesRoute
   '/wird': typeof WirdRoute
   '/api/challenges': typeof ApiChallengesRouteWithChildren
   '/challenge/$id': typeof ChallengeIdRoute
@@ -352,6 +360,7 @@ export interface FileRoutesById {
   '/tadabbur': typeof TadabburRoute
   '/voyage': typeof VoyageRoute
   '/hadith': typeof HadithRoute
+  '/ecoute-sourates': typeof EcouteSouratesRoute
   '/wird': typeof WirdRoute
   '/api/challenges': typeof ApiChallengesRouteWithChildren
   '/challenge/$id': typeof ChallengeIdRoute
@@ -395,6 +404,7 @@ export interface FileRouteTypes {
     | '/tadabbur'
     | '/voyage'
     | '/hadith'
+    | '/ecoute-sourates'
     | '/wird'
     | '/api/challenges'
     | '/challenge/$id'
@@ -436,6 +446,7 @@ export interface FileRouteTypes {
     | '/tadabbur'
     | '/voyage'
     | '/hadith'
+    | '/ecoute-sourates'
     | '/wird'
     | '/api/challenges'
     | '/challenge/$id'
@@ -477,6 +488,7 @@ export interface FileRouteTypes {
     | '/tadabbur'
     | '/voyage'
     | '/hadith'
+    | '/ecoute-sourates'
     | '/wird'
     | '/api/challenges'
     | '/challenge/$id'
@@ -519,6 +531,7 @@ export interface RootRouteChildren {
   TadabburRoute: typeof TadabburRoute
   VoyageRoute: typeof VoyageRoute
   HadithRoute: typeof HadithRoute
+  EcouteSouratesRoute: typeof EcouteSouratesRoute
   WirdRoute: typeof WirdRoute
   ApiChallengesRoute: typeof ApiChallengesRouteWithChildren
   ChallengeIdRoute: typeof ChallengeIdRoute
@@ -694,6 +707,13 @@ declare module '@tanstack/react-router' {
       path: '/hadith'
       fullPath: '/hadith'
       preLoaderRoute: typeof HadithRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ecoute-sourates': {
+      id: '/ecoute-sourates'
+      path: '/ecoute-sourates'
+      fullPath: '/ecoute-sourates'
+      preLoaderRoute: typeof EcouteSouratesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/wird': {
@@ -873,6 +893,7 @@ const rootRouteChildren: RootRouteChildren = {
   TadabburRoute: TadabburRoute,
   VoyageRoute: VoyageRoute,
   HadithRoute: HadithRoute,
+  EcouteSouratesRoute: EcouteSouratesRoute,
   WirdRoute: WirdRoute,
   ApiChallengesRoute: ApiChallengesRouteWithChildren,
   ChallengeIdRoute: ChallengeIdRoute,
