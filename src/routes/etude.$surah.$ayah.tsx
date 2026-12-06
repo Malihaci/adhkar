@@ -26,6 +26,7 @@ import { itemsForAyah, loadTadabburPage, pageLevelItems, type TaItem } from "@/l
 import { fetchHamidullahAyah } from "@/lib/hamidullah";
 import { useActionsProgress, useFavorites, useLocalState } from "@/lib/storage";
 import { formatVerseScope, getEtudeContent, type EtudeContent } from "@/lib/etude-content";
+import { ReadAloudBar } from "@/components/ReadAloudBar";
 import { SourceInfo } from "@/components/SourceInfo";
 import { Card, Empty, Loading } from "@/routes/tadabbur";
 import { cn } from "@/lib/utils";
@@ -223,6 +224,9 @@ function EtudePage() {
     window.speechSynthesis.speak(utterance);
     setSpeaking(true);
   };
+
+  /** Contenu de l'onglet affiché, lu par « Écouter ». */
+  const readRef = useRef<HTMLDivElement>(null);
 
   const backToMushaf = () => {
     // Retour sans sélection : plus de barre d'actions ; le ▶ reprend à cette āyah
@@ -504,7 +508,12 @@ function EtudePage() {
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-2xl px-4 py-4">
+        <div ref={readRef} className="mx-auto max-w-2xl px-4 py-4">
+          <ReadAloudBar
+            target={readRef}
+            resetKey={`${main}-${tab}-${lang}-${verseKey}`}
+            className="mb-4"
+          />
           {main === "comp" &&
             (tab === "hamidullah" ? (
               <div className="space-y-3">

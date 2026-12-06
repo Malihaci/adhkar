@@ -150,3 +150,11 @@ html[data-reduce-motion="true"] *::after {
 }
 
 body[data-immersive] [data-global-nav] { display: none; }
+
+/* Lecture à voix haute : passage en cours. */
+.read-aloud-active {
+  background: color-mix(in oklab, var(--color-primary, #2d6a4f) 12%, transparent);
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-primary, #2d6a4f) 12%, transparent);
+  transition: background 0.2s;
+}
