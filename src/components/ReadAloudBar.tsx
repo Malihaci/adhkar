@@ -1,7 +1,7 @@
-import { useEffect, type RefObject } from "react";
+import { useEffect, useState, type RefObject } from "react";
 import { Pause, Play, Square, Volume2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { segmentsFromDom, useReadAloud, type ReadSegment } from "@/lib/readAloud";
+import { detectLang, segmentsFromDom, useReadAloud, withoutQuran, type ReadSegment } from "@/lib/readAloud";
 
 const RATES = [0.75, 1, 1.25, 1.5];
 
@@ -27,6 +27,33 @@ export function ReadAloudBar({
   useEffect(() => {
     stop();
   }, [resetKey, stop]);
+
+  // Texte sélectionné dans le contenu : lu à la demande (bouton flottant).
+  const [selText, setSelText] = useState("");
+  useEffect(() => {
+    const onSel = () => {
+      const sel = window.getSelection();
+      const t = sel?.toString().trim() ?? "";
+      const root = target?.current;
+      const inside = !!root && !!sel?.anchorNode && root.contains(sel.anchorNode);
+      // On garde la dernière sélection : un appui sur le bouton peut la faire disparaître.
+      if (t && inside) setSelText(t);
+      else if (!t) window.setTimeout(() => setSelText((cur) => (window.getSelection()?.toString().trim() ? cur : "")), 400);
+    };
+    document.addEventListener("selectionchange", onSel);
+    return () => document.removeEventListener("selectionchange", onSel);
+  }, [target]);
+
+  const readSelection = () => {
+    const segs: ReadSegment[] = selText
+      .split(/\n+/)
+      .map((t) => withoutQuran(t))
+      .filter((t) => t.length > 1)
+      .map((t) => ({ text: t, lang: detectLang(t) }));
+    setSelText("");
+    window.getSelection()?.removeAllRanges();
+    r.play(segs);
+  };
 
   const toggle = () => {
     if (r.playing) return r.pause();
@@ -79,8 +106,21 @@ export function ReadAloudBar({
         </p>
       )}
       <p className="mt-1 text-[10px] leading-snug text-muted-foreground/80">
-        Les citations du Coran ﴿ … ﴾ ne sont pas lues par la voix du téléphone.
+        Astuce : sélectionnez un passage puis « Lire la sélection ». Les citations du Coran ﴿ … ﴾ ne
+        sont pas lues par la voix du téléphone.
       </p>
+      {selText && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4">
+          <button
+            type="button"
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={readSelection}
+            className="pointer-events-auto flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-lg transition active:scale-95"
+          >
+            <Volume2 className="size-4" /> Lire la sélection
+          </button>
+        </div>
+      )}
     </div>
   );
 }
