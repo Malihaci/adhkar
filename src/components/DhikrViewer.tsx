@@ -445,8 +445,9 @@ export function DhikrViewer({
               ? [
                   {
                     key: "count",
-                    label: done ? "Terminé" : "Réciter",
+                    label: done ? "Terminé" : `Compter (${count} sur ${dhikr.repetitions})`,
                     primary: true,
+                    hideLabel: true,
                     countLabel: done ? "✓" : `${count} / ${dhikr.repetitions}`,
                     progress: Math.min(1, count / dhikr.repetitions),
                     onClick: onCount,

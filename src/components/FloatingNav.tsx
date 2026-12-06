@@ -14,6 +14,8 @@ export interface NavItem {
   primary?: boolean;
   countLabel?: string;
   progress?: number;
+  /** Gros bouton : afficher seulement le compteur (le libellé reste pour les lecteurs d'écran). */
+  hideLabel?: boolean;
 }
 
 /** Barre flottante unique de l'app (style de l'accueil) : seules les icônes changent selon la page. */
@@ -45,8 +47,12 @@ export function FloatingNav({ items, global }: { items: NavItem[]; global?: bool
                     className="absolute inset-0 bg-white/20 transition-all duration-300"
                     style={{ transform: `scaleX(${item.progress ?? 0})`, transformOrigin: "left" }}
                   />
-                  <span className="relative text-lg font-bold leading-none tabular-nums">{item.countLabel}</span>
-                  <span className="relative mt-0.5 text-[10px] font-medium leading-none opacity-90">{item.label}</span>
+                  <span className={cn("relative font-bold leading-none tabular-nums", item.hideLabel ? "text-xl" : "text-lg")}>
+                    {item.countLabel}
+                  </span>
+                  {!item.hideLabel && (
+                    <span className="relative mt-0.5 text-[10px] font-medium leading-none opacity-90">{item.label}</span>
+                  )}
                 </button>
               </li>
             );
