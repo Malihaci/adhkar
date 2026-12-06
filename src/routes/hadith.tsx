@@ -6,6 +6,7 @@ import { loadHadithBook, type HadithEntry } from "@/lib/hadith-books";
 import { NAWAWI_40 } from "@/data/nawawi-40";
 import { HADITHS_AUTRES } from "@/data/hadiths-autres";
 import { SearchElsewhere } from "@/components/SearchElsewhere";
+import { VoiceSearchButton } from "@/components/VoiceSearchButton";
 import { normalizeText } from "@/lib/normalize";
 
 export const Route = createFileRoute("/hadith")({
@@ -115,21 +116,29 @@ function HadithPage() {
           ))}
         </div>
 
-        <label className="block">
-          <span className="text-xs font-semibold text-muted-foreground">
-            Chercher par numéro{book === "muslim" ? " (numérotation de ʿAbd al-Bāqī)" : ""} ou par mot, en arabe ou en français
-          </span>
+        <p className="text-xs font-semibold text-muted-foreground">
+          Chercher par numéro{book === "muslim" ? " (numérotation de ʿAbd al-Bāqī)" : ""} ou par mot, en arabe ou en français
+        </p>
+        <div className="-mt-3 flex items-center gap-2">
           <input
             value={q}
             dir={/[\u0600-\u06FF]/.test(q) ? "rtl" : "ltr"}
+            aria-label="Chercher un hadith"
             onChange={(e) => {
               setQ(e.target.value);
               setShown(PAGE);
             }}
             placeholder={book === "muslim" ? "Ex. 1162 · الصوم · jeûne" : "Ex. 1 · الصوم · jeûne"}
-            className="mt-1 w-full rounded-xl border border-border bg-background px-3 py-2 text-sm"
+            className="h-11 min-w-0 flex-1 rounded-xl border border-border bg-background px-3 text-sm"
           />
-        </label>
+          <VoiceSearchButton
+            value={q}
+            onText={(t) => {
+              setQ(t);
+              setShown(PAGE);
+            }}
+          />
+        </div>
 
         {list === null && <p className="text-sm text-muted-foreground">Chargement…</p>}
 

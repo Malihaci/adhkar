@@ -24,6 +24,7 @@ import { HUB_COLORS, HubCardBody, hubCardClass } from "@/components/HubCard";
 import { useLocalState } from "@/lib/storage";
 import { searchAdhkar } from "@/lib/adhkarIndex";
 import { SearchElsewhere } from "@/components/SearchElsewhere";
+import { VoiceSearchButton } from "@/components/VoiceSearchButton";
 
 /**
  * Menu Adhkār : recherche (FR/AR), Matin/Soir en deux lignes fines, Favoris
@@ -110,16 +111,19 @@ export function AdhkarSheet({
           </div>
         </div>
 
-        <label className="relative mb-3 block">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            dir={/[\u0600-\u06FF]/.test(query) ? "rtl" : "ltr"}
-            placeholder="Rechercher en français ou en arabe"
-            className="h-11 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm outline-none focus:border-primary"
-          />
-        </label>
+        <div className="mb-3 flex items-center gap-2">
+          <label className="relative block min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              dir={/[\u0600-\u06FF]/.test(query) ? "rtl" : "ltr"}
+              placeholder="Rechercher en français ou en arabe"
+              className="h-11 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm outline-none focus:border-primary"
+            />
+          </label>
+          <VoiceSearchButton value={query} onText={setQuery} />
+        </div>
 
         {query.trim() ? (
           <ul className="space-y-2">

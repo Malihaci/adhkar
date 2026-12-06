@@ -20,6 +20,7 @@ import { LIVRE_CHAPTERS, LIVRE_THEMES } from "@/data/adhkar-livre-2";
 import { livreAll } from "@/data/livre-book";
 import { useSmartBack } from "@/lib/nav";
 import { SearchElsewhere } from "@/components/SearchElsewhere";
+import { VoiceSearchButton } from "@/components/VoiceSearchButton";
 import { ADHKAR_GROUPS, GROUPED_THEMES, RUQYA_TYPES, findDhikr, groupById, naturalList, normalizeText, searchAdhkar } from "@/lib/adhkarIndex";
 
 export const Route = createFileRoute("/adhkar-adab")({
@@ -230,16 +231,19 @@ function AdhkarAdabPage() {
 
       {showNote && <p className="mb-3 text-xs leading-relaxed text-muted-foreground">{LIVRE_SOURCE_NOTE}</p>}
 
-      <label className="relative mb-3 block">
-        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          dir={/[\u0600-\u06FF]/.test(query) ? "rtl" : "ltr"}
-          placeholder="Rechercher en français ou en arabe (دعاء، سفر، malade…)"
-          className="h-11 w-full rounded-xl border border-border bg-card pl-9 pr-3 text-sm outline-none focus:border-primary"
-        />
-      </label>
+      <div className="mb-3 flex items-center gap-2">
+        <label className="relative block min-w-0 flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            dir={/[\u0600-\u06FF]/.test(query) ? "rtl" : "ltr"}
+            placeholder="Rechercher en français ou en arabe (دعاء، سفر، malade…)"
+            className="h-11 w-full rounded-xl border border-border bg-card pl-9 pr-3 text-sm outline-none focus:border-primary"
+          />
+        </label>
+        <VoiceSearchButton value={query} onText={setQuery} />
+      </div>
 
       {t === undefined && !q && (
         <HubGrid>
