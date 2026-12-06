@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { ReadAloudBar } from "@/components/ReadAloudBar";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, Bookmark, ChevronLeft, PencilLine, Search } from "lucide-react";
@@ -170,8 +172,10 @@ function BookItem({ ar, fr, ayat, source }: { ar: string; fr: string; ayat: stri
 }
 
 function GuideView({ guide }: { guide: SourateGuide }) {
+  const readRef = useRef<HTMLDivElement>(null);
   return (
-    <div className="space-y-4">
+    <div ref={readRef} className="space-y-4">
+      <ReadAloudBar target={readRef} resetKey={String(guide.surah)} />
       <Card>
         <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">Thème central</p>
         <p lang="ar" dir="rtl" className="font-arabic text-[1.05rem] leading-[2.1] text-foreground">

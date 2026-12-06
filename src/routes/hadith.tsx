@@ -7,6 +7,8 @@ import { NAWAWI_40 } from "@/data/nawawi-40";
 import { HADITHS_AUTRES } from "@/data/hadiths-autres";
 import { SearchElsewhere } from "@/components/SearchElsewhere";
 import { VoiceSearchButton } from "@/components/VoiceSearchButton";
+import { ListenButton } from "@/components/ListenButton";
+import { withoutQuran } from "@/lib/readAloud";
 import { normalizeText } from "@/lib/normalize";
 
 export const Route = createFileRoute("/hadith")({
@@ -143,6 +145,7 @@ function HadithPage() {
 
         {filtered.slice(0, shown).map((h) => (
           <article key={h.n} className="rounded-2xl border border-border/60 bg-card px-4 py-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-semibold text-foreground">
               {h.label ??
                 (book === "muslim"
@@ -151,6 +154,13 @@ function HadithPage() {
                     : "Muslim · introduction"
                   : `${current.label} ${h.n}`)}
             </p>
+              <ListenButton
+                segments={() => [
+                  { text: withoutQuran(h.ar), lang: "ar" },
+                  { text: withoutQuran(h.fr), lang: "fr" },
+                ]}
+              />
+            </div>
             <p lang="ar" dir="rtl" className="font-arabic text-[1.15rem] leading-[2.2] text-foreground">
               <HadithText text={h.ar} lang="ar" whole={book === "autres"} />
             </p>

@@ -17,6 +17,8 @@ export interface ReadSegment {
   audioSrc?: string;
   /** Élément affiché, surligné pendant sa lecture. */
   el?: HTMLElement;
+  /** Coran : uniquement l'audio (récitation), jamais la voix du téléphone. */
+  audioOnly?: boolean;
 }
 export type ReadSource = "audio" | "device" | null;
 
@@ -24,8 +26,13 @@ const ARABIC = /[؀-ۿ]/g;
 export const detectLang = (t: string): ReadLang =>
   (t.match(ARABIC)?.length ?? 0) > t.replace(/\s/g, "").length / 3 ? "ar" : "fr";
 
-/** Retire les citations coraniques ﴿ … ﴾ (jamais lues par une voix de synthèse). */
-export const withoutQuran = (t: string) => t.replace(/﴿[^﴾]*﴾?/g, " ").replace(/\s+/g, " ").trim();
+/** Retire les citations coraniques ﴿ … ﴾ ou { … } (jamais lues par une voix de synthèse). */
+export const withoutQuran = (t: string) =>
+  t
+    .replace(/﴿[^﴾]*﴾?/g, " ")
+    .replace(/\{[^}]*\}/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
 /** Découpe en phrases courtes : Chrome coupe les textes longs. */
 export function sentences(text: string, max = 220): string[] {
@@ -80,6 +87,9 @@ export function hasVoiceFor(lang: ReadLang): boolean {
 }
 
 const ACTIVE = "read-aloud-active";
+
+/** Un seul lecteur à la fois dans toute l'application. */
+let stopActive: (() => void) | null = null;
 
 export function useReadAloud() {
   const [playing, setPlaying] = useState(false);
@@ -137,11 +147,19 @@ export function useReadAloud() {
       audioRef.current = a;
       a.src = s.audioSrc;
       a.playbackRate = rateRef.current;
+      // Fichier absent ou illisible : voix du téléphone à la place (jamais pour le Coran).
+      const fallback = () => {
+        if (run !== runRef.current) return;
+        if (s.audioOnly) return next(false);
+        segs[seg] = { ...s, audioSrc: undefined };
+        step(run);
+      };
       a.onended = () => next(false);
-      a.onerror = () => next(false);
-      a.play().catch(() => next(false));
+      a.onerror = fallback;
+      a.play().catch(fallback);
       return;
     }
+    if (s.audioOnly) return next(false);
 
     const parts = sentences(s.text);
     if (chunk >= parts.length) return next(false);
@@ -167,6 +185,8 @@ export function useReadAloud() {
   /** Lance (ou reprend) la lecture des passages donnés. */
   const play = useCallback(
     (segments: ReadSegment[]) => {
+      if (stopActive && stopActive !== stop) stopActive();
+      stopActive = stop;
       halt();
       if (!segments.length) return;
       // Nouveau contenu → depuis le début ; même contenu → reprise au passage en cours.
@@ -192,7 +212,7 @@ export function useReadAloud() {
       }
       step(run);
     },
-    [halt, step],
+    [halt, step, stop],
   );
 
   const pause = halt;

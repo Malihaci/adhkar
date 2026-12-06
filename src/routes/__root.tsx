@@ -1,3 +1,4 @@
+import { SelectionReader } from "@/components/SelectionReader";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -184,6 +185,7 @@ function RootComponent() {
       <ServiceWorkerRegistration />
       <Outlet />
       <GlobalNav />
+      <SelectionReader />
     </QueryClientProvider>
   );
 }

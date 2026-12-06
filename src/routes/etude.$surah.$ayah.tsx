@@ -379,6 +379,7 @@ function EtudePage() {
 
       {/* L'āyah et sa traduction : compactes (2-3 lignes), dépliables d'un tap ; appui long = actions. */}
       <section
+        data-quran
         className="shrink-0 select-none border-b border-border/40 bg-card/50 px-4 py-2.5"
         onPointerDown={startPress}
         onPointerUp={endPress}

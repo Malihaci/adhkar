@@ -3,6 +3,31 @@ import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { duaListFor, type DuaMoment } from "@/data/dua-du-moment";
 import { pickForThisVisit } from "@/lib/rotation";
+import { ListenButton } from "@/components/ListenButton";
+import { ALL_ADHKAR } from "@/data/adhkar-occasions";
+import { verseAudioUrl } from "@/lib/mushaf";
+import type { ReadSegment } from "@/lib/readAloud";
+
+/**
+ * Lecture de la doua : arabe par l'audio existant (récitation d'al-Ghāmidī pour
+ * une āyah, fichier enregistré pour un dhikr), sinon voix du téléphone — jamais
+ * pour le Coran ; puis le français par la voix du téléphone.
+ */
+function duaSegments(item: DuaMoment): ReadSegment[] {
+  const fr: ReadSegment = { text: item.french, lang: "fr" };
+  const d = item.id.startsWith("app-") ? ALL_ADHKAR.find((x) => "app-" + x.id === item.id) : undefined;
+  if (d?.verseKeys?.length) {
+    return [...d.verseKeys.map((k) => ({ text: k, lang: "ar" as const, audioSrc: verseAudioUrl("ghamdi", k), audioOnly: true })), fr];
+  }
+  if (d) return [{ text: item.arabic, lang: "ar", audioSrc: `/audio/adhkar/${d.id}.mp3` }, fr];
+  const verse = /^Coran (\d{1,3}):(\d{1,3})(?![\d\s]*[-–])/.exec(item.source);
+  if (verse) {
+    return [{ text: item.arabic, lang: "ar", audioSrc: verseAudioUrl("ghamdi", `${verse[1]}:${verse[2]}`), audioOnly: true }, fr];
+  }
+  // Doua tirée du Coran sans āyah unique identifiable : pas de voix de synthèse sur l'arabe.
+  if (/Coran/i.test(item.source)) return [{ text: item.arabic, lang: "ar", audioOnly: true }, fr];
+  return [{ text: item.arabic, lang: "ar" }, fr];
+}
 
 /** Formules de dhikr (louange, remémoration) qui ne sont pas des douas. */
 const DHIKR_IDS = new Set(["hawqala", "hasbunallah"]);
@@ -49,7 +74,10 @@ export function HomeDua({ now }: { now: Date }) {
             {item.arabic}
           </p>
           <p className="text-[13px] leading-snug text-foreground">{item.french}</p>
-          <p className="mt-2 text-[11px] text-muted-foreground">{item.source}</p>
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <p className="text-[11px] text-muted-foreground">{item.source}</p>
+            <ListenButton segments={() => duaSegments(item)} />
+          </div>
           {item.narrator && (
             <p className="mt-1 text-xs text-muted-foreground">Rapporté par {item.narrator}</p>
           )}
