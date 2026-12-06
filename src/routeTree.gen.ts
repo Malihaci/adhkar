@@ -25,6 +25,7 @@ import { Route as KhatmaRouteImport } from './routes/khatma'
 import { Route as MatinRouteImport } from './routes/matin'
 import { Route as ParametresRouteImport } from './routes/parametres'
 import { Route as QiblaRouteImport } from './routes/qibla'
+import { Route as QuizRouteImport } from './routes/quiz'
 import { Route as RappelsRouteImport } from './routes/rappels'
 import { Route as RechercheRouteImport } from './routes/recherche'
 import { Route as ReveilRouteImport } from './routes/reveil'
@@ -129,6 +130,11 @@ const ParametresRoute = ParametresRouteImport.update({
 const QiblaRoute = QiblaRouteImport.update({
   id: '/qibla',
   path: '/qibla',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizRoute = QuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RappelsRoute = RappelsRouteImport.update({
@@ -274,6 +280,7 @@ export interface FileRoutesByFullPath {
   '/matin': typeof MatinRoute
   '/parametres': typeof ParametresRouteWithChildren
   '/qibla': typeof QiblaRoute
+  '/quiz': typeof QuizRoute
   '/rappels': typeof RappelsRoute
   '/recherche': typeof RechercheRoute
   '/reveil': typeof ReveilRoute
@@ -317,6 +324,7 @@ export interface FileRoutesByTo {
   '/matin': typeof MatinRoute
   '/parametres': typeof ParametresRouteWithChildren
   '/qibla': typeof QiblaRoute
+  '/quiz': typeof QuizRoute
   '/rappels': typeof RappelsRoute
   '/recherche': typeof RechercheRoute
   '/reveil': typeof ReveilRoute
@@ -361,6 +369,7 @@ export interface FileRoutesById {
   '/matin': typeof MatinRoute
   '/parametres': typeof ParametresRouteWithChildren
   '/qibla': typeof QiblaRoute
+  '/quiz': typeof QuizRoute
   '/rappels': typeof RappelsRoute
   '/recherche': typeof RechercheRoute
   '/reveil': typeof ReveilRoute
@@ -406,6 +415,7 @@ export interface FileRouteTypes {
     | '/matin'
     | '/parametres'
     | '/qibla'
+    | '/quiz'
     | '/rappels'
     | '/recherche'
     | '/reveil'
@@ -449,6 +459,7 @@ export interface FileRouteTypes {
     | '/matin'
     | '/parametres'
     | '/qibla'
+    | '/quiz'
     | '/rappels'
     | '/recherche'
     | '/reveil'
@@ -492,6 +503,7 @@ export interface FileRouteTypes {
     | '/matin'
     | '/parametres'
     | '/qibla'
+    | '/quiz'
     | '/rappels'
     | '/recherche'
     | '/reveil'
@@ -536,6 +548,7 @@ export interface RootRouteChildren {
   MatinRoute: typeof MatinRoute
   ParametresRoute: typeof ParametresRouteWithChildren
   QiblaRoute: typeof QiblaRoute
+  QuizRoute: typeof QuizRoute
   RappelsRoute: typeof RappelsRoute
   RechercheRoute: typeof RechercheRoute
   ReveilRoute: typeof ReveilRoute
@@ -671,6 +684,13 @@ declare module '@tanstack/react-router' {
       path: '/qibla'
       fullPath: '/qibla'
       preLoaderRoute: typeof QiblaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quiz': {
+      id: '/quiz'
+      path: '/quiz'
+      fullPath: '/quiz'
+      preLoaderRoute: typeof QuizRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rappels': {
@@ -906,6 +926,7 @@ const rootRouteChildren: RootRouteChildren = {
   MatinRoute: MatinRoute,
   ParametresRoute: ParametresRouteWithChildren,
   QiblaRoute: QiblaRoute,
+  QuizRoute: QuizRoute,
   RappelsRoute: RappelsRoute,
   RechercheRoute: RechercheRoute,
   ReveilRoute: ReveilRoute,
