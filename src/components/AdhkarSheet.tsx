@@ -115,6 +115,7 @@ export function AdhkarSheet({
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            dir={/[\u0600-\u06FF]/.test(query) ? "rtl" : "ltr"}
             placeholder="Rechercher en français ou en arabe"
             className="h-11 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm outline-none focus:border-primary"
           />
