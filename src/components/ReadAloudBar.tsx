@@ -40,11 +40,10 @@ export function ReadAloudBar({
         <button
           type="button"
           onClick={toggle}
-          aria-label={r.playing ? "Mettre en pause la lecture" : "Écouter ce contenu"}
-          className="flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition active:scale-95"
+          aria-label={r.playing ? "Mettre en pause la lecture" : r.source ? "Reprendre la lecture" : "Écouter ce contenu"}
+          className="grid size-10 place-items-center rounded-full bg-primary text-primary-foreground transition active:scale-95"
         >
           {r.playing ? <Pause className="size-4" /> : r.source ? <Play className="size-4" /> : <Volume2 className="size-4" />}
-          {r.playing ? "Pause" : r.source ? "Reprendre" : "Écouter"}
         </button>
         {r.source && (
           <button

@@ -4,6 +4,7 @@ import { HADITH_COURT } from "@/data/hadith-court";
 import { DUA_POOL } from "@/data/dua-du-moment";
 import { HadithCard, type HadithDua } from "@/components/HadithCard";
 import { pickForThisVisit } from "@/lib/rotation";
+import { ListenButton } from "@/components/ListenButton";
 
 /** Doua associée à un hadith curé, indexée par numéro d'Al-Bukhārī (texte de DUA_POOL). */
 const DUA_BY_HADITH = new Map<number, HadithDua>();
@@ -33,6 +34,14 @@ export function HomeHadith(_props: { now: Date }) {
         <HadithCard h={h} dua={DUA_BY_HADITH.get(h.n)} />
       </div>
       <div className="mt-3 flex items-center justify-end gap-1 border-t border-border/60 pt-1.5">
+        <ListenButton
+          key={h.n}
+          className="mr-1"
+          segments={() => [
+            { text: h.ar, lang: "ar" },
+            { text: h.fr, lang: "fr" },
+          ]}
+        />
         <button
           type="button"
           aria-label="Hadith précédent"

@@ -1,4 +1,3 @@
-import { ListenButton } from "@/components/ListenButton";
 import type { HadithCourt } from "@/data/hadith-court";
 
 /** Doua associée au hadith : orientation pour l'invocation (Coran, Prophète, Compagnon). */
@@ -17,15 +16,7 @@ export function HadithCard({ h, dua }: { h: HadithCourt; dua?: HadithDua }) {
       <p lang="ar" dir="rtl" className="py-2 text-center font-arabic text-[1.2rem] leading-[2.2] text-foreground">
         {h.ar}
       </p>
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-semibold text-foreground">Al-Bukhārī {h.n}</p>
-        <ListenButton
-          segments={() => [
-            { text: h.ar, lang: "ar" },
-            { text: h.fr, lang: "fr" },
-          ]}
-        />
-      </div>
+      <p className="text-xs font-semibold text-foreground">Al-Bukhārī {h.n}</p>
       <p className="text-[13px] leading-snug text-foreground">{h.fr}</p>
 
       <div>

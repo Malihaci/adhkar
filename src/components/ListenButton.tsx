@@ -14,21 +14,25 @@ export function ListenButton({
   className?: string;
 }) {
   const r = useReadAloud();
+  const label = r.playing
+    ? "Mettre en pause la lecture"
+    : r.source === "device"
+      ? "Reprendre (voix du téléphone)"
+      : "Écouter";
   return (
     <button
       type="button"
       data-noread
       onClick={() => (r.playing ? r.pause() : r.play(segments()))}
-      aria-label={r.playing ? "Mettre en pause la lecture" : "Écouter"}
+      aria-label={label}
+      title={label}
       className={cn(
-        "inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3 text-xs font-semibold text-foreground transition active:scale-95",
+        "grid size-9 shrink-0 place-items-center rounded-full border border-border bg-background/60 text-primary transition active:scale-95",
         r.playing && "border-primary bg-primary text-primary-foreground",
         className,
       )}
     >
-      {r.playing ? <Pause className="size-3.5" /> : <Volume2 className="size-3.5" />}
-      {r.playing ? "Pause" : r.source ? "Reprendre" : "Écouter"}
-      {r.source === "device" && <span className="font-normal opacity-70">· voix du téléphone</span>}
+      {r.playing ? <Pause className="size-4" /> : <Volume2 className="size-4" />}
     </button>
   );
 }

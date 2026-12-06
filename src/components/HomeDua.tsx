@@ -74,10 +74,7 @@ export function HomeDua({ now }: { now: Date }) {
             {item.arabic}
           </p>
           <p className="text-[13px] leading-snug text-foreground">{item.french}</p>
-          <div className="mt-2 flex items-center justify-between gap-2">
-            <p className="text-[11px] text-muted-foreground">{item.source}</p>
-            <ListenButton segments={() => duaSegments(item)} />
-          </div>
+          <p className="mt-2 text-[11px] text-muted-foreground">{item.source}</p>
           {item.narrator && (
             <p className="mt-1 text-xs text-muted-foreground">Rapporté par {item.narrator}</p>
           )}
@@ -102,6 +99,7 @@ export function HomeDua({ now }: { now: Date }) {
       )}
 
       <div className="mt-3 flex items-center justify-end gap-1 border-t border-border/60 pt-1.5">
+        <ListenButton key={item.id} segments={() => duaSegments(item)} className="mr-1" />
         <button
           type="button"
           aria-label="Précédent"

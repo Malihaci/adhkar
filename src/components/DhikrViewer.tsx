@@ -28,6 +28,7 @@ import { usePreferences, type ReadingSize } from "@/lib/preferences";
 import { quranRefLabel } from "@/data/surah-names";
 import { shareDhikr } from "@/lib/share";
 import { dhikrFileSrc, useDhikrVerseAudio } from "@/lib/dhikrAudio";
+import { useReadAloud, withoutQuran } from "@/lib/readAloud";
 import { GHAMIDI_UNAVAILABLE_REASON } from "@/lib/adhkarGhamidi";
 import { COUNTER_DHIKR_IDS } from "@/lib/dhikrCounter";
 import { cn } from "@/lib/utils";
@@ -139,6 +140,9 @@ export function DhikrViewer({
    * fin NATURELLE de l'audio, jamais sur une pause manuelle.
    */
   const usingAfasyProfile = prefs.adhkar.audioProfile === "afasy";
+  const tts = useReadAloud();
+  const ttsStop = tts.stop;
+  useEffect(() => ttsStop(), [idx, ttsStop]);
   const autoAdvanceRef = useRef(false);
   const dhikrAudio = useDhikrVerseAudio(
     usingAfasyProfile ? dhikr?.verseKeys : undefined,
@@ -195,8 +199,19 @@ export function DhikrViewer({
     setLiveOpen(false);
   };
 
-  /** Section « Adhkār et ādāb » : lecture seule (pas d'audio ni de compteur pour l'instant). */
+  /** Section « Adhkār et ādāb » : lecture seule (pas de compteur). */
   const plain = dhikr.category === "livre";
+  /** Écouter, harmonisé avec le reste de l'application : l'audio du dhikr
+   * (récitation / fichier enregistré) s'il existe, sinon la voix du téléphone
+   * sur le texte arabe — jamais pour un texte coranique (dua_coran / āyāt). */
+  const canDeviceVoice = dhikr.category !== "dua_coran" && !dhikr.verseKeys?.length;
+  const canListen = dhikrAudio.available || canDeviceVoice;
+  const listening = dhikrAudio.playing || tts.playing;
+  const toggleListen = () => {
+    if (dhikrAudio.available) return dhikrAudio.toggle();
+    if (tts.playing) return tts.pause();
+    tts.play([{ text: withoutQuran(dhikr.arabic), lang: "ar" }]);
+  };
   const tracked = category === "morning" || category === "evening";
   /** Suivant : jamais bloquant. Sur Matin/Soir, un dhikr à 1 répétition est
    * validé en passant ; un dhikr à plusieurs répétitions non terminé est
@@ -415,14 +430,14 @@ export function DhikrViewer({
         <FloatingNav
           items={[
             { key: "accueil", to: "/", label: "Accueil", icon: Home },
-            ...(dhikrAudio.available && !plain
+            ...(canListen
               ? [
                   {
                     key: "play",
-                    label: dhikrAudio.playing ? "Pause" : "Écouter",
-                    icon: dhikrAudio.playing ? Pause : Play,
-                    onClick: () => dhikrAudio.toggle(),
-                    active: dhikrAudio.playing,
+                    label: listening ? "Pause" : "Écouter",
+                    icon: listening ? Pause : Play,
+                    onClick: toggleListen,
+                    active: listening,
                   },
                 ]
               : []),
