@@ -242,7 +242,7 @@ function AdhkarAdabPage() {
             className="h-11 w-full rounded-xl border border-border bg-card pl-9 pr-3 text-sm outline-none focus:border-primary"
           />
         </label>
-        <VoiceSearchButton value={query} onText={setQuery} />
+        <VoiceSearchButton onText={setQuery} />
       </div>
 
       {t === undefined && !q && (

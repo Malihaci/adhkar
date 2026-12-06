@@ -122,7 +122,7 @@ export function AdhkarSheet({
               className="h-11 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm outline-none focus:border-primary"
             />
           </label>
-          <VoiceSearchButton value={query} onText={setQuery} />
+          <VoiceSearchButton onText={setQuery} />
         </div>
 
         {query.trim() ? (

@@ -29,7 +29,8 @@ import { fetchHamidullahAyah } from "@/lib/hamidullah";
 import { SearchElsewhere } from "@/components/SearchElsewhere";
 import { ayahCopyText, copyAsync, findSurahsByName, foldFrVerses, isArabicQuery, loadHamidullahAll, searchFr, splitSurahPrefix } from "@/lib/search-fr";
 import { isStandaloneDisplay } from "@/lib/pwaInstall";
-import { spokenToQuery, useVoiceInput, type VoiceLang } from "@/lib/voiceSearch";
+import { spokenToQuery } from "@/lib/voiceSearch";
+import { VoiceSearchButton } from "@/components/VoiceSearchButton";
 import { useKahfChallenge } from "@/lib/kahfChallenge";
 import { useWakeLock } from "@/lib/wakeLock";
 import { readJSON, writeJSON } from "@/lib/storage";
@@ -2722,13 +2723,6 @@ function SearchPanel({
   const [shownCount, setShownCount] = useState(SEARCH_PAGE);
   const [history, setHistory] = useState<string[]>([]);
   useEffect(() => setHistory(loadSearchHistory()), []);
-  // Dictée sans choix de langue : celle du texte déjà tapé, sinon celle de la
-  // dernière recherche, sinon l'arabe (le navigateur ne détecte pas la langue parlée).
-  const voiceLang: VoiceLang = (() => {
-    const ref = raw.trim() || history[0] || "";
-    return ref && !isArabicQuery(ref) ? "fr-FR" : "ar-SA";
-  })();
-  const voice = useVoiceInput((text) => setRaw(spokenToQuery(text)));
 
   useEffect(() => {
     const t = window.setTimeout(() => {
@@ -2905,29 +2899,10 @@ function SearchPanel({
               </button>
             )}
           </div>
-          {voice.supported && (
-            <button
-              type="button"
-              onClick={() => (voice.listening ? voice.stop() : voice.start(voiceLang))}
-              aria-label={voice.listening ? "Arrêter la dictée" : "Rechercher en parlant"}
-              className={cn(
-                "grid size-12 shrink-0 place-items-center rounded-full border transition active:scale-95",
-                voice.listening
-                  ? "animate-pulse border-red-500 bg-red-500 text-white"
-                  : "border-border bg-background text-foreground",
-              )}
-            >
-              <Mic className="size-5" />
-            </button>
-          )}
+          <VoiceSearchButton onText={(t) => setRaw(spokenToQuery(t))} />
           </div>
-          {voice.error && (
-            <p role="alert" className="mt-2 rounded-xl bg-destructive/10 px-3 py-2 text-xs text-destructive">
-              {voice.error}
-            </p>
-          )}
           <ul className="mt-1.5 space-y-0.5 px-1 text-[11px] leading-snug text-muted-foreground/70">
-            <li>Arabe ou français, détecté tout seul.</li>
+            <li>Arabe ou français, détecté tout seul à l'écrit. Micro : choisir عربي ou Français.</li>
             <li>
               Un verset : « <span lang="ar" dir="rtl">كتب عليكم القتال</span> » ou « ô hommes »
             </li>
