@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { Check, ChevronRight, MessageCircle, Plus, Trash2, Trophy, User, Users, X } from "lucide-react";
+import { BookOpen, Check, ChevronRight, MessageCircle, Plus, Trash2, Trophy, User, Users, X } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import {
   QUIZ_DIFFICULTY_LABEL,
@@ -447,8 +447,8 @@ function QuizPage() {
                   className={cn(
                     "flex min-h-14 items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-base font-medium transition",
                     !revealed && "border-border bg-card hover:border-primary",
-                    revealed && isAnswer && "border-emerald-600 bg-emerald-50 text-emerald-900 dark:bg-emerald-900/30 dark:text-emerald-100",
-                    revealed && isChosen && !isAnswer && "border-rose-600 bg-rose-50 text-rose-900 dark:bg-rose-900/30 dark:text-rose-100",
+                    revealed && isAnswer && "border-emerald-300 bg-emerald-100 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-100",
+                    revealed && isChosen && !isAnswer && "border-rose-300 bg-rose-100 text-rose-800 dark:border-rose-700 dark:bg-rose-900/30 dark:text-rose-100",
                     revealed && !isAnswer && !isChosen && "border-transparent bg-card text-muted-foreground",
                   )}
                 >
@@ -464,7 +464,7 @@ function QuizPage() {
           {revealed && (
             <>
               <div className="surface-card space-y-2 rounded-2xl p-4">
-                <p className={cn("text-sm font-bold", correct ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300")}>
+                <p className={cn("text-sm font-bold", correct ? "text-emerald-600 dark:text-emerald-300" : "text-rose-600 dark:text-rose-300")}>
                   {correct
                     ? isSolo
                       ? "Bonne réponse !"
@@ -473,6 +473,28 @@ function QuizPage() {
                 </p>
                 <p className="text-sm leading-relaxed text-foreground">{current.explanation}</p>
                 <p className="rounded-xl bg-muted px-3 py-2 text-xs font-semibold text-primary">Source : {current.source}</p>
+              </div>
+              {choices.some((c) => c !== current.answer && current.whyNot[c]) && (
+                <div className="surface-card space-y-2 rounded-2xl p-4">
+                  <p className="text-sm font-bold text-foreground">Pourquoi pas les autres réponses ?</p>
+                  <ul className="space-y-2">
+                    {choices
+                      .filter((c) => c !== current.answer && current.whyNot[c])
+                      .map((c) => (
+                        <li key={c} className="text-sm leading-relaxed">
+                          <span className="font-semibold text-rose-600 dark:text-rose-300">{c} : </span>
+                          <span className="text-foreground">{current.whyNot[c]}</span>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              )}
+              <div className="flex gap-3 rounded-2xl bg-secondary p-4 text-secondary-foreground">
+                <BookOpen className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide">Leçon à retenir</p>
+                  <p className="text-sm leading-relaxed">{current.lesson}</p>
+                </div>
               </div>
               <div className="flex gap-3 rounded-2xl bg-accent p-4 text-accent-foreground">
                 <MessageCircle className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
@@ -568,14 +590,14 @@ function QuizPage() {
             {answers.map((a, i) => (
               <li key={i} className="flex gap-3 py-3">
                 {a.correct ? (
-                  <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" aria-label="Juste" />
+                  <Check className="mt-0.5 size-4 shrink-0 text-emerald-500" aria-label="Juste" />
                 ) : (
-                  <X className="mt-0.5 size-4 shrink-0 text-rose-600" aria-label="Faux" />
+                  <X className="mt-0.5 size-4 shrink-0 text-rose-500" aria-label="Faux" />
                 )}
                 <div className="min-w-0 space-y-0.5">
                   <p className="text-sm font-semibold">{a.question.question}</p>
                   <p className="text-sm">
-                    {!a.correct && <s className="mr-1 text-rose-700 dark:text-rose-300">{a.chosen}</s>}
+                    {!a.correct && <s className="mr-1 text-rose-600 dark:text-rose-300">{a.chosen}</s>}
                     {a.question.answer}
                     {a.player && <span className="text-muted-foreground"> · {a.player}</span>}
                   </p>
