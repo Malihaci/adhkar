@@ -273,25 +273,28 @@ function MomentRow({
 }) {
   return (
     <div className="surface-card overflow-hidden rounded-2xl" style={{ ["--c" as string]: color }}>
-      <div className="flex items-center gap-2.5 px-3 py-2">
-        <span className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--c)_16%,transparent)] text-[var(--c)] [&_svg]:size-[17px]">
-          {icon}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block font-display text-[0.92rem] font-bold leading-tight text-foreground">
-            {label} <span className="text-[11px] font-medium text-muted-foreground">{pct}%</span>
-          </span>
-          <span lang="ar" dir="rtl" className="block text-left font-arabic text-[0.8rem] leading-tight text-[var(--c)]">
-            {arabic}
-          </span>
-        </span>
+      <div className="flex items-center gap-2.5 py-2 pr-3">
+        {/* Toute la ligne (icône, nom, livre) ouvre la lecture ; le casque reste à part. */}
         <Link
           to={to}
           onClick={onClose}
           aria-label={`Lire les adhkār du ${label.toLowerCase()}`}
-          className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground transition active:scale-95"
+          className="flex min-w-0 flex-1 items-center gap-2.5 py-0.5 pl-3 transition active:opacity-70"
         >
-          <BookOpen className="size-4" />
+          <span className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--c)_16%,transparent)] text-[var(--c)] [&_svg]:size-[17px]">
+            {icon}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-[0.92rem] font-bold leading-tight text-foreground">
+              {label} <span className="text-[11px] font-medium text-muted-foreground">{pct}%</span>
+            </span>
+            <span lang="ar" dir="rtl" className="block text-left font-arabic text-[0.8rem] leading-tight text-[var(--c)]">
+              {arabic}
+            </span>
+          </span>
+          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+            <BookOpen className="size-4" />
+          </span>
         </Link>
         <Link
           to="/ecoute"

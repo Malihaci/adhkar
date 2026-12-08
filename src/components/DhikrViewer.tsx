@@ -250,7 +250,8 @@ export function DhikrViewer({
     }
   };
 
-  /** Tape sur le quart gauche = dhikr précédent, sur le quart droit = suivant (de haut en bas).
+  /** Tape sur le quart gauche = dhikr précédent, sur le quart droit = suivant, au milieu = +1
+   * au compteur (sur toute la hauteur ; pas de compteur pour la section « livre »).
    * `click` ne se déclenche pas pour un défilement ou un balayage, ni sur un lien ou un bouton. */
   const onTapEdges = (e: React.MouseEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest("a,button,input,textarea,select,[role=button]")) return;
@@ -261,6 +262,8 @@ export function DhikrViewer({
       if (idx > 0) go(-1);
     } else if (x > 0.75) {
       if (idx < list.length - 1) tryGo(1);
+    } else if (!plain) {
+      onCount();
     }
   };
 
