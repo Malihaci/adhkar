@@ -1,6 +1,6 @@
 import { Pause, Volume2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useReadAloud, type ReadSegment } from "@/lib/readAloud";
+import { READ_ALOUD_ENABLED, useReadAloud, type ReadSegment } from "@/lib/readAloud";
 
 /**
  * Petit bouton « Écouter » pour une carte (hadith, doua…). Même lecteur que
@@ -19,6 +19,7 @@ export function ListenButton({
     : r.source === "device"
       ? "Reprendre (voix du téléphone)"
       : "Écouter";
+  if (!READ_ALOUD_ENABLED) return null;
   return (
     <button
       type="button"

@@ -9,6 +9,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * Le Coran n'est JAMAIS lu par la voix du téléphone : les citations ﴿ … ﴾ sont
  * sautées (l'āyah elle-même passe par la récitation, ailleurs).
  */
+/**
+ * Lecture à voix haute en pause : la voix du téléphone n'est pas assez bonne.
+ * Le code reste en place ; passer à `true` pour réafficher les boutons
+ * (Écouter des cartes, barre Écouter, « Lire la sélection », voix dans les adhkār).
+ */
+export const READ_ALOUD_ENABLED = false;
+
 export type ReadLang = "ar" | "fr";
 export interface ReadSegment {
   text: string;

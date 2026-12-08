@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from "react";
 import { Pause, Play, Square, Volume2 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { segmentsFromDom, useReadAloud, type ReadSegment } from "@/lib/readAloud";
+import { READ_ALOUD_ENABLED, segmentsFromDom, useReadAloud, type ReadSegment } from "@/lib/readAloud";
 
 const RATES = [0.75, 1, 1.25, 1.5];
 
@@ -33,6 +33,7 @@ export function ReadAloudBar({
     r.play(segments ? segments() : segmentsFromDom(target?.current ?? null));
   };
   const cycleRate = () => r.setRate(RATES[(RATES.indexOf(r.rate) + 1) % RATES.length]);
+  if (!READ_ALOUD_ENABLED) return null;
 
   return (
     <div data-noread className={cn("rounded-2xl border border-border/60 bg-card px-3 py-2", className)}>

@@ -28,7 +28,7 @@ import { usePreferences, type ReadingSize } from "@/lib/preferences";
 import { quranRefLabel } from "@/data/surah-names";
 import { shareDhikr } from "@/lib/share";
 import { dhikrFileSrc, useDhikrVerseAudio } from "@/lib/dhikrAudio";
-import { useReadAloud, withoutQuran } from "@/lib/readAloud";
+import { READ_ALOUD_ENABLED, useReadAloud, withoutQuran } from "@/lib/readAloud";
 import { GHAMIDI_UNAVAILABLE_REASON } from "@/lib/adhkarGhamidi";
 import { COUNTER_DHIKR_IDS } from "@/lib/dhikrCounter";
 import { cn } from "@/lib/utils";
@@ -204,7 +204,7 @@ export function DhikrViewer({
   /** Écouter, harmonisé avec le reste de l'application : l'audio du dhikr
    * (récitation / fichier enregistré) s'il existe, sinon la voix du téléphone
    * sur le texte arabe — jamais pour un texte coranique (dua_coran / āyāt). */
-  const canDeviceVoice = dhikr.category !== "dua_coran" && !dhikr.verseKeys?.length;
+  const canDeviceVoice = READ_ALOUD_ENABLED && dhikr.category !== "dua_coran" && !dhikr.verseKeys?.length;
   const canListen = dhikrAudio.available || canDeviceVoice;
   const listening = dhikrAudio.playing || tts.playing;
   const toggleListen = () => {

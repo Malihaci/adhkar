@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Volume2 } from "lucide-react";
-import { detectLang, useReadAloud, withoutQuran, type ReadSegment } from "@/lib/readAloud";
+import { READ_ALOUD_ENABLED, detectLang, useReadAloud, withoutQuran, type ReadSegment } from "@/lib/readAloud";
 
 /**
  * Partout dans l'application : sélectionner un passage fait apparaître
@@ -14,7 +14,7 @@ export function SelectionReader() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const r = useReadAloud();
   const [text, setText] = useState("");
-  const disabled = NO_READ_PATHS.some((p) => path.startsWith(p));
+  const disabled = !READ_ALOUD_ENABLED || NO_READ_PATHS.some((p) => path.startsWith(p));
 
   useEffect(() => {
     if (disabled) return;
