@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { CycleIcon } from "@/components/CycleIcon";
 import {
   CAL_TAG_LABELS,
   hijriEvents,
@@ -11,6 +12,7 @@ import {
   type CalTag,
 } from "@/data/calendrier-hijri";
 import { HIJRI_MONTHS, HIJRI_OFFSET_KEY, hijriFr, hijriParts } from "@/lib/dateFr";
+import { cycleDayKind, cycleView, dayNum, describeCycleDay, isoOf, useCycle, useCycleInCalendar } from "@/lib/cycle";
 import { useLocalState } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 
@@ -161,6 +163,15 @@ function CalendrierPage() {
   const [anchor, setAnchor] = useState<Date | null>(null);
   const [mode, setMode] = useState<"greg" | "hijri">("greg");
   const [offset, setOffset] = useLocalState<number>(HIJRI_OFFSET_KEY, 0);
+  // Mon cycle : seulement si l'utilisatrice l'a activé dans « Mon cycle ».
+  const [cycleOn] = useCycleInCalendar();
+  const [cycleData] = useCycle();
+  const cycle = useMemo(() => {
+    if (!cycleOn || !today) return null;
+    const v = cycleView(cycleData, isoOf(today));
+    return v.periods.length ? v : null;
+  }, [cycleOn, cycleData, today]);
+  const cycleOf = (d: Date) => (cycle ? cycleDayKind(dayNum(isoOf(d)), cycle) : null);
 
   useEffect(() => {
     const n = new Date();
@@ -279,7 +290,9 @@ function CalendrierPage() {
               const isToday = sameDay(c.date, today);
               const big = mode === "greg" ? String(c.date.getDate()) : String(c.hijri?.day ?? "");
               const small = mode === "greg" ? String(c.hijri?.day ?? "") : shortGreg(c.date);
-              const label = `${gregDayLabel(c.date)}, ${hijriFr(c.date)}${c.events[0] ? `, ${c.events[0].title}` : ""}`;
+              const ck = cycleOf(c.date);
+              const cycleText = ck && cycle ? describeCycleDay(dayNum(isoOf(c.date)), cycle) : null;
+              const label = `${gregDayLabel(c.date)}, ${hijriFr(c.date)}${c.events[0] ? `, ${c.events[0].title}` : ""}${cycleText ? `, ${cycleText}` : ""}`;
               return (
                 <button
                   key={dayKey(c.date)}
@@ -288,7 +301,7 @@ function CalendrierPage() {
                   aria-label={label}
                   aria-pressed={isSel}
                   className={cn(
-                    "flex h-14 flex-col items-center justify-center gap-0.5 rounded-xl transition",
+                    "relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-xl transition",
                     isSel ? "bg-primary text-primary-foreground" : c.background && BG_CLASS[c.background],
                     isToday && !isSel && "ring-2 ring-inset ring-primary",
                   )}
@@ -296,6 +309,7 @@ function CalendrierPage() {
                   <span className={cn("text-base leading-5", isSel || isToday ? "font-bold" : "font-medium")}>
                     {big}
                   </span>
+                  {ck && <CycleIcon kind={ck} simple onDark={isSel} className="absolute right-1 top-1 size-3" />}
                   <span
                     className={cn(
                       "whitespace-nowrap text-[10px] leading-3",
@@ -368,6 +382,25 @@ function CalendrierPage() {
               </span>
             ))}
           </div>
+          {cycle && (
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <Link to="/cycle" className="font-semibold text-foreground underline-offset-2 hover:underline">
+                Mon cycle :
+              </Link>
+              <span className="flex items-center gap-1">
+                <CycleIcon kind="period" className="size-3" /> Règles
+              </span>
+              <span className="flex items-center gap-1">
+                <CycleIcon kind="predicted" className="size-3" /> Prévues
+              </span>
+              <span className="flex items-center gap-1">
+                <CycleIcon kind="fertile" simple className="size-3" /> Fertile
+              </span>
+              <span className="flex items-center gap-1">
+                <CycleIcon kind="ovulation" simple className="size-3" /> Ovulation
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Fiche du jour choisi */}
@@ -376,6 +409,17 @@ function CalendrierPage() {
             <p className="text-sm font-semibold text-primary">{hijriFr(selected)}</p>
             <p className="text-sm text-muted-foreground">{gregDayLabel(selected)}</p>
           </div>
+          {cycle && cycleOf(selected) && (
+            <p className="flex items-center gap-2 rounded-xl bg-rose-500/10 px-3 py-2 text-sm">
+              <CycleIcon kind={cycleOf(selected)!} simple className="size-4 shrink-0" />
+              <span>
+                <span className="font-semibold">Mon cycle</span> · {describeCycleDay(dayNum(isoOf(selected)), cycle)}
+                {cycleOf(selected) !== "period" && (
+                  <span className="block text-[11px] text-muted-foreground">Estimation, pas une mesure.</span>
+                )}
+              </span>
+            </p>
+          )}
           {main ? (
             <>
               <div className="flex flex-wrap gap-1.5">

@@ -1,20 +1,25 @@
 import { useMemo, useRef, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ChevronLeft, ChevronRight, Download, Droplet, Pencil, Upload } from "lucide-react";
+import { ArrowLeft, CalendarDays, Check, ChevronLeft, ChevronRight, Download, Droplet, Pencil, Upload } from "lucide-react";
 import { ChoiceSelect } from "@/components/ChoiceSelect";
+import { CycleIcon } from "@/components/CycleIcon";
 import { cn } from "@/lib/utils";
 import {
   computeCycle,
   currentPeriodDay,
+  cycleDayKind,
+  cycleView,
   dayNum,
+  describeCycleDay,
   fertileWindows,
   fertilityMap,
   isoFromNum,
   isoOf,
   markedDays,
   useCycle,
+  useCycleInCalendar,
   type CycleData,
-  type FertLevel,
+  type CycleView,
 } from "@/lib/cycle";
 
 export const Route = createFileRoute("/cycle")({
@@ -52,18 +57,9 @@ function CyclePage() {
   const inPeriod = !!data.open && periodDay >= 1 && periodDay <= 14;
   const nextN = stats.next[0];
   const left = nextN != null ? nextN - todayN : null;
-  const marked = useMemo(() => markedDays(data, today), [data, today]);
-  const predicted = useMemo(() => {
-    const s = new Set<number>();
-    stats.next.forEach((n) => {
-      for (let i = 0; i < stats.periodLength; i++) s.add(n + i);
-    });
-    return s;
-  }, [stats]);
-  const windows = useMemo(() => fertileWindows(stats.next), [stats.next]);
-  const fert = useMemo(() => fertilityMap(windows), [windows]);
-  const ovulations = useMemo(() => new Set(windows.map((w) => w.ovulation)), [windows]);
-  const ovul = windows.find((w) => w.ovulation >= todayN)?.ovulation ?? null;
+  const view = useMemo(() => cycleView(data, today, stats), [data, today, stats]);
+  const fert = view.fert;
+  const ovul = fertileWindows(stats.next).find((w) => w.ovulation >= todayN)?.ovulation ?? null;
 
   const startPeriod = () => setData((d) => ({ ...d, open: today }));
   const endPeriod = () =>
@@ -156,13 +152,8 @@ function CyclePage() {
             <Tile value={ovul != null ? fmtShort(ovul) : "—"} label="Ovulation" />
           </div>
 
-          <CycleCalendar
-            todayN={todayN}
-            marked={marked}
-            predicted={predicted}
-            fert={fert}
-            ovulations={ovulations}
-          />
+          <CycleCalendar todayN={todayN} view={view} />
+          <ShowInCalendar />
         </>
       )}
 
@@ -186,19 +177,7 @@ function Tile({ value, label }: { value: string; label: string }) {
 }
 
 /** Calendrier en lecture : le mois choisi et le suivant. Touchez un jour pour son détail. */
-function CycleCalendar({
-  todayN,
-  marked,
-  predicted,
-  fert,
-  ovulations,
-}: {
-  todayN: number;
-  marked: Set<number>;
-  predicted: Set<number>;
-  fert: Map<number, FertLevel>;
-  ovulations: Set<number>;
-}) {
+function CycleCalendar({ todayN, view }: { todayN: number; view: CycleView }) {
   const now = new Date();
   const [base, setBase] = useState({ y: now.getFullYear(), m: now.getMonth() });
   const [sel, setSel] = useState<number | null>(null);
@@ -212,15 +191,7 @@ function CycleCalendar({
     return { y: t.getFullYear(), m: t.getMonth() };
   });
 
-  const describe = (n: number) => {
-    if (marked.has(n)) return "Règles";
-    if (predicted.has(n)) return "Règles prévues";
-    if (ovulations.has(n)) return "Ovulation estimée · fertilité très élevée";
-    const f = fert.get(n);
-    if (f === "peak") return "Fertilité très élevée";
-    if (f === "high") return "Fertilité élevée";
-    return "Fertilité faible";
-  };
+  const describe = (n: number) => describeCycleDay(n, view) ?? "Fertilité faible";
 
   return (
     <section className="surface-card mt-2 flex min-h-[20rem] flex-1 flex-col px-3 py-3">
@@ -253,10 +224,10 @@ function CycleCalendar({
               ))}
               {Array.from({ length: count }).map((_, i) => {
                 const n = dayNum(`${y}-${String(m + 1).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`);
-                const on = marked.has(n);
-                const pred = !on && predicted.has(n);
-                const f = !on && !pred ? fert.get(n) : undefined;
-                const solid = on || f === "peak";
+                const kind = cycleDayKind(n, view);
+                const on = kind === "period";
+                const pred = kind === "predicted";
+                const fertile = kind === "fertile" || kind === "peak" || kind === "ovulation";
                 return (
                   <button
                     key={n}
@@ -267,16 +238,13 @@ function CycleCalendar({
                       "relative m-auto grid aspect-square h-full max-h-12 place-items-center rounded-full text-sm",
                       on && "bg-rose-500 font-semibold text-white",
                       pred && "border-[1.5px] border-dashed border-rose-400",
-                      f === "peak" && "bg-sky-500/80 font-semibold text-white",
-                      f === "high" && "bg-sky-500/20",
+                      fertile && "font-semibold",
                       n === todayN && "outline outline-2 outline-offset-1 outline-foreground",
                       n === sel && "ring-2 ring-primary ring-offset-1 ring-offset-card",
                     )}
                   >
                     {i + 1}
-                    {ovulations.has(n) && !on && (
-                      <span className={cn("absolute bottom-[3px] size-1 rounded-full", solid ? "bg-white" : "bg-sky-600")} />
-                    )}
+                    {fertile && kind && <CycleIcon kind={kind} className="absolute -right-0.5 -top-0.5 size-3.5" />}
                   </button>
                 );
               })}
@@ -297,9 +265,52 @@ function CycleCalendar({
       <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
         <span className="flex items-center gap-1.5"><i className="size-2.5 rounded-full bg-rose-500" /> Règles</span>
         <span className="flex items-center gap-1.5"><i className="size-2.5 rounded-full border border-dashed border-rose-400" /> Prévues</span>
-        <span className="flex items-center gap-1.5"><i className="size-2.5 rounded-full bg-sky-500/20" /> Fertile</span>
-        <span className="flex items-center gap-1.5"><i className="size-2.5 rounded-full bg-sky-500/80" /> Très fertile</span>
+        <span className="flex items-center gap-1"><CycleIcon kind="fertile" className="size-3.5" /> Fertile</span>
+        <span className="flex items-center gap-1"><CycleIcon kind="peak" className="size-3.5" /> Très fertile</span>
+        <span className="flex items-center gap-1"><CycleIcon kind="ovulation" className="size-3.5" /> Ovulation estimée</span>
       </div>
+    </section>
+  );
+}
+
+/** Option : voir aussi le cycle dans le calendrier hégirien (désactivée par défaut). */
+function ShowInCalendar() {
+  const [on, setOn] = useCycleInCalendar();
+  return (
+    <section className="surface-card mt-2 flex shrink-0 items-center gap-3 px-4 py-3">
+      <CalendarDays className="size-5 shrink-0 text-primary" />
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-semibold">Voir dans le calendrier hégirien</p>
+        <p className="text-xs text-muted-foreground">
+          {on ? "Affiché, avec les jeûnes et les fêtes." : "Règles, prévisions et ovulation à côté des dates hégiriennes."}
+        </p>
+      </div>
+      <Link
+        to="/calendrier"
+        className={cn("text-xs font-semibold text-primary underline-offset-2", on ? "underline" : "hidden")}
+      >
+        Ouvrir
+      </Link>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={on}
+        aria-label="Voir mon cycle dans le calendrier hégirien"
+        onClick={() => setOn(!on)}
+        className={cn(
+          "relative h-7 w-12 shrink-0 rounded-full transition",
+          on ? "bg-rose-500" : "bg-muted ring-1 ring-inset ring-border",
+        )}
+      >
+        <span
+          className={cn(
+            "absolute top-0.5 grid size-6 place-items-center rounded-full bg-white shadow transition-all",
+            on ? "left-[1.375rem]" : "left-0.5",
+          )}
+        >
+          {on && <Check className="size-3.5 text-rose-500" />}
+        </span>
+      </button>
     </section>
   );
 }

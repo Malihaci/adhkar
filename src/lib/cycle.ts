@@ -133,3 +133,58 @@ export function fertilityMap(windows: FertWindow[]): Map<number, FertLevel> {
   }
   return m;
 }
+
+/** Tout ce qu'un calendrier affiche du cycle : jours notés, règles prévues, fertilité. */
+export interface CycleView {
+  periods: Period[];
+  marked: Set<number>;
+  predicted: Set<number>;
+  fert: Map<number, FertLevel>;
+  ovulations: Set<number>;
+}
+
+export function cycleView(data: CycleData, todayIso: string, stats = computeCycle(data, todayIso)): CycleView {
+  const marked = markedDays(data, todayIso);
+  const predicted = new Set<number>();
+  stats.next.forEach((n) => {
+    for (let i = 0; i < stats.periodLength; i++) predicted.add(n + i);
+  });
+  const windows = fertileWindows(stats.next);
+  return {
+    periods: stats.periods,
+    marked,
+    predicted,
+    fert: fertilityMap(windows),
+    ovulations: new Set(windows.map((w) => w.ovulation)),
+  };
+}
+
+export type CycleDayKind = "period" | "predicted" | "ovulation" | "peak" | "fertile";
+
+/** Nature d'un jour, par priorité : règles notées, règles prévues, ovulation, très fertile, fertile. */
+export function cycleDayKind(n: number, v: CycleView): CycleDayKind | null {
+  if (v.marked.has(n)) return "period";
+  if (v.predicted.has(n)) return "predicted";
+  if (v.ovulations.has(n)) return "ovulation";
+  const f = v.fert.get(n);
+  return f === "peak" ? "peak" : f === "high" ? "fertile" : null;
+}
+
+/** Texte du détail d'un jour (« Règles · jour 2 », « Ovulation estimée »…), ou null. */
+export function describeCycleDay(n: number, v: CycleView): string | null {
+  const k = cycleDayKind(n, v);
+  if (k === "period") {
+    const p = v.periods.find((x) => x.start <= n && n <= x.end);
+    return p ? `Règles · jour ${n - p.start + 1}` : "Règles";
+  }
+  if (k === "predicted") return "Règles prévues";
+  if (k === "ovulation") return "Ovulation estimée · très fertile";
+  if (k === "peak") return "Très fertile";
+  if (k === "fertile") return "Fertile";
+  return null;
+}
+
+/** Afficher le cycle dans le calendrier hégirien (choix de l'utilisatrice, sur l'appareil). */
+export function useCycleInCalendar() {
+  return useLocalState<boolean>("cycle:in-calendar", false);
+}
