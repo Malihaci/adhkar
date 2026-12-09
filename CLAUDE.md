@@ -7,6 +7,8 @@ PWA Coran + Adhkār en français. TanStack Start / React 19 / Tailwind v4. Dépl
 - L'utilisateur envoie de petites corrections une par une. Je corrige chacune, puis **commit + push sur `main` uniquement quand il dit « Go »**.
 - Ne jamais commiter `maquettes/` (dates réelles du cycle), `scripts/corpus/` ni `scripts/fetch-tadabbur-517.mjs` sans demande explicite. Ajouter les fichiers par chemin (`git add src`), jamais `git add .`.
 - Messages de commit en français, style `feat(zone): …`.
+- Avant de publier : `git fetch origin main` puis fusionner `origin/main` (d'autres sessions peuvent y avoir poussé, ex. le quiz), vérifier, puis pousser.
+- Une session par sujet ; les grosses fonctionnalités : résumer ce que j'ai compris avant de coder.
 - Ne pas supprimer de fichier sans demander (ex. `PlusButton.tsx`, inutilisé).
 
 ## Contenu religieux (règle la plus importante)
@@ -27,6 +29,12 @@ PWA Coran + Adhkār en français. TanStack Start / React 19 / Tailwind v4. Dépl
 - `src/data/` : contenus (`adhkar-livre-2.ts` = livre d'adhkār par chapitre ; `al-fatiha-content.ts` / `al-baqara-content.ts` = tadabbur/amal locaux relus ; `dua-du-moment.ts` = doua/hadith de l'accueil ; `salawat.ts` ; `rub-bounds.ts` = 240 quarts avec pages).
 - `src/lib/etude-content.ts` : modèle des contenus d'étude ; `src/lib/tadabbur-amal.ts` : source « القرآن تدبر وعمل » (517) par page, rattachement par citation.
 - `src/components/` : `BelowPanel.tsx` (volet tafsīr sous le Mushaf), `GoToPanel.tsx` (Aller à…), `HomeDua.tsx`.
+
+## État actuel (à jour au 09/12/2026)
+- Lecture à voix haute (voix du téléphone) **masquée** : `READ_ALOUD_ENABLED = false` dans `src/lib/readAloud.ts` (code gardé). Les vrais enregistrements (récitations, Afasy) restent.
+- Adhkār : appui gauche/droite = précédent/suivant, milieu = +1 ; compteur vert = « 1 / 3 » seul.
+- Mon cycle : icônes goutte / graine / fleur (`CycleIcon.tsx`) ; option « Voir dans le calendrier hégirien » (désactivée par défaut, clé `cycle:in-calendar`).
+- Sujets en attente (décision de l'utilisateur) : tadabbur unifié à partir de « القرآن تدبر وعمل » par āyah ; récitateur Ahmed Rajab (Écoute de sourates seulement ?) ; explications des hadiths (`hadith-court.ts`, brouillon) à fonder sur des savants (Fatḥ al-Bārī, an-Nawawī…) ; kabyle plus tard ; installation PWA à tester sur téléphone.
 
 ## Pièges connus
 - Heredoc Bash : `\n` devient un vrai retour ligne. Pour du code avec échappements, utiliser les outils Write/Edit.
