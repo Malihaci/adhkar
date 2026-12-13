@@ -518,6 +518,13 @@ function ParametresPage() {
             onChange={(v) => updateAdhkar({ phonetique: v })}
           />
           <SizeRow value={prefs.adhkar.textSize} onChange={(v) => updateAdhkar({ textSize: v })} />
+          <div className="mt-3">
+            <ToggleRow
+              label="Lecture continue"
+              checked={prefs.adhkar.continuous}
+              onChange={(v) => updateAdhkar({ continuous: v })}
+            />
+          </div>
         </Section>
 
         <Section id="audio" title="Audio">
@@ -563,13 +570,6 @@ function ParametresPage() {
               onChange={(v) => updateAdhkar({ speed: v })}
               options={[0.75, 1, 1.25, 1.5]}
             />
-            <div className="mt-3">
-              <ToggleRow
-                label="Lecture continue"
-                checked={prefs.adhkar.continuous}
-                onChange={(v) => updateAdhkar({ continuous: v })}
-              />
-            </div>
             <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
               Récitation Cheikh Al-‘Afâsy (Adhkār) — réglage indépendant du récitateur Coran, jamais
               mélangés. "Tout écouter" (piste continue matin/soir) reste disponible depuis l'écran
