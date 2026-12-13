@@ -269,7 +269,6 @@ export function GoToPanel({
   const navigate = useNavigate();
   const [tab, setTab] = useState<NavTab>(initialTab);
   const [value, setValue] = useState(String(page));
-  const [q, setQ] = useState("");
   const [num, setNum] = useState("");
   const changeTab = (t: NavTab) => {
     setTab(t);
@@ -300,13 +299,6 @@ export function GoToPanel({
     onClose();
   };
 
-  const list = chapters.filter((c) =>
-    q
-      ? c.nameFrench.toLowerCase().includes(q.toLowerCase()) ||
-        c.nameArabic.includes(q) ||
-        String(c.id) === q
-      : true,
-  );
   const tabs: { key: NavTab; label: string }[] = [
     { key: "page", label: "Page" },
     { key: "surah", label: "Sourate" },
@@ -380,47 +372,7 @@ export function GoToPanel({
         )}
 
         {tab === "surah" && (
-          <>
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Chercher une sourate"
-              className="mb-2 h-11 w-full rounded-full border border-border bg-background px-4 text-sm"
-            />
-            <ul className="space-y-1 pb-4">
-              {list.map((c) => (
-                <li key={c.id}>
-                  <button
-                    onClick={() => go(c.pages[0])}
-                    className={cn(
-                      "flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition hover:bg-muted",
-                      c.id === surahId && "bg-gold/10",
-                    )}
-                  >
-                    <span className="flex min-w-0 flex-col">
-                      <span className="truncate">
-                        <span className="text-muted-foreground">{c.id}. </span>
-                        {c.nameFrench}
-                      </span>
-                      {c.revelationPlace && (
-                        <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-                          {c.revelationPlace === "makkah" ? (
-                            <KaabaIcon className="size-3.5 text-foreground" />
-                          ) : (
-                            <MadinaMosqueIcon className="size-3.5 text-[#3f7a54] dark:text-[#6fe0b0]" />
-                          )}
-                          {c.revelationPlace === "makkah" ? "Mecquoise" : "Médinoise"} · {c.versesCount} āyāt
-                        </span>
-                      )}
-                    </span>
-                    <span lang="ar" className="font-arabic text-gold">
-                      {c.nameArabic}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </>
+          <SurahList chapters={chapters} currentId={surahId} onPick={(c) => go(c.pages[0])} />
         )}
 
         {tab === "hizb" && (
@@ -488,5 +440,77 @@ export function GoToPanel({
         )}
       </div>
     </div>
+  );
+}
+
+type SurahListChapter = {
+  id: number;
+  nameArabic: string;
+  nameFrench: string;
+  pages: [number, number];
+  versesCount: number;
+  revelationPlace?: "makkah" | "madinah";
+};
+
+/** Liste des sourates avec recherche — la même dans le Coran (Aller à…) et dans Tadabbur. */
+export function SurahList<C extends SurahListChapter>({
+  chapters,
+  currentId,
+  onPick,
+}: {
+  chapters: C[];
+  currentId?: number;
+  onPick: (c: C) => void;
+}) {
+  const [q, setQ] = useState("");
+  const list = chapters.filter((c) =>
+    q
+      ? c.nameFrench.toLowerCase().includes(q.toLowerCase()) ||
+        c.nameArabic.includes(q) ||
+        String(c.id) === q
+      : true,
+  );
+  return (
+    <>
+      <input
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder="Chercher une sourate"
+        className="mb-2 h-11 w-full rounded-full border border-border bg-background px-4 text-sm"
+      />
+      <ul className="space-y-1 pb-4">
+        {list.map((c) => (
+          <li key={c.id}>
+            <button
+              onClick={() => onPick(c)}
+              className={cn(
+                "flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition hover:bg-muted",
+                c.id === currentId && "bg-gold/10",
+              )}
+            >
+              <span className="flex min-w-0 flex-col">
+                <span className="truncate">
+                  <span className="text-muted-foreground">{c.id}. </span>
+                  {c.nameFrench}
+                </span>
+                {c.revelationPlace && (
+                  <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                    {c.revelationPlace === "makkah" ? (
+                      <KaabaIcon className="size-3.5 text-foreground" />
+                    ) : (
+                      <MadinaMosqueIcon className="size-3.5 text-[#3f7a54] dark:text-[#6fe0b0]" />
+                    )}
+                    {c.revelationPlace === "makkah" ? "Mecquoise" : "Médinoise"} · {c.versesCount} āyāt
+                  </span>
+                )}
+              </span>
+              <span lang="ar" className="font-arabic text-gold">
+                {c.nameArabic}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

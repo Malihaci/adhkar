@@ -322,10 +322,37 @@ function EtudePage() {
           >
             <X className="size-5" />
           </button>
-          <p className="min-w-0 flex-1 truncate text-center text-sm font-semibold text-foreground">
-            {chapterMeta?.nameFrench ?? `Sourate ${surah}`} ·{" "}
-            <span className="tabular-nums">{verseKey}</span>
-          </p>
+          <button
+            onClick={() => goToAyah(-1)}
+            disabled={ayah <= 1}
+            aria-label="Āyah précédente"
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition active:scale-95 disabled:opacity-30"
+          >
+            <ChevronLeft className="size-5" />
+          </button>
+          <div className="flex min-w-0 flex-1 items-center justify-center gap-1 text-sm font-semibold text-foreground">
+            <span className="truncate">{chapterMeta?.nameFrench ?? `Sourate ${surah}`} ·</span>
+            <VerseKeyEditor
+              surah={surah}
+              ayah={ayah}
+              versesCountOf={(s) => chapters?.find((c) => c.id === s)?.versesCount}
+              onGo={(s, a) =>
+                navigate({
+                  to: "/etude/$surah/$ayah",
+                  params: { surah: String(s), ayah: String(a) },
+                  search,
+                })
+              }
+            />
+          </div>
+          <button
+            onClick={() => goToAyah(1)}
+            disabled={!!chapterMeta && ayah >= chapterMeta.versesCount}
+            aria-label="Āyah suivante"
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition active:scale-95 disabled:opacity-30"
+          >
+            <ChevronRight className="size-5" />
+          </button>
           <button
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Actions sur cette āyah"
@@ -435,7 +462,6 @@ function EtudePage() {
                 className="flex h-10 min-w-0 flex-1 items-center justify-between rounded-xl border border-border bg-card px-3 text-sm"
               >
                 <span className={cn("truncate", ar && "font-arabic")}>
-                  <span className="text-muted-foreground">{ar ? "المصدر: " : "Source : "}</span>
                   <span className="font-semibold">{sourceLabel(tab)}</span>
                 </span>
                 <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition", sourceOpen && "rotate-180")} />
@@ -447,7 +473,7 @@ function EtudePage() {
                 className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-sm font-bold transition active:scale-95"
               >
                 <Languages className="size-4 text-primary" />
-                {ar ? "FR" : "عربي"}
+                {ar ? "FR" : "AR"}
               </button>
             </div>
             {sourceOpen && (
@@ -497,7 +523,13 @@ function EtudePage() {
                 ) : hamidullah ? (
                   <>
                     <p className="select-text text-[1.05rem] leading-[1.95] text-foreground">
-                      {hamidullah.translation}
+                      {hamidullah.translation}{" "}
+                      <SourceInfo
+                        sourceTitle="Traduction française des sens du Coran"
+                        sourceAuthor="Muhammad Hamidullah"
+                        editorialSource="QuranEnc"
+                        nature="Traduction publiée, réutilisée telle quelle."
+                      />
                     </p>
                     {hamidullah.footnotes && (
                       <p className="select-text rounded-xl bg-muted/50 p-3 text-xs leading-relaxed text-muted-foreground">
@@ -508,15 +540,6 @@ function EtudePage() {
                 ) : (
                   <Empty text="Traduction indisponible pour le moment." />
                 )}
-                <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
-                  Traduction des sens — Muhammad Hamidullah
-                  <SourceInfo
-                    sourceTitle="Traduction française des sens du Coran"
-                    sourceAuthor="Muhammad Hamidullah"
-                    editorialSource="QuranEnc"
-                    nature="Traduction publiée, réutilisée telle quelle."
-                  />
-                </p>
               </div>
             ) : tab === "asbab" ? (
               <div dir="ltr">
@@ -603,35 +626,6 @@ function EtudePage() {
         </div>
       </div>
 
-      <nav
-        aria-label="Navigation entre les āyāt"
-        className="shrink-0 border-t border-border/40 bg-card/95 px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2"
-      >
-        <div className="mx-auto flex max-w-2xl items-center justify-between">
-          <button
-            onClick={() => goToAyah(-1)}
-            disabled={ayah <= 1}
-            aria-label="Āyah précédente"
-            className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-soft)] transition active:scale-95 disabled:opacity-30"
-          >
-            <ChevronLeft className="size-5" />
-          </button>
-          <button
-            onClick={backToMushaf}
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-background px-5 text-sm font-semibold text-foreground transition active:scale-95"
-          >
-            <BookOpen className="size-4 text-primary" /> Mushaf
-          </button>
-          <button
-            onClick={() => goToAyah(1)}
-            disabled={!!chapterMeta && ayah >= chapterMeta.versesCount}
-            aria-label="Āyah suivante"
-            className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-soft)] transition active:scale-95 disabled:opacity-30"
-          >
-            <ChevronRight className="size-5" />
-          </button>
-        </div>
-      </nav>
 
       {copied && (
         <div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center">
@@ -641,6 +635,75 @@ function EtudePage() {
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * Numéro « sourate:āyah » modifiable directement dans l'en-tête : deux petits
+ * champs ; validation à « Entrée » ou en quittant le champ. Une valeur hors
+ * limites est ramenée dans les bornes (1–114, 1–nombre d'āyāt).
+ */
+function VerseKeyEditor({
+  surah,
+  ayah,
+  versesCountOf,
+  onGo,
+}: {
+  surah: number;
+  ayah: number;
+  versesCountOf: (surah: number) => number | undefined;
+  onGo: (surah: number, ayah: number) => void;
+}) {
+  const [s, setS] = useState(String(surah));
+  const [a, setA] = useState(String(ayah));
+  const ayahRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    setS(String(surah));
+    setA(String(ayah));
+  }, [surah, ayah]);
+  const commit = (nextS = s, nextA = a) => {
+    const sn = Math.min(114, Math.max(1, Math.floor(Number(nextS)) || surah));
+    const max = versesCountOf(sn) ?? 286;
+    const an = Math.min(max, Math.max(1, Math.floor(Number(nextA)) || 1));
+    setS(String(sn));
+    setA(String(an));
+    if (sn !== surah || an !== ayah) onGo(sn, an);
+  };
+  const field =
+    "h-7 rounded-md border-b border-dashed border-primary/60 bg-transparent px-0.5 text-center tabular-nums text-primary outline-none focus:border-solid focus:bg-primary/5";
+  const onKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+  };
+  return (
+    <span className="inline-flex shrink-0 items-center">
+      <input
+        aria-label="Numéro de la sourate"
+        inputMode="numeric"
+        value={s}
+        onChange={(e) => setS(e.target.value.replace(/\D/g, "").slice(0, 3))}
+        onFocus={(e) => e.target.select()}
+        onBlur={(e) => {
+          // Passage au champ āyah : on attend la fin de la saisie.
+          if (e.relatedTarget !== ayahRef.current) commit();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") ayahRef.current?.focus();
+        }}
+        className={cn(field, "w-[3ch]")}
+      />
+      <span>:</span>
+      <input
+        ref={ayahRef}
+        aria-label="Numéro de l'āyah"
+        inputMode="numeric"
+        value={a}
+        onChange={(e) => setA(e.target.value.replace(/\D/g, "").slice(0, 3))}
+        onFocus={(e) => e.target.select()}
+        onBlur={() => commit()}
+        onKeyDown={onKey}
+        className={cn(field, "w-[3.5ch]")}
+      />
+    </span>
   );
 }
 
@@ -1005,8 +1068,7 @@ function TafsirReader({
         ))}
 
       <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
-        {noFrench ? "Traduction automatique, non officielle · " : ""}
-        {meta.title}
+        {noFrench ? "Traduction automatique, non officielle" : ""}
         <SourceInfo
           sourceTitle={meta.title}
           nature={

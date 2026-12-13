@@ -26,6 +26,8 @@ import { AyahText, Basmala, splitBasmala } from "@/components/AyahText";
 import { fetchSurahList, fetchSurahText, fetchTafsir, type TafsirSlug } from "@/lib/quran";
 import { diffWords, findMutashabihat, parseWaqafat, summarize } from "@/lib/waqafat";
 import { cn } from "@/lib/utils";
+import { fetchChapters } from "@/lib/mushaf";
+import { SurahList } from "@/components/GoToPanel";
 
 export const Route = createFileRoute("/tadabbur")({
   head: () => ({
@@ -90,7 +92,7 @@ function AyahStudyPage() {
   const [mode, setMode] = useState<Mode>("lecture");
   const [tab, setTab] = useState<Tab>("tadabbur");
   const [tajwid, setTajwid] = useState(true);
-  const [panel, setPanel] = useState<null | "goto">(null);
+  const [panel, setPanel] = useState<null | "goto" | "surah">(null);
   const [favs, setFavs] = useState<string[]>([]);
   const [done, setDone] = useState<string[]>([]);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -121,6 +123,13 @@ function AyahStudyPage() {
   const total = ayahs?.length ?? 0;
   const ayah = ayahs?.[Math.min(idx, Math.max(total - 1, 0))];
   const meta = surahs?.find((s) => s.number === surah);
+  // Même liste de sourates que le Coran (Aller à…).
+  const { data: chapters } = useQuery({
+    queryKey: ["chapters-fr"],
+    queryFn: fetchChapters,
+    staleTime: Infinity,
+  });
+  const chapter = chapters?.find((c) => c.id === surah);
   const ref = ayah ? `${surah}:${ayah.n}` : "";
 
   useEffect(() => {
@@ -190,22 +199,17 @@ function AyahStudyPage() {
           >
             <Home className="size-[18px]" />
           </Link>
-          <select
+          <button
+            type="button"
+            onClick={() => setPanel("surah")}
             aria-label="Choisir une sourate"
-            value={surah}
-            onChange={(e) => {
-              setSurah(Number(e.target.value));
-              setIdx(0);
-            }}
-            className="h-9 w-full min-w-0 truncate rounded-full border border-border/60 bg-background px-3 text-sm font-semibold text-foreground"
+            className="flex h-9 w-full min-w-0 items-center justify-between gap-1 rounded-full border border-border/60 bg-background px-3 text-sm font-semibold text-foreground"
           >
-            {(surahs ?? []).map((s) => (
-              <option key={s.number} value={s.number}>
-                {s.number}. {s.frenchName} — {s.name}
-              </option>
-            ))}
-            {!surahs && <option value={surah}>سورة البقرة</option>}
-          </select>
+            <span className="truncate">
+              {surah}. {chapter?.nameFrench ?? meta?.frenchName ?? ""}
+            </span>
+            <ChevronDown className="size-4 shrink-0 text-muted-foreground" />
+          </button>
           <select
             aria-label="Choisir un verset"
             value={Math.min(idx, Math.max(total - 1, 0))}
@@ -412,6 +416,35 @@ function AyahStudyPage() {
           </button>
         </div>
       </nav>
+
+      {panel === "surah" && (
+        <div className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-sm" onClick={() => setPanel(null)}>
+          <div
+            className="max-h-[80dvh] w-full overflow-y-auto rounded-t-3xl border-t border-border bg-card p-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="font-display text-lg font-semibold">Sourate</h2>
+              <button
+                onClick={() => setPanel(null)}
+                aria-label="Fermer"
+                className="grid size-9 place-items-center rounded-full border border-border"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+            <SurahList
+              chapters={chapters ?? []}
+              currentId={surah}
+              onPick={(c) => {
+                setSurah(c.id);
+                setIdx(0);
+                setPanel(null);
+              }}
+            />
+          </div>
+        </div>
+      )}
 
       {panel === "goto" && (
         <Overlay title="Aller à un verset" onClose={() => setPanel(null)}>
