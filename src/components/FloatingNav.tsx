@@ -25,7 +25,7 @@ export function FloatingNav({ items, global }: { items: NavItem[]; global?: bool
       data-global-nav={global ? "" : undefined}
       aria-label="Navigation principale"
       style={{ bottom: "calc(0.5rem + env(safe-area-inset-bottom))" }}
-      className="fixed inset-x-3 z-40 mx-auto max-w-md rounded-[1.35rem] border border-border/60 bg-card/85 px-1.5 py-1 shadow-[0_8px_24px_-8px_rgba(0,0,0,.35)] backdrop-blur-xl"
+      className="fixed inset-x-3 z-40 mx-auto max-w-md rounded-[1.35rem] border border-border/60 bg-card/85 px-1.5 py-1.5 shadow-[0_8px_24px_-8px_rgba(0,0,0,.35)] backdrop-blur-xl"
     >
       <ul className="flex items-center justify-around">
         {items.map((item) => {
@@ -38,7 +38,7 @@ export function FloatingNav({ items, global }: { items: NavItem[]; global?: bool
                   disabled={item.disabled}
                   aria-label={item.label}
                   className={cn(
-                    "relative flex h-14 w-full flex-col items-center justify-center overflow-hidden rounded-2xl text-white shadow-md transition active:scale-[0.97]",
+                    "relative flex min-h-16 w-full flex-col items-center justify-center overflow-hidden rounded-2xl text-white shadow-md transition active:scale-[0.97]",
                     item.disabled ? "bg-emerald-700" : "bg-emerald-600",
                   )}
                 >
@@ -51,22 +51,22 @@ export function FloatingNav({ items, global }: { items: NavItem[]; global?: bool
                     {item.countLabel}
                   </span>
                   {!item.hideLabel && (
-                    <span className="relative mt-0.5 text-[10px] font-medium leading-none opacity-90">{item.label}</span>
+                    <span className="relative mt-0.5 text-xs font-medium leading-tight opacity-90">{item.label}</span>
                   )}
                 </button>
               </li>
             );
           }
           const className = cn(
-            "flex w-full flex-col items-center gap-0.5 rounded-xl py-1.5 transition active:scale-95 active:bg-muted disabled:opacity-30",
+            "flex w-full flex-col items-center gap-1 rounded-xl py-2.5 transition active:scale-95 active:bg-muted disabled:opacity-30",
             item.active ? "text-primary" : "text-muted-foreground",
           );
           const content = (
             <>
               <span className={item.active ? "text-primary" : "text-foreground/80"}>
-                <item.icon className="size-[19px]" strokeWidth={1.75} />
+                <item.icon className="size-7" strokeWidth={1.75} />
               </span>
-              <span className="text-[10px] font-medium leading-none">{item.label}</span>
+              <span className="text-xs font-medium leading-tight">{item.label}</span>
             </>
           );
           return (
