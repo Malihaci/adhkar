@@ -151,7 +151,7 @@ export const livreAdhkar: Dhikr[] = [
     explanation:
       "Le Prophète ﷺ disait cette invocation lorsqu'il entrait aux toilettes. Dans le livre : al-khubuth = les démons mâles ; al-khabâ'ith = les démons femelles.",
     merits: "",
-    reference: "Source : Muttafaq ʿalayh (al-Bukhari et Muslim) — chapitre 4 du livre",
+    reference: "Source : Muttafaq ʿalayh (al-Bukhari et Muslim) — Al-Adhkâr wa-l-Âdâb (ʿAbd al-Muḥsin al-Qāsim), chapitre 4",
     context: "Avant d'entrer aux toilettes",
     propheticEvidenceType: "A",
     collection: "Al-Bukhari et Muslim",
@@ -170,7 +170,7 @@ export const livreAdhkar: Dhikr[] = [
     explanation:
       "Le Prophète ﷺ disait « Ghufrânaka » en sortant des toilettes. Dans le livre : c'est-à-dire « Allâhumma ighfir lî » (Ô Allah, pardonne-moi).",
     merits: "",
-    reference: "Source : rapporté par Ahmad — chapitre 5 du livre",
+    reference: "Source : rapporté par Ahmad — Al-Adhkâr wa-l-Âdâb (ʿAbd al-Muḥsin al-Qāsim), chapitre 5",
     context: "En sortant des toilettes",
     propheticEvidenceType: "A",
     collection: "Ahmad",
@@ -190,7 +190,7 @@ export const livreAdhkar: Dhikr[] = [
     explanation:
       "Le Prophète ﷺ a dit : « Il n'est personne parmi vous qui fasse ses ablutions, en les parachevant, puis dise : ‹ Je témoigne… ›, sans que lui soient ouvertes les huit portes du Paradis : il entrera par celle qu'il veut. »",
     merits: "",
-    reference: "Source : rapporté par Muslim — chapitre 6 du livre",
+    reference: "Source : rapporté par Muslim — Al-Adhkâr wa-l-Âdâb (ʿAbd al-Muḥsin al-Qāsim), chapitre 6",
     context: "Une fois les ablutions terminées",
     propheticEvidenceType: "B",
     collection: "Muslim",

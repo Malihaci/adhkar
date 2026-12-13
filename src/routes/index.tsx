@@ -11,7 +11,7 @@ import { InstallBanner } from "@/components/InstallBanner";
 import { HomeToday } from "@/components/HomeToday";
 import { ResumeReadingCard } from "@/components/ResumeReadingCard";
 import { useDayPeriod } from "@/lib/dayPeriod";
-import { NextPrayerWidget } from "@/components/NextPrayerWidget";
+import { DayProgressCard } from "@/components/DayProgressCard";
 import { DhikrChallengeCard } from "@/components/DhikrChallengeCard";
 import { KahfChallengeCard } from "@/components/KahfChallengeCard";
 import { OnboardingModal } from "@/components/OnboardingModal";
@@ -62,7 +62,10 @@ function Index() {
         </p>
         <HomeHero />
         <InstallBanner />
-        <NextPrayerWidget />
+        <DayProgressCard
+          done={morningAdhkar.filter((d) => (progress.counts[d.id] ?? 0) >= d.repetitions).length}
+          total={morningAdhkar.length}
+        />
         <HomeFasting now={period.now} />
         <HomeIftar />
         {/* À faire aujourd'hui : défis, dhikr du moment, Lecture du jour, reprise

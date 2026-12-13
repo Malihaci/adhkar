@@ -3,6 +3,12 @@ import { Link } from "@tanstack/react-router";
 import { formatCountdown, getNextPrayer, PRAYER_LABELS, usePrayerTimings } from "@/lib/prayerTimes";
 
 /**
+ * Masqué temporairement : l'horaire affiché n'est pas encore correct.
+ * Remettre à `true` une fois la source vérifiée.
+ */
+const NEXT_PRAYER_WIDGET_ENABLED = false;
+
+/**
  * Zone "Prochaine prière" de l'accueil — réutilise EXACTEMENT la même
  * source que la page Horaires et le moteur de rappels (`usePrayerTimings`,
  * src/lib/prayerTimes.ts) : jamais un second calcul indépendant.
@@ -12,10 +18,12 @@ export function NextPrayerWidget() {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
+    if (!NEXT_PRAYER_WIDGET_ENABLED) return;
     const id = window.setInterval(() => setNow(new Date()), 15_000);
     return () => window.clearInterval(id);
   }, []);
 
+  if (!NEXT_PRAYER_WIDGET_ENABLED) return null;
   if (!timings) return null;
   const next = getNextPrayer(timings, now);
   if (!next) return null;
