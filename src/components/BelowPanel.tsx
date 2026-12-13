@@ -5,7 +5,8 @@ import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Copy, Sparkle
 import { ChoiceSelect } from "@/components/ChoiceSelect";
 import { BELOW_SOURCES, fetchBelowText, belowSourceInfo } from "@/lib/belowContent";
 import { fetchSurahText, type AyahText } from "@/lib/quran";
-import { getEtudeContent, type EtudeContent } from "@/lib/etude-content";
+import { getEtudeContent, getPageContent, LOCAL_TA517_PAGES, type EtudeContent } from "@/lib/etude-content";
+import { ta517Fr, ta517WordFr } from "@/data/ta517-fr";
 import { itemsForAyah, loadTadabburPage, type TaItem } from "@/lib/tadabbur-amal";
 import type { BelowSource, ReadingSize } from "@/lib/preferences";
 import { cn } from "@/lib/utils";
@@ -171,30 +172,107 @@ interface StudyItem {
   text: string;
   /** Français si disponible, sinon arabe : indiqué au lecteur. */
   isArabic: boolean;
+  /** Texte arabe de la source quand `text` est une traduction (lien « Source en arabe »). */
+  arabic?: string;
+  /** Question de réflexion (« السؤال »), dans la langue de `text`. */
+  question?: string;
   status?: string;
+  /** Portée affichée dans « Méditer la page » (ex. « Āyah 3 »). */
+  scope?: string;
 }
 
+const taScope = (i: TaItem) =>
+  i.scope === "PAGE" || i.verseStart == null
+    ? "Toute la page"
+    : i.verseStart === i.verseEnd
+      ? `Āyah ${i.verseStart}`
+      : `Āyāt ${i.verseStart}–${i.verseEnd}`;
+
 function fromTadabbur(i: TaItem): StudyItem {
+  const t = ta517Fr(i);
   return {
     key: i.id,
     source: i.sourceTitle,
     author: i.reference,
-    text: i.originalText,
-    isArabic: true,
-    status: "Texte arabe · traduction à venir",
+    text: t ? t.fr : i.originalText,
+    isArabic: !t,
+    arabic: t ? [i.originalText, i.question].filter(Boolean).join("\n") : undefined,
+    question: t ? t.questionFr : i.question,
+    status: t ? "Traduction de l'application · brouillon à relire" : "Texte arabe · traduction à venir",
+    scope: taScope(i),
   };
 }
 
 function fromEtude(c: EtudeContent): StudyItem {
   const fr = c.translationFr?.trim();
+  const range = c.verseRange?.split("-").map((k) => k.split(":")[1]);
   return {
     key: c.id,
     source: c.sourceTitle,
     author: c.sourceAuthor ?? c.collection,
     text: fr || c.textAr,
     isArabic: !fr,
+    arabic: fr ? [c.textAr, c.reflectionQuestionAr].filter(Boolean).join("\n") : undefined,
+    question: fr ? c.reflectionQuestionFr : c.reflectionQuestionAr,
     status: c.translationStatus === "draft" ? "Brouillon à relire" : undefined,
+    scope:
+      c.scopeType === "verse" && c.verseKey
+        ? `Āyah ${c.verseKey.split(":")[1]}`
+        : range
+          ? `Āyāt ${range[0]}–${range[1]}`
+          : "Toute la page",
   };
+}
+
+/** Un point (Méditation, Agir, Conseils…) : français d'abord, « Source en arabe » en lien. */
+function StudyCard({ it, showScope }: { it: StudyItem; showScope?: boolean }) {
+  const [ar, setAr] = useState(false);
+  return (
+    <div className="border-s-[3px] border-primary/60 bg-muted/30 px-3 py-2.5 rounded-md">
+      <div className="flex flex-wrap justify-between gap-2 text-xs text-muted-foreground">
+        <span className="font-semibold text-foreground">{showScope && it.scope ? it.scope : it.source}</span>
+        {it.author && <span dir="auto">{it.author}</span>}
+      </div>
+      <ClampP
+        text={it.text}
+        isArabic={it.isArabic}
+        limit={500}
+        className={cn(
+          "mt-1.5 text-[0.95rem] leading-[1.8] text-foreground",
+          it.isArabic && "font-arabic leading-[2]",
+        )}
+      />
+      {it.question && (
+        <p
+          lang={it.isArabic ? "ar" : undefined}
+          dir={it.isArabic ? "rtl" : "ltr"}
+          className={cn("mt-1.5 text-sm italic text-muted-foreground", it.isArabic && "font-arabic leading-[2]")}
+        >
+          {it.question}
+        </p>
+      )}
+      {it.status && <p className="mt-1 text-xs text-muted-foreground">{it.status}</p>}
+      {it.arabic && (
+        <>
+          <button
+            type="button"
+            onClick={() => setAr((v) => !v)}
+            className="mt-1 text-sm text-blue-600 underline underline-offset-2"
+          >
+            {ar ? "Masquer l'arabe" : "Source en arabe"}
+          </button>
+          {ar && (
+            <ClampP
+              text={it.arabic}
+              isArabic
+              limit={800}
+              className="mt-1.5 font-arabic text-[0.95rem] leading-[2] text-foreground"
+            />
+          )}
+        </>
+      )}
+    </div>
+  );
 }
 
 /** Points de la āyah, par onglet (517 pour Méditation/Agir/Conseils ; le reste depuis le modèle d'étude). */
@@ -212,8 +290,15 @@ function useStudyItems(verseKey: string): { byTab: Record<StudyTab, StudyItem[]>
     staleTime: Infinity,
     enabled: !!ayahs?.length,
   });
-  const ta = (cat: "tadabbur" | "amal" | "tawjihat") =>
-    itemsForAyah(page, cat, a).map(fromTadabbur);
+  // Pages traduites à la main depuis les PDF : on les préfère au texte du CDN
+  // (même source 517, en français). Ailleurs : 517 du CDN (traduit s'il l'est),
+  // plus les autres sources locales de l'āyah (ex. حصاد).
+  const pageNo = ayahs?.find((x) => x.n === a)?.page;
+  const localPage = pageNo != null && LOCAL_TA517_PAGES.has(pageNo);
+  const ta = (cat: "tadabbur" | "amal" | "tawjihat") => [
+    ...getEtudeContent(verseKey, cat).map(fromEtude),
+    ...(localPage ? [] : itemsForAyah(page, cat, a).map(fromTadabbur)),
+  ];
   return {
     byTab: {
       tadabbur: ta("tadabbur"),
@@ -414,22 +499,7 @@ export function AyahStudyPanel({
               </div>
               <div className="space-y-3">
                 {byTab[activeTab].map((it) => (
-                  <div key={it.key} className="border-s-[3px] border-primary/60 bg-muted/30 px-3 py-2.5 rounded-md">
-                    <div className="flex flex-wrap justify-between gap-2 text-xs text-muted-foreground">
-                      <span className="font-semibold text-foreground">{it.source}</span>
-                      {it.author && <span>{it.author}</span>}
-                    </div>
-                    <ClampP
-                      text={it.text}
-                      isArabic={it.isArabic}
-                      limit={500}
-                      className={cn(
-                        "mt-1.5 text-[0.95rem] leading-[1.8] text-foreground",
-                        it.isArabic && "font-arabic leading-[2]",
-                      )}
-                    />
-                    {it.status && <p className="mt-1 text-xs text-muted-foreground">{it.status}</p>}
-                  </div>
+                  <StudyCard key={it.key} it={it} />
                 ))}
               </div>
             </>
@@ -471,7 +541,11 @@ export function PageStudyPanel({
     staleTime: Infinity,
     enabled: !!ayahs?.length,
   });
-  const points = (page?.items ?? []).filter((i) => i.category === "tadabbur");
+  const localPage = pageNo != null && LOCAL_TA517_PAGES.has(pageNo);
+  const points: StudyItem[] =
+    localPage && pageNo != null
+      ? getPageContent(pageNo, verseKeys, "tadabbur").map(fromEtude)
+      : (page?.items ?? []).filter((i) => i.category === "tadabbur").map(fromTadabbur);
   const words = page?.wordMeanings ?? [];
   const [height, setHeight] = useState(() =>
     typeof window === "undefined" ? 420 : Math.round(window.innerHeight * 0.55),
@@ -483,13 +557,6 @@ export function PageStudyPanel({
     onHeight(shown);
     return () => onHeight(0);
   }, [shown, onHeight]);
-
-  const scopeLabel = (i: TaItem) =>
-    i.scope === "PAGE" || i.verseStart == null
-      ? "Toute la page"
-      : i.verseStart === i.verseEnd
-        ? `Āyah ${i.verseStart}`
-        : `Āyāt ${i.verseStart}–${i.verseEnd}`;
 
   return (
     <section
@@ -539,20 +606,8 @@ export function PageStudyPanel({
           <section className="space-y-3">
             <h3 className="text-sm font-semibold">Méditation de la page</h3>
             {points.length === 0 && <p className="text-sm text-muted-foreground">Aucun point pour cette page.</p>}
-            {points.map((i) => (
-              <div key={i.id} className="rounded-md bg-muted/30 px-3 py-2.5">
-                <div className="flex flex-wrap justify-between gap-2 text-xs text-muted-foreground">
-                  <span className="font-semibold text-foreground">{scopeLabel(i)}</span>
-                  <span>{i.reference ?? i.sourceTitle}</span>
-                </div>
-                <ClampP
-                  text={i.originalText}
-                  isArabic
-                  limit={500}
-                  className="mt-1.5 font-arabic text-[0.95rem] leading-[2] text-foreground"
-                />
-                <p className="mt-1 text-xs text-muted-foreground">Texte arabe · traduction à venir</p>
-              </div>
+            {points.map((it) => (
+              <StudyCard key={it.key} it={it} showScope />
             ))}
           </section>
 
@@ -560,12 +615,19 @@ export function PageStudyPanel({
             <h3 className="text-sm font-semibold">Mots-clés de la page</h3>
             {words.length === 0 && <p className="text-sm text-muted-foreground">Aucun mot-clé pour cette page.</p>}
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {words.map((w, idx) => (
-                <div key={`${w.word}-${idx}`} className="rounded-md border border-border px-3 py-2">
-                  <p lang="ar" dir="rtl" className="font-arabic text-base leading-[2]">{w.word}</p>
-                  <p lang="ar" dir="rtl" className="font-arabic text-sm leading-[2] text-muted-foreground">{w.meaning}</p>
-                </div>
-              ))}
+              {words.map((w, idx) => {
+                const fr = pageNo != null ? ta517WordFr(s, pageNo, w.word) : undefined;
+                return (
+                  <div key={`${w.word}-${idx}`} className="rounded-md border border-border px-3 py-2">
+                    <p lang="ar" dir="rtl" className="font-arabic text-base leading-[2]">{w.word}</p>
+                    {fr ? (
+                      <p className="text-sm leading-[1.7] text-muted-foreground">{fr}</p>
+                    ) : (
+                      <p lang="ar" dir="rtl" className="font-arabic text-sm leading-[2] text-muted-foreground">{w.meaning}</p>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </section>
 

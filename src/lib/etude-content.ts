@@ -98,6 +98,15 @@ export interface EtudeContent {
 const ALL_CONTENT: EtudeContent[] = [...AL_FATIHA_CONTENT, ...AL_BAQARA_CONTENT];
 
 /**
+ * Pages du Mushaf dont les points du 517 (Méditation, Agir, Conseils) ont
+ * été transcrits des PDF et traduits à la main dans ce module
+ * (al-Fātiḥa : page 1 ; al-Baqara : pages 2, 4, 6, 12). Sur ces pages, le
+ * volet affiche ces contenus et pas le texte du CDN (qui, pour la page 1,
+ * a perdu la rubrique « العمل بالآيات »). À tenir à jour avec les fichiers.
+ */
+export const LOCAL_TA517_PAGES: ReadonlySet<number> = new Set([1, 2, 4, 6, 12]);
+
+/**
  * Contenus réellement rattachés à `verseKey` pour une catégorie donnée,
  * quelle que soit leur portée (ayah unique, plage, sourate entière).
  * N'exclut pas `needs_review` : le statut est affiché, jamais masqué.
