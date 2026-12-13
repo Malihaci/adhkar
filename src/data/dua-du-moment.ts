@@ -8,6 +8,8 @@
  */
 
 import { ALL_ADHKAR } from "@/data/adhkar-occasions";
+import { livreAdhkar } from "@/data/adhkar-livre";
+import { livreAdhkar2 } from "@/data/adhkar-livre-2";
 
 export interface DuaMoment {
   id: string;
@@ -583,13 +585,42 @@ const FROM_APP: DuaMoment[] = ALL_ADHKAR.filter(
  * d'Al-Bukhārī ou de Muslim, chacune avec ses gestes à mettre en pratique.
  * Tout est dans le code de l'application : disponible hors connexion.
  */
-export const DUA_POOL: DuaMoment[] = [
-  ...DUAS_DU_MOMENT.filter((d) => /Coran|Bukh|Muslim/i.test(d.source) && ACTIONS[d.id]).map((d) => ({
-    ...d,
-    actions: ACTIONS[d.id],
-  })),
-  ...FROM_APP.filter((a) => !DUAS_DU_MOMENT.some((m) => m.arabic === a.arabic)),
-];
+/**
+ * Livre « Adhkār et ādāb » (ʿAbd al-Muḥsin al-Qāsim) : seulement les adhkār
+ * et douas rapportés par Al-Bukhārī et/ou Muslim. Le titre de la fiche dit
+ * quand les dire.
+ */
+const FROM_LIVRE: DuaMoment[] = [...livreAdhkar, ...livreAdhkar2]
+  .filter((d) => d.arabic.length <= 320 && /Bukh|Muslim|Muttafaq/i.test(d.reference) && !/Ahmad|Dâwûd|Tirmidh|Nasâ|Mâja|Hâkim/.test(d.reference))
+  .map((d) => ({
+    id: d.id,
+    kind: "dua" as const,
+    arabic: d.arabic,
+    french: d.translation,
+    source: d.reference.replace(/^Source : /, ""),
+    note: [d.title.replace(/\.?$/, "."), d.explanation].filter(Boolean).join(" "),
+    category: "livre",
+    reason: d.title,
+  }));
+
+export const DUA_POOL: DuaMoment[] = (() => {
+  const pool: DuaMoment[] = [
+    ...DUAS_DU_MOMENT.filter((d) => /Coran|Bukh|Muslim/i.test(d.source) && ACTIONS[d.id]).map((d) => ({
+      ...d,
+      actions: ACTIONS[d.id],
+    })),
+    ...FROM_APP.filter((a) => !DUAS_DU_MOMENT.some((m) => m.arabic === a.arabic)),
+  ];
+  // Même formule déjà présente (texte arabe sans voyelles identique) : on ne la double pas.
+  const key = (s: string) => s.replace(/[\u064B-\u0652\u0670\u0640\s،؛.]/g, "");
+  const known = new Set(pool.map((d) => key(d.arabic)));
+  for (const d of FROM_LIVRE) {
+    if (known.has(key(d.arabic))) continue;
+    known.add(key(d.arabic));
+    pool.push(d);
+  }
+  return pool;
+})();
 
 const REASON: Record<Slot, string> = {
   aube: "Pour bien commencer la journée",
@@ -627,10 +658,12 @@ export function duaListFor(now: Date): DuaMoment[] {
   for (const d of DUA_POOL) {
     const c = d.category ? APP_CATEGORY[d.category] : undefined;
     let score = 1;
-    let reason: string | undefined;
+    let reason: string | undefined = d.category === "livre" ? d.reason : undefined;
     if (c) {
       if (c.slots !== "any" && !c.slots.includes(slot)) continue; // jamais hors de son moment
-      score = c.slots === "any" ? 1 : 3;
+      // Adhkār du matin / du soir : seulement à leur moment, mais mêlés au
+      // reste (ils ont déjà leur propre page) pour varier ce qui est proposé.
+      score = c.slots === "any" || d.category === "morning" || d.category === "evening" ? 1 : 3;
       reason = c.reason;
     } else if (SLOTS[d.id]?.includes(slot)) {
       score = 2;

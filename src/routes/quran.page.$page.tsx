@@ -2113,8 +2113,8 @@ function MushafPage() {
             <ChevronDown className="size-4" />
           </button>
           <div className="flex items-end justify-around">
-            <BarBtn to="/" label="Accueil" icon={<Home className="size-7" strokeWidth={1.75} />} />
-            <BarBtn label="Chercher" icon={<Search className="size-7" strokeWidth={1.75} />} onClick={() => setSearchOpen(true)} />
+            <BarBtn to="/" label="Accueil" icon={<Home className="size-6" strokeWidth={1.75} />} />
+            <BarBtn label="Chercher" icon={<Search className="size-6" strokeWidth={1.75} />} onClick={() => setSearchOpen(true)} />
             <button
               onClick={() =>
                 isCurrentSession ? toggle() : resumeVerse ? void playSurahEndFromAnchor() : playFromAnchor()
@@ -2122,17 +2122,17 @@ function MushafPage() {
               aria-label={playing ? "Pause" : "Lecture"}
               className="-mt-5 flex flex-col items-center gap-0.5 px-2 active:scale-95"
             >
-              <span className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_14px_-4px_rgba(31,122,87,.6)] ring-4 ring-card/85">
-                {playing ? <Pause className="size-7" strokeWidth={1.75} /> : <Play className="size-7" strokeWidth={1.75} />}
+              <span className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_14px_-4px_rgba(31,122,87,.6)] ring-4 ring-card/85">
+                {playing ? <Pause className="size-6" strokeWidth={1.75} /> : <Play className="size-6" strokeWidth={1.75} />}
               </span>
-              <span className="text-xs font-medium leading-tight text-muted-foreground">{playing ? "Pause" : "Lire"}</span>
+              <span className="text-[11px] font-medium leading-tight text-muted-foreground">{playing ? "Pause" : "Lire"}</span>
             </button>
             {pagePassages.length > 0 ? (
-              <BarBtn label="Méditer" icon={<Lightbulb className="size-7" strokeWidth={1.75} />} onClick={() => setMeditateOpen(true)} />
+              <BarBtn label="Méditer" icon={<Lightbulb className="size-6" strokeWidth={1.75} />} onClick={() => setMeditateOpen(true)} />
             ) : (
-              <BarBtn label="Étudier" icon={<Sparkles className="size-7" strokeWidth={1.75} />} onClick={() => setSearchOpen(true)} hidden />
+              <BarBtn label="Étudier" icon={<Sparkles className="size-6" strokeWidth={1.75} />} onClick={() => setSearchOpen(true)} hidden />
             )}
-            <BarBtn label="Options" icon={<Settings2 className="size-7" strokeWidth={1.75} />} onClick={() => setOptionsOpen(true)} />
+            <BarBtn label="Options" icon={<Settings2 className="size-6" strokeWidth={1.75} />} onClick={() => setOptionsOpen(true)} />
           </div>
         </nav>
       )}
@@ -3207,7 +3207,7 @@ function BarBtn({
   hidden?: boolean;
 }) {
   const cls =
-    "flex w-16 flex-col items-center gap-1 rounded-xl py-2.5 text-muted-foreground transition active:scale-95 active:bg-muted";
+    "flex w-16 flex-col items-center gap-0.5 rounded-xl py-1.5 text-muted-foreground transition active:scale-95 active:bg-muted";
   if (hidden) return <span className="w-14" aria-hidden />;
   const inner = (
     <>

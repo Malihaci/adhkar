@@ -57,3 +57,50 @@ export function pickForThisVisit(key: string, ids: string[]): number {
   writeJSON<SeenState>(storeKey, { visit, current: ids[idx], seen: [...seen, ids[idx]] });
   return idx;
 }
+
+interface NextState {
+  at: number;
+  current: string;
+  seen: string[];
+}
+
+/**
+ * Index de l'élément à montrer à CHAQUE affichage (retour sur l'accueil,
+ * retour dans l'application) : contrairement à `pickForThisVisit`, on passe
+ * au suivant à chaque appel, sans répéter tant que tout n'a pas été vu.
+ * Deux appels à moins de 3 s d'écart (double rendu) gardent le même élément.
+ */
+export function pickNextEachTime(key: string, ids: string[]): number {
+  if (ids.length === 0) return 0;
+  const storeKey = `adhkar:next:${key}`;
+  const now = Date.now();
+  const state = readJSON<NextState>(storeKey, { at: 0, current: "", seen: [] });
+  if (now - state.at < 3000) {
+    const same = ids.indexOf(state.current);
+    if (same >= 0) return same;
+  }
+  let seen = state.seen.filter((id) => ids.includes(id));
+  let idx = ids.findIndex((id) => !seen.includes(id));
+  if (idx < 0) {
+    seen = [];
+    idx = ids.length > 1 && ids[0] === state.current ? 1 : 0;
+  }
+  writeJSON<NextState>(storeKey, { at: now, current: ids[idx], seen: [...seen, ids[idx]] });
+  return idx;
+}
+
+/**
+ * Appelle `onReturn` quand l'application revient au premier plan après au
+ * moins `minAwayMs` en arrière-plan (téléphone : l'app reste souvent en
+ * mémoire, l'accueil n'est alors pas remonté).
+ */
+export function onAppReturn(onReturn: () => void, minAwayMs = 5 * 60_000): () => void {
+  if (typeof document === "undefined") return () => {};
+  let hiddenAt = 0;
+  const handler = () => {
+    if (document.visibilityState === "hidden") hiddenAt = Date.now();
+    else if (hiddenAt && Date.now() - hiddenAt >= minAwayMs) onReturn();
+  };
+  document.addEventListener("visibilitychange", handler);
+  return () => document.removeEventListener("visibilitychange", handler);
+}

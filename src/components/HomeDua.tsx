@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { duaListFor, type DuaMoment } from "@/data/dua-du-moment";
-import { pickForThisVisit } from "@/lib/rotation";
+import { onAppReturn, pickNextEachTime } from "@/lib/rotation";
 import { ListenButton } from "@/components/ListenButton";
 import { ALL_ADHKAR } from "@/data/adhkar-occasions";
 import { verseAudioUrl } from "@/lib/mushaf";
@@ -37,7 +37,7 @@ function isDhikr(d: DuaMoment): boolean {
   return DHIKR_IDS.has(d.id) || (!!d.category && d.category !== "dua_coran");
 }
 
-/** Doua / dhikr du moment : change à chaque ouverture de l'application, en
+/** Doua / dhikr du moment : change à chaque affichage de l'accueil, en
  * montrant d'abord ce qui a sa place maintenant et pas encore vu (vendredi :
  * prière sur le Prophète ﷺ). Tout le bloc se replie et se déploie avec la
  * flèche du titre ; les flèches précédente et suivante sont en bas du bloc. */
@@ -48,9 +48,15 @@ export function HomeDua({ now }: { now: Date }) {
   const list = duaListFor(now).filter((d) => d.kind === "dua");
   const n = list.length;
   // Choix fait une fois au montage (lecture du stockage local, côté client).
+  // Nouveau choix à chaque affichage de l'accueil et à chaque retour dans l'application.
   useEffect(() => {
-    const ids = duaListFor(new Date()).filter((d) => d.kind === "dua").map((d) => d.id);
-    setStartId(ids[pickForThisVisit("dua", ids)] ?? null);
+    const next = () => {
+      const ids = duaListFor(new Date()).filter((d) => d.kind === "dua").map((d) => d.id);
+      setOffset(0);
+      setStartId(ids[pickNextEachTime("dua", ids)] ?? null);
+    };
+    next();
+    return onAppReturn(next);
   }, []);
   if (n === 0 || startId === null) return null;
   const start = Math.max(0, list.findIndex((d) => d.id === startId));

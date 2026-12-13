@@ -11,7 +11,7 @@ import { InstallBanner } from "@/components/InstallBanner";
 import { HomeToday } from "@/components/HomeToday";
 import { ResumeReadingCard } from "@/components/ResumeReadingCard";
 import { useDayPeriod } from "@/lib/dayPeriod";
-import { DayProgressCard } from "@/components/DayProgressCard";
+import { HomeAyah } from "@/components/HomeAyah";
 import { DhikrChallengeCard } from "@/components/DhikrChallengeCard";
 import { KahfChallengeCard } from "@/components/KahfChallengeCard";
 import { OnboardingModal } from "@/components/OnboardingModal";
@@ -62,10 +62,6 @@ function Index() {
         </p>
         <HomeHero />
         <InstallBanner />
-        <DayProgressCard
-          done={morningAdhkar.filter((d) => (progress.counts[d.id] ?? 0) >= d.repetitions).length}
-          total={morningAdhkar.length}
-        />
         <HomeFasting now={period.now} />
         <HomeIftar />
         {/* À faire aujourd'hui : défis, dhikr du moment, Lecture du jour, reprise
@@ -85,7 +81,8 @@ function Index() {
           </section>
         </div>
 
-        {/* Hadith / doua du moment : secondaire, sous les actions du jour. */}
+        {/* Āyah du matin / de l'après-midi, puis doua et hadith du moment. */}
+        <HomeAyah now={period.now} />
         <HomeDua now={period.now} />
         <HomeHadith now={period.now} />
 
