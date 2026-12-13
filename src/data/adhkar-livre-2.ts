@@ -209,7 +209,7 @@ const mk = (s: Spec): Dhikr => ({
   repetitions: 1,
   explanation: s.expl ?? "",
   merits: "",
-  reference: `Source : ${s.ref} — chapitre ${Number(s.ch)} du livre`,
+  reference: `Source : ${s.ref} — Al-Adhkâr wa-l-Âdâb (ʿAbd al-Muḥsin al-Qāsim), chapitre ${Number(s.ch)}`,
   propheticEvidenceType: s.type ?? "A",
   validationStatus: "needs_review",
 });
@@ -428,7 +428,7 @@ export const livreAdhkar2: Dhikr[] = [
       "Le Prophète ﷺ a dit : « Celui qui récite Āyat al-Kursî à la fin de chaque prière obligatoire, rien ne l'empêche d'entrer au Paradis, sinon la mort. »",
     merits: "",
     context: undefined,
-    reference: "Source : rapporté par an-Nasâ'î — chapitre 16 du livre",
+    reference: "Source : rapporté par an-Nasâ'î — Al-Adhkâr wa-l-Âdâb (ʿAbd al-Muḥsin al-Qāsim), chapitre 16",
     validationStatus: "needs_review",
   },
   mk({
@@ -850,7 +850,7 @@ export const livreAdhkar2: Dhikr[] = [
     explanation: "Le Prophète ﷺ a dit : « Quand tu vas à ton lit, récite Āyat al-Kursî : un gardien d'Allah restera auprès de toi et aucun diable ne s'approchera de toi jusqu'au matin. »",
     merits: "",
     context: undefined,
-    reference: "Source : rapporté par al-Bukhari — chapitre 52 du livre",
+    reference: "Source : rapporté par al-Bukhari — Al-Adhkâr wa-l-Âdâb (ʿAbd al-Muḥsin al-Qāsim), chapitre 52",
     validationStatus: "needs_review",
   },
   mk({
