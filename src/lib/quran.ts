@@ -54,6 +54,8 @@ export type TafsirSlug =
   | "ar-tafsir-al-mukhtasar"
   | "french-mokhtasar"
   | "ar-tafseer-al-qurtubi"
+  | "ar-tafsir-al-tabari"
+  | "ar-tafsir-al-baghawi"
   | "en-asbab-al-nuzul-by-al-wahidi"
   | "tadabbur-wa-amal";
 

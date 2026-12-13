@@ -28,6 +28,8 @@ export const BELOW_SOURCES: BelowSourceInfo[] = [
   { id: "saadi", label: "Tafsir as-Saʿdī (arabe)", group: "Tafsir", rtl: true },
   { id: "ibn-kathir", label: "Tafsir Ibn Kathīr (arabe)", group: "Tafsir", rtl: true },
   { id: "qurtubi", label: "Tafsir al-Qurṭubī (arabe)", group: "Tafsir", rtl: true },
+  { id: "tabari", label: "Tafsir al-Ṭabarī (arabe)", group: "Tafsir", rtl: true },
+  { id: "baghawi", label: "Tafsir al-Baghawī (arabe)", group: "Tafsir", rtl: true },
 ];
 
 export function belowSourceInfo(id: BelowSource | undefined): BelowSourceInfo | undefined {
@@ -41,6 +43,8 @@ const TAFSIR_SLUG: Partial<Record<BelowSource, TafsirSlug>> = {
   saadi: "ar-tafsir-as-saadi",
   "ibn-kathir": "ar-tafsir-ibn-kathir",
   qurtubi: "ar-tafseer-al-qurtubi",
+  tabari: "ar-tafsir-al-tabari",
+  baghawi: "ar-tafsir-al-baghawi",
 };
 
 async function fetchPhonetic(surah: number, ayah: number): Promise<string> {

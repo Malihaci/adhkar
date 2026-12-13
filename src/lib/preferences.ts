@@ -34,7 +34,9 @@ export type BelowSource =
   | "mukhtasar-ar"
   | "saadi"
   | "ibn-kathir"
-  | "qurtubi";
+  | "qurtubi"
+  | "tabari"
+  | "baghawi";
 /** "panel" = page du Mushaf + volet d'une āyah ; "ayah" = une āyah arabe puis le contenu. */
 export type BelowMode = "panel" | "ayah";
 
