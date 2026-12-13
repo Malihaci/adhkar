@@ -19,6 +19,17 @@ PWA Coran + Adhkār en français. TanStack Start / React 19 / Tailwind v4. Dépl
 - Contenu tiers (ex. site حصاد) : seulement ce que l'utilisateur autorise, avec auteur + site indiqués.
 - Hors ligne : les contenus clés sont dans le code (`src/data/`), pas chargés à distance.
 
+## Étude par āyah (décisions de l'utilisateur, 13/12/2026)
+- **Volet d'une āyah** (ouvert depuis la lecture du Mushaf, « Méditer ») : ordre fixe de haut en bas : ‹ Āyah n › · fermer ×, puis **Tafsīr** (choix dans une liste, toujours présent pour chaque āyah), puis **onglets** (Méditation · Agir · Conseils · Révélation · Hadiths, français seulement), puis le contenu de l'onglet choisi.
+- Un onglet sans contenu pour l'āyah est **masqué**, jamais affiché vide.
+- Tafsīr proposés : Sa'dī, Ibn Kathīr, al-Qurṭubī, al-Baghawī, al-Ṭabarī, Muyassar, Mukhtaṣar, Hamidullah (traduction), et Aysar at-Tafāsīr si l'utilisateur le valide. Texte français affiché d'abord ; « Source en arabe » en lien bleu sous le texte pour le texte arabe.
+- Navigation entre āyāt : glisser à gauche/droite ou petits boutons ‹ ›.
+- Fiche de sourate (ampoule) : source « أول مرة أتدبر القرآن » (عادل محمد خليل) pour toutes les sourates ; ne pas la réécrire si elle existe déjà.
+- Méditation / Agir / Conseils / Révélation / Hadiths : sources = « القرآن تدبر وعمل » (517, `tadabbur-wa-amal`) et les livres fournis par l'utilisateur (scans du 517, *Hidāyāt al-Qurʾān*, *Aysar at-Tafāsīr*, adhkār et duʿāʾ). Hadiths seulement s'ils se rapportent réellement à l'āyah, authentiques, avec recueil et numéro.
+- Recherche sur Internet permise uniquement pour des sources authentiques, avec auteur et site cités.
+- Ordre de travail : vérifier la couverture de chaque āyah (tafsīr, méditations) **avant** de coder ; coder en local ; dire « prêt » à l'utilisateur pour un test sur Vercel ; commit seulement sur « Go ».
+- Limite technique connue : le CDN des tafsīr (`cdn.jsdelivr.net`) peut être bloqué depuis le conteneur ; dans ce cas, la couverture ne peut pas être vérifiée à distance.
+
 ## Commandes
 - Vérification : `npx tsc --noEmit -p .` (rien d'autre n'est lancé d'habitude).
 - Dev : `preview_start` avec la config de `.claude/launch.json` (jamais de serveur lancé via Bash).
