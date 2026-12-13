@@ -21,13 +21,17 @@ import {
   X,
 } from "lucide-react";
 import { fetchChapters, fetchVerseDetail, verseAudioUrl, defaultReciter } from "@/lib/mushaf";
-import { fetchMokhtasarLessons, fetchSurahText, fetchTafsir, splitSaadiBlocks, tafsirGroupRange, type TafsirSlug } from "@/lib/quran";
+import { fetchAysarHidayat, fetchMokhtasarLessons, fetchSurahText, fetchTafsir, splitSaadiBlocks, tafsirGroupRange, type TafsirSlug } from "@/lib/quran";
 import { itemsForAyah, loadTadabburPage, pageLevelItems, type TaItem } from "@/lib/tadabbur-amal";
 import { fetchHamidullahAyah } from "@/lib/hamidullah";
 import { useActionsProgress, useFavorites, useLocalState } from "@/lib/storage";
 import { formatVerseScope, getEtudeContent, type EtudeContent } from "@/lib/etude-content";
 import { ReadAloudBar } from "@/components/ReadAloudBar";
 import { SourceInfo } from "@/components/SourceInfo";
+import { VerseKeyEditor } from "@/components/VerseKeyEditor";
+import { AutoTranslate } from "@/components/AutoTranslate";
+import { AysarHidayat } from "@/components/AysarHidayat";
+import { SurahPickerSheet } from "@/components/GoToPanel";
 import { Card, Empty, Loading } from "@/routes/tadabbur";
 import { cn } from "@/lib/utils";
 
@@ -82,6 +86,7 @@ function EtudePage() {
   const [lang, setLang] = useLocalState<StudyLang>("etude:lang", "fr");
   const [menuOpen, setMenuOpen] = useState(false);
   const [sourceOpen, setSourceOpen] = useState(false);
+  const [surahOpen, setSurahOpen] = useState(false);
   const [ayahOpen, setAyahOpen] = useState(false);
   const [trOpen, setTrOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -280,8 +285,14 @@ function EtudePage() {
   };
 
   const ar = lang === "ar";
+  // « هداية الآيات » d'Aysar at-Tafāsīr (texte d'un groupe d'āyāt).
+  const { data: hidayat = [] } = useQuery({
+    queryKey: ["aysar", surah, ayah],
+    queryFn: () => fetchAysarHidayat(surah, ayah),
+    staleTime: Infinity,
+  });
   const hasMed = plusCount.tadabbur > 0;
-  const hasAct = plusCount.amal > 0 || plusCount.tawjihat > 0 || plusCount.today > 0;
+  const hasAct = plusCount.amal > 0 || plusCount.tawjihat > 0 || plusCount.today > 0 || hidayat.length > 0;
   const visibleTabs = (["med", "act"] as const).filter((k) => (k === "med" ? hasMed : hasAct));
   // Onglet choisi masqué (sans contenu pour cette āyah) : on montre l'autre.
   const shownTab: MainTab = visibleTabs.includes(main) ? main : (visibleTabs[0] ?? main);
@@ -331,7 +342,16 @@ function EtudePage() {
             <ChevronLeft className="size-5" />
           </button>
           <div className="flex min-w-0 flex-1 items-center justify-center gap-1 text-sm font-semibold text-foreground">
-            <span className="truncate">{chapterMeta?.nameFrench ?? `Sourate ${surah}`} ·</span>
+            <button
+              type="button"
+              onClick={() => setSurahOpen(true)}
+              aria-label="Choisir une sourate"
+              className="flex min-w-0 items-center gap-0.5 rounded-full px-1"
+            >
+              <span className="truncate">{chapterMeta?.nameFrench ?? `Sourate ${surah}`}</span>
+              <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
+            </button>
+            <span>·</span>
             <VerseKeyEditor
               surah={surah}
               ayah={ayah}
@@ -612,6 +632,14 @@ function EtudePage() {
                         <TaList items={taTawjihat} lang={lang} ayah={ayah} />
                       </section>
                     )}
+                    {hidayat.length > 0 && (
+                      <section>
+                        <SectionTitle ar={ar}>{ar ? "هداية الآيات" : "Enseignements des āyāt"}</SectionTitle>
+                        <div dir="ltr">
+                          <AysarHidayat items={hidayat} show={ar ? "ar" : "fr"} cachePrefix={`aysar:${surah}:${ayah}`} />
+                        </div>
+                      </section>
+                    )}
                     {plusCount.today > 0 && (
                       <section>
                         <SectionTitle ar={ar}>{ar ? "في حياتي" : "Dans ma vie"}</SectionTitle>
@@ -627,6 +655,18 @@ function EtudePage() {
       </div>
 
 
+      {surahOpen && (
+        <SurahPickerSheet
+          chapters={chapters ?? []}
+          currentId={surah}
+          onClose={() => setSurahOpen(false)}
+          onPick={(c) => {
+            setSurahOpen(false);
+            navigate({ to: "/etude/$surah/$ayah", params: { surah: String(c.id), ayah: "1" }, search });
+          }}
+        />
+      )}
+
       {copied && (
         <div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center">
           <span className="rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground">
@@ -635,75 +675,6 @@ function EtudePage() {
         </div>
       )}
     </div>
-  );
-}
-
-/**
- * Numéro « sourate:āyah » modifiable directement dans l'en-tête : deux petits
- * champs ; validation à « Entrée » ou en quittant le champ. Une valeur hors
- * limites est ramenée dans les bornes (1–114, 1–nombre d'āyāt).
- */
-function VerseKeyEditor({
-  surah,
-  ayah,
-  versesCountOf,
-  onGo,
-}: {
-  surah: number;
-  ayah: number;
-  versesCountOf: (surah: number) => number | undefined;
-  onGo: (surah: number, ayah: number) => void;
-}) {
-  const [s, setS] = useState(String(surah));
-  const [a, setA] = useState(String(ayah));
-  const ayahRef = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    setS(String(surah));
-    setA(String(ayah));
-  }, [surah, ayah]);
-  const commit = (nextS = s, nextA = a) => {
-    const sn = Math.min(114, Math.max(1, Math.floor(Number(nextS)) || surah));
-    const max = versesCountOf(sn) ?? 286;
-    const an = Math.min(max, Math.max(1, Math.floor(Number(nextA)) || 1));
-    setS(String(sn));
-    setA(String(an));
-    if (sn !== surah || an !== ayah) onGo(sn, an);
-  };
-  const field =
-    "h-7 rounded-md border-b border-dashed border-primary/60 bg-transparent px-0.5 text-center tabular-nums text-primary outline-none focus:border-solid focus:bg-primary/5";
-  const onKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-  };
-  return (
-    <span className="inline-flex shrink-0 items-center">
-      <input
-        aria-label="Numéro de la sourate"
-        inputMode="numeric"
-        value={s}
-        onChange={(e) => setS(e.target.value.replace(/\D/g, "").slice(0, 3))}
-        onFocus={(e) => e.target.select()}
-        onBlur={(e) => {
-          // Passage au champ āyah : on attend la fin de la saisie.
-          if (e.relatedTarget !== ayahRef.current) commit();
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") ayahRef.current?.focus();
-        }}
-        className={cn(field, "w-[3ch]")}
-      />
-      <span>:</span>
-      <input
-        ref={ayahRef}
-        aria-label="Numéro de l'āyah"
-        inputMode="numeric"
-        value={a}
-        onChange={(e) => setA(e.target.value.replace(/\D/g, "").slice(0, 3))}
-        onFocus={(e) => e.target.select()}
-        onBlur={() => commit()}
-        onKeyDown={onKey}
-        className={cn(field, "w-[3.5ch]")}
-      />
-    </span>
   );
 }
 
@@ -854,7 +825,7 @@ function MokhtasarLessons({ surah, ayah }: { surah: number; ayah: number }) {
   );
 }
 
-type StudyTab = "hamidullah" | "mukhtasar" | "muyassar" | "saadi" | "ibnkathir" | "qurtubi" | "asbab";
+type StudyTab = "hamidullah" | "mukhtasar" | "muyassar" | "saadi" | "ibnkathir" | "qurtubi" | "aysar" | "asbab";
 type TafsirTab = Exclude<StudyTab, "asbab" | "hamidullah">;
 type StudyLang = "fr" | "ar";
 type MainTab = "med" | "act";
@@ -878,6 +849,7 @@ const SOURCE_CHIPS: { key: StudyTab; label: string; ar: string }[] = [
   { key: "saadi", label: "Tafsīr as-Saʿdī", ar: "تفسير السعدي" },
   { key: "ibnkathir", label: "Tafsīr Ibn Kathīr", ar: "تفسير ابن كثير" },
   { key: "qurtubi", label: "Tafsīr al-Qurṭubī", ar: "تفسير القرطبي" },
+  { key: "aysar", label: "Aysar at-Tafāsīr", ar: "أيسر التفاسير" },
   { key: "asbab", label: "Asbāb an-nuzūl", ar: "أسباب النزول" },
 ];
 
@@ -898,6 +870,11 @@ const TAFSIR_META: Record<
   qurtubi: { title: "Tafsîr al-Qurtubî", note: "Al-Imâm al-Qurtubî — Al-Jâmiʿ li-ahkâm al-Qur'ân.", hasFrench: false },
   saadi: { title: "Tafsîr as-Saʿdî", note: "Cheikh ʿAbd ar-Rahmân as-Saʿdî.", hasFrench: false },
   ibnkathir: { title: "Tafsîr Ibn Kathîr", note: "Al-Hâfiz Ibn Kathîr.", hasFrench: false },
+  aysar: {
+    title: "Aysar at-Tafâsîr",
+    note: "Abû Bakr Jâbir al-Jazâ'irî — Aysar at-Tafâsîr li-kalâm al-ʿAlî al-Kabîr.",
+    hasFrench: false,
+  },
 };
 
 /** Texte arabe avec les notes d'édition [[…]] atténuées (jamais supprimées). */
@@ -969,7 +946,9 @@ function TafsirReader({
           ? "ar-tafseer-al-qurtubi"
           : tab === "saadi"
             ? "ar-tafsir-as-saadi"
-            : "ar-tafsir-ibn-kathir";
+            : tab === "aysar"
+              ? "abu-bakr-jabir-al-jazairi"
+              : "ar-tafsir-ibn-kathir";
 
   const noFrench = wantFr && !meta.hasFrench;
   const needArabic = wantAr || noFrench;
@@ -1080,131 +1059,6 @@ function TafsirReader({
       </p>
     </div>
   );
-}
-
-/** Découpe un texte en morceaux d'au plus `max` caractères, à la fin d'une phrase si possible. */
-function chunkText(text: string, max = 1200): string[] {
-  const out: string[] = [];
-  let cur = "";
-  for (const piece of text.split(/(?<=[.؟!۔:])\s+/)) {
-    if (cur && cur.length + piece.length + 1 > max) {
-      out.push(cur);
-      cur = "";
-    }
-    cur = cur ? `${cur} ${piece}` : piece;
-    while (cur.length > max) {
-      out.push(cur.slice(0, max));
-      cur = cur.slice(max);
-    }
-  }
-  if (cur.trim()) out.push(cur);
-  return out;
-}
-
-/**
- * Traduction française automatique. Utilise d'abord le traducteur du navigateur
- * (sur l'appareil) quand il existe ; sinon le service de traduction de Google,
- * appelé directement, sans bouton. Résultat gardé sur l'appareil.
- */
-async function translateToFrench(text: string, from: "ar" | "en"): Promise<string> {
-  const T = (globalThis as unknown as { Translator?: any }).Translator;
-  if (T) {
-    try {
-      const opts = { sourceLanguage: from, targetLanguage: "fr" };
-      if ((await T.availability(opts)) !== "unavailable") {
-        const tr = await T.create(opts);
-        const parts = text.split(/\n+/).filter((p) => p.trim());
-        const out: string[] = [];
-        for (const p of parts) out.push(await tr.translate(p));
-        return out.join("\n\n");
-      }
-    } catch {
-      /* repli sur le service en ligne */
-    }
-  }
-  const out: string[] = [];
-  for (const para of text.split(/\n+/).filter((p) => p.trim())) {
-    const pieces: string[] = [];
-    for (const c of chunkText(para)) {
-      const res = await fetch(
-        `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=fr&dt=t`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: `q=${encodeURIComponent(c)}`,
-        },
-      );
-      if (!res.ok) throw new Error("translate " + res.status);
-      const data = (await res.json()) as [string, string][][];
-      pieces.push((data[0] ?? []).map((x) => x[0]).join(""));
-    }
-    out.push(pieces.join(" "));
-  }
-  return out.join("\n\n");
-}
-
-/** Texte traduit automatiquement en français, sans demander ; l'étiquette « non officielle » est portée par la source. */
-function AutoTranslate({
-  cacheKey,
-  text,
-  from = "ar",
-}: {
-  cacheKey: string;
-  text: string;
-  from?: "ar" | "en";
-}) {
-  const storeKey = `tr-fr:${cacheKey}`;
-  const [fr, setFr] = useState<string | null>(null);
-  const [state, setState] = useState<"busy" | "done" | "error">("busy");
-  useEffect(() => {
-    let cancelled = false;
-    let cached: string | null = null;
-    try {
-      cached = localStorage.getItem(storeKey);
-    } catch {
-      /* indisponible */
-    }
-    if (cached) {
-      setFr(cached);
-      setState("done");
-      return;
-    }
-    setFr(null);
-    setState("busy");
-    translateToFrench(text, from)
-      .then((result) => {
-        if (cancelled) return;
-        setFr(result);
-        setState("done");
-        try {
-          localStorage.setItem(storeKey, result);
-        } catch {
-          /* quota */
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setState("error");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [storeKey, text, from]);
-
-  if (state === "done" && fr) {
-    return <p className="whitespace-pre-line text-[1.05rem] leading-[1.95] text-foreground">{fr}</p>;
-  }
-  if (state === "error") {
-    const google = `https://translate.google.com/?sl=${from}&tl=fr&text=${encodeURIComponent(text.slice(0, 1500))}&op=translate`;
-    return (
-      <p className="text-xs text-muted-foreground">
-        Traduction indisponible.{" "}
-        <a href={google} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary">
-          Ouvrir dans Google Traduction ↗
-        </a>
-      </p>
-    );
-  }
-  return <p className="text-xs text-muted-foreground">Traduction…</p>;
 }
 
 /** Contexte / Leçons / Méditer / Dans ma vie — portée, provenance via ⓘ. */

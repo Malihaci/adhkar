@@ -22,7 +22,7 @@ PWA Coran + Adhkār en français. TanStack Start / React 19 / Tailwind v4. Dépl
 ## Étude par āyah (décisions de l'utilisateur, 13/12/2026)
 - **Volet d'une āyah** (ouvert depuis la lecture du Mushaf, « Méditer ») : ordre fixe de haut en bas : ‹ Āyah n › · fermer ×, puis **Tafsīr** (choix dans une liste, toujours présent pour chaque āyah), puis **onglets** (Méditation · Agir · Conseils · Révélation · Hadiths, français seulement), puis le contenu de l'onglet choisi.
 - Un onglet sans contenu pour l'āyah est **masqué**, jamais affiché vide.
-- Tafsīr proposés : Sa'dī, Ibn Kathīr, al-Qurṭubī, al-Baghawī, al-Ṭabarī, Muyassar, Mukhtaṣar, Hamidullah (traduction), et Aysar at-Tafāsīr si l'utilisateur le valide. Texte français affiché d'abord ; « Source en arabe » en lien bleu sous le texte pour le texte arabe.
+- Tafsīr proposés : Sa'dī, Ibn Kathīr, al-Qurṭubī, al-Baghawī, al-Ṭabarī, Muyassar, Mukhtaṣar, Hamidullah (traduction), et Aysar at-Tafāsīr. Les « هداية الآيات » d'Aysar (QUL 507, slug `abu-bakr-jabir-al-jazairi`) sont validées par l'utilisateur (13/12/2026) : Agir, « Comprendre — Tadabbur », « Méditer cette page ». Texte français affiché d'abord ; « Source en arabe » en lien bleu sous le texte pour le texte arabe.
 - Navigation entre āyāt : glisser à gauche/droite ou petits boutons ‹ ›.
 - Fiche de sourate (ampoule) : source « أول مرة أتدبر القرآن » (عادل محمد خليل) pour toutes les sourates ; ne pas la réécrire si elle existe déjà.
 - Méditation / Agir / Conseils / Révélation / Hadiths : sources = « القرآن تدبر وعمل » (517, `tadabbur-wa-amal`) et les livres fournis par l'utilisateur (scans du 517, *Hidāyāt al-Qurʾān*, *Aysar at-Tafāsīr*, adhkār et duʿāʾ). Hadiths seulement s'ils se rapportent réellement à l'āyah, authentiques, avec recueil et numéro.

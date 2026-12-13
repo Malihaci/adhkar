@@ -514,3 +514,37 @@ export function SurahList<C extends SurahListChapter>({
     </>
   );
 }
+
+/** Panneau « Sourate » (bas d'écran) : même liste que « Aller à… › Sourate » du Coran. */
+export function SurahPickerSheet<C extends SurahListChapter>({
+  chapters,
+  currentId,
+  onPick,
+  onClose,
+}: {
+  chapters: C[];
+  currentId?: number;
+  onPick: (c: C) => void;
+  onClose: () => void;
+}) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-sm" onClick={onClose}>
+      <div
+        className="max-h-[80dvh] w-full overflow-y-auto rounded-t-3xl border-t border-border bg-card p-4"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="font-display text-lg font-semibold">Sourate</h2>
+          <button
+            onClick={onClose}
+            aria-label="Fermer"
+            className="grid size-9 place-items-center rounded-full border border-border"
+          >
+            <X className="size-4" />
+          </button>
+        </div>
+        <SurahList chapters={chapters} currentId={currentId} onPick={onPick} />
+      </div>
+    </div>
+  );
+}

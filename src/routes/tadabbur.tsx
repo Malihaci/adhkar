@@ -23,11 +23,14 @@ import {
 } from "lucide-react";
 import { baqaraJuz1 } from "@/data/tadabbur";
 import { AyahText, Basmala, splitBasmala } from "@/components/AyahText";
-import { fetchSurahList, fetchSurahText, fetchTafsir, type TafsirSlug } from "@/lib/quran";
+import { fetchAysarHidayat, fetchSurahList, fetchSurahText, fetchTafsir, type TafsirSlug } from "@/lib/quran";
+import { AysarHidayat } from "@/components/AysarHidayat";
 import { diffWords, findMutashabihat, parseWaqafat, summarize } from "@/lib/waqafat";
 import { cn } from "@/lib/utils";
 import { fetchChapters } from "@/lib/mushaf";
-import { SurahList } from "@/components/GoToPanel";
+import { SurahPickerSheet } from "@/components/GoToPanel";
+import { VerseKeyEditor } from "@/components/VerseKeyEditor";
+import { WordMeanings } from "@/components/WordMeanings";
 
 export const Route = createFileRoute("/tadabbur")({
   head: () => ({
@@ -57,7 +60,7 @@ type Tab = "tadabbur" | "tafsir" | "mots" | "similaires" | "favoris";
 const TABS: { key: Tab; label: string; icon: typeof Lightbulb; tone: string }[] = [
   { key: "tadabbur", label: "Tadabbur", icon: Lightbulb, tone: "text-gold" },
   { key: "tafsir", label: "Tafsir", icon: BookOpen, tone: "text-primary" },
-  { key: "mots", label: "Linguistique", icon: Languages, tone: "text-sky-400" },
+  { key: "mots", label: "Sens des mots", icon: Languages, tone: "text-sky-400" },
   {
     key: "similaires",
     label: "Moutachabihât",
@@ -89,7 +92,8 @@ const ls = {
 function AyahStudyPage() {
   const [surah, setSurah] = useState(2);
   const [idx, setIdx] = useState(0);
-  const [mode, setMode] = useState<Mode>("lecture");
+  // Plus de bascule Lecture / Étude : tout le contenu d'étude est toujours affiché.
+  const [mode, setMode] = useState<Mode>("etude");
   const [tab, setTab] = useState<Tab>("tadabbur");
   const [tajwid, setTajwid] = useState(true);
   const [panel, setPanel] = useState<null | "goto" | "surah">(null);
@@ -100,8 +104,6 @@ function AyahStudyPage() {
   useEffect(() => {
     setFavs(ls.get<string[]>("q-favs", []));
     setDone(ls.get<string[]>("q-actions", []));
-    const m = localStorage.getItem("q-mode");
-    if (m === "etude" || m === "lecture") setMode(m);
     const pos = ls.get<{ s: number; a: number } | null>("q-pos", null);
     if (pos && pos.s >= 1 && pos.s <= 114) {
       setSurah(pos.s);
@@ -143,7 +145,33 @@ function AyahStudyPage() {
     setMode(m);
     localStorage.setItem("q-mode", m);
   };
-  const go = (d: number) => setIdx((i) => Math.min(Math.max(total - 1, 0), Math.max(0, i + d)));
+  // Navigation PAGE par page (comme « القرآن تدبر وعمل ») : la page du Mushaf de
+  // l'āyah choisie est affichée en entier ; ‹ › passent à la page voisine, en
+  // changeant de sourate si besoin. « last » : aller à la dernière page de la
+  // sourate précédente une fois son texte chargé.
+  const [pending, setPending] = useState<null | "last">(null);
+  const curPage = ayah?.page ?? 0;
+  const pageAyahs = (ayahs ?? []).filter((a) => a.page === curPage);
+  const go = (d: number) => {
+    if (!ayahs?.length || !curPage) return;
+    const target = curPage + d;
+    const i = ayahs.findIndex((a) => a.page === target);
+    if (i >= 0) {
+      setIdx(i);
+    } else if (d > 0 && surah < 114) {
+      setSurah(surah + 1);
+      setIdx(0);
+    } else if (d < 0 && surah > 1) {
+      setSurah(surah - 1);
+      setPending("last");
+    }
+  };
+  useEffect(() => {
+    if (pending !== "last" || !ayahs?.length) return;
+    const lastPage = ayahs[ayahs.length - 1].page;
+    setIdx(Math.max(0, ayahs.findIndex((a) => a.page === lastPage)));
+    setPending(null);
+  }, [pending, ayahs]);
   const jump = (key: string) => {
     const [s, a] = key.split(":").map(Number);
     setSurah(s);
@@ -189,68 +217,60 @@ function AyahStudyPage() {
 
   return (
     <div className="flex h-[calc(100dvh-4.5rem-env(safe-area-inset-bottom))] flex-col bg-background">
-      {/* Barre unique */}
-      <header className="shrink-0 border-b border-border/40 bg-card/80 backdrop-blur-xl">
-        <div className="mx-auto grid max-w-2xl grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-2 px-3 pt-2.5">
+      {/* En-tête sur une ligne, comme l'étude d'une āyah : ⌂ ‹ Sourate · s:a › 🔍 */}
+      <header className="shrink-0 border-b border-border/40 bg-card/90 px-2 py-1.5 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-2xl items-center gap-1">
           <Link
             to="/"
             aria-label="Accueil"
-            className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
+            className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
           >
-            <Home className="size-[18px]" />
+            <Home className="size-5" />
           </Link>
           <button
-            type="button"
-            onClick={() => setPanel("surah")}
-            aria-label="Choisir une sourate"
-            className="flex h-9 w-full min-w-0 items-center justify-between gap-1 rounded-full border border-border/60 bg-background px-3 text-sm font-semibold text-foreground"
+            onClick={() => go(-1)}
+            disabled={surah === 1 && curPage <= 1}
+            aria-label="Page précédente"
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition active:scale-95 disabled:opacity-30"
           >
-            <span className="truncate">
-              {surah}. {chapter?.nameFrench ?? meta?.frenchName ?? ""}
-            </span>
-            <ChevronDown className="size-4 shrink-0 text-muted-foreground" />
+            <ChevronLeft className="size-5" />
           </button>
-          <select
-            aria-label="Choisir un verset"
-            value={Math.min(idx, Math.max(total - 1, 0))}
-            onChange={(e) => setIdx(Number(e.target.value))}
-            className="h-9 w-16 shrink-0 rounded-full border border-border/60 bg-background px-2 text-center text-sm font-bold text-primary"
+          <div className="flex min-w-0 flex-1 items-center justify-center gap-1 text-sm font-semibold text-foreground">
+            <button
+              type="button"
+              onClick={() => setPanel("surah")}
+              aria-label="Choisir une sourate"
+              className="flex min-w-0 items-center gap-0.5 rounded-full px-1"
+            >
+              <span className="truncate">{chapter?.nameFrench ?? meta?.frenchName ?? `Sourate ${surah}`}</span>
+              <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
+            </button>
+            <span>·</span>
+            <VerseKeyEditor
+              surah={surah}
+              ayah={ayah?.n ?? idx + 1}
+              versesCountOf={(n) => chapters?.find((c) => c.id === n)?.versesCount}
+              onGo={(s2, a2) => {
+                setSurah(s2);
+                setIdx(a2 - 1);
+              }}
+            />
+          </div>
+          <button
+            onClick={() => go(1)}
+            disabled={total === 0 || (surah === 114 && idx >= total - 1)}
+            aria-label="Page suivante"
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition active:scale-95 disabled:opacity-30"
           >
-            {(ayahs ?? []).map((a, i) => (
-              <option key={a.n} value={i}>
-                {a.n}
-              </option>
-            ))}
-          </select>
+            <ChevronRight className="size-5" />
+          </button>
           <button
             onClick={() => setPanel("goto")}
             aria-label="Recherche"
-            className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
+            className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
           >
-            <Search className="size-[18px]" />
+            <Search className="size-5" />
           </button>
-        </div>
-
-        <div className="mx-auto flex max-w-2xl items-center gap-2 px-3 pb-2.5 pt-2">
-          <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            <Chip>Juz' {ayah?.juz ?? "–"}</Chip>
-            <Chip>Hizb {ayah ? Math.ceil(ayah.hizbQuarter / 4) : "–"}</Chip>
-            <Chip>Page {ayah?.page ?? "–"}</Chip>
-          </div>
-          <div className="flex shrink-0 gap-1 rounded-full bg-muted/70 p-1">
-            <ModeBtn
-              active={mode === "lecture"}
-              onClick={() => setModeP("lecture")}
-              icon={BookOpen}
-              label="Lecture"
-            />
-            <ModeBtn
-              active={mode === "etude"}
-              onClick={() => setModeP("etude")}
-              icon={GraduationCap}
-              label="Étude"
-            />
-          </div>
         </div>
       </header>
 
@@ -263,12 +283,12 @@ function AyahStudyPage() {
                 {meta?.name ?? "—"}
               </h1>
               <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-muted-foreground">
-                {meta?.frenchName} · verset {ayah?.n ?? "–"}
+                {meta?.frenchName} · page {curPage || "–"} · verset {ayah?.n ?? "–"}
                 {total ? ` / ${total}` : ""}
               </p>
             </div>
 
-            <div className="my-6 h-px bg-[linear-gradient(90deg,transparent,color-mix(in_oklab,var(--gold)_45%,transparent),transparent)]" />
+            <div className="mt-5" />
 
             {loadingSurah || !ayah ? (
               <p className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
@@ -276,7 +296,15 @@ function AyahStudyPage() {
               </p>
             ) : (
               <>
-                <MushafText text={ayah.arabic} n={ayah.n} tajwid={tajwid} />
+                <PageText
+                  ayahs={pageAyahs}
+                  selected={ayah.n}
+                  tajwid={tajwid}
+                  onSelect={(n) => setIdx(Math.max(0, (ayahs ?? []).findIndex((a) => a.n === n)))}
+                />
+                <p className="mt-3 text-center text-[11px] text-muted-foreground">
+                  Touchez une āyah pour l'étudier.
+                </p>
 
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-2">
                   <AyahAudio surah={surah} ayah={ayah.n} />
@@ -347,6 +375,9 @@ function AyahStudyPage() {
                   onToggleDone={toggleDone}
                 />
               )}
+              {ayah && tab === "tadabbur" && (
+                <AysarSection key={`a-${surah}-${ayah.n}`} surah={surah} ayah={ayah.n} />
+              )}
               {ayah && tab === "tafsir" && (
                 <TafsirTab
                   key={`f-${surah}-${ayah.n}`}
@@ -389,61 +420,17 @@ function AyahStudyPage() {
         </div>
       </div>
 
-      {/* Navigation flottante */}
-      <nav className="shrink-0 border-t border-border/40 bg-card/90 px-3 py-2 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-2xl items-center gap-2">
-          <button
-            onClick={() => go(-1)}
-            disabled={idx === 0}
-            aria-label="Verset précédent"
-            className="grid h-12 flex-1 place-items-center rounded-2xl bg-muted/70 text-muted-foreground transition hover:text-foreground disabled:opacity-30"
-          >
-            <ChevronLeft className="size-5" />
-          </button>
-          <button
-            onClick={() => setPanel("goto")}
-            className="h-12 shrink-0 rounded-2xl bg-primary/12 px-6 text-sm font-bold text-primary"
-          >
-            {surah}:{ayah?.n ?? "–"}
-          </button>
-          <button
-            onClick={() => go(1)}
-            disabled={total === 0 || idx >= total - 1}
-            aria-label="Verset suivant"
-            className="grid h-12 flex-1 place-items-center rounded-2xl bg-muted/70 text-muted-foreground transition hover:text-foreground disabled:opacity-30"
-          >
-            <ChevronRight className="size-5" />
-          </button>
-        </div>
-      </nav>
-
       {panel === "surah" && (
-        <div className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-sm" onClick={() => setPanel(null)}>
-          <div
-            className="max-h-[80dvh] w-full overflow-y-auto rounded-t-3xl border-t border-border bg-card p-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-display text-lg font-semibold">Sourate</h2>
-              <button
-                onClick={() => setPanel(null)}
-                aria-label="Fermer"
-                className="grid size-9 place-items-center rounded-full border border-border"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-            <SurahList
-              chapters={chapters ?? []}
-              currentId={surah}
-              onPick={(c) => {
-                setSurah(c.id);
-                setIdx(0);
-                setPanel(null);
-              }}
-            />
-          </div>
-        </div>
+        <SurahPickerSheet
+          chapters={chapters ?? []}
+          currentId={surah}
+          onClose={() => setPanel(null)}
+          onPick={(c) => {
+            setSurah(c.id);
+            setIdx(0);
+            setPanel(null);
+          }}
+        />
       )}
 
       {panel === "goto" && (
@@ -455,39 +442,23 @@ function AyahStudyPage() {
   );
 }
 
-/* ---------- Briques UI ---------- */
-
-function Chip({ children }: { children: React.ReactNode }) {
-  return <span className="shrink-0 rounded-full bg-muted/70 px-2.5 py-1">{children}</span>;
-}
-
-function ModeBtn({
-  active,
-  onClick,
-  icon: Icon,
-  label,
-}: {
-  active: boolean;
-  onClick: () => void;
-  icon: typeof BookOpen;
-  label: string;
-}) {
+/** « هداية الآيات » d'Aysar at-Tafāsīr pour l'āyah choisie (groupe d'āyāt inclus). */
+function AysarSection({ surah, ayah }: { surah: number; ayah: number }) {
+  const { data: items = [] } = useQuery({
+    queryKey: ["aysar", surah, ayah],
+    queryFn: () => fetchAysarHidayat(surah, ayah),
+    staleTime: Infinity,
+  });
+  if (!items.length) return null;
   return (
-    <button
-      onClick={onClick}
-      aria-pressed={active}
-      className={cn(
-        "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition",
-        active
-          ? "bg-card text-foreground shadow-sm"
-          : "text-muted-foreground hover:text-foreground",
-      )}
-    >
-      <Icon className="size-3.5" />
-      {label}
-    </button>
+    <section className="space-y-2">
+      <h3 className="text-sm font-bold text-foreground">Enseignements des āyāt — Aysar at-Tafāsīr</h3>
+      <AysarHidayat items={items} cachePrefix={`aysar:${surah}:${ayah}`} />
+    </section>
   );
 }
+
+/* ---------- Briques UI ---------- */
 
 function IconBtn({
   label,
@@ -521,6 +492,77 @@ const MADD = /\u0653/;
 const SHADDA = "\u0651";
 
 /** Texte du mushaf avec repères de tajwid simples (madd, ghunnah). */
+/**
+ * Toute la page du Mushaf (āyāt de la sourate en cours sur cette page), en
+ * texte continu ; l'āyah choisie est surlignée, un toucher en choisit une autre.
+ */
+function PageText({
+  ayahs,
+  selected,
+  tajwid,
+  onSelect,
+}: {
+  ayahs: { n: number; arabic: string }[];
+  selected: number;
+  tajwid: boolean;
+  onSelect: (n: number) => void;
+}) {
+  return (
+    <>
+      {ayahs.map((a) => {
+        const { basmala, rest } = splitBasmala(a.arabic);
+        return a.n === 1 && basmala && rest ? <Basmala key="b" text={basmala} /> : null;
+      })}
+      <p
+        lang="ar"
+        dir="rtl"
+        className="font-arabic text-justify text-[1.5rem] font-bold leading-[2.4] text-foreground [text-align-last:center] sm:text-[1.85rem]"
+      >
+        {ayahs.map((a) => {
+          const { basmala, rest } = splitBasmala(a.arabic);
+          const body = rest || basmala || "";
+          const on = a.n === selected;
+          return (
+            <span
+              key={a.n}
+              role="button"
+              tabIndex={0}
+              onClick={() => onSelect(a.n)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") onSelect(a.n);
+              }}
+              aria-pressed={on}
+              className={cn(
+                "cursor-pointer rounded-lg px-0.5 transition [box-decoration-break:clone]",
+                on ? "bg-gold/15" : "hover:bg-muted/60",
+              )}
+            >
+              {tajwid
+                ? body
+                    .split(/\s+/)
+                    .filter(Boolean)
+                    .map((w, i) => (
+                      <span
+                        key={i}
+                        className={cn(
+                          MADD.test(w) ? "text-primary" : /[نم]\u0651/.test(w) ? "text-gold" : "text-foreground",
+                        )}
+                      >
+                        {w}{" "}
+                      </span>
+                    ))
+                : `${body} `}
+              <span className="mx-1 inline-grid size-7 place-items-center rounded-full border border-gold/50 align-middle font-sans text-xs font-semibold text-gold">
+                {a.n}
+              </span>{" "}
+            </span>
+          );
+        })}
+      </p>
+    </>
+  );
+}
+
 function MushafText({ text, n, tajwid }: { text: string; n: number; tajwid: boolean }) {
   const { basmala, rest } = splitBasmala(text);
   const body = rest || basmala || "";
@@ -899,20 +941,10 @@ function WordsTab({
         placeholder="Rechercher un mot…"
         className="h-11 w-full rounded-2xl border border-border/60 bg-card px-4 text-sm text-foreground"
       />
-      {meanings.map((m) => (
-        <Card key={m.word}>
-          <p lang="ar" dir="rtl" className="font-arabic text-xl font-bold text-gold">
-            {m.word}
-          </p>
-          <p
-            lang="ar"
-            dir="rtl"
-            className="mt-1 font-arabic text-base leading-[2] text-foreground/90"
-          >
-            {m.meaning}
-          </p>
-        </Card>
-      ))}
+      <WordMeanings
+        items={meanings.filter((m) => !q || m.word.includes(q) || m.meaning.includes(q))}
+        cachePrefix={`ta517-mots:${surah}:${ayah}`}
+      />
       {filtered.map((w) => (
         <Card key={w.word}>
           <div className="flex flex-wrap items-center justify-between gap-2">

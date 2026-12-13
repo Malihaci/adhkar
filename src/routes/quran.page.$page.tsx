@@ -73,7 +73,10 @@ import {
 } from "@/lib/mushaf";
 import { useLocalState, useFavorites } from "@/lib/storage";
 import { usePreferences, setQuranOverride, type BelowMode, type BelowSource, type QuranPreferences } from "@/lib/preferences";
-import { fetchMokhtasarLessons, type MokhtasarPassage } from "@/lib/quran";
+import { fetchAysarHidayat, fetchMokhtasarLessons, fetchTafsir, type MokhtasarPassage } from "@/lib/quran";
+import { AysarHidayat } from "@/components/AysarHidayat";
+import { parseTadabburText } from "@/lib/tadabbur-amal";
+import { WordMeanings } from "@/components/WordMeanings";
 import { QuranDisplayModes } from "@/components/QuranDisplayModes";
 import { BelowPanel } from "@/components/BelowPanel";
 import { AyahCards } from "@/components/AyahCards";
@@ -2556,6 +2559,8 @@ function MushafPage() {
           page={page}
           passages={pagePassages}
           chapters={chapters ?? []}
+          firstKey={verses?.[0]?.key}
+          pageKeys={verses?.map((v) => v.key) ?? []}
           onClose={() => setMeditateOpen(false)}
         />
       )}
@@ -3275,18 +3280,55 @@ function PageNumberInput({
   );
 }
 
-/** « Méditer cette page » : les leçons du Tafsīr al-Mukhtasar (français) des passages de la page. */
+/**
+ * « Méditer cette page » : les leçons du Tafsīr al-Mukhtasar (français) des
+ * passages de la page, puis le sens des mots de la page (« القرآن تدبر وعمل »,
+ * dont le texte couvre toute la page du Mushaf).
+ */
 function PageMeditateSheet({
   page,
   passages,
   chapters,
+  firstKey,
+  pageKeys,
   onClose,
 }: {
   page: number;
   passages: MokhtasarPassage[];
   chapters: Chapter[];
+  /** Première āyah de la page (« s:a ») : sert à charger la page de la source 517. */
+  firstKey?: string;
+  /** Toutes les āyāt de la page (« s:a »), pour les hidāyāt d'Aysar at-Tafāsīr. */
+  pageKeys: string[];
   onClose: () => void;
 }) {
+  // Aysar : un texte par GROUPE d'āyāt ; on regroupe les āyāt voisines au même texte.
+  const aysar = useQueries({
+    queries: pageKeys.map((k) => {
+      const [s, a] = k.split(":").map(Number);
+      return {
+        queryKey: ["aysar", s, a],
+        queryFn: () => fetchAysarHidayat(s, a),
+        staleTime: Infinity,
+      };
+    }),
+  });
+  const aysarGroups: { surah: number; from: number; to: number; items: string[] }[] = [];
+  pageKeys.forEach((k, i) => {
+    const items = aysar[i]?.data ?? [];
+    if (!items.length) return;
+    const [s, a] = k.split(":").map(Number);
+    const last = aysarGroups[aysarGroups.length - 1];
+    if (last && last.surah === s && last.items.join("|") === items.join("|")) last.to = a;
+    else aysarGroups.push({ surah: s, from: a, to: a, items });
+  });
+  const [fs, fa] = (firstKey ?? "").split(":").map(Number);
+  const { data: words = [] } = useQuery({
+    queryKey: ["ta517-words", page],
+    queryFn: async () => parseTadabburText(await fetchTafsir("tadabbur-wa-amal", fs, fa)).wordMeanings,
+    enabled: !!fs && !!fa,
+    staleTime: Infinity,
+  });
   return (
     <div className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-sm" onClick={onClose}>
       <div
@@ -3322,6 +3364,26 @@ function PageMeditateSheet({
               </ol>
             </section>
           ))}
+          {aysarGroups.length > 0 && (
+            <section className="space-y-3 pt-2">
+              <h3 className="font-display text-base font-semibold">Enseignements des āyāt — Aysar at-Tafāsīr</h3>
+              {aysarGroups.map((g) => (
+                <AysarHidayat
+                  key={`${g.surah}:${g.from}`}
+                  items={g.items}
+                  show="fr"
+                  cachePrefix={`aysar:${g.surah}:${g.from}`}
+                  range={`${g.surah}:${g.from}${g.to > g.from ? `–${g.to}` : ""}`}
+                />
+              ))}
+            </section>
+          )}
+          {words.length > 0 && (
+            <section className="pt-2">
+              <h3 className="mb-2 font-display text-base font-semibold">Sens des mots</h3>
+              <WordMeanings items={words} cachePrefix={`ta517-mots:p${page}`} />
+            </section>
+          )}
         </div>
       </div>
     </div>

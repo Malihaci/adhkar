@@ -57,7 +57,8 @@ export type TafsirSlug =
   | "ar-tafsir-al-tabari"
   | "ar-tafsir-al-baghawi"
   | "en-asbab-al-nuzul-by-al-wahidi"
-  | "tadabbur-wa-amal";
+  | "tadabbur-wa-amal"
+  | "abu-bakr-jabir-al-jazairi";
 
 /**
  * Association explicite (jamais un "sinon") entre un slug et la clé du
@@ -201,4 +202,28 @@ export function fetchMokhtasarLessons(): Promise<MokhtasarPassage[]> {
       return [] as MokhtasarPassage[];
     });
   return lessonsPromise;
+}
+
+/**
+ * « هداية الآيات » d'Aysar at-Tafāsīr (Abū Bakr al-Jazāʾirī, QUL 507) : la
+ * liste qui suit l'en-tête « من هداية الآيات », texte arabe tel quel (seuls
+ * les numéros « ١- » de début de point sont retirés pour l'affichage en liste).
+ * Le texte d'Aysar couvre un GROUPE d'āyāt : le même pour chaque āyah du groupe.
+ */
+export function extractHidayat(text: string): string[] {
+  // En-tête : « هداية الآيات », « هداية الآية الكريمة »… en début de ligne.
+  const m = text.match(/(^|\n)\s*هداية الآي(?:ات|ة)[^\n]*\n/);
+  if (!m || m.index == null) return [];
+  return text
+    .slice(m.index + m[0].length)
+    .split(/\n+/)
+    .map((l) => l.trim())
+    .filter((l) => l && !/^من هداية/.test(l))
+    .map((l) => l.replace(/^[٠-٩0-9]+\s*[-–.)]\s*/, "").trim())
+    .filter(Boolean);
+}
+
+/** Hidāyāt d'Aysar pour une āyah (groupe d'āyāt inclus). */
+export async function fetchAysarHidayat(surah: number, ayah: number): Promise<string[]> {
+  return extractHidayat(await fetchTafsir("abu-bakr-jabir-al-jazairi", surah, ayah));
 }
