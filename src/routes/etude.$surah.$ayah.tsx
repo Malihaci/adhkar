@@ -78,7 +78,7 @@ function EtudePage() {
   const verseKey = `${surah}:${ayah}`;
 
   const [tab, setTab] = useState<StudyTab>("hamidullah");
-  const [main, setMain] = useState<MainTab>("comp");
+  const [main, setMain] = useState<MainTab>("med");
   const [lang, setLang] = useLocalState<StudyLang>("etude:lang", "fr");
   const [menuOpen, setMenuOpen] = useState(false);
   const [sourceOpen, setSourceOpen] = useState(false);
@@ -279,6 +279,17 @@ function EtudePage() {
     today: todayItems.length,
   };
 
+  const ar = lang === "ar";
+  const hasMed = plusCount.tadabbur > 0;
+  const hasAct = plusCount.amal > 0 || plusCount.tawjihat > 0 || plusCount.today > 0;
+  const visibleTabs = (["med", "act"] as const).filter((k) => (k === "med" ? hasMed : hasAct));
+  // Onglet choisi masqué (sans contenu pour cette āyah) : on montre l'autre.
+  const shownTab: MainTab = visibleTabs.includes(main) ? main : (visibleTabs[0] ?? main);
+  const sourceLabel = (k: StudyTab) => {
+    const c = SOURCE_CHIPS.find((x) => x.key === k);
+    return c ? (ar ? c.ar : c.label) : "";
+  };
+
   const startPress = () => {
     longPress.current = window.setTimeout(() => setMenuOpen(true), 500);
   };
@@ -409,77 +420,42 @@ function EtudePage() {
         </div>
       </section>
 
-      {/* Trois onglets sobres (texte + trait), puis UNE liste pour choisir la source. */}
-      <div className="shrink-0 border-b border-border/40 bg-background">
-        <div role="tablist" aria-label="Étudier" className="mx-auto flex max-w-2xl px-2">
-          {MAIN_TABS.map(({ key, label, ar }) => (
-            <button
-              key={key}
-              role="tab"
-              aria-selected={main === key}
-              onClick={() => setMain(key)}
-              className={cn(
-                "relative flex-1 py-2.5 text-center transition",
-                main === key ? "text-primary" : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              <span className="block text-[14px] font-semibold leading-tight">{label}</span>
-              <span lang="ar" className="block font-arabic text-[11px] leading-tight opacity-70">
-                {ar}
-              </span>
-              {main === key && (
-                <span className="absolute inset-x-6 bottom-0 h-[3px] rounded-full bg-primary" aria-hidden />
-              )}
-            </button>
-          ))}
-        </div>
-        {main !== "comp" && (
-          <div className="mx-auto flex max-w-2xl justify-end px-4 pb-2 pt-1">
-            <button
-              type="button"
-              onClick={() => setLang(lang === "ar" ? "fr" : "ar")}
-              aria-label={lang === "ar" ? "Afficher en français" : "Afficher en arabe"}
-              className="flex h-9 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-sm font-bold transition active:scale-95"
-            >
-              <Languages className="size-4 text-primary" />
-              {lang === "ar" ? "FR" : "عربي"}
-            </button>
-          </div>
-        )}
-        {main === "comp" && (
-          <div className="relative mx-auto max-w-2xl px-4 pb-2.5 pt-1">
+      {/* Une seule zone qui défile : le Tafsīr en haut, puis les onglets
+          Tadabbur · Agir (collés en haut au défilement). Un seul bouton de
+          langue pour toute la page : tout en français, ou tout en arabe. */}
+      <div className="min-h-0 flex-1 overflow-y-auto">
+        <div ref={readRef} className="mx-auto max-w-2xl pb-4" dir={ar ? "rtl" : undefined}>
+          <div className="relative px-4 pb-1 pt-3">
             <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => setSourceOpen((v) => !v)}
-              aria-haspopup="listbox"
-              aria-expanded={sourceOpen}
-              className="flex h-10 min-w-0 flex-1 items-center justify-between rounded-xl border border-border bg-card px-3 text-sm"
-            >
-              <span className="truncate">
-                <span className="text-muted-foreground">Source : </span>
-                <span className="font-semibold">{SOURCE_CHIPS.find((c) => c.key === tab)?.label}</span>
-              </span>
-              <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition", sourceOpen && "rotate-180")} />
-            </button>
-            {tab !== "hamidullah" && tab !== "asbab" && (
               <button
                 type="button"
-                onClick={() => setLang(lang === "ar" ? "fr" : "ar")}
-                aria-label={lang === "ar" ? "Afficher le tafsīr en français" : "Afficher le tafsīr en arabe"}
+                onClick={() => setSourceOpen((v) => !v)}
+                aria-haspopup="listbox"
+                aria-expanded={sourceOpen}
+                className="flex h-10 min-w-0 flex-1 items-center justify-between rounded-xl border border-border bg-card px-3 text-sm"
+              >
+                <span className={cn("truncate", ar && "font-arabic")}>
+                  <span className="text-muted-foreground">{ar ? "المصدر: " : "Source : "}</span>
+                  <span className="font-semibold">{sourceLabel(tab)}</span>
+                </span>
+                <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition", sourceOpen && "rotate-180")} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang(ar ? "fr" : "ar")}
+                aria-label={ar ? "Afficher en français" : "Afficher en arabe"}
                 className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-sm font-bold transition active:scale-95"
               >
                 <Languages className="size-4 text-primary" />
-                {lang === "ar" ? "FR" : "عربي"}
+                {ar ? "FR" : "عربي"}
               </button>
-            )}
             </div>
             {sourceOpen && (
               <>
                 <div className="fixed inset-0 z-30" onClick={() => setSourceOpen(false)} />
                 <ul
                   role="listbox"
-                  aria-label="Source"
+                  aria-label={ar ? "المصدر" : "Source"}
                   className="absolute inset-x-4 top-full z-40 mt-1 overflow-hidden rounded-2xl border border-border bg-card p-1 shadow-[var(--shadow-elevated)]"
                 >
                   {SOURCE_CHIPS.map((c) => (
@@ -492,11 +468,12 @@ function EtudePage() {
                           setSourceOpen(false);
                         }}
                         className={cn(
-                          "flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm",
+                          "flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-start text-sm",
+                          ar && "font-arabic",
                           tab === c.key ? "bg-primary/10 font-semibold text-primary" : "hover:bg-muted",
                         )}
                       >
-                        {c.label}
+                        {sourceLabel(c.key)}
                         {tab === c.key && <Check className="size-4" />}
                       </button>
                     </li>
@@ -505,19 +482,16 @@ function EtudePage() {
               </>
             )}
           </div>
-        )}
-      </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        <div ref={readRef} className="mx-auto max-w-2xl px-4 py-4">
-          <ReadAloudBar
-            target={readRef}
-            resetKey={`${main}-${tab}-${lang}-${verseKey}`}
-            className="mb-4"
-          />
-          {main === "comp" &&
-            (tab === "hamidullah" ? (
-              <div className="space-y-3">
+          <div className="px-4">
+            <ReadAloudBar
+              target={readRef}
+              resetKey={`${main}-${tab}-${lang}-${verseKey}`}
+              className="mb-2 mt-2"
+            />
+            <SectionTitle ar={ar}>{ar ? "التفسير" : "Tafsīr"}</SectionTitle>
+            {tab === "hamidullah" ? (
+              <div className="space-y-3" dir="ltr">
                 {hamidullahPending ? (
                   <Loading />
                 ) : hamidullah ? (
@@ -545,80 +519,87 @@ function EtudePage() {
                 </p>
               </div>
             ) : tab === "asbab" ? (
-              <AsbabPanel key={verseKey} surah={surah} ayah={ayah} items={contexteItems} />
+              <div dir="ltr">
+                <AsbabPanel key={verseKey} surah={surah} ayah={ayah} items={contexteItems} />
+              </div>
             ) : (
-              <TafsirReader
-                key={tab + verseKey}
-                tab={tab}
-                lang={lang}
-                surah={surah}
-                ayah={ayah}
-                versesCount={chapterMeta?.versesCount ?? ayah}
-              />
-            ))}
+              <div dir="ltr">
+                <TafsirReader
+                  key={tab + verseKey}
+                  tab={tab}
+                  lang={lang}
+                  surah={surah}
+                  ayah={ayah}
+                  versesCount={chapterMeta?.versesCount ?? ayah}
+                />
+              </div>
+            )}
+          </div>
 
-          {main === "med" &&
-            (plusCount.tadabbur > 0 ? (
-              <div className="space-y-5">
-                {plusCount.tadabbur > 0 && (
+          {/* Onglets : un onglet sans contenu pour l'āyah est masqué. */}
+          {(hasMed || hasAct) && (
+            <>
+              <div
+                role="tablist"
+                aria-label={ar ? "تدبر وعمل" : "Tadabbur et Agir"}
+                className="sticky top-0 z-20 mt-5 flex border-b border-border/40 bg-background px-2"
+              >
+                {visibleTabs.map((key) => (
+                  <button
+                    key={key}
+                    role="tab"
+                    aria-selected={shownTab === key}
+                    onClick={() => setMain(key)}
+                    className={cn(
+                      "relative flex-1 py-3 text-center font-semibold transition",
+                      ar ? "font-arabic text-base" : "text-[14px]",
+                      shownTab === key ? "text-primary" : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {ar ? MAIN_TABS[key].ar : MAIN_TABS[key].fr}
+                    {shownTab === key && (
+                      <span className="absolute inset-x-6 bottom-0 h-[3px] rounded-full bg-primary" aria-hidden />
+                    )}
+                  </button>
+                ))}
+              </div>
+
+              <div className="space-y-5 px-4 pt-3">
+                {shownTab === "med" && (
                   <section>
-                    <h3 className="mb-2 text-sm font-bold text-foreground">
-                      Méditer{" "}
-                      <span lang="ar" className="font-arabic text-xs font-normal text-muted-foreground">
-                        الوقفات التدبرية
-                      </span>
-                    </h3>
+                    <SectionTitle ar={ar}>{ar ? "الوقفات التدبرية" : "Méditer"}</SectionTitle>
                     <ContentList items={meditateItems} lang={lang} />
                     <TaList items={taTadabbur} lang={lang} ayah={ayah} />
                   </section>
                 )}
-              </div>
-            ) : (
-              <Empty text="Aucun contenu de méditation pour cette āyah dans nos sources." />
-            ))}
 
-          {main === "act" &&
-            (plusCount.amal > 0 || plusCount.tawjihat > 0 || plusCount.today > 0 ? (
-              <div className="space-y-5">
-                {plusCount.amal > 0 && (
-                  <section>
-                    <h3 className="mb-2 text-sm font-bold text-foreground">
-                      Mettre en pratique{" "}
-                      <span lang="ar" className="font-arabic text-xs font-normal text-muted-foreground">
-                        العمل بالآيات
-                      </span>
-                    </h3>
-                    <AgirSection items={agirItems} />
-                    <TaList items={taAmal} lang={lang} ayah={ayah} checkable />
-                  </section>
-                )}
-                {plusCount.tawjihat > 0 && (
-                  <section>
-                    <h3 className="mb-2 text-sm font-bold text-foreground">
-                      Directives{" "}
-                      <span lang="ar" className="font-arabic text-xs font-normal text-muted-foreground">
-                        التوجيهات
-                      </span>
-                    </h3>
-                    <ContentList items={tawjihatLocal} lang={lang} />
-                    <TaList items={taTawjihat} lang={lang} ayah={ayah} />
-                  </section>
-                )}
-                {plusCount.today > 0 && (
-                  <section>
-                    <h3 className="mb-2 text-sm font-bold text-foreground">
-                      Dans ma vie{" "}
-                      <span lang="ar" className="font-arabic text-xs font-normal text-muted-foreground">
-                        في حياتي
-                      </span>
-                    </h3>
-                    <ContentList items={todayItems} lang={lang} />
-                  </section>
+                {shownTab === "act" && (
+                  <>
+                    {plusCount.amal > 0 && (
+                      <section>
+                        <SectionTitle ar={ar}>{ar ? "العمل بالآيات" : "Mettre en pratique"}</SectionTitle>
+                        <AgirSection items={agirItems} />
+                        <TaList items={taAmal} lang={lang} ayah={ayah} checkable />
+                      </section>
+                    )}
+                    {plusCount.tawjihat > 0 && (
+                      <section>
+                        <SectionTitle ar={ar}>{ar ? "التوجيهات" : "Directives"}</SectionTitle>
+                        <ContentList items={tawjihatLocal} lang={lang} />
+                        <TaList items={taTawjihat} lang={lang} ayah={ayah} />
+                      </section>
+                    )}
+                    {plusCount.today > 0 && (
+                      <section>
+                        <SectionTitle ar={ar}>{ar ? "في حياتي" : "Dans ma vie"}</SectionTitle>
+                        <ContentList items={todayItems} lang={lang} />
+                      </section>
+                    )}
+                  </>
                 )}
               </div>
-            ) : (
-              <Empty text="Aucune action rattachée à cette āyah dans nos sources." />
-            ))}
+            </>
+          )}
         </div>
       </div>
 
@@ -813,22 +794,28 @@ function MokhtasarLessons({ surah, ayah }: { surah: number; ayah: number }) {
 type StudyTab = "hamidullah" | "mukhtasar" | "muyassar" | "saadi" | "ibnkathir" | "qurtubi" | "asbab";
 type TafsirTab = Exclude<StudyTab, "asbab" | "hamidullah">;
 type StudyLang = "fr" | "ar";
-type MainTab = "comp" | "med" | "act";
+type MainTab = "med" | "act";
 
-const MAIN_TABS: { key: MainTab; label: string; ar: string; icon: typeof BookOpen }[] = [
-  { key: "comp", label: "Tafsīr", ar: "تفسير", icon: BookOpen },
-  { key: "med", label: "Méditer", ar: "تدبر", icon: Sparkles },
-  { key: "act", label: "Agir", ar: "عمل", icon: Compass },
-];
+const MAIN_TABS: Record<MainTab, { fr: string; ar: string }> = {
+  med: { fr: "Tadabbur", ar: "تدبر" },
+  act: { fr: "Agir", ar: "العمل بالآيات" },
+};
 
-const SOURCE_CHIPS: { key: StudyTab; label: string }[] = [
-  { key: "hamidullah", label: "Traduction — Muhammad Hamidullah" },
-  { key: "muyassar", label: "Tafsīr al-Muyassar" },
-  { key: "mukhtasar", label: "Tafsīr al-Mukhtasar" },
-  { key: "saadi", label: "Tafsīr as-Saʿdī" },
-  { key: "ibnkathir", label: "Tafsīr Ibn Kathīr" },
-  { key: "qurtubi", label: "Tafsīr al-Qurṭubī" },
-  { key: "asbab", label: "Asbāb an-nuzūl" },
+/** Titre de rubrique, dans la langue choisie seulement. */
+function SectionTitle({ ar, children }: { ar: boolean; children: ReactNode }) {
+  return (
+    <h3 className={cn("mb-2 font-bold text-foreground", ar ? "font-arabic text-base" : "text-sm")}>{children}</h3>
+  );
+}
+
+const SOURCE_CHIPS: { key: StudyTab; label: string; ar: string }[] = [
+  { key: "hamidullah", label: "Traduction — Muhammad Hamidullah", ar: "ترجمة حميد الله (بالفرنسية)" },
+  { key: "muyassar", label: "Tafsīr al-Muyassar", ar: "التفسير الميسر" },
+  { key: "mukhtasar", label: "Tafsīr al-Mukhtasar", ar: "المختصر في التفسير" },
+  { key: "saadi", label: "Tafsīr as-Saʿdī", ar: "تفسير السعدي" },
+  { key: "ibnkathir", label: "Tafsīr Ibn Kathīr", ar: "تفسير ابن كثير" },
+  { key: "qurtubi", label: "Tafsīr al-Qurṭubī", ar: "تفسير القرطبي" },
+  { key: "asbab", label: "Asbāb an-nuzūl", ar: "أسباب النزول" },
 ];
 
 const TAFSIR_META: Record<
