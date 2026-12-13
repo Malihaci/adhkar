@@ -32,7 +32,9 @@ export type BelowSource =
   | "mukhtasar-fr"
   | "muyassar"
   | "mukhtasar-ar"
-  | "saadi";
+  | "saadi"
+  | "ibn-kathir"
+  | "qurtubi";
 /** "panel" = page du Mushaf + volet d'une āyah ; "ayah" = une āyah arabe puis le contenu. */
 export type BelowMode = "panel" | "ayah";
 
