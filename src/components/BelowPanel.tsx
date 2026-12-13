@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Check, ChevronDown, ChevronUp, Copy, Sparkles } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Copy, Sparkles, X } from "lucide-react";
 import { ChoiceSelect } from "@/components/ChoiceSelect";
 import { BELOW_SOURCES, fetchBelowText, belowSourceInfo } from "@/lib/belowContent";
 import type { BelowSource, ReadingSize } from "@/lib/preferences";
@@ -113,6 +113,7 @@ export function BelowPanel({
   onSelect,
   onHeight,
   onSourceChange,
+  onClose,
   verseArabic,
   bottomOffset = "0px",
 }: {
@@ -127,6 +128,8 @@ export function BelowPanel({
   onHeight: (px: number) => void;
   /** Change la source (tafsir, traduction…) directement depuis le volet. */
   onSourceChange?: (s: BelowSource) => void;
+  /** Ferme complètement le volet (la source repasse sur « aucun »). */
+  onClose?: () => void;
   /** Texte arabe de chaque āyah de la page, pour la copie (āyah + tafsir). */
   verseArabic?: Record<string, string>;
   /** Hauteur de la barre du bas fixe : le volet descend jusqu'au bord de l'écran derrière elle (fond opaque), le texte garde ce padding interne. */
@@ -314,6 +317,17 @@ export function BelowPanel({
         >
           {collapsed ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
         </button>
+        {onClose && (
+          <button
+            type="button"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={onClose}
+            aria-label="Fermer le volet"
+            className="mt-1 grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted"
+          >
+            <X className="size-4" />
+          </button>
+        )}
       </div>
       {!collapsed && (
         <div ref={listRef} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain" style={{ paddingBottom: `calc(${bottomOffset} + 0.75rem)` }}>

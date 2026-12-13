@@ -1793,7 +1793,7 @@ function MushafPage() {
           déborder en largeur (voir le fit ci-dessus, seule contrainte dure). */}
       <div
         ref={boxRef}
-        style={{ paddingBottom: `calc(${belowVisible ? belowH + 12 : 8}px + ${barFolded ? "2.75rem" : "4.75rem"} + env(safe-area-inset-bottom))` }}
+        style={{ paddingBottom: `calc(${belowVisible ? belowH + 12 : 8}px + ${barFolded ? "2.75rem" : "5.75rem"} + env(safe-area-inset-bottom))` }}
         className="absolute inset-0 overflow-x-hidden overflow-y-auto px-0.5 pb-[max(0.25rem,env(safe-area-inset-bottom))] pt-[max(0.25rem,env(safe-area-inset-top))]"
         onTouchStart={onSheetTouchStart}
         onTouchMove={onSheetTouchMove}
@@ -2110,8 +2110,8 @@ function MushafPage() {
             <ChevronDown className="size-4" />
           </button>
           <div className="flex items-end justify-around">
-            <BarBtn to="/" label="Accueil" icon={<Home className="size-[19px]" strokeWidth={1.75} />} />
-            <BarBtn label="Chercher" icon={<Search className="size-[19px]" strokeWidth={1.75} />} onClick={() => setSearchOpen(true)} />
+            <BarBtn to="/" label="Accueil" icon={<Home className="size-7" strokeWidth={1.75} />} />
+            <BarBtn label="Chercher" icon={<Search className="size-7" strokeWidth={1.75} />} onClick={() => setSearchOpen(true)} />
             <button
               onClick={() =>
                 isCurrentSession ? toggle() : resumeVerse ? void playSurahEndFromAnchor() : playFromAnchor()
@@ -2119,17 +2119,17 @@ function MushafPage() {
               aria-label={playing ? "Pause" : "Lecture"}
               className="-mt-5 flex flex-col items-center gap-0.5 px-2 active:scale-95"
             >
-              <span className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_14px_-4px_rgba(31,122,87,.6)] ring-4 ring-card/85">
-                {playing ? <Pause className="size-5" strokeWidth={1.75} /> : <Play className="size-5" strokeWidth={1.75} />}
+              <span className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_14px_-4px_rgba(31,122,87,.6)] ring-4 ring-card/85">
+                {playing ? <Pause className="size-7" strokeWidth={1.75} /> : <Play className="size-7" strokeWidth={1.75} />}
               </span>
-              <span className="text-[9px] font-medium leading-none text-muted-foreground">{playing ? "Pause" : "Lire"}</span>
+              <span className="text-xs font-medium leading-tight text-muted-foreground">{playing ? "Pause" : "Lire"}</span>
             </button>
             {pagePassages.length > 0 ? (
-              <BarBtn label="Méditer" icon={<Lightbulb className="size-[19px]" strokeWidth={1.75} />} onClick={() => setMeditateOpen(true)} />
+              <BarBtn label="Méditer" icon={<Lightbulb className="size-7" strokeWidth={1.75} />} onClick={() => setMeditateOpen(true)} />
             ) : (
-              <BarBtn label="Étudier" icon={<Sparkles className="size-[19px]" strokeWidth={1.75} />} onClick={() => setSearchOpen(true)} hidden />
+              <BarBtn label="Étudier" icon={<Sparkles className="size-7" strokeWidth={1.75} />} onClick={() => setSearchOpen(true)} hidden />
             )}
-            <BarBtn label="Options" icon={<Settings2 className="size-[19px]" strokeWidth={1.75} />} onClick={() => setOptionsOpen(true)} />
+            <BarBtn label="Options" icon={<Settings2 className="size-7" strokeWidth={1.75} />} onClick={() => setOptionsOpen(true)} />
           </div>
         </nav>
       )}
@@ -2160,8 +2160,8 @@ function MushafPage() {
         <div
           style={{
             bottom: belowVisible
-              ? `calc(${belowH}px + ${barFolded ? "6.25rem" : "8.25rem"} + env(safe-area-inset-bottom))`
-              : `calc(${barFolded ? "3.25rem" : "5.25rem"} + env(safe-area-inset-bottom))`,
+              ? `calc(${belowH}px + ${barFolded ? "6.25rem" : "9.25rem"} + env(safe-area-inset-bottom))`
+              : `calc(${barFolded ? "3.25rem" : "6.25rem"} + env(safe-area-inset-bottom))`,
           }}
           className="pointer-events-none fixed inset-x-0 z-[26] flex items-center justify-between gap-2 px-3 transition-[bottom] duration-300"
         >
@@ -2252,8 +2252,9 @@ function MushafPage() {
             onSelect={(k) => setSelected([k])}
             onHeight={setBelowH}
             onSourceChange={(src) => updateQuran({ belowSource: src })}
+            onClose={() => updateQuran({ belowSource: "none" })}
             verseArabic={Object.fromEntries((verses ?? []).map((v) => [v.key, v.arabic]))}
-            bottomOffset={`calc(${barFolded ? "2.75rem" : "4.5rem"} + env(safe-area-inset-bottom))`}
+            bottomOffset={`calc(${barFolded ? "2.75rem" : "5.5rem"} + env(safe-area-inset-bottom))`}
           />
         </>
       )}
@@ -3201,12 +3202,12 @@ function BarBtn({
   hidden?: boolean;
 }) {
   const cls =
-    "flex w-14 flex-col items-center gap-0.5 rounded-xl py-1 text-muted-foreground transition active:scale-95 active:bg-muted";
+    "flex w-16 flex-col items-center gap-1 rounded-xl py-2.5 text-muted-foreground transition active:scale-95 active:bg-muted";
   if (hidden) return <span className="w-14" aria-hidden />;
   const inner = (
     <>
       <span className="text-foreground/80">{icon}</span>
-      <span className="text-[9px] font-medium leading-none">{label}</span>
+      <span className="text-xs font-medium leading-tight">{label}</span>
     </>
   );
   return to ? (
