@@ -1029,18 +1029,24 @@ function MushafPage() {
   const [belowH, setBelowH] = useState(0);
   const belowVisible = belowPanelOn && !!focusKey;
   // Garde l'āyah suivie visible au-dessus du volet.
+  // Suit la récitation : l'āyah en cours (ou choisie) reste visible, avec ou
+  // sans volet, et à chaque rotation de l'écran (le Mushaf est recalculé :
+  // on recentre après ce recalcul).
   useEffect(() => {
-    if (!belowVisible || !focusKey) return;
-    const box = boxRef.current;
-    const el = box?.querySelector<HTMLElement>(`[data-word-key="${focusKey}"]`);
-    if (!box || !el) return;
-    const r = el.getBoundingClientRect();
-    const visibleBottom = window.innerHeight - belowH - (barFolded ? 56 : 84);
-    if (r.bottom > visibleBottom || r.top < 56) {
-      box.scrollBy({ top: r.top - Math.max(80, visibleBottom / 3), behavior: "smooth" });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focusKey, belowVisible, verses?.length]);
+    if (!focusKey) return;
+    const follow = () => {
+      const box = boxRef.current;
+      const el = box?.querySelector<HTMLElement>(`[data-word-key="${focusKey}"]`);
+      if (!box || !el) return;
+      const r = el.getBoundingClientRect();
+      const visibleBottom = window.innerHeight - (belowVisible ? belowH : 0) - (barFolded ? 56 : 84);
+      if (r.bottom > visibleBottom || r.top < 56) {
+        box.scrollBy({ top: r.top - Math.max(80, visibleBottom / 3), behavior: "smooth" });
+      }
+    };
+    const t = window.setTimeout(follow, 300);
+    return () => window.clearTimeout(t);
+  }, [focusKey, belowVisible, belowH, barFolded, landscape, verses?.length]);
 
   /** Ayah de référence : la 1re sélectionnée, sinon la 1re de la page. */
   /** Sans sélection : l’āyah mémorisée, si elle est sur cette page. */
@@ -2292,7 +2298,7 @@ function MushafPage() {
       )}
 
       {shareAsk && (
-        <div className="fixed inset-0 z-[60] flex items-end bg-black/50 backdrop-blur-sm" onClick={() => setShareAsk(null)}>
+        <div className="fixed inset-0 z-[60] flex items-end" onClick={() => setShareAsk(null)}>
           <div
             className="w-full rounded-t-3xl border-t border-border bg-card p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
             onClick={(e) => e.stopPropagation()}
@@ -2331,8 +2337,8 @@ function MushafPage() {
       {optionsOpen && (
         // Mobile/tablette : bottom sheet inchangée. Desktop (lg+) : panneau
         // latéral droit ~420px — n'occupe jamais la quasi-totalité de l'écran.
-        <div className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-sm lg:items-stretch lg:justify-end">
-          <div className="flex max-h-[85dvh] w-full flex-col rounded-t-3xl border-t border-border bg-card lg:max-h-none lg:w-[420px] lg:rounded-none lg:rounded-l-3xl lg:border-l lg:border-t-0">
+        <div className="fixed inset-0 z-50 flex items-end lg:items-stretch lg:justify-end" onClick={() => setOptionsOpen(false)}>
+          <div onClick={(e) => e.stopPropagation()} className="flex max-h-[85dvh] w-full flex-col rounded-t-3xl border-t border-border bg-card lg:max-h-none lg:w-[420px] lg:rounded-none lg:rounded-l-3xl lg:border-l lg:border-t-0">
             <div className="flex items-center justify-between px-4 pb-3 pt-4">
               <h2 className="font-display text-lg font-semibold">Récitation</h2>
               <button
@@ -2866,8 +2872,8 @@ function SearchPanel({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-sm">
-      <div className="relative flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl border-t border-border bg-card">
+    <div className="fixed inset-0 z-50 flex items-end" onClick={onClose}>
+      <div onClick={(e) => e.stopPropagation()} className="relative flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl border-t border-border bg-card">
         <div className="flex shrink-0 items-center justify-between px-4 pt-4">
           <h2 className="font-display text-lg font-semibold">Recherche</h2>
           <button

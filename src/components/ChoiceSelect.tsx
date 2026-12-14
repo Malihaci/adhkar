@@ -1,4 +1,4 @@
-import { Children, Fragment, isValidElement, useEffect, useMemo, useState, type ReactElement, type ReactNode } from "react";
+import { Children, Fragment, isValidElement, useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Check, ChevronDown, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -56,6 +56,11 @@ export function ChoiceSelect({
     return out;
   }, [children]);
   const current = opts.find((o) => o.value === String(value));
+  // Le choix actuel est amené au centre de la liste à chaque ouverture.
+  const selectedRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (open) selectedRef.current?.scrollIntoView({ block: "center" });
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -119,6 +124,7 @@ export function ChoiceSelect({
                     )}
                     <li>
                       <button
+                        ref={on ? selectedRef : undefined}
                         type="button"
                         role="option"
                         aria-selected={on}

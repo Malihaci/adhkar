@@ -84,7 +84,7 @@ export function AdhkarSheet({
   );
 
   return (
-    <div className="fixed inset-0 z-[35] flex items-end bg-black/50 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-[35] flex items-end" onClick={onClose}>
       <div
         className="max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border-t border-border bg-card p-5 pb-28"
         onClick={(e) => e.stopPropagation()}

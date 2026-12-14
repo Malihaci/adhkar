@@ -547,7 +547,7 @@ export function DhikrViewer({
             feuille compacte plutôt qu'un gros bandeau permanent. */}
         {liveOpen && (
           <div
-            className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-end"
             onClick={() => setLiveOpen(false)}
           >
             <div
