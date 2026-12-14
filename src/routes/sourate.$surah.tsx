@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { ReadAloudBar } from "@/components/ReadAloudBar";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, Bookmark, ChevronLeft, Languages, PencilLine, Search } from "lucide-react";
+import { BookOpen, Bookmark, ChevronLeft, Languages, Lightbulb, PencilLine } from "lucide-react";
 import { useLocalState } from "@/lib/storage";
 import { fetchChapters } from "@/lib/mushaf";
 import { getSurahIntro } from "@/data/surah-intro";
@@ -41,6 +41,8 @@ function SouratePage() {
   const guide = SOURATE_GUIDES[surah] ?? SOURATE_GUIDES_EXTRA[surah];
   /** Fiche du livre « أول مرة أتدبر القرآن » (arabe d'abord, bouton AR/FR). */
   const fiche = SOURATE_FICHES_LIVRE[surah];
+  const [lang, setLang] = useLocalState<"ar" | "fr">("sourate:lang", "ar");
+  const ficheAr = lang === "ar";
 
   const goToMushaf = (page?: number) => {
     if (!chapterMeta) return;
@@ -64,6 +66,17 @@ function SouratePage() {
           <p className="min-w-0 flex-1 truncate font-display text-lg font-bold text-foreground">
             Découvrir une sourate
           </p>
+          {fiche && (
+            <button
+              type="button"
+              onClick={() => setLang(ficheAr ? "fr" : "ar")}
+              aria-label={ficheAr ? "Afficher en français" : "Afficher en arabe"}
+              className="flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-sm font-bold transition active:scale-95"
+            >
+              <Languages className="size-4 text-primary" />
+              {ficheAr ? "FR" : "AR"}
+            </button>
+          )}
         </div>
       </header>
 
@@ -72,54 +85,57 @@ function SouratePage() {
           {isPending && <Loading />}
 
           {chapterMeta && (
-            <div className="rounded-[20px] bg-gradient-to-br from-primary to-[color-mix(in_srgb,var(--primary)_70%,black)] px-4 py-6 text-center text-primary-foreground">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] opacity-75">
-                Sourate {chapterMeta.id}
-              </p>
-              <p lang="ar" dir="rtl" className="mt-1 font-arabic text-4xl font-bold leading-[1.7]">
+            <div className="rounded-[20px] bg-gradient-to-br from-primary to-[color-mix(in_srgb,var(--primary)_70%,black)] px-4 py-4 text-center text-primary-foreground">
+              <p lang="ar" dir="rtl" className="font-arabic text-3xl font-bold leading-[1.8]">
                 {chapterMeta.nameArabic}
               </p>
-              <p className="font-display text-3xl font-bold leading-tight">{chapterMeta.nameSimple}</p>
-              <p className="mt-1 text-sm opacity-80">{chapterMeta.nameFrench}</p>
-              <div className="mt-4 flex flex-wrap justify-center gap-2">
+              <p className="font-display text-xl font-bold leading-tight">
+                {chapterMeta.id}. {chapterMeta.nameSimple}
+                <span className="font-sans text-sm font-normal opacity-80"> · {chapterMeta.nameFrench}</span>
+              </p>
+              <p className="mt-1 text-xs opacity-75">
                 {[
+                  chapterMeta.revelationPlace === "makkah"
+                    ? "Mecquoise"
+                    : chapterMeta.revelationPlace === "madinah"
+                      ? "Médinoise"
+                      : null,
                   `${chapterMeta.versesCount} versets`,
-                  `Page ${chapterMeta.pages[0]}`,
-                ].map((c) => (
-                  <span key={c} className="inline-flex h-7 items-center rounded-full bg-white/15 px-3 text-xs font-medium">
-                    {c}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {chapterMeta && (
-            <div className="space-y-2">
-              <button
-                onClick={() => goToMushaf()}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-primary text-[15px] font-semibold text-primary-foreground transition duration-150 active:scale-[0.98]"
-              >
-                <BookOpen className="size-[18px]" />
-                Lire dans le Mushaf
-              </button>
-              {resumePage && (
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+              <div className="mt-3 flex flex-wrap justify-center gap-2">
                 <button
-                  onClick={() => goToMushaf(resumePage)}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[color-mix(in_srgb,#8a63c0_16%,transparent)] text-[15px] font-semibold text-[color-mix(in_srgb,#8a63c0_75%,var(--foreground))] transition duration-150 active:scale-[0.98]"
+                  type="button"
+                  onClick={() => goToMushaf()}
+                  aria-label={`Lire dans le Mushaf, page ${chapterMeta.pages[0]}`}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-semibold transition active:scale-95"
                 >
-                  <Bookmark className="size-[18px]" />
-                  Reprendre ma lecture · page {resumePage}
+                  <BookOpen className="size-4" />
+                  p. {chapterMeta.pages[0]}
                 </button>
-              )}
-              <Link
-                to="/etude/$surah/$ayah"
-                params={{ surah: String(chapterMeta.id), ayah: "1" }}
-                className="surface-card flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold text-foreground transition duration-150 active:scale-[0.98]"
-              >
-                <Search className="size-[18px]" />
-                Étudier les āyāt
-              </Link>
+                {resumePage && (
+                  <button
+                    type="button"
+                    onClick={() => goToMushaf(resumePage)}
+                    aria-label={`Reprendre ma lecture, page ${resumePage}`}
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-semibold transition active:scale-95"
+                  >
+                    <Bookmark className="size-4" />
+                    p. {resumePage}
+                  </button>
+                )}
+                <Link
+                  to="/etude/$surah/$ayah"
+                  params={{ surah: String(chapterMeta.id), ayah: "1" }}
+                  aria-label="Étudier les āyāt"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-semibold transition active:scale-95"
+                >
+                  <Lightbulb className="size-4" />
+                  Étudier
+                </Link>
+              </div>
             </div>
           )}
 
@@ -130,7 +146,7 @@ function SouratePage() {
             </div>
           )}
 
-          {fiche && <FicheLivreView fiche={fiche} />}
+          {fiche && <FicheLivreView fiche={fiche} ar={ficheAr} />}
 
           {!fiche && guide && <GuideView guide={guide} />}
 
@@ -236,28 +252,12 @@ function GuideView({ guide }: { guide: SourateGuide }) {
   );
 }
 
-function FicheLivreView({ fiche }: { fiche: SourateFicheLivre }) {
-  const [lang, setLang] = useLocalState<"ar" | "fr">("sourate:lang", "ar");
-  const ar = lang === "ar";
+function FicheLivreView({ fiche, ar }: { fiche: SourateFicheLivre; ar: boolean }) {
+  /** Un seul nom = celui de la carte verte : section masquée (pas de doublon). */
+  const sections = fiche.sections.filter((sec) => !(sec.titleFr.startsWith("Nom de la sourate") && sec.items.length === 1));
   return (
     <div className="space-y-4" dir={ar ? "rtl" : "ltr"} lang={ar ? "ar" : "fr"}>
-      <div className="flex items-center gap-2">
-        <p className={ar ? "min-w-0 flex-1 font-arabic text-[1.05rem] leading-[2] text-foreground" : "min-w-0 flex-1 text-sm font-semibold text-foreground"}>
-          {ar ? fiche.headerAr : fiche.headerFr}
-        </p>
-        <button
-          type="button"
-          onClick={() => setLang(ar ? "fr" : "ar")}
-          aria-label={ar ? "Afficher en français" : "Afficher en arabe"}
-          className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-sm font-bold transition active:scale-95"
-          dir="ltr"
-        >
-          <Languages className="size-4 text-primary" />
-          {ar ? "FR" : "AR"}
-        </button>
-      </div>
-
-      {fiche.sections.map((section) => (
+      {sections.map((section) => (
         <section key={section.titleAr} className="space-y-2">
           <h2
             className={
@@ -308,7 +308,12 @@ function FicheLivreView({ fiche }: { fiche: SourateFicheLivre }) {
 
 /** Numéro « n. » d'un élément, comme dans le livre (les paragraphes d'introduction ne comptent pas). */
 function numberOf(items: { plain?: boolean }[], i: number): string {
-  const numbered = items.filter((it) => !it.plain);
-  if (items[i].plain || numbered.length < 2) return "";
-  return `${numbered.indexOf(items[i]) + 1}. `;
+  // La numérotation repart à 1 après chaque intertitre (élément « plain »).
+  if (items[i].plain) return "";
+  let start = i;
+  while (start > 0 && !items[start - 1].plain) start--;
+  let end = i;
+  while (end < items.length - 1 && !items[end + 1].plain) end++;
+  if (end - start < 1) return "";
+  return `${i - start + 1}. `;
 }
