@@ -6,7 +6,7 @@ import { sharePage } from "@/lib/pageShare";
 
 /**
  * "Plus" — point d'accès unique aux contenus/réglages secondaires (§5/§I
- * mission). "Comprendre — Tadabbur" (accès général, hors āyah précise) y
+ * mission). "Étude des āyāt" (accès général, hors āyah précise) y
  * reste accessible depuis que CoranSheet a été supprimé (chantier "Coran
  * direct") — l'accès le plus rapide au contenu Comprendre/Tadabbur reste
  * désormais au niveau de l'āyah (bouton "Étudier" dans le lecteur), mais
@@ -40,7 +40,7 @@ export function PlusSheet({
     { to: "/ecoute-sourates" as const, label: "Écoute de sourates", icon: Headphones },
     // Fiche de la sourate (livre « أول مرة أتدبر القرآن ») : commence par la Fatiha.
     { to: "/sourate/$surah" as const, params: { surah: "1" }, label: "Contexte de la sourate", icon: BookOpen },
-    { to: "/tadabbur" as const, label: "Comprendre — Tadabbur", icon: Sparkles },
+    { to: "/tadabbur" as const, label: "Étude des āyāt", icon: Sparkles },
     { to: "/quiz" as const, label: "Quiz islamique", icon: Trophy },
     { to: "/horaires" as const, label: "Horaires de prière", icon: Clock },
     { to: "/calendrier" as const, label: "Calendrier hégirien", icon: CalendarDays },

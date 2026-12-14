@@ -88,10 +88,13 @@ export function AutoTranslate({
   text,
   from = "ar",
   className,
+  sourceShown = false,
 }: {
   cacheKey: string;
   text: string;
   from?: "ar" | "en";
+  /** Le texte source est déjà affiché juste au-dessus : en cas d'échec, ne pas le répéter. */
+  sourceShown?: boolean;
   /** Remplace le style du texte traduit (par défaut : corps de lecture). */
   className?: string;
 }) {
@@ -137,6 +140,15 @@ export function AutoTranslate({
   }
   if (state === "error") {
     const google = `https://translate.google.com/?sl=${from}&tl=fr&text=${encodeURIComponent(text.slice(0, 1500))}&op=translate`;
+    if (sourceShown)
+      return (
+        <p className="text-[11px] text-muted-foreground">
+          Traduction indisponible ·{" "}
+          <a href={google} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary">
+            Google Traduction ↗
+          </a>
+        </p>
+      );
     // Pas de traduction : on montre le texte source (arabe ou anglais) tel quel.
     return (
       <div>

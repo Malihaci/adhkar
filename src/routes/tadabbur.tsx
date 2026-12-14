@@ -35,13 +35,13 @@ import { WordMeanings } from "@/components/WordMeanings";
 export const Route = createFileRoute("/tadabbur")({
   head: () => ({
     meta: [
-      { title: "Étude du Coran — Ayah, Tadabbur, Tafsir & Moutachabihât" },
+      { title: "Étude des āyāt — Tafsir, Tadabbur & Moutachabihât" },
       {
         name: "description",
         content:
           "Lis, comprends et médite chaque verset du Coran : mode Lecture épuré, résumé instantané, tadabbur en cartes, tafsir résumé, analyse des mots et versets similaires.",
       },
-      { property: "og:title", content: "Étude du Coran — Ayah & Tadabbur" },
+      { property: "og:title", content: "Étude des āyāt" },
       {
         property: "og:description",
         content:
@@ -277,7 +277,7 @@ function AyahStudyPage() {
       <div ref={scrollRef} className="flex-1 overflow-y-auto">
         <div className="mx-auto max-w-2xl space-y-4 px-4 pb-8 pt-6">
           {/* Mushaf */}
-          <article className="animate-fade-in rounded-[28px] border border-border/40 bg-card px-5 py-7 shadow-[0_1px_2px_rgba(0,0,0,.04),0_24px_60px_-40px_rgba(0,0,0,.6)]">
+          <article className="animate-fade-in rounded-[28px] border border-border/40 bg-card px-4 py-4 shadow-[0_1px_2px_rgba(0,0,0,.04),0_24px_60px_-40px_rgba(0,0,0,.6)]">
             <div className="flex flex-col items-center gap-1">
               <h1 lang="ar" className="font-arabic text-xl text-gold">
                 {meta?.name ?? "—"}
@@ -288,7 +288,7 @@ function AyahStudyPage() {
               </p>
             </div>
 
-            <div className="mt-5" />
+            <div className="mt-2" />
 
             {loadingSurah || !ayah ? (
               <p className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
@@ -302,11 +302,10 @@ function AyahStudyPage() {
                   tajwid={tajwid}
                   onSelect={(n) => setIdx(Math.max(0, (ayahs ?? []).findIndex((a) => a.n === n)))}
                 />
-                <p className="mt-3 text-center text-[11px] text-muted-foreground">
-                  Touchez une āyah pour l'étudier.
-                </p>
-
-                <div className="mt-7 flex flex-wrap items-center justify-center gap-2">
+                {/* Actions discrètes : petites icônes à droite, sous le texte. */}
+                <div className="mt-2 flex items-center justify-between gap-2 border-t border-border/40 pt-2">
+                  <p className="text-[10px] text-muted-foreground">Touchez une āyah pour l'étudier.</p>
+                  <div className="flex shrink-0 items-center gap-1">
                   <AyahAudio surah={surah} ayah={ayah.n} />
                   <IconBtn label="Favori" active={favs.includes(ref)} onClick={toggleFav}>
                     <Star className={cn("size-4", favs.includes(ref) && "fill-current")} />
@@ -321,10 +320,11 @@ function AyahStudyPage() {
                   >
                     <Sparkles className="size-4" />
                   </IconBtn>
+                  </div>
                 </div>
 
                 {ayah.french && (
-                  <p className="mt-6 border-t border-border/40 pt-5 text-center text-[0.98rem] leading-[1.9] text-foreground/90">
+                  <p className="mt-3 text-center text-[0.98rem] leading-[1.8] text-foreground/90">
                     {ayah.french}
                   </p>
                 )}
@@ -477,7 +477,7 @@ function IconBtn({
       aria-label={label}
       aria-pressed={active}
       className={cn(
-        "grid size-11 place-items-center rounded-full border border-border/60 transition",
+        "grid size-8 place-items-center rounded-full border border-border/60 transition",
         active
           ? "border-gold/50 bg-gold/15 text-gold"
           : "text-muted-foreground hover:text-foreground",
@@ -516,7 +516,7 @@ function PageText({
       <p
         lang="ar"
         dir="rtl"
-        className="font-arabic text-justify text-[1.5rem] font-bold leading-[2.4] text-foreground [text-align-last:center] sm:text-[1.85rem]"
+        className="font-arabic text-justify text-[1.5rem] font-bold leading-[2.1] text-foreground [text-align-last:center] sm:text-[1.85rem]"
       >
         {ayahs.map((a) => {
           const { basmala, rest } = splitBasmala(a.arabic);
@@ -552,7 +552,7 @@ function PageText({
                       </span>
                     ))
                 : `${body} `}
-              <span className="mx-1 inline-grid size-7 place-items-center rounded-full border border-gold/50 align-middle font-sans text-xs font-semibold text-gold">
+              <span className="mx-0.5 inline-grid size-[22px] place-items-center rounded-full border border-gold/50 align-middle font-sans text-[10px] font-semibold text-gold">
                 {a.n}
               </span>{" "}
             </span>
@@ -639,10 +639,15 @@ function AyahAudio({ surah, ayah }: { surah: number; ayah: number }) {
             setPlaying(true);
           }
         }}
-        className="flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
+        aria-label={playing ? "Pause" : "Écouter"}
+        className={cn(
+          "grid size-8 place-items-center rounded-full border transition",
+          playing
+            ? "border-primary bg-primary text-primary-foreground"
+            : "border-border/60 text-primary hover:bg-muted",
+        )}
       >
         {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
-        {playing ? "Pause" : "Écouter"}
       </button>
     </>
   );
@@ -653,7 +658,7 @@ function QuickCard({ text, onStudy }: { text: string; onStudy?: () => void }) {
   return (
     <section className="animate-fade-in rounded-3xl border border-primary/25 bg-primary/[0.06] px-5 py-4">
       <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-primary">
-        <Sparkles className="size-3.5" /> Comprendre
+        <Sparkles className="size-3.5" /> Comprendre — Tafsīr en bref
       </h2>
       <p className="mt-2.5 text-[0.95rem] leading-[1.8] text-foreground/90">{text}</p>
       {onStudy && (
