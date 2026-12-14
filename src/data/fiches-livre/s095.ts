@@ -66,7 +66,8 @@ const fiche: SourateFicheLivre = {
           fr: "L'olivier est un arbre béni, qui a de nombreux bienfaits. Le hadith dit : « Mangez l'huile (l'huile d'olive) et enduisez-vous-en, car elle vient d'un arbre béni. »",
           ayat: "1",
           refAr: "الترمذي، وصححه الألباني في الجامع الصغير: ٨٦٢٧",
-          refFr: "Hadith : rapporté par at-Tirmidhī ; authentifié par al-Albānī (n° 8627, selon le livre)",
+          refFr:
+            "Hadith : rapporté par at-Tirmidhī ; authentifié par al-Albānī (n° 8627, selon le livre)",
         },
         {
           ar: "مَن تَدبَّر الآية المباركة ﴿لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ ﴿٤﴾﴾، لم يتجرَّأ، أن يَسْخر، مِنْ إنسان، خَلَقه الله، ولا أن يحتقر، خِلْقَةً، مَدَحها الله، وفي الأَثَر: أن النبي ﷺ، تَبِع رجلاً، من ثَقِيف، حَتى هَرْوَل في أَثَره، حتَّى أخذ ثَوْبَه، فقال: ارفع إزارك، فكشفُ الرجل عن ركبتيه، فقال: يا رسول الله، إني أَحْنَف، وتَصْطكُّ ركبتاي، فقال رسول الله ﷺ: كُلُّ خَلْق الله عَزَّ وجَلَّ حَسَنٌ، ولَم يُرَ هذا الرجل، إلاَّ وإزارُه، إلى أَنْصافِ ساقَيْه (صحيح الجامع: ٤٥٢٢).",

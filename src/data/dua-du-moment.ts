@@ -36,7 +36,8 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
   {
     id: "rabbana-atina",
     kind: "dua",
-    arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    arabic:
+      "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
     french:
       "Notre Seigneur, accorde-nous une belle part ici-bas, une belle part dans l'au-delà, et protège-nous du châtiment du Feu.",
     source: "Coran 2:201 · Al-Bukhārī 6389 · Muslim 2690",
@@ -120,13 +121,16 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
     id: "adwamuha",
     kind: "hadith",
     arabic: "أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",
-    french: "Les actes les plus aimés d'Allah sont les plus réguliers, même s'ils sont peu nombreux.",
+    french:
+      "Les actes les plus aimés d'Allah sont les plus réguliers, même s'ils sont peu nombreux.",
     source: "Al-Bukhārī 6464 · Muslim 783",
     narrator: "ʿĀʾisha",
     note: "Encouragement à la régularité : mieux vaut peu, chaque jour, que beaucoup rarement (Wird, adhkār, prières).",
     dua: {
-      arabic: "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً إِنَّكَ أَنتَ الْوَهَّابُ",
-      french: "Notre Seigneur, ne laisse pas dévier nos cœurs après que Tu nous as guidés, et accorde-nous Ta miséricorde : c'est Toi le Grand Donateur.",
+      arabic:
+        "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً إِنَّكَ أَنتَ الْوَهَّابُ",
+      french:
+        "Notre Seigneur, ne laisse pas dévier nos cœurs après que Tu nous as guidés, et accorde-nous Ta miséricorde : c'est Toi le Grand Donateur.",
       source: "Coran 3:8",
     },
   },
@@ -154,8 +158,10 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
     narrator: "Anas ibn Mālik",
     note: "La foi complète passe par le bon comportement envers les autres : vouloir pour eux le bien qu'on veut pour soi.",
     dua: {
-      arabic: "رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَّحِيمٌ",
-      french: "Notre Seigneur, pardonne-nous ainsi qu'à nos frères qui nous ont précédés dans la foi, et ne mets dans nos cœurs aucune rancœur envers ceux qui ont cru. Notre Seigneur, Tu es Compatissant et Miséricordieux.",
+      arabic:
+        "رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِلَّذِينَ آمَنُوا رَبَّنَا إِنَّكَ رَءُوفٌ رَّحِيمٌ",
+      french:
+        "Notre Seigneur, pardonne-nous ainsi qu'à nos frères qui nous ont précédés dans la foi, et ne mets dans nos cœurs aucune rancœur envers ceux qui ont cru. Notre Seigneur, Tu es Compatissant et Miséricordieux.",
       source: "Coran 59:10",
     },
   },
@@ -184,8 +190,10 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
     narrator: "Abū Hurayra",
     note: "Mérite de la prière sur le Prophète ﷺ, que l'on multiplie surtout le vendredi.",
     dua: {
-      arabic: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
-      french: "Ô Allah, prie sur Muhammad et sur la famille de Muhammad comme Tu as prié sur la famille d'Ibrāhīm. Tu es Digne de louange et de gloire.",
+      arabic:
+        "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+      french:
+        "Ô Allah, prie sur Muhammad et sur la famille de Muhammad comme Tu as prié sur la famille d'Ibrāhīm. Tu es Digne de louange et de gloire.",
       source: "Al-Bukhārī 6357",
     },
   },
@@ -234,16 +242,20 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
     narrator: "Abū Hurayra",
     note: "Règle d'or de la parole : avant de parler, se demander si cela est un bien, sinon garder le silence.",
     dua: {
-      arabic: "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي يَفْقَهُوا قَوْلِي",
-      french: "Seigneur, ouvre-moi la poitrine, facilite-moi ma tâche, et dénoue le nœud de ma langue afin qu'ils comprennent ma parole.",
+      arabic:
+        "رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي يَفْقَهُوا قَوْلِي",
+      french:
+        "Seigneur, ouvre-moi la poitrine, facilite-moi ma tâche, et dénoue le nœud de ma langue afin qu'ils comprennent ma parole.",
       source: "Coran 20:25-28",
     },
   },
   {
     id: "shadid-ghadab",
     kind: "hadith",
-    arabic: "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",
-    french: "Le fort n'est pas celui qui terrasse les autres, le fort est celui qui se maîtrise lorsqu'il est en colère.",
+    arabic:
+      "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",
+    french:
+      "Le fort n'est pas celui qui terrasse les autres, le fort est celui qui se maîtrise lorsqu'il est en colère.",
     source: "Al-Bukhārī 6114 · Muslim 2609",
     narrator: "Abū Hurayra",
     note: "La vraie force est la maîtrise de soi. À se rappeler au moment où la colère monte.",
@@ -263,15 +275,18 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
     note: "Être sincère envers Allah, Son Livre, Son Messager ﷺ, les dirigeants des musulmans et les gens en général.",
     dua: {
       arabic: "رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",
-      french: "Notre Seigneur, accorde-nous une miséricorde de Ta part et assure-nous la droiture dans notre affaire.",
+      french:
+        "Notre Seigneur, accorde-nous une miséricorde de Ta part et assure-nous la droiture dans notre affaire.",
       source: "Coran 18:10",
     },
   },
   {
     id: "qulub",
     kind: "hadith",
-    arabic: "إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ",
-    french: "Allah ne regarde ni vos apparences ni vos biens, mais Il regarde vos cœurs et vos actes.",
+    arabic:
+      "إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ",
+    french:
+      "Allah ne regarde ni vos apparences ni vos biens, mais Il regarde vos cœurs et vos actes.",
     source: "Muslim 2564",
     narrator: "Abū Hurayra",
     note: "Ce qui compte devant Allah, c'est la sincérité du cœur et la qualité des actes, pas l'apparence ni la richesse.",
@@ -292,8 +307,10 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
     narrator: "Ṣuhayb ar-Rūmī",
     note: "Dans la joie comme dans l'épreuve, le croyant gagne : par la gratitude ou par la patience.",
     dua: {
-      arabic: "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ",
-      french: "Seigneur, inspire-moi de remercier Ton bienfait dont Tu m'as comblé ainsi que mes parents, et d'accomplir une bonne œuvre que Tu agrées.",
+      arabic:
+        "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ",
+      french:
+        "Seigneur, inspire-moi de remercier Ton bienfait dont Tu m'as comblé ainsi que mes parents, et d'accomplir une bonne œuvre que Tu agrées.",
       source: "Coran 27:19",
     },
   },
@@ -309,7 +326,8 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
     id: "yunus",
     kind: "dua",
     arabic: "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
-    french: "Il n'y a de divinité que Toi ! Gloire à Toi ! J'étais vraiment du nombre des injustes.",
+    french:
+      "Il n'y a de divinité que Toi ! Gloire à Toi ! J'étais vraiment du nombre des injustes.",
     source: "Coran 21:87 · At-Tirmidhī 3505 (sahīh)",
     note: "Invocation de Yūnus (ﷺ) dans le ventre de la baleine. Le Prophète ﷺ a dit qu'aucun musulman ne l'invoque pour une affaire sans qu'Allah l'exauce. À dire dans l'épreuve.",
   },
@@ -331,7 +349,8 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
     note: "Invoquer Allah est en soi un acte d'adoration : ne pas hésiter à Lui demander, grand ou petit.",
     dua: {
       arabic: "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ",
-      french: "Seigneur, fais de moi quelqu'un qui accomplit assidûment la prière, ainsi que de ma descendance. Notre Seigneur, accepte mon invocation.",
+      french:
+        "Seigneur, fais de moi quelqu'un qui accomplit assidûment la prière, ainsi que de ma descendance. Notre Seigneur, accepte mon invocation.",
       source: "Coran 14:40",
     },
   },
@@ -357,7 +376,8 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
     id: "dalla-ala-khayr",
     kind: "hadith",
     arabic: "مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ",
-    french: "Celui qui guide vers un bien aura une récompense semblable à celle de celui qui l'accomplit.",
+    french:
+      "Celui qui guide vers un bien aura une récompense semblable à celle de celui qui l'accomplit.",
     source: "Muslim 1893",
     narrator: "Abū Masʿūd al-Anṣārī",
     note: "Encourage à indiquer, partager et transmettre le bien : l'application peut en faire partie.",
@@ -392,8 +412,10 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
   {
     id: "mu-min-qawi",
     kind: "hadith",
-    arabic: "الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ وَفِي كُلٍّ خَيْرٌ",
-    french: "Le croyant fort est meilleur et plus aimé d'Allah que le croyant faible, et il y a du bien en chacun.",
+    arabic:
+      "الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللَّهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ وَفِي كُلٍّ خَيْرٌ",
+    french:
+      "Le croyant fort est meilleur et plus aimé d'Allah que le croyant faible, et il y a du bien en chacun.",
     source: "Muslim 2664",
     narrator: "Abū Hurayra",
     note: "Encourage à être fort dans sa foi et ses actes, à rechercher ce qui est utile, à demander l'aide d'Allah et à ne pas se décourager.",
@@ -447,7 +469,8 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
     id: "satara-muslim",
     kind: "hadith",
     arabic: "وَمَنْ سَتَرَ مُسْلِمًا سَتَرَهُ اللَّهُ يَوْمَ الْقِيَامَةِ",
-    french: "Quiconque couvre (les fautes d')un musulman, Allah le couvrira au Jour de la Résurrection.",
+    french:
+      "Quiconque couvre (les fautes d')un musulman, Allah le couvrira au Jour de la Résurrection.",
     source: "Al-Bukhārī 2442 · Muslim 2580",
     narrator: "ʿAbdullāh ibn ʿUmar",
     note: "Ne pas exposer les défauts des autres : discrétion et bienveillance. Le même hadith dit que celui qui répond à un besoin de son frère, Allah répond à son besoin.",
@@ -455,7 +478,8 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
   {
     id: "tazkiya-nafs",
     kind: "dua",
-    arabic: "اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا",
+    arabic:
+      "اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا",
     french:
       "Ô Allah, donne à mon âme sa piété et purifie-la : Tu es le meilleur à la purifier, Tu es son protecteur et son maître.",
     source: "Muslim 2722",
@@ -465,7 +489,8 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
   {
     id: "ilm-la-yanfa",
     kind: "dua",
-    arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ، وَمِنْ قَلْبٍ لَا يَخْشَعُ، وَمِنْ نَفْسٍ لَا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا",
+    arabic:
+      "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ، وَمِنْ قَلْبٍ لَا يَخْشَعُ، وَمِنْ نَفْسٍ لَا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا",
     french:
       "Ô Allah, je cherche refuge auprès de Toi contre une science qui ne profite pas, un cœur qui ne s'humilie pas, une âme qui n'est jamais rassasiée et une invocation qui n'est pas exaucée.",
     source: "Muslim 2722",
@@ -476,44 +501,146 @@ export const DUAS_DU_MOMENT: DuaMoment[] = [
 
 /** Gestes concrets à appliquer dans la journée, par entrée. */
 const ACTIONS: Record<string, string[]> = {
-  "rabbana-atina": ["La dire en sortant de chez vous ou entre deux prières.", "La répéter après une prière."],
-  "huda-tuqa": ["La dire après la prière du matin.", "Choisir aujourd'hui un acte de piété précis et le faire."],
-  "sharh-sadr": ["La dire avant de commencer un travail ou une tâche difficile.", "Commencer par la plus petite étape."],
-  "zidni-ilma": ["La dire avant de lire ou d'étudier.", "Apprendre aujourd'hui un nouveau verset ou un nouveau sens."],
-  musarrif: ["La dire le matin et le soir.", "Éviter aujourd'hui une occasion qui éloigne votre cœur d'Allah."],
-  "aslih-li-dini": ["La dire en début de journée.", "Choisir un domaine (religion, travail, famille) à améliorer aujourd'hui."],
-  niyyat: ["Renouveler votre intention avant la première tâche de la journée.", "Faire d'un acte ordinaire (travail, repas, sommeil) un acte pour Allah."],
-  kalimatan: ["Dire 33 fois « Subḥāna Llāhi wa bi-ḥamdih » en marchant ou en attendant.", "Garder un dhikr sur la langue pendant un trajet."],
-  adwamuha: ["Fixer un petit acte quotidien (une page de Coran, un dhikr) et le tenir sept jours.", "Ne pas vous surcharger : mieux vaut peu, mais chaque jour."],
-  khayrukum: ["Lire une page de Coran aujourd'hui.", "Apprendre ou réviser un verset avec un proche ou un enfant."],
-  "yuhibbu-li-akhihi": ["Souhaiter à quelqu'un le bien que vous voulez pour vous, et le lui dire.", "Faire une invocation pour un frère ou une sœur en son absence."],
-  "talab-ilm": ["Consacrer 10 minutes à apprendre quelque chose de votre religion.", "Écouter un cours ou lire le sens d'un verset."],
-  "salat-ashr": ["Envoyer au moins 10 prières sur le Prophète ﷺ aujourd'hui.", "Le vendredi, en multiplier le nombre."],
-  hawqala: ["La dire dès qu'une difficulté vous dépasse.", "La répéter quand vous êtes fatigué ou découragé."],
-  hasbunallah: ["La dire quand vous avez peur ou êtes inquiet.", "Puis agir : prendre le moyen utile et confier le reste à Allah."],
-  ihtimam: ["La dire le matin et le soir.", "Quand une inquiétude revient, la dire puis faire une petite chose utile."],
-  "adhab-qabr": ["La dire à la fin du tachahhud, avant le salām.", "L'apprendre par cœur cette semaine."],
-  "khayr-aw-yasmut": ["Avant de répondre, vous demander : est-ce un bien ?", "Choisir le silence face à une dispute ou un ragot."],
-  "shadid-ghadab": ["Quand la colère monte : dire « Aʿūdhu bi-Llāh », respirer, puis vous asseoir.", "Reporter votre réponse de quelques minutes."],
-  nasiha: ["Donner un conseil sincère et doux à quelqu'un aujourd'hui.", "Être honnête dans votre travail."],
-  qulub: ["Vérifier votre intention avant un bon acte.", "Faire une bonne action discrète que personne ne verra."],
-  "amr-mu-min": ["Dire « Al-ḥamdu li-Llāh » pour trois bienfaits aujourd'hui.", "Face à une difficulté, patienter et dire « Innā li-Llāhi wa innā ilayhi rājiʿūn »."],
+  "rabbana-atina": [
+    "La dire en sortant de chez vous ou entre deux prières.",
+    "La répéter après une prière.",
+  ],
+  "huda-tuqa": [
+    "La dire après la prière du matin.",
+    "Choisir aujourd'hui un acte de piété précis et le faire.",
+  ],
+  "sharh-sadr": [
+    "La dire avant de commencer un travail ou une tâche difficile.",
+    "Commencer par la plus petite étape.",
+  ],
+  "zidni-ilma": [
+    "La dire avant de lire ou d'étudier.",
+    "Apprendre aujourd'hui un nouveau verset ou un nouveau sens.",
+  ],
+  musarrif: [
+    "La dire le matin et le soir.",
+    "Éviter aujourd'hui une occasion qui éloigne votre cœur d'Allah.",
+  ],
+  "aslih-li-dini": [
+    "La dire en début de journée.",
+    "Choisir un domaine (religion, travail, famille) à améliorer aujourd'hui.",
+  ],
+  niyyat: [
+    "Renouveler votre intention avant la première tâche de la journée.",
+    "Faire d'un acte ordinaire (travail, repas, sommeil) un acte pour Allah.",
+  ],
+  kalimatan: [
+    "Dire 33 fois « Subḥāna Llāhi wa bi-ḥamdih » en marchant ou en attendant.",
+    "Garder un dhikr sur la langue pendant un trajet.",
+  ],
+  adwamuha: [
+    "Fixer un petit acte quotidien (une page de Coran, un dhikr) et le tenir sept jours.",
+    "Ne pas vous surcharger : mieux vaut peu, mais chaque jour.",
+  ],
+  khayrukum: [
+    "Lire une page de Coran aujourd'hui.",
+    "Apprendre ou réviser un verset avec un proche ou un enfant.",
+  ],
+  "yuhibbu-li-akhihi": [
+    "Souhaiter à quelqu'un le bien que vous voulez pour vous, et le lui dire.",
+    "Faire une invocation pour un frère ou une sœur en son absence.",
+  ],
+  "talab-ilm": [
+    "Consacrer 10 minutes à apprendre quelque chose de votre religion.",
+    "Écouter un cours ou lire le sens d'un verset.",
+  ],
+  "salat-ashr": [
+    "Envoyer au moins 10 prières sur le Prophète ﷺ aujourd'hui.",
+    "Le vendredi, en multiplier le nombre.",
+  ],
+  hawqala: [
+    "La dire dès qu'une difficulté vous dépasse.",
+    "La répéter quand vous êtes fatigué ou découragé.",
+  ],
+  hasbunallah: [
+    "La dire quand vous avez peur ou êtes inquiet.",
+    "Puis agir : prendre le moyen utile et confier le reste à Allah.",
+  ],
+  ihtimam: [
+    "La dire le matin et le soir.",
+    "Quand une inquiétude revient, la dire puis faire une petite chose utile.",
+  ],
+  "adhab-qabr": [
+    "La dire à la fin du tachahhud, avant le salām.",
+    "L'apprendre par cœur cette semaine.",
+  ],
+  "khayr-aw-yasmut": [
+    "Avant de répondre, vous demander : est-ce un bien ?",
+    "Choisir le silence face à une dispute ou un ragot.",
+  ],
+  "shadid-ghadab": [
+    "Quand la colère monte : dire « Aʿūdhu bi-Llāh », respirer, puis vous asseoir.",
+    "Reporter votre réponse de quelques minutes.",
+  ],
+  nasiha: [
+    "Donner un conseil sincère et doux à quelqu'un aujourd'hui.",
+    "Être honnête dans votre travail.",
+  ],
+  qulub: [
+    "Vérifier votre intention avant un bon acte.",
+    "Faire une bonne action discrète que personne ne verra.",
+  ],
+  "amr-mu-min": [
+    "Dire « Al-ḥamdu li-Llāh » pour trois bienfaits aujourd'hui.",
+    "Face à une difficulté, patienter et dire « Innā li-Llāhi wa innā ilayhi rājiʿūn ».",
+  ],
   yunus: ["La dire dans une difficulté.", "La répéter avec présence de cœur."],
   tahur: ["Faire vos ablutions avec soin.", "Garder votre tenue et votre lieu de prière propres."],
-  "kalima-tayyiba": ["Dire aujourd'hui un mot gentil à trois personnes.", "Saluer et sourire en entrant dans un lieu."],
-  "dalla-ala-khayr": ["Partager un rappel authentique ou un bon conseil à quelqu'un.", "Indiquer à un proche un bien qu'il peut accomplir."],
-  "muslim-salima": ["Surveiller votre langue en parlant des autres.", "Éviter les messages ou propos qui blessent."],
-  "la-taghdab": ["Repérer ce qui vous énerve aujourd'hui et préparer votre réaction.", "Dire « Aʿūdhu bi-Llāh » dès les premiers signes de colère."],
+  "kalima-tayyiba": [
+    "Dire aujourd'hui un mot gentil à trois personnes.",
+    "Saluer et sourire en entrant dans un lieu.",
+  ],
+  "dalla-ala-khayr": [
+    "Partager un rappel authentique ou un bon conseil à quelqu'un.",
+    "Indiquer à un proche un bien qu'il peut accomplir.",
+  ],
+  "muslim-salima": [
+    "Surveiller votre langue en parlant des autres.",
+    "Éviter les messages ou propos qui blessent.",
+  ],
+  "la-taghdab": [
+    "Repérer ce qui vous énerve aujourd'hui et préparer votre réaction.",
+    "Dire « Aʿūdhu bi-Llāh » dès les premiers signes de colère.",
+  ],
   baradayn: ["Prier Fajr et ʿAsr à l'heure.", "Mettre un rappel avant ces deux prières."],
-  "mu-min-qawi": ["Choisir une chose utile à accomplir aujourd'hui et la terminer.", "Prendre soin de votre corps (sommeil, marche) pour mieux adorer."],
-  jamil: ["Soigner votre tenue et la propreté de votre lieu de prière.", "Rester humble : ne pas mépriser les gens."],
-  "la-yarham": ["Être doux envers un enfant, un parent ou un animal aujourd'hui.", "Appeler ou rendre visite à une personne âgée."],
-  yassiru: ["Expliquer avec simplicité quand vous conseillez quelqu'un.", "Encourager plutôt que critiquer."],
-  "ittaqu-nar": ["Donner une petite aumône aujourd'hui, même symbolique.", "Mettre une pièce de côté chaque jour."],
-  ballighu: ["Transmettre un verset ou un hadith authentique appris récemment.", "Apprendre un rappel pour pouvoir le partager."],
-  "satara-muslim": ["Ne pas répéter les défauts que vous avez vus chez quelqu'un.", "Aider un proche dans un besoin discret."],
+  "mu-min-qawi": [
+    "Choisir une chose utile à accomplir aujourd'hui et la terminer.",
+    "Prendre soin de votre corps (sommeil, marche) pour mieux adorer.",
+  ],
+  jamil: [
+    "Soigner votre tenue et la propreté de votre lieu de prière.",
+    "Rester humble : ne pas mépriser les gens.",
+  ],
+  "la-yarham": [
+    "Être doux envers un enfant, un parent ou un animal aujourd'hui.",
+    "Appeler ou rendre visite à une personne âgée.",
+  ],
+  yassiru: [
+    "Expliquer avec simplicité quand vous conseillez quelqu'un.",
+    "Encourager plutôt que critiquer.",
+  ],
+  "ittaqu-nar": [
+    "Donner une petite aumône aujourd'hui, même symbolique.",
+    "Mettre une pièce de côté chaque jour.",
+  ],
+  ballighu: [
+    "Transmettre un verset ou un hadith authentique appris récemment.",
+    "Apprendre un rappel pour pouvoir le partager.",
+  ],
+  "satara-muslim": [
+    "Ne pas répéter les défauts que vous avez vus chez quelqu'un.",
+    "Aider un proche dans un besoin discret.",
+  ],
   "tazkiya-nafs": ["La dire après la prière.", "Choisir un défaut à corriger aujourd'hui."],
-  "ilm-la-yanfa": ["La dire après la prière ou avant d'apprendre.", "Mettre en pratique aujourd'hui une chose apprise."],
+  "ilm-la-yanfa": [
+    "La dire après la prière ou avant d'apprendre.",
+    "Mettre en pratique aujourd'hui une chose apprise.",
+  ],
 };
 
 /** Moments de la journée. */
@@ -547,14 +674,33 @@ const SLOTS: Record<string, Slot[]> = {
 };
 
 /** Adhkār de l'application : le moment où ils ont leur place, et le geste associé. */
-const APP_CATEGORY: Record<string, { slots: Slot[] | "any"; reason: string; action: string } | undefined> = {
-  morning: { slots: ["aube", "matin"], reason: "Pour le matin", action: "À faire le matin, avant Dhuhr." },
+const APP_CATEGORY: Record<
+  string,
+  { slots: Slot[] | "any"; reason: string; action: string } | undefined
+> = {
+  morning: {
+    slots: ["aube", "matin"],
+    reason: "Pour le matin",
+    action: "À faire le matin, avant Dhuhr.",
+  },
   evening: { slots: ["soir", "nuit"], reason: "Pour le soir", action: "À faire le soir." },
-  coucher: { slots: ["nuit", "tard"], reason: "Avant de dormir", action: "À dire avant de dormir." },
+  coucher: {
+    slots: ["nuit", "tard"],
+    reason: "Avant de dormir",
+    action: "À dire avant de dormir.",
+  },
   reveil: { slots: ["aube", "matin"], reason: "Au réveil", action: "À dire au réveil." },
   apres_priere: { slots: "any", reason: "Après la prière", action: "À dire après la prière." },
-  dua_coran: { slots: "any", reason: "Invocation du Coran", action: "À dire à tout moment, avec présence de cœur." },
-  sortie: { slots: "any", reason: "En sortant de chez soi", action: "À dire en sortant de chez soi." },
+  dua_coran: {
+    slots: "any",
+    reason: "Invocation du Coran",
+    action: "À dire à tout moment, avec présence de cœur.",
+  },
+  sortie: {
+    slots: "any",
+    reason: "En sortant de chez soi",
+    action: "À dire en sortant de chez soi.",
+  },
 };
 
 /**
@@ -564,7 +710,9 @@ const APP_CATEGORY: Record<string, { slots: Slot[] | "any"; reason: string; acti
  */
 const FROM_APP: DuaMoment[] = ALL_ADHKAR.filter(
   (d) =>
-    d.arabic.length <= 220 && /Coran|Bukh|Muslim/i.test(d.reference) && APP_CATEGORY[d.category] !== undefined,
+    d.arabic.length <= 220 &&
+    /Coran|Bukh|Muslim/i.test(d.reference) &&
+    APP_CATEGORY[d.category] !== undefined,
 ).map((d) => {
   const c = APP_CATEGORY[d.category]!;
   return {
@@ -591,7 +739,12 @@ const FROM_APP: DuaMoment[] = ALL_ADHKAR.filter(
  * quand les dire.
  */
 const FROM_LIVRE: DuaMoment[] = [...livreAdhkar, ...livreAdhkar2]
-  .filter((d) => d.arabic.length <= 320 && /Bukh|Muslim|Muttafaq/i.test(d.reference) && !/Ahmad|Dâwûd|Tirmidh|Nasâ|Mâja|Hâkim/.test(d.reference))
+  .filter(
+    (d) =>
+      d.arabic.length <= 320 &&
+      /Bukh|Muslim|Muttafaq/i.test(d.reference) &&
+      !/Ahmad|Dâwûd|Tirmidh|Nasâ|Mâja|Hâkim/.test(d.reference),
+  )
   .map((d) => ({
     id: d.id,
     kind: "dua" as const,
@@ -605,10 +758,12 @@ const FROM_LIVRE: DuaMoment[] = [...livreAdhkar, ...livreAdhkar2]
 
 export const DUA_POOL: DuaMoment[] = (() => {
   const pool: DuaMoment[] = [
-    ...DUAS_DU_MOMENT.filter((d) => /Coran|Bukh|Muslim/i.test(d.source) && ACTIONS[d.id]).map((d) => ({
-      ...d,
-      actions: ACTIONS[d.id],
-    })),
+    ...DUAS_DU_MOMENT.filter((d) => /Coran|Bukh|Muslim/i.test(d.source) && ACTIONS[d.id]).map(
+      (d) => ({
+        ...d,
+        actions: ACTIONS[d.id],
+      }),
+    ),
     ...FROM_APP.filter((a) => !DUAS_DU_MOMENT.some((m) => m.arabic === a.arabic)),
   ];
   // Même formule déjà présente (texte arabe sans voyelles identique) : on ne la double pas.

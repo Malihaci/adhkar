@@ -62,7 +62,10 @@ async function postSync(endpoint: string): Promise<boolean> {
   const schedule = await buildPushSchedule();
   const sig = JSON.stringify(schedule.map((i) => [i.at, i.tag, i.body, i.url]));
   try {
-    const prev = JSON.parse(localStorage.getItem(SIG_KEY) ?? "null") as { sig: string; at: number } | null;
+    const prev = JSON.parse(localStorage.getItem(SIG_KEY) ?? "null") as {
+      sig: string;
+      at: number;
+    } | null;
     if (prev && prev.sig === sig && Date.now() - prev.at < SYNC_EVERY_MS) return true;
   } catch {
     /* stockage indisponible : on synchronise */
@@ -84,11 +87,20 @@ async function postSync(endpoint: string): Promise<boolean> {
 
 /** Demande l'autorisation, abonne l'appareil et envoie le planning. */
 export async function enablePush(): Promise<{ ok: true } | { ok: false; reason: string }> {
-  if (!pushSupported()) return { ok: false, reason: "Ce navigateur ne gère pas les notifications push." };
-  const perm = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
-  if (perm !== "granted") return { ok: false, reason: "Autorisation refusée dans les réglages du navigateur." };
+  if (!pushSupported())
+    return { ok: false, reason: "Ce navigateur ne gère pas les notifications push." };
+  const perm =
+    Notification.permission === "default"
+      ? await Notification.requestPermission()
+      : Notification.permission;
+  if (perm !== "granted")
+    return { ok: false, reason: "Autorisation refusée dans les réglages du navigateur." };
   const server = await fetchServerKey();
-  if (!server) return { ok: false, reason: "Le serveur de notifications n'est pas encore activé (stockage Redis manquant)." };
+  if (!server)
+    return {
+      ok: false,
+      reason: "Le serveur de notifications n'est pas encore activé (stockage Redis manquant).",
+    };
   const reg = await getRegistration();
   let sub = await reg.pushManager.getSubscription();
   const usedKey = localStorage.getItem(KEY_USED);
@@ -103,7 +115,11 @@ export async function enablePush(): Promise<{ ok: true } | { ok: false; reason: 
         applicationServerKey: urlBase64ToUint8Array(server.publicKey),
       });
     } catch {
-      return { ok: false, reason: "Abonnement impossible sur cet appareil (installez l'app sur l'écran d'accueil si besoin)." };
+      return {
+        ok: false,
+        reason:
+          "Abonnement impossible sur cet appareil (installez l'app sur l'écran d'accueil si besoin).",
+      };
     }
     try {
       localStorage.setItem(KEY_USED, server.publicKey);
@@ -149,9 +165,17 @@ export async function sendPushTest(): Promise<{ ok: boolean; message: string }> 
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ endpoint: sub.endpoint }),
     });
-    const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; status?: number };
-    if (res.ok && data.ok) return { ok: true, message: "Envoyée — elle doit apparaître dans quelques secondes." };
-    return { ok: false, message: data.error ?? `Le service de notifications a répondu ${data.status ?? res.status}.` };
+    const data = (await res.json().catch(() => ({}))) as {
+      ok?: boolean;
+      error?: string;
+      status?: number;
+    };
+    if (res.ok && data.ok)
+      return { ok: true, message: "Envoyée — elle doit apparaître dans quelques secondes." };
+    return {
+      ok: false,
+      message: data.error ?? `Le service de notifications a répondu ${data.status ?? res.status}.`,
+    };
   } catch {
     return { ok: false, message: "Serveur injoignable." };
   }

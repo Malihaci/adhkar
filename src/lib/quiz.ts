@@ -1,4 +1,9 @@
-import { QUIZ_POINTS, quizQuestions, type QuizDifficulty, type QuizQuestion } from "@/data/quiz-questions";
+import {
+  QUIZ_POINTS,
+  quizQuestions,
+  type QuizDifficulty,
+  type QuizQuestion,
+} from "@/data/quiz-questions";
 
 /** Mélange de Fisher-Yates (copie, ne modifie pas le tableau d'origine). */
 export function shuffle<T>(list: T[]): T[] {

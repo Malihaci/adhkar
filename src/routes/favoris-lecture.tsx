@@ -20,7 +20,7 @@ export const Route = createFileRoute("/favoris-lecture")({
     ],
   }),
   validateSearch: (search: Record<string, unknown>): { id?: string } => ({
-    id: typeof search['id'] === "string" ? search['id'] : undefined,
+    id: typeof search["id"] === "string" ? search["id"] : undefined,
   }),
   component: FavorisLecturePage,
 });

@@ -32,7 +32,7 @@ const fiche: SourateFicheLivre = {
       items: [
         {
           ar: "بدأت السورة ﴿إِذَا جَآءَكَ ٱلْمُنَـٰفِقُونَ قَالُوا۟ نَشْهَدُ إِنَّكَ لَرَسُولُ ٱللَّهِ ۗ وَٱللَّهُ يَعْلَمُ إِنَّكَ لَرَسُولُهُۥ وَٱللَّهُ يَشْهَدُ إِنَّ ٱلْمُنَـٰفِقِينَ لَكَـٰذِبُونَ ﴿١﴾﴾.",
-          fr: "Elle commence par : « Quand les hypocrites viennent à toi, ils disent : \"Nous attestons que tu es certes le Messager d'Allah\" ; Allah sait que tu es vraiment Son Messager ; et Allah atteste que les hypocrites sont assurément des menteurs » (63:1).",
+          fr: 'Elle commence par : « Quand les hypocrites viennent à toi, ils disent : "Nous attestons que tu es certes le Messager d\'Allah" ; Allah sait que tu es vraiment Son Messager ; et Allah atteste que les hypocrites sont assurément des menteurs » (63:1).',
           ayat: "1",
         },
         {

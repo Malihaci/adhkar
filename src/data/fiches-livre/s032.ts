@@ -112,7 +112,8 @@ const fiche: SourateFicheLivre = {
           fr: "Le Prophète ﷺ a dit : « Allah, à Lui la puissance et la majesté, a dit : “J'ai préparé pour Mes serviteurs vertueux ce qu'aucun œil n'a vu, ce qu'aucune oreille n'a entendu, et ce qui n'est jamais venu à l'esprit d'un être humain.” » La confirmation en est dans le Livre d'Allah : « Aucun être ne sait ce qu'on a réservé pour eux comme réjouissance pour les yeux » (32:17).",
           ayat: "17",
           refAr: "رواه أحمد وصححه الألباني",
-          refFr: "Rapporté par Aḥmad, authentifié par al-Albānī (selon le livre) ; aussi al-Bukhārī n° 3244 et Muslim n° 2824",
+          refFr:
+            "Rapporté par Aḥmad, authentifié par al-Albānī (selon le livre) ; aussi al-Bukhārī n° 3244 et Muslim n° 2824",
         },
         {
           ar: "كان رسول الله ﷺ يقرأ بـ (الٓمٓ تنزيل السجدة) و﴿هَلْ أَتَىٰ عَلَى ٱلْإِنسَـٰنِ﴾... يوم الجمعة في صلاة الفجر.",
@@ -124,7 +125,8 @@ const fiche: SourateFicheLivre = {
           ar: "وكان ﷺ لا ينام حتى يقرأ (السجدة) و(الملك).",
           fr: "Et il ﷺ ne dormait pas avant d'avoir récité as-Sajda et al-Mulk.",
           refAr: "رواه أحمد والنسائي والترمذي (الصحيحة: ٥٨٥)",
-          refFr: "Rapporté par Aḥmad, an-Nasāʾī et at-Tirmidhī ; as-Silsila aṣ-Ṣaḥīḥa n° 585 (selon le livre)",
+          refFr:
+            "Rapporté par Aḥmad, an-Nasāʾī et at-Tirmidhī ; as-Silsila aṣ-Ṣaḥīḥa n° 585 (selon le livre)",
         },
         {
           ar: "﴿ٱللَّهُ ٱلَّذِى خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ وَمَا بَيْنَهُمَا فِى سِتَّةِ أَيَّامٍ﴾ (٤).\n(في ستة أيام): مِنْ يوم الأحد إلى آخر يوم الجمعة، واليوم الواحد مِنْ هذه الأيام السِّتة، مقدارُه ألفُ سنةٍ مِنْ سِنين الدنيا.",

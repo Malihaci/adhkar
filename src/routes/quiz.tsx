@@ -1,6 +1,17 @@
 import { useMemo, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { BookOpen, Check, ChevronRight, MessageCircle, Plus, Trash2, Trophy, User, Users, X } from "lucide-react";
+import {
+  BookOpen,
+  Check,
+  ChevronRight,
+  MessageCircle,
+  Plus,
+  Trash2,
+  Trophy,
+  User,
+  Users,
+  X,
+} from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import {
   QUIZ_DIFFICULTY_LABEL,
@@ -9,7 +20,14 @@ import {
   type QuizDifficulty,
   type QuizQuestion,
 } from "@/data/quiz-questions";
-import { choicesFor, drawOne, drawQuestions, pointsFor, questionsForThemes, type AnswerRecord } from "@/lib/quiz";
+import {
+  choicesFor,
+  drawOne,
+  drawQuestions,
+  pointsFor,
+  questionsForThemes,
+  type AnswerRecord,
+} from "@/lib/quiz";
 import { useLocalState } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +35,11 @@ export const Route = createFileRoute("/quiz")({
   head: () => ({
     meta: [
       { title: "Quiz islamique" },
-      { name: "description", content: "Quiz sur la Sīra, le Hajj, les prophètes et le Coran, seul ou en famille, avec les sources." },
+      {
+        name: "description",
+        content:
+          "Quiz sur la Sīra, le Hajj, les prophètes et le Coran, seul ou en famille, avec les sources.",
+      },
     ],
   }),
   component: QuizPage,
@@ -174,7 +196,8 @@ function QuizPage() {
       <AppShell title="Quiz islamique" titleAr="مسابقة إسلامية" hideSettings>
         <div className="space-y-5">
           <p className="rounded-2xl bg-accent px-4 py-3 text-xs leading-relaxed text-accent-foreground">
-            Questions en cours de relecture : chaque réponse indique sa source (Coran, Al-Bukhārī ou Muslim).
+            Questions en cours de relecture : chaque réponse indique sa source (Coran, Al-Bukhārī ou
+            Muslim).
           </p>
 
           <section className="space-y-2">
@@ -207,10 +230,14 @@ function QuizPage() {
                     key={t}
                     type="button"
                     aria-pressed={on}
-                    onClick={() => setThemes((prev) => (on ? prev.filter((x) => x !== t) : [...prev, t]))}
+                    onClick={() =>
+                      setThemes((prev) => (on ? prev.filter((x) => x !== t) : [...prev, t]))
+                    }
                     className={cn(
                       "min-h-11 rounded-full px-4 text-sm font-medium transition",
-                      on ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground",
+                      on
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-secondary text-secondary-foreground",
                     )}
                   >
                     {t}
@@ -218,12 +245,16 @@ function QuizPage() {
                 );
               })}
             </div>
-            <p className="px-1 text-xs text-muted-foreground">{pool.length} questions disponibles</p>
+            <p className="px-1 text-xs text-muted-foreground">
+              {pool.length} questions disponibles
+            </p>
           </section>
 
           {mode === "solo" && (
             <section className="space-y-2">
-              <h2 className="px-1 text-sm font-semibold text-muted-foreground">Quand voir les réponses ?</h2>
+              <h2 className="px-1 text-sm font-semibold text-muted-foreground">
+                Quand voir les réponses ?
+              </h2>
               <div className="flex gap-1 rounded-full bg-muted p-1">
                 {(
                   [
@@ -282,7 +313,9 @@ function QuizPage() {
                   value={p}
                   maxLength={20}
                   placeholder={`Joueur ${i + 1}`}
-                  onChange={(e) => setPlayers((prev) => prev.map((x, j) => (j === i ? e.target.value : x)))}
+                  onChange={(e) =>
+                    setPlayers((prev) => prev.map((x, j) => (j === i ? e.target.value : x)))
+                  }
                   className="min-h-12 flex-1 rounded-xl border border-border bg-card px-4 text-base"
                 />
                 {players.length > 2 && (
@@ -309,7 +342,9 @@ function QuizPage() {
           </div>
 
           <section className="space-y-2">
-            <h2 className="px-1 text-sm font-semibold text-muted-foreground">Questions par joueur</h2>
+            <h2 className="px-1 text-sm font-semibold text-muted-foreground">
+              Questions par joueur
+            </h2>
             <div className="flex gap-1 rounded-full bg-muted p-1">
               {[3, 5, 10].map((n) => (
                 <button
@@ -326,8 +361,8 @@ function QuizPage() {
               ))}
             </div>
             <p className="px-1 text-xs text-muted-foreground">
-              À chaque tour, le joueur choisit : Facile = 1 pt · Moyen = 2 pts · Difficile = 3 pts. Une mauvaise
-              réponse ne fait pas perdre de points.
+              À chaque tour, le joueur choisit : Facile = 1 pt · Moyen = 2 pts · Difficile = 3 pts.
+              Une mauvaise réponse ne fait pas perdre de points.
             </p>
           </section>
 
@@ -349,7 +384,9 @@ function QuizPage() {
             </button>
           </div>
           {!canStart && (
-            <p className="text-center text-xs text-muted-foreground">Au moins 2 joueurs, avec des noms différents.</p>
+            <p className="text-center text-xs text-muted-foreground">
+              Au moins 2 joueurs, avec des noms différents.
+            </p>
           )}
         </div>
       </AppShell>
@@ -360,7 +397,11 @@ function QuizPage() {
   if (screen === "choix") {
     const player = turns[turn];
     return (
-      <AppShell title="Défi en famille" subtitle={`Tour ${turn + 1} / ${turns.length}`} hideSettings>
+      <AppShell
+        title="Défi en famille"
+        subtitle={`Tour ${turn + 1} / ${turns.length}`}
+        hideSettings
+      >
         <div className="space-y-5">
           <Scoreboard scores={scores} current={player} />
           <div className="text-center">
@@ -373,7 +414,10 @@ function QuizPage() {
                 key={d}
                 type="button"
                 onClick={() => pickDifficulty(d)}
-                className={cn("flex min-h-20 w-full items-center gap-3 rounded-2xl px-5 text-left", DIFF_STYLE[d])}
+                className={cn(
+                  "flex min-h-20 w-full items-center gap-3 rounded-2xl px-5 text-left",
+                  DIFF_STYLE[d],
+                )}
               >
                 <span className="flex-1">
                   <span className="block text-lg font-bold">{QUIZ_DIFFICULTY_LABEL[d]}</span>
@@ -426,12 +470,20 @@ function QuizPage() {
               <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">
                 {current.theme}
               </span>
-              <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", DIFF_STYLE[current.difficulty])}>
+              <span
+                className={cn(
+                  "rounded-full px-3 py-1 text-xs font-semibold",
+                  DIFF_STYLE[current.difficulty],
+                )}
+              >
                 {QUIZ_DIFFICULTY_LABEL[current.difficulty]}
-                {!isSolo && ` · ${QUIZ_POINTS[current.difficulty]} pt${QUIZ_POINTS[current.difficulty] > 1 ? "s" : ""}`}
+                {!isSolo &&
+                  ` · ${QUIZ_POINTS[current.difficulty]} pt${QUIZ_POINTS[current.difficulty] > 1 ? "s" : ""}`}
               </span>
             </div>
-            <h2 className="text-lg font-semibold leading-snug text-foreground">{current.question}</h2>
+            <h2 className="text-lg font-semibold leading-snug text-foreground">
+              {current.question}
+            </h2>
           </div>
 
           <div className={cn("grid gap-2", current.type === "vrai-faux" && "grid-cols-2")}>
@@ -447,15 +499,27 @@ function QuizPage() {
                   className={cn(
                     "flex min-h-14 items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-base font-medium transition",
                     !revealed && "border-border bg-card hover:border-primary",
-                    revealed && isAnswer && "border-emerald-300 bg-emerald-100 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-100",
-                    revealed && isChosen && !isAnswer && "border-rose-300 bg-rose-100 text-rose-800 dark:border-rose-700 dark:bg-rose-900/30 dark:text-rose-100",
-                    revealed && !isAnswer && !isChosen && "border-transparent bg-card text-muted-foreground",
+                    revealed &&
+                      isAnswer &&
+                      "border-emerald-300 bg-emerald-100 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-100",
+                    revealed &&
+                      isChosen &&
+                      !isAnswer &&
+                      "border-rose-300 bg-rose-100 text-rose-800 dark:border-rose-700 dark:bg-rose-900/30 dark:text-rose-100",
+                    revealed &&
+                      !isAnswer &&
+                      !isChosen &&
+                      "border-transparent bg-card text-muted-foreground",
                   )}
                 >
                   {revealed && isAnswer && <Check className="size-5 shrink-0" aria-hidden="true" />}
-                  {revealed && isChosen && !isAnswer && <X className="size-5 shrink-0" aria-hidden="true" />}
+                  {revealed && isChosen && !isAnswer && (
+                    <X className="size-5 shrink-0" aria-hidden="true" />
+                  )}
                   <span className="flex-1">{c}</span>
-                  {revealed && isChosen && <span className="text-xs">{isAnswer ? "Bonne réponse" : "Ta réponse"}</span>}
+                  {revealed && isChosen && (
+                    <span className="text-xs">{isAnswer ? "Bonne réponse" : "Ta réponse"}</span>
+                  )}
                 </button>
               );
             })}
@@ -464,7 +528,14 @@ function QuizPage() {
           {revealed && (
             <>
               <div className="surface-card space-y-2 rounded-2xl p-4">
-                <p className={cn("text-sm font-bold", correct ? "text-emerald-600 dark:text-emerald-300" : "text-rose-600 dark:text-rose-300")}>
+                <p
+                  className={cn(
+                    "text-sm font-bold",
+                    correct
+                      ? "text-emerald-600 dark:text-emerald-300"
+                      : "text-rose-600 dark:text-rose-300",
+                  )}
+                >
                   {correct
                     ? isSolo
                       ? "Bonne réponse !"
@@ -472,17 +543,23 @@ function QuizPage() {
                     : `Réponse : ${current.answer}`}
                 </p>
                 <p className="text-sm leading-relaxed text-foreground">{current.explanation}</p>
-                <p className="rounded-xl bg-muted px-3 py-2 text-xs font-semibold text-primary">Source : {current.source}</p>
+                <p className="rounded-xl bg-muted px-3 py-2 text-xs font-semibold text-primary">
+                  Source : {current.source}
+                </p>
               </div>
               {choices.some((c) => c !== current.answer && current.whyNot[c]) && (
                 <div className="surface-card space-y-2 rounded-2xl p-4">
-                  <p className="text-sm font-bold text-foreground">Pourquoi pas les autres réponses ?</p>
+                  <p className="text-sm font-bold text-foreground">
+                    Pourquoi pas les autres réponses ?
+                  </p>
                   <ul className="space-y-2">
                     {choices
                       .filter((c) => c !== current.answer && current.whyNot[c])
                       .map((c) => (
                         <li key={c} className="text-sm leading-relaxed">
-                          <span className="font-semibold text-rose-600 dark:text-rose-300">{c} : </span>
+                          <span className="font-semibold text-rose-600 dark:text-rose-300">
+                            {c} :{" "}
+                          </span>
                           <span className="text-foreground">{current.whyNot[c]}</span>
                         </li>
                       ))}
@@ -521,7 +598,11 @@ function QuizPage() {
           )}
 
           {!revealed && (
-            <button type="button" onClick={resetToHome} className="w-full py-2 text-sm text-muted-foreground underline">
+            <button
+              type="button"
+              onClick={resetToHome}
+              className="w-full py-2 text-sm text-muted-foreground underline"
+            >
               Quitter la partie
             </button>
           )}
@@ -533,7 +614,11 @@ function QuizPage() {
   // ───────────────────────── Fin ─────────────────────────
   const soloScore = answers.filter((a) => a.correct).length;
   return (
-    <AppShell title={mode === "solo" ? "Quiz solo" : "Défi en famille"} subtitle="Résultats" hideSettings>
+    <AppShell
+      title={mode === "solo" ? "Quiz solo" : "Défi en famille"}
+      subtitle="Résultats"
+      hideSettings
+    >
       <div className="space-y-5">
         {mode === "solo" ? (
           <div className="rounded-3xl bg-primary p-6 text-center text-primary-foreground">
@@ -555,7 +640,9 @@ function QuizPage() {
             <div className="text-center">
               <Trophy className="mx-auto size-10 text-gold" aria-hidden="true" />
               <p className="font-display text-3xl font-semibold">
-                {winners.length === 1 ? `${winners[0]} a gagné !` : `Égalité : ${winners.join(" et ")}`}
+                {winners.length === 1
+                  ? `${winners[0]} a gagné !`
+                  : `Égalité : ${winners.join(" et ")}`}
               </p>
               <p className="text-sm text-muted-foreground">
                 {topScore} point{topScore > 1 ? "s" : ""}
@@ -597,7 +684,9 @@ function QuizPage() {
                 <div className="min-w-0 space-y-0.5">
                   <p className="text-sm font-semibold">{a.question.question}</p>
                   <p className="text-sm">
-                    {!a.correct && <s className="mr-1 text-rose-600 dark:text-rose-300">{a.chosen}</s>}
+                    {!a.correct && (
+                      <s className="mr-1 text-rose-600 dark:text-rose-300">{a.chosen}</s>
+                    )}
                     {a.question.answer}
                     {a.player && <span className="text-muted-foreground"> · {a.player}</span>}
                   </p>
@@ -623,7 +712,11 @@ function QuizPage() {
             {mode === "solo" ? "Rejouer" : "Revanche"}
           </button>
         </div>
-        <button type="button" onClick={resetToHome} className="w-full py-2 text-sm text-muted-foreground underline">
+        <button
+          type="button"
+          onClick={resetToHome}
+          className="w-full py-2 text-sm text-muted-foreground underline"
+        >
           Changer de mode ou de thèmes
         </button>
       </div>

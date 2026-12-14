@@ -15,7 +15,10 @@ export const Route = createFileRoute("/horaires")({
   head: () => ({
     meta: [
       { title: "Horaires de prière" },
-      { name: "description", content: "Fajr, Dhuhr, ʿAsr, Maghrib, ʿIshāʾ et la prochaine prière." },
+      {
+        name: "description",
+        content: "Fajr, Dhuhr, ʿAsr, Maghrib, ʿIshāʾ et la prochaine prière.",
+      },
     ],
   }),
   component: HorairesPage,
@@ -101,7 +104,8 @@ function HorairesPage() {
         )}
 
         <p className="text-center text-xs text-muted-foreground">
-          Source : {settings.source === "mosque" && mosqueActive ? "ma mosquée" : "calcul automatique"}
+          Source :{" "}
+          {settings.source === "mosque" && mosqueActive ? "ma mosquée" : "calcul automatique"}
         </p>
       </div>
     </AppShell>

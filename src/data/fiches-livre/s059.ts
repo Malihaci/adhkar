@@ -125,7 +125,8 @@ const fiche: SourateFicheLivre = {
           fr: "Tu n'entendras ni ne liras jamais, aussi longtemps que tu cherches, un exemple de fraternité sincère et d'amour en Allah meilleur que celui des nobles Compagnons (qu'Allah les agrée). En voici un seul exemple (āyah 9) :\nAnas (qu'Allah l'agrée) rapporte : le Messager d'Allah ﷺ établit la fraternité entre Quraysh et les Auxiliaires ; il fit frères Saʿd ibn ar-Rabīʿ et ʿAbd ar-Raḥmān ibn ʿAwf. Saʿd dit à ʿAbd ar-Raḥmān : « J'ai des biens : partageons-les en deux moitiés. J'ai deux épouses : regarde celle que tu préfères, je la répudie, et quand son délai sera achevé, épouse-la. » ʿAbd ar-Raḥmān répondit : « Qu'Allah te bénisse dans ta famille et tes biens ; indique-moi le marché. »",
           ayat: "9",
           refAr: "رواه البزار وأصله في البخاري",
-          refFr: "Rapporté par al-Bazzār ; l'origine du récit est dans Ṣaḥīḥ al-Bukhārī (n° 3780-3781)",
+          refFr:
+            "Rapporté par al-Bazzār ; l'origine du récit est dans Ṣaḥīḥ al-Bukhārī (n° 3780-3781)",
         },
       ],
     },

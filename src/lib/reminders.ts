@@ -10,7 +10,12 @@
 
 import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { fetchTodayTimings, getPrayerSettings, type PrayerKey, type PrayerTimings } from "@/lib/prayerTimes";
+import {
+  fetchTodayTimings,
+  getPrayerSettings,
+  type PrayerKey,
+  type PrayerTimings,
+} from "@/lib/prayerTimes";
 import { useLocalState } from "@/lib/storage";
 import { getAdhanOption, playBeep, type AdhanId } from "@/lib/adhan";
 import { getPersonalAudioURL } from "@/lib/personalAudio";
@@ -133,7 +138,10 @@ export function resolveReminderTimeOn(
 }
 
 /** Idem pour aujourd'hui. */
-export function resolveReminderTime(r: ReminderConfig, timings: PrayerTimings | null): string | null {
+export function resolveReminderTime(
+  r: ReminderConfig,
+  timings: PrayerTimings | null,
+): string | null {
   return resolveReminderTimeOn(r, timings, new Date());
 }
 
@@ -296,7 +304,8 @@ export function useReminderEngine() {
     () =>
       smartPrefs.enabled
         ? rawReminders.filter(
-            (r) => !["matin", "soir", "wird"].includes(r.id) && (smartPrefs.prayers || !r.prayerKey),
+            (r) =>
+              !["matin", "soir", "wird"].includes(r.id) && (smartPrefs.prayers || !r.prayerKey),
           )
         : rawReminders,
     [rawReminders, smartPrefs.enabled, smartPrefs.prayers],

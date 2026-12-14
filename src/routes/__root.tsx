@@ -10,6 +10,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { BottomNav } from "@/components/BottomNav";
 
 import appCss from "../styles.css?url";
@@ -54,7 +55,11 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   // complet récupère la nouvelle version (une seule tentative par session).
   const message = error instanceof Error ? error.message : String(error);
   useEffect(() => {
-    if (!/dynamically imported module|Importing a module script failed|Loading chunk|Failed to fetch/i.test(message)) {
+    if (
+      !/dynamically imported module|Importing a module script failed|Loading chunk|Failed to fetch/i.test(
+        message,
+      )
+    ) {
       return;
     }
     try {
@@ -75,7 +80,9 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
         <p className="mt-2 text-sm text-muted-foreground">
           Une erreur est survenue. Vous pouvez réessayer ou revenir à l'accueil.
         </p>
-        <p className="mt-2 break-words text-[11px] text-muted-foreground/70">{message.slice(0, 180)}</p>
+        <p className="mt-2 break-words text-[11px] text-muted-foreground/70">
+          {message.slice(0, 180)}
+        </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -163,6 +170,7 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Scripts />
+        <Analytics />
       </body>
     </html>
   );

@@ -10,7 +10,12 @@ const fiche: SourateFicheLivre = {
     {
       titleAr: "أسماء السورة المباركة",
       titleFr: "Noms de la sourate bénie",
-      items: [{ ar: "الجاثية – الشريعة – الدّهر.", fr: "Al-Jāthiya (L'Agenouillée) – ash-Sharīʿa (la Voie) – ad-Dahr (le Temps)." }],
+      items: [
+        {
+          ar: "الجاثية – الشريعة – الدّهر.",
+          fr: "Al-Jāthiya (L'Agenouillée) – ash-Sharīʿa (la Voie) – ad-Dahr (le Temps).",
+        },
+      ],
     },
     {
       titleAr: "مناسبة التسمية",
@@ -51,7 +56,12 @@ const fiche: SourateFicheLivre = {
     {
       titleAr: "المحور الرئيسي للسورة",
       titleFr: "Axe central de la sourate",
-      items: [{ ar: "التحذير من التكبُّر في الأرض واتباع الهوى.", fr: "La mise en garde contre l'orgueil sur terre et contre le fait de suivre ses passions." }],
+      items: [
+        {
+          ar: "التحذير من التكبُّر في الأرض واتباع الهوى.",
+          fr: "La mise en garde contre l'orgueil sur terre et contre le fait de suivre ses passions.",
+        },
+      ],
     },
     {
       titleAr: "مواضيع السورة المباركة",

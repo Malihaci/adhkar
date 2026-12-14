@@ -1,6 +1,24 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bell, BookMarked, BookOpen, CalendarDays, Share2, Clock, Compass, Download, Flower2, Headphones, Heart, Search, Settings, Sparkles, Trophy, X, type LucideIcon } from "lucide-react";
+import {
+  Bell,
+  BookMarked,
+  BookOpen,
+  CalendarDays,
+  Share2,
+  Clock,
+  Compass,
+  Download,
+  Flower2,
+  Headphones,
+  Heart,
+  Search,
+  Settings,
+  Sparkles,
+  Trophy,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { useInstallPrompt } from "@/lib/pwaInstall";
 import { sharePage } from "@/lib/pageShare";
 
@@ -27,7 +45,10 @@ export function PlusSheet({
   // Sans action de partage propre à la page, Plus propose de partager la page en cours.
   const actions = pageActions.some((a) => /partag/i.test(a.label))
     ? pageActions
-    : [{ label: "Partager cette page", icon: Share2, onClick: () => void sharePage() }, ...pageActions];
+    : [
+        { label: "Partager cette page", icon: Share2, onClick: () => void sharePage() },
+        ...pageActions,
+      ];
   const items = [
     // Entrée discrète (§3 mission "Installation") — seulement quand le
     // navigateur a réellement déclenché `beforeinstallprompt`, jamais un
@@ -39,7 +60,12 @@ export function PlusSheet({
     { to: "/hadith" as const, label: "Hadiths (Al-Bukhārī, Muslim)", icon: BookOpen },
     { to: "/ecoute-sourates" as const, label: "Écoute de sourates", icon: Headphones },
     // Fiche de la sourate (livre « أول مرة أتدبر القرآن ») : commence par la Fatiha.
-    { to: "/sourate/$surah" as const, params: { surah: "1" }, label: "Contexte de la sourate", icon: BookOpen },
+    {
+      to: "/sourate/$surah" as const,
+      params: { surah: "1" },
+      label: "Contexte de la sourate",
+      icon: BookOpen,
+    },
     { to: "/tadabbur" as const, label: "Étude des āyāt", icon: Sparkles },
     { to: "/quiz" as const, label: "Quiz islamique", icon: Trophy },
     { to: "/horaires" as const, label: "Horaires de prière", icon: Clock },
@@ -53,10 +79,7 @@ export function PlusSheet({
   ];
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-50 flex items-end" onClick={onClose}>
       <div
         className="max-h-[88dvh] w-full overflow-y-auto rounded-t-3xl border-t border-border bg-card p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]"
         onClick={(e) => e.stopPropagation()}
@@ -86,7 +109,9 @@ export function PlusSheet({
               <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
                 <Icon className="size-4" />
               </span>
-              <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">{label}</span>
+              <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
+                {label}
+              </span>
             </button>
           ))}
           {items.map(({ to, params, label, icon: Icon }) => (
@@ -107,7 +132,8 @@ export function PlusSheet({
           ))}
         </div>
         <p className="mt-5 px-3 text-[10px] leading-snug text-muted-foreground/70">
-          Hadiths d'Al-Bukhārī et de Muslim : textes arabe et français, Fawza Ahmed (Hadith API). Traducteur français non identifié.
+          Hadiths d'Al-Bukhārī et de Muslim : textes arabe et français, Fawza Ahmed (Hadith API).
+          Traducteur français non identifié.
         </p>
       </div>
     </div>

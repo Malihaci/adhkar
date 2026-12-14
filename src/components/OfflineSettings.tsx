@@ -22,7 +22,11 @@ import {
 export function OfflineSettings() {
   const { prefs } = usePreferences();
   const reciterId = prefs.quran.reciterId;
-  const { data: chapters } = useQuery({ queryKey: ["chapters-fr"], queryFn: fetchChapters, staleTime: Infinity });
+  const { data: chapters } = useQuery({
+    queryKey: ["chapters-fr"],
+    queryFn: fetchChapters,
+    staleTime: Infinity,
+  });
   const [status, setStatus] = useState<OfflineStatus | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [progress, setProgress] = useState<PackProgress | null>(null);
@@ -98,8 +102,8 @@ export function OfflineSettings() {
         <p className="flex items-center gap-2 text-xs text-muted-foreground">
           <WifiOff className="size-3.5" />
           {status.usageMb != null ? `${status.usageMb} Mo utilisés` : "Espace utilisé inconnu"}
-          {status.quotaMb != null ? ` sur ${status.quotaMb} Mo` : ""} · {status.pagesCached}/604 pages du Mushaf ·{" "}
-          {status.audioFiles} fichier(s) audio
+          {status.quotaMb != null ? ` sur ${status.quotaMb} Mo` : ""} · {status.pagesCached}/604
+          pages du Mushaf · {status.audioFiles} fichier(s) audio
         </p>
       )}
 
@@ -133,7 +137,9 @@ export function OfflineSettings() {
       </button>
 
       <div className="space-y-2 rounded-2xl border border-border p-3">
-        <p className="text-sm font-medium text-foreground">Audio du Coran — {getReciter(reciterId).name}</p>
+        <p className="text-sm font-medium text-foreground">
+          Audio du Coran — {getReciter(reciterId).name}
+        </p>
         <select
           value={surah}
           onChange={(e) => setSurah(Number(e.target.value))}
@@ -154,26 +160,36 @@ export function OfflineSettings() {
         <button
           className={btn}
           disabled={!!busy || !versesCount}
-          onClick={() => run("surah", () => downloadSurahAudio(reciterId, surah, setProgress, () => stopRef.current))}
+          onClick={() =>
+            run("surah", () =>
+              downloadSurahAudio(reciterId, surah, setProgress, () => stopRef.current),
+            )
+          }
         >
           <Download className="size-4" /> Télécharger l'audio de cette sourate
         </button>
         <p className="text-[11px] text-muted-foreground">
-          Environ 0,3 Mo par verset (la sourate Al-Baqara ≈ 100 Mo). Le récitateur se change dans
-          « Audio ».
+          Environ 0,3 Mo par verset (la sourate Al-Baqara ≈ 100 Mo). Le récitateur se change dans «
+          Audio ».
         </p>
       </div>
 
       {busy && progress && (
         <div className="space-y-1.5">
           <div className="h-2.5 overflow-hidden rounded-full bg-muted">
-            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${pct}%` }} />
+            <div
+              className="h-full rounded-full bg-primary transition-all"
+              style={{ width: `${pct}%` }}
+            />
           </div>
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span>
               {progress.label} — {progress.done}/{progress.total}
             </span>
-            <button className="font-semibold text-foreground" onClick={() => (stopRef.current = true)}>
+            <button
+              className="font-semibold text-foreground"
+              onClick={() => (stopRef.current = true)}
+            >
               Arrêter
             </button>
           </div>
@@ -185,7 +201,11 @@ export function OfflineSettings() {
         className={btn}
         disabled={!!busy}
         onClick={async () => {
-          if (window.confirm("Supprimer toutes les données hors ligne (téléchargements) ? Vos favoris et réglages sont conservés.")) {
+          if (
+            window.confirm(
+              "Supprimer toutes les données hors ligne (téléchargements) ? Vos favoris et réglages sont conservés.",
+            )
+          ) {
             await clearOfflineData();
             setMessage("Données hors ligne supprimées.");
             void refresh();

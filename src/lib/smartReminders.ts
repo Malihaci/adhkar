@@ -248,7 +248,8 @@ export function useSmartReminderEngine() {
   });
 
   const tick = useCallback(() => {
-    if (!prefs.enabled || !notificationsSupported() || Notification.permission !== "granted") return;
+    if (!prefs.enabled || !notificationsSupported() || Notification.permission !== "granted")
+      return;
     const now = new Date();
     if (inQuietHours(now, prefs.quietStart, prefs.quietEnd)) return;
 
@@ -309,7 +310,9 @@ export function useSmartReminderEngine() {
 
       candidates.sort((a, b) => a.priority - b.priority);
       const chosen = candidates.find(
-        (c) => log.fired[c.id] !== today && !(log.snooze?.[c.id] && now.getTime() < log.snooze[c.id].until),
+        (c) =>
+          log.fired[c.id] !== today &&
+          !(log.snooze?.[c.id] && now.getTime() < log.snooze[c.id].until),
       );
       if (!chosen) {
         if (!staleIds.length) return log;
@@ -347,7 +350,10 @@ export function useSmartReminderEngine() {
         return {
           ...log,
           fired,
-          snooze: { ...log.snooze, [intent]: { until: Date.now() + (d.minutes ?? 30) * 60_000, used: true } },
+          snooze: {
+            ...log.snooze,
+            [intent]: { until: Date.now() + (d.minutes ?? 30) * 60_000, used: true },
+          },
         };
       });
     };

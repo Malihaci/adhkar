@@ -132,62 +132,65 @@ export function useReadAloud() {
     mark(undefined);
   }, [halt]);
 
-  const step = useCallback((run: number) => {
-    if (run !== runRef.current) return;
-    const segs = segsRef.current;
-    const { seg, chunk } = posRef.current;
-    if (seg >= segs.length) {
-      stop();
-      return;
-    }
-    const s = segs[seg];
-    mark(s.el);
-    const next = (nextChunk: boolean) => {
+  const step = useCallback(
+    (run: number) => {
       if (run !== runRef.current) return;
-      posRef.current = nextChunk ? { seg, chunk: chunk + 1 } : { seg: seg + 1, chunk: 0 };
-      step(run);
-    };
-
-    if (s.audioSrc) {
-      setSource("audio");
-      const a = audioRef.current ?? new Audio();
-      audioRef.current = a;
-      a.src = s.audioSrc;
-      a.playbackRate = rateRef.current;
-      // Fichier absent ou illisible : voix du téléphone à la place (jamais pour le Coran).
-      const fallback = () => {
+      const segs = segsRef.current;
+      const { seg, chunk } = posRef.current;
+      if (seg >= segs.length) {
+        stop();
+        return;
+      }
+      const s = segs[seg];
+      mark(s.el);
+      const next = (nextChunk: boolean) => {
         if (run !== runRef.current) return;
-        if (s.audioOnly) return next(false);
-        segs[seg] = { ...s, audioSrc: undefined };
+        posRef.current = nextChunk ? { seg, chunk: chunk + 1 } : { seg: seg + 1, chunk: 0 };
         step(run);
       };
-      a.onended = () => next(false);
-      a.onerror = fallback;
-      a.play().catch(fallback);
-      return;
-    }
-    if (s.audioOnly) return next(false);
 
-    const parts = sentences(s.text);
-    if (chunk >= parts.length) return next(false);
-    const synth = window.speechSynthesis;
-    const voice = pickVoice(s.lang);
-    if (!synth || !voice) {
-      setMissingVoice(s.lang);
-      return next(false); // passage sauté, on continue
-    }
-    setSource("device");
-    const u = new SpeechSynthesisUtterance(parts[chunk]);
-    u.voice = voice;
-    u.lang = voice.lang;
-    u.rate = rateRef.current;
-    u.onend = () => next(true);
-    u.onerror = (e) => {
-      if (e.error === "interrupted" || e.error === "canceled") return;
-      next(true);
-    };
-    synth.speak(u);
-  }, [stop]);
+      if (s.audioSrc) {
+        setSource("audio");
+        const a = audioRef.current ?? new Audio();
+        audioRef.current = a;
+        a.src = s.audioSrc;
+        a.playbackRate = rateRef.current;
+        // Fichier absent ou illisible : voix du téléphone à la place (jamais pour le Coran).
+        const fallback = () => {
+          if (run !== runRef.current) return;
+          if (s.audioOnly) return next(false);
+          segs[seg] = { ...s, audioSrc: undefined };
+          step(run);
+        };
+        a.onended = () => next(false);
+        a.onerror = fallback;
+        a.play().catch(fallback);
+        return;
+      }
+      if (s.audioOnly) return next(false);
+
+      const parts = sentences(s.text);
+      if (chunk >= parts.length) return next(false);
+      const synth = window.speechSynthesis;
+      const voice = pickVoice(s.lang);
+      if (!synth || !voice) {
+        setMissingVoice(s.lang);
+        return next(false); // passage sauté, on continue
+      }
+      setSource("device");
+      const u = new SpeechSynthesisUtterance(parts[chunk]);
+      u.voice = voice;
+      u.lang = voice.lang;
+      u.rate = rateRef.current;
+      u.onend = () => next(true);
+      u.onerror = (e) => {
+        if (e.error === "interrupted" || e.error === "canceled") return;
+        next(true);
+      };
+      synth.speak(u);
+    },
+    [stop],
+  );
 
   /** Lance (ou reprend) la lecture des passages donnés. */
   const play = useCallback(

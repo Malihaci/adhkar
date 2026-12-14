@@ -1,11 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Copy, Sparkles, X } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Copy,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { ChoiceSelect } from "@/components/ChoiceSelect";
 import { BELOW_SOURCES, fetchBelowText, belowSourceInfo } from "@/lib/belowContent";
 import { fetchSurahText, type AyahText } from "@/lib/quran";
-import { getEtudeContent, getPageContent, LOCAL_TA517_PAGES, type EtudeContent } from "@/lib/etude-content";
+import {
+  getEtudeContent,
+  getPageContent,
+  LOCAL_TA517_PAGES,
+  type EtudeContent,
+} from "@/lib/etude-content";
 import { ta517Fr, ta517WordFr } from "@/data/ta517-fr";
 import { itemsForAyah, loadTadabburPage, type TaItem } from "@/lib/tadabbur-amal";
 import type { BelowSource, ReadingSize } from "@/lib/preferences";
@@ -198,7 +212,9 @@ function fromTadabbur(i: TaItem): StudyItem {
     isArabic: !t,
     arabic: t ? [i.originalText, i.question].filter(Boolean).join("\n") : undefined,
     question: t ? t.questionFr : i.question,
-    status: t ? "Traduction de l'application · brouillon à relire" : "Texte arabe · traduction à venir",
+    status: t
+      ? "Traduction de l'application · brouillon à relire"
+      : "Texte arabe · traduction à venir",
     scope: taScope(i),
   };
 }
@@ -230,7 +246,9 @@ function StudyCard({ it, showScope }: { it: StudyItem; showScope?: boolean }) {
   return (
     <div className="border-s-[3px] border-primary/60 bg-muted/30 px-3 py-2.5 rounded-md">
       <div className="flex flex-wrap justify-between gap-2 text-xs text-muted-foreground">
-        <span className="font-semibold text-foreground">{showScope && it.scope ? it.scope : it.source}</span>
+        <span className="font-semibold text-foreground">
+          {showScope && it.scope ? it.scope : it.source}
+        </span>
         {it.author && <span dir="auto">{it.author}</span>}
       </div>
       <ClampP
@@ -246,7 +264,10 @@ function StudyCard({ it, showScope }: { it: StudyItem; showScope?: boolean }) {
         <p
           lang={it.isArabic ? "ar" : undefined}
           dir={it.isArabic ? "rtl" : "ltr"}
-          className={cn("mt-1.5 text-sm italic text-muted-foreground", it.isArabic && "font-arabic leading-[2]")}
+          className={cn(
+            "mt-1.5 text-sm italic text-muted-foreground",
+            it.isArabic && "font-arabic leading-[2]",
+          )}
         >
           {it.question}
         </p>
@@ -344,7 +365,9 @@ export function AyahStudyPanel({
   const { byTab } = useStudyItems(verseKey);
 
   const available = STUDY_TABS.filter((t) => byTab[t.id].length > 0);
-  const activeTab: StudyTab = available.some((t) => t.id === tab) ? tab : (available[0]?.id ?? "tadabbur");
+  const activeTab: StudyTab = available.some((t) => t.id === tab)
+    ? tab
+    : (available[0]?.id ?? "tadabbur");
   const idx = verseKeys.indexOf(verseKey);
   const goTo = (d: number) => {
     const next = verseKeys[idx + d];
@@ -378,7 +401,9 @@ export function AyahStudyPanel({
         }}
         onPointerMove={(e) => {
           if (!drag.current) return;
-          setHeight(Math.min(Math.max(drag.current.h + (drag.current.y - e.clientY), STUDY_MIN_H), maxH()));
+          setHeight(
+            Math.min(Math.max(drag.current.h + (drag.current.y - e.clientY), STUDY_MIN_H), maxH()),
+          );
         }}
         onPointerUp={() => {
           drag.current = null;
@@ -440,7 +465,9 @@ export function AyahStudyPanel({
               className="flex min-h-11 w-full items-center justify-between rounded-lg border border-border bg-background px-3 text-start text-sm font-semibold"
             >
               Tafsīr : {tafsirLabel}
-              <ChevronDown className={cn("size-4 transition-transform", tafsirOpen && "rotate-180")} />
+              <ChevronDown
+                className={cn("size-4 transition-transform", tafsirOpen && "rotate-180")}
+              />
             </button>
             {tafsirOpen && (
               <div className="flex flex-col gap-1">
@@ -456,7 +483,9 @@ export function AyahStudyPanel({
                     aria-pressed={x.id === tafsir}
                     className={cn(
                       "min-h-11 rounded-lg px-3 text-start text-sm",
-                      x.id === tafsir ? "bg-primary/10 font-semibold text-primary" : "hover:bg-muted",
+                      x.id === tafsir
+                        ? "bg-primary/10 font-semibold text-primary"
+                        : "hover:bg-muted",
                     )}
                   >
                     {x.label}
@@ -474,7 +503,9 @@ export function AyahStudyPanel({
                 {showAr ? "Masquer le texte arabe" : "Source en arabe"}
               </button>
             )}
-            {arSource && showAr && <BelowText verseKey={verseKey} source={arSource} size={size} clamp={600} />}
+            {arSource && showAr && (
+              <BelowText verseKey={verseKey} source={arSource} size={size} clamp={600} />
+            )}
           </div>
 
           {/* 2. Onglets, sous le tafsīr ; seulement ceux qui ont du contenu */}
@@ -490,7 +521,9 @@ export function AyahStudyPanel({
                     onClick={() => setTab(t.id)}
                     className={cn(
                       "min-h-11 flex-1 rounded-lg px-1 text-[13px] leading-tight",
-                      t.id === activeTab ? "bg-foreground font-semibold text-background" : "bg-muted/60 text-muted-foreground",
+                      t.id === activeTab
+                        ? "bg-foreground font-semibold text-background"
+                        : "bg-muted/60 text-muted-foreground",
                     )}
                   >
                     {t.label}
@@ -572,7 +605,12 @@ export function PageStudyPanel({
         }}
         onPointerMove={(e) => {
           if (!drag.current) return;
-          setHeight(Math.min(Math.max(drag.current.h + (drag.current.y - e.clientY), STUDY_MIN_H), Math.round(window.innerHeight * 0.85)));
+          setHeight(
+            Math.min(
+              Math.max(drag.current.h + (drag.current.y - e.clientY), STUDY_MIN_H),
+              Math.round(window.innerHeight * 0.85),
+            ),
+          );
         }}
         onPointerUp={() => {
           drag.current = null;
@@ -583,7 +621,9 @@ export function PageStudyPanel({
       </div>
 
       <div className="flex shrink-0 items-center gap-2 px-3 pb-2">
-        <span className="flex-1 text-sm font-semibold text-primary">Page {pageNo ?? ""} · Méditer la page</span>
+        <span className="flex-1 text-sm font-semibold text-primary">
+          Page {pageNo ?? ""} · Méditer la page
+        </span>
         <Link
           to="/sourate/$surah"
           params={{ surah: String(s) }}
@@ -605,7 +645,9 @@ export function PageStudyPanel({
         <div className="mx-auto max-w-2xl space-y-6">
           <section className="space-y-3">
             <h3 className="text-sm font-semibold">Méditation de la page</h3>
-            {points.length === 0 && <p className="text-sm text-muted-foreground">Aucun point pour cette page.</p>}
+            {points.length === 0 && (
+              <p className="text-sm text-muted-foreground">Aucun point pour cette page.</p>
+            )}
             {points.map((it) => (
               <StudyCard key={it.key} it={it} showScope />
             ))}
@@ -613,17 +655,30 @@ export function PageStudyPanel({
 
           <section className="space-y-2">
             <h3 className="text-sm font-semibold">Mots-clés de la page</h3>
-            {words.length === 0 && <p className="text-sm text-muted-foreground">Aucun mot-clé pour cette page.</p>}
+            {words.length === 0 && (
+              <p className="text-sm text-muted-foreground">Aucun mot-clé pour cette page.</p>
+            )}
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {words.map((w, idx) => {
                 const fr = pageNo != null ? ta517WordFr(s, pageNo, w.word) : undefined;
                 return (
-                  <div key={`${w.word}-${idx}`} className="rounded-md border border-border px-3 py-2">
-                    <p lang="ar" dir="rtl" className="font-arabic text-base leading-[2]">{w.word}</p>
+                  <div
+                    key={`${w.word}-${idx}`}
+                    className="rounded-md border border-border px-3 py-2"
+                  >
+                    <p lang="ar" dir="rtl" className="font-arabic text-base leading-[2]">
+                      {w.word}
+                    </p>
                     {fr ? (
                       <p className="text-sm leading-[1.7] text-muted-foreground">{fr}</p>
                     ) : (
-                      <p lang="ar" dir="rtl" className="font-arabic text-sm leading-[2] text-muted-foreground">{w.meaning}</p>
+                      <p
+                        lang="ar"
+                        dir="rtl"
+                        className="font-arabic text-sm leading-[2] text-muted-foreground"
+                      >
+                        {w.meaning}
+                      </p>
                     )}
                   </div>
                 );
@@ -837,7 +892,10 @@ export function BelowPanel({
         }}
         className="flex h-10 shrink-0 touch-none items-center gap-2 px-3"
       >
-        <span className="mx-auto absolute left-1/2 top-1.5 h-1 w-10 -translate-x-1/2 rounded-full bg-border" aria-hidden />
+        <span
+          className="mx-auto absolute left-1/2 top-1.5 h-1 w-10 -translate-x-1/2 rounded-full bg-border"
+          aria-hidden
+        />
         <div
           className="mt-1 flex min-w-0 flex-1 items-center gap-1.5"
           onPointerDown={(e) => e.stopPropagation()}
@@ -915,7 +973,11 @@ export function BelowPanel({
         )}
       </div>
       {!collapsed && (
-        <div ref={listRef} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain" style={{ paddingBottom: `calc(${bottomOffset} + 0.75rem)` }}>
+        <div
+          ref={listRef}
+          className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain"
+          style={{ paddingBottom: `calc(${bottomOffset} + 0.75rem)` }}
+        >
           <div className="mx-auto max-w-2xl">
             {verseKeys.map((k) => {
               const on = k === verseKey;
@@ -930,7 +992,9 @@ export function BelowPanel({
                     on ? "bg-primary/10" : "hover:bg-muted/40",
                   )}
                 >
-                  <span className="mb-0.5 block text-xs font-semibold text-primary">({k.split(":")[1]})</span>
+                  <span className="mb-0.5 block text-xs font-semibold text-primary">
+                    ({k.split(":")[1]})
+                  </span>
                   <LazyBelow verseKey={k} source={source} size={size} />
                 </button>
               );

@@ -20,7 +20,8 @@ export const Route = createFileRoute("/hadith")({
       { title: "Hadiths — Al-Bukhārī et Muslim" },
       {
         name: "description",
-        content: "Hadiths authentiques d'Al-Bukhārī et de Muslim, avec texte arabe et traduction française, à chercher par numéro.",
+        content:
+          "Hadiths authentiques d'Al-Bukhārī et de Muslim, avec texte arabe et traduction française, à chercher par numéro.",
       },
     ],
   }),
@@ -75,7 +76,8 @@ function HadithPage() {
       const n = Number(q);
       // Muslim : on cherche dans la numérotation de ʿAbd al-Bāqī (celle des livres),
       // qui regroupe parfois plusieurs versions sous un même numéro.
-      if (book === "muslim") return list.filter((h) => h.ref !== undefined && Math.trunc(Number(h.ref)) === n);
+      if (book === "muslim")
+        return list.filter((h) => h.ref !== undefined && Math.trunc(Number(h.ref)) === n);
       return list.filter((h) => h.n === n);
     }
     if (!haystacks) return [];
@@ -119,7 +121,8 @@ function HadithPage() {
         </div>
 
         <p className="text-xs font-semibold text-muted-foreground">
-          Chercher par numéro{book === "muslim" ? " (numérotation de ʿAbd al-Bāqī)" : ""} ou par mot, en arabe ou en français
+          Chercher par numéro{book === "muslim" ? " (numérotation de ʿAbd al-Bāqī)" : ""} ou par
+          mot, en arabe ou en français
         </p>
         <div className="-mt-3 flex items-center gap-2">
           <input
@@ -144,16 +147,19 @@ function HadithPage() {
         {list === null && <p className="text-sm text-muted-foreground">Chargement…</p>}
 
         {filtered.slice(0, shown).map((h) => (
-          <article key={h.n} className="rounded-2xl border border-border/60 bg-card px-4 py-4 space-y-3">
+          <article
+            key={h.n}
+            className="rounded-2xl border border-border/60 bg-card px-4 py-4 space-y-3"
+          >
             <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-foreground">
-              {h.label ??
-                (book === "muslim"
-                  ? h.ref
-                    ? `Muslim ${h.ref.split(".")[0]}`
-                    : "Muslim · introduction"
-                  : `${current.label} ${h.n}`)}
-            </p>
+              <p className="text-xs font-semibold text-foreground">
+                {h.label ??
+                  (book === "muslim"
+                    ? h.ref
+                      ? `Muslim ${h.ref.split(".")[0]}`
+                      : "Muslim · introduction"
+                    : `${current.label} ${h.n}`)}
+              </p>
               <ListenButton
                 segments={() => [
                   { text: withoutQuran(h.ar), lang: "ar" },
@@ -161,7 +167,11 @@ function HadithPage() {
                 ]}
               />
             </div>
-            <p lang="ar" dir="rtl" className="font-arabic text-[1.15rem] leading-[2.2] text-foreground">
+            <p
+              lang="ar"
+              dir="rtl"
+              className="font-arabic text-[1.15rem] leading-[2.2] text-foreground"
+            >
               <HadithText text={h.ar} lang="ar" whole={book === "autres"} />
             </p>
             <p className="text-[13px] leading-snug text-foreground">
@@ -169,13 +179,17 @@ function HadithPage() {
             </p>
             {h.lesson && (
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Explication</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  Explication
+                </p>
                 <p className="mt-1 text-[13px] leading-snug text-foreground">{h.lesson}</p>
               </div>
             )}
             {h.action && (
               <div className="rounded-xl border border-primary/20 bg-primary/5 px-3 py-2.5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">À mettre en pratique</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+                  À mettre en pratique
+                </p>
                 <p className="mt-1 text-[13px] leading-snug text-foreground">{h.action}</p>
               </div>
             )}
@@ -201,7 +215,9 @@ function HadithPage() {
 
         {list && filtered.length === 0 && (
           <p className="text-sm text-muted-foreground">
-            {isNumber ? "Aucun hadith à ce numéro." : `Aucun hadith trouvé dans ${current.label}. Essayez un autre recueil.`}
+            {isNumber
+              ? "Aucun hadith à ce numéro."
+              : `Aucun hadith trouvé dans ${current.label}. Essayez un autre recueil.`}
           </p>
         )}
         {list && wantText && filtered.length > 0 && (

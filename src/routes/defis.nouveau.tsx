@@ -29,14 +29,24 @@ const ENDS = [
   { label: "30 jours", days: 29 },
 ];
 
-function Choice({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+function Choice({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
   return (
     <button
       type="button"
       onClick={onClick}
       className={cn(
         "min-h-12 flex-1 rounded-2xl border px-3 text-sm font-semibold transition",
-        active ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground",
+        active
+          ? "border-primary bg-primary text-primary-foreground"
+          : "border-border bg-card text-foreground",
       )}
     >
       {children}
@@ -45,7 +55,11 @@ function Choice({ active, onClick, children }: { active: boolean; onClick: () =>
 }
 
 function Label({ children }: { children: React.ReactNode }) {
-  return <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{children}</p>;
+  return (
+    <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      {children}
+    </p>
+  );
 }
 
 function NewChallengePage() {
@@ -62,7 +76,9 @@ function NewChallengePage() {
   const [error, setError] = useState<string | null>(null);
 
   const defaultTitle =
-    dhikrId === SALAT_DHIKR_ID && isFriday() ? "Défi du vendredi" : `Défi — ${dhikrShortTitle(dhikrId)}`;
+    dhikrId === SALAT_DHIKR_ID && isFriday()
+      ? "Défi du vendredi"
+      : `Défi — ${dhikrShortTitle(dhikrId)}`;
 
   const submit = async () => {
     setBusy(true);
@@ -175,7 +191,11 @@ function NewChallengePage() {
           )}
         </div>
 
-        {error && <p className="rounded-2xl bg-destructive/10 px-4 py-3 text-sm text-destructive">{error}</p>}
+        {error && (
+          <p className="rounded-2xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
+            {error}
+          </p>
+        )}
 
         <button
           type="button"

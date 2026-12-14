@@ -15,7 +15,10 @@ import {
   Pause,
   Play,
   Share2,
-  X, BookOpen, ArrowLeft } from "lucide-react";
+  X,
+  BookOpen,
+  ArrowLeft,
+} from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { BookText } from "@/components/BookText";
 import { QuranRefLink } from "@/components/QuranRefLink";
@@ -35,9 +38,12 @@ import { cn } from "@/lib/utils";
 import { useSmartBack } from "@/lib/nav";
 
 const ARABIC_SIZE: Record<ReadingSize, string> = {
-  normal: "text-[calc(1.5rem*var(--ar-k))] leading-[2] sm:text-[calc(1.9rem*var(--ar-k))] sm:leading-[2]",
-  large: "text-[calc(1.9rem*var(--ar-k))] leading-[1.95] sm:text-[calc(2.3rem*var(--ar-k))] sm:leading-[1.95]",
-  xlarge: "text-[calc(2.3rem*var(--ar-k))] leading-[1.9] sm:text-[calc(2.8rem*var(--ar-k))] sm:leading-[1.9]",
+  normal:
+    "text-[calc(1.5rem*var(--ar-k))] leading-[2] sm:text-[calc(1.9rem*var(--ar-k))] sm:leading-[2]",
+  large:
+    "text-[calc(1.9rem*var(--ar-k))] leading-[1.95] sm:text-[calc(2.3rem*var(--ar-k))] sm:leading-[1.95]",
+  xlarge:
+    "text-[calc(2.3rem*var(--ar-k))] leading-[1.9] sm:text-[calc(2.8rem*var(--ar-k))] sm:leading-[1.9]",
 };
 /** Facteur d'échelle selon la LONGUEUR du texte : une sourate courte (Al-Ikhlâs)
  * reste très grande ; Âyat al-Kursî ou 2:285-286 descendent un peu pour rester
@@ -79,7 +85,9 @@ export function DhikrViewer({
 }: Props) {
   useImmersive();
   const [plusOpen, setPlusOpen] = useState(false);
-  const goBack = useSmartBack(backTo === "/favoris" || backTo === "/duas-coran" || backTo === "/adhkar-adab" ? backTo : "/");
+  const goBack = useSmartBack(
+    backTo === "/favoris" || backTo === "/duas-coran" || backTo === "/adhkar-adab" ? backTo : "/",
+  );
   const { progress, increment, reset, setLastRead } = useDailyProgress();
   const { isFavorite, toggle } = useFavorites();
   const category = list[0]?.category ?? "morning";
@@ -107,7 +115,9 @@ export function DhikrViewer({
    * uniquement les actions propres au dhikr"). */
   const [liveOpen, setLiveOpen] = useState(false);
   /** Dhikr sauté avant la fin : bandeau discret « Revenir », jamais une modale. */
-  const [skipped, setSkipped] = useState<{ idx: number; count: number; total: number } | null>(null);
+  const [skipped, setSkipped] = useState<{ idx: number; count: number; total: number } | null>(
+    null,
+  );
   const skipTimer = useRef<number | undefined>(undefined);
   const [audioUnavailable, setAudioUnavailable] = useState(false);
   const touchStartX = useRef<number | null>(null);
@@ -204,7 +214,8 @@ export function DhikrViewer({
   /** Écouter, harmonisé avec le reste de l'application : l'audio du dhikr
    * (récitation / fichier enregistré) s'il existe, sinon la voix du téléphone
    * sur le texte arabe — jamais pour un texte coranique (dua_coran / āyāt). */
-  const canDeviceVoice = READ_ALOUD_ENABLED && dhikr.category !== "dua_coran" && !dhikr.verseKeys?.length;
+  const canDeviceVoice =
+    READ_ALOUD_ENABLED && dhikr.category !== "dua_coran" && !dhikr.verseKeys?.length;
   const canListen = dhikrAudio.available || canDeviceVoice;
   const listening = dhikrAudio.playing || tts.playing;
   const toggleListen = () => {
@@ -229,7 +240,9 @@ export function DhikrViewer({
     go(d);
   };
   const incomplete = tracked
-    ? list.map((x, i) => ({ i, left: x.repetitions - (progress.counts[x.id] ?? 0) })).filter((x) => x.left > 0)
+    ? list
+        .map((x, i) => ({ i, left: x.repetitions - (progress.counts[x.id] ?? 0) }))
+        .filter((x) => x.left > 0)
     : [];
   const resumeAt = (i: number) => {
     setSkipped(null);
@@ -327,7 +340,11 @@ export function DhikrViewer({
             </h1>
             {dhikr.category === "dua_coran" && quranRefLabel(dhikr.reference) && (
               <p className="mt-0.5 text-xs font-semibold text-gold">
-                <QuranRefLink verseKey={dhikr.verseKeys?.[0] ?? dhikr.reference.match(/Coran (d+:d+)/)?.[1] ?? "1:1"}>
+                <QuranRefLink
+                  verseKey={
+                    dhikr.verseKeys?.[0] ?? dhikr.reference.match(/Coran (d+:d+)/)?.[1] ?? "1:1"
+                  }
+                >
                   {quranRefLabel(dhikr.reference)}
                 </QuranRefLink>
               </p>
@@ -357,7 +374,11 @@ export function DhikrViewer({
         >
           <div style={{ ["--ar-k" as string]: arabicScale(dhikr.arabic) } as React.CSSProperties}>
             {dhikr.book ? (
-              <BookText text={dhikr.book} notes={dhikr.bookNotes} className={ARABIC_SIZE[fontSize]} />
+              <BookText
+                text={dhikr.book}
+                notes={dhikr.bookNotes}
+                className={ARABIC_SIZE[fontSize]}
+              />
             ) : (
               <QuranDhikrText dhikr={dhikr} className={ARABIC_SIZE[fontSize]} />
             )}
@@ -383,7 +404,9 @@ export function DhikrViewer({
             >
               {dhikr.translation}
               {dhikr.translationStatus === "draft" && (
-                <span className="mt-1 block text-xs text-muted-foreground">Traduction brouillon, à relire.</span>
+                <span className="mt-1 block text-xs text-muted-foreground">
+                  Traduction brouillon, à relire.
+                </span>
               )}
             </p>
           )}
@@ -406,7 +429,9 @@ export function DhikrViewer({
 
         {skipped ? (
           <div className="flex items-center justify-between gap-3 border-t border-border bg-gold/10 px-3 py-2 text-xs text-foreground">
-            <span>Non terminé ({skipped.count}/{skipped.total})</span>
+            <span>
+              Non terminé ({skipped.count}/{skipped.total})
+            </span>
             <button onClick={() => resumeAt(skipped.idx)} className="font-semibold text-primary">
               Revenir
             </button>
@@ -467,75 +492,75 @@ export function DhikrViewer({
             onClose={() => setPlusOpen(false)}
             header={
               <>
-              {(COUNTER_DHIKR_IDS as readonly string[]).includes(dhikr.id) && (
-                <Link
-                  to="/compteur/$dhikrId"
-                  params={{ dhikrId: dhikr.id }}
-                  onClick={() => setPlusOpen(false)}
+                {(COUNTER_DHIKR_IDS as readonly string[]).includes(dhikr.id) && (
+                  <Link
+                    to="/compteur/$dhikrId"
+                    params={{ dhikrId: dhikr.id }}
+                    onClick={() => setPlusOpen(false)}
+                    className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition hover:bg-muted"
+                  >
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/12 text-primary">
+                      <Hash className="size-4" />
+                    </span>
+                    <span className="text-sm font-medium text-foreground">Compter ce dhikr</span>
+                  </Link>
+                )}
+                <button
+                  onClick={() => {
+                    toggle("dhikr", dhikr.id);
+                    setPlusOpen(false);
+                  }}
                   className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition hover:bg-muted"
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/12 text-primary">
-                    <Hash className="size-4" />
-                  </span>
-                  <span className="text-sm font-medium text-foreground">Compter ce dhikr</span>
-                </Link>
-              )}
-              <button
-                onClick={() => {
-                  toggle("dhikr", dhikr.id);
-                  setPlusOpen(false);
-                }}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition hover:bg-muted"
-              >
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
-                  <Heart className={cn("size-4", fav && "fill-gold text-gold")} />
-                </span>
-                <span className="text-sm font-medium text-foreground">
-                  {fav ? "Retirer des favoris" : "Ajouter aux favoris"}
-                </span>
-              </button>
-              <button
-                onClick={() => {
-                  shareDhikr(dhikr, idx);
-                  setPlusOpen(false);
-                }}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition hover:bg-muted"
-              >
-                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
-                  <Share2 className="size-4" />
-                </span>
-                <span className="text-sm font-medium text-foreground">Partager</span>
-              </button>
-              {dhikr.collection ? (
-                <div className="flex items-center gap-3 rounded-xl px-3 py-3">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
-                    <Leaf className="size-4 opacity-0" aria-hidden />
+                    <Heart className={cn("size-4", fav && "fill-gold text-gold")} />
                   </span>
-                  <SourceInfo
-                    sourceTitle={dhikr.collection}
-                    sourceReference={dhikr.hadithNumber}
-                    sourceAuthor={dhikr.narrator}
-                    authenticity={
-                      dhikr.authenticityGrade
-                        ? `${dhikr.authenticityGrade}${dhikr.authenticityGrader ? " — " + dhikr.authenticityGrader : ""}`
-                        : undefined
-                    }
-                    nature={dhikr.evidenceSummaryFr}
-                  />
-                  <span className="text-xs text-muted-foreground">{dhikr.reference}</span>
-                </div>
-              ) : (
-                <p className="px-3 py-3 text-xs text-muted-foreground">{dhikr.reference}</p>
-              )}
-              <Link
-                to="/parametres"
-                search={{ section: "adhkar" }}
-                onClick={() => setPlusOpen(false)}
-                className="mt-1 flex w-full items-center justify-between rounded-xl border-t border-border px-3 py-3 text-sm text-foreground transition hover:bg-muted"
-              >
-                <span>Affichage et audio…</span>
-                <ChevronRight className="size-4 text-muted-foreground" />
-              </Link>
+                  <span className="text-sm font-medium text-foreground">
+                    {fav ? "Retirer des favoris" : "Ajouter aux favoris"}
+                  </span>
+                </button>
+                <button
+                  onClick={() => {
+                    shareDhikr(dhikr, idx);
+                    setPlusOpen(false);
+                  }}
+                  className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition hover:bg-muted"
+                >
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
+                    <Share2 className="size-4" />
+                  </span>
+                  <span className="text-sm font-medium text-foreground">Partager</span>
+                </button>
+                {dhikr.collection ? (
+                  <div className="flex items-center gap-3 rounded-xl px-3 py-3">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
+                      <Leaf className="size-4 opacity-0" aria-hidden />
+                    </span>
+                    <SourceInfo
+                      sourceTitle={dhikr.collection}
+                      sourceReference={dhikr.hadithNumber}
+                      sourceAuthor={dhikr.narrator}
+                      authenticity={
+                        dhikr.authenticityGrade
+                          ? `${dhikr.authenticityGrade}${dhikr.authenticityGrader ? " — " + dhikr.authenticityGrader : ""}`
+                          : undefined
+                      }
+                      nature={dhikr.evidenceSummaryFr}
+                    />
+                    <span className="text-xs text-muted-foreground">{dhikr.reference}</span>
+                  </div>
+                ) : (
+                  <p className="px-3 py-3 text-xs text-muted-foreground">{dhikr.reference}</p>
+                )}
+                <Link
+                  to="/parametres"
+                  search={{ section: "adhkar" }}
+                  onClick={() => setPlusOpen(false)}
+                  className="mt-1 flex w-full items-center justify-between rounded-xl border-t border-border px-3 py-3 text-sm text-foreground transition hover:bg-muted"
+                >
+                  <span>Affichage et audio…</span>
+                  <ChevronRight className="size-4 text-muted-foreground" />
+                </Link>
               </>
             }
           />
@@ -546,10 +571,7 @@ export function DhikrViewer({
             vectorielle (Leaf), jamais d'emoji comme asset final, ouvrant une
             feuille compacte plutôt qu'un gros bandeau permanent. */}
         {liveOpen && (
-          <div
-            className="fixed inset-0 z-50 flex items-end"
-            onClick={() => setLiveOpen(false)}
-          >
+          <div className="fixed inset-0 z-50 flex items-end" onClick={() => setLiveOpen(false)}>
             <div
               className="flex max-h-[75dvh] w-full flex-col rounded-t-3xl border-t border-border bg-card"
               onClick={(e) => e.stopPropagation()}
@@ -574,18 +596,19 @@ export function DhikrViewer({
                 )}
                 <p>{dhikr.explanation}</p>
                 {dhikr.merits && <p>{dhikr.merits}</p>}
-                {dhikr.verseKeys?.[0] && (() => {
-                  const [sura, ayah] = dhikr.verseKeys[0].split(":");
-                  return (
-                    <Link
-                      to="/etude/$surah/$ayah"
-                      params={{ surah: sura, ayah }}
-                      className="flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/8 px-3 py-2.5 text-sm font-semibold text-primary"
-                    >
-                      <BookOpen className="size-4" /> Étudier l'āyah {sura}:{ayah} dans le Mushaf
-                    </Link>
-                  );
-                })()}
+                {dhikr.verseKeys?.[0] &&
+                  (() => {
+                    const [sura, ayah] = dhikr.verseKeys[0].split(":");
+                    return (
+                      <Link
+                        to="/etude/$surah/$ayah"
+                        params={{ surah: sura, ayah }}
+                        className="flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/8 px-3 py-2.5 text-sm font-semibold text-primary"
+                      >
+                        <BookOpen className="size-4" /> Étudier l'āyah {sura}:{ayah} dans le Mushaf
+                      </Link>
+                    );
+                  })()}
                 <div className="flex items-center gap-1 border-t border-border pt-3 text-xs text-muted-foreground">
                   <span>{dhikr.reference}</span>
                   {dhikr.collection && (

@@ -85,13 +85,16 @@ export function useVoiceInput(onText: (text: string, final: boolean) => void) {
     }
   }, []);
 
-  useEffect(() => () => {
-    try {
-      recRef.current?.abort();
-    } catch {
-      /* rien */
-    }
-  }, []);
+  useEffect(
+    () => () => {
+      try {
+        recRef.current?.abort();
+      } catch {
+        /* rien */
+      }
+    },
+    [],
+  );
 
   return { supported, listening, error, start, stop };
 }
@@ -111,10 +114,14 @@ export function spokenToQuery(spoken: string): string {
   const pg = s.match(/^(?:page|الصفحة|صفحة|صفحه)\s*(\d{1,3})$/i);
   if (pg) return `page ${pg[1]}`;
   // « sourate 2 verset 255 » → 2:255
-  const sv = s.match(/^(?:sourate|sura|surah|سورة|سوره)?\s*(\d{1,3})\s*(?:verset|ayah|aya|ayat|آية|اية|الآية)\s*(\d{1,3})$/i);
+  const sv = s.match(
+    /^(?:sourate|sura|surah|سورة|سوره)?\s*(\d{1,3})\s*(?:verset|ayah|aya|ayat|آية|اية|الآية)\s*(\d{1,3})$/i,
+  );
   if (sv) return `${sv[1]}:${sv[2]}`;
   // « sourate Al Baqara verset 255 » → « Al Baqara 255 »
-  const nv = s.match(/^(?:sourate|sura|surah|سورة|سوره)?\s*(.+?)\s*(?:verset|ayah|aya|ayat|آية|اية|الآية)\s*(\d{1,3})$/i);
+  const nv = s.match(
+    /^(?:sourate|sura|surah|سورة|سوره)?\s*(.+?)\s*(?:verset|ayah|aya|ayat|آية|اية|الآية)\s*(\d{1,3})$/i,
+  );
   if (nv) return `${nv[1].trim()} ${nv[2]}`;
   // « sourate Al Baqara » → nom seul
   s = s.replace(/^(?:sourate|sura|surah|سورة|سوره)\s+/i, "");

@@ -210,7 +210,8 @@ export function parseMosqueCalendarInput(
       }
     }
     const date = e.date as string;
-    if (!DAY_RE.test(date)) return { error: `Jour #${i + 1} : date "${date}" invalide (attendu YYYY-MM-DD).` };
+    if (!DAY_RE.test(date))
+      return { error: `Jour #${i + 1} : date "${date}" invalide (attendu YYYY-MM-DD).` };
     for (const field of ["fajr", "dhuhr", "asr", "maghrib", "isha"] as const) {
       if (!TIME_RE.test(e[field] as string)) {
         return { error: `Jour #${i + 1} : heure "${field}" invalide (attendu HH:MM).` };
@@ -476,7 +477,10 @@ export function usePrayerTimings() {
   // (mosquée, localisation, méthode) redéclenche immédiatement la requête
   // et se propage à tous les écrans qui utilisent ce hook — accueil, page
   // Horaires, rappels — sans action supplémentaire.
-  const [settings, setSettings] = useLocalState<PrayerSettings>(SETTINGS_KEY, DEFAULT_PRAYER_SETTINGS);
+  const [settings, setSettings] = useLocalState<PrayerSettings>(
+    SETTINGS_KEY,
+    DEFAULT_PRAYER_SETTINGS,
+  );
   const query = useQuery({
     queryKey: ["prayer-timings", settings],
     queryFn: () => fetchTodayTimings(settings),

@@ -8,7 +8,10 @@ import { AdhkarSheet } from "@/components/AdhkarSheet";
 import { PlusSheet } from "@/components/PlusSheet";
 import { loadPreferences, resolveCoranMode } from "@/lib/preferences";
 
-function computeProgress(list: { id: string; repetitions: number }[], counts: Record<string, number>) {
+function computeProgress(
+  list: { id: string; repetitions: number }[],
+  counts: Record<string, number>,
+) {
   const total = list.reduce((n, d) => n + d.repetitions, 0);
   const done = list.reduce((n, d) => n + Math.min(counts[d.id] ?? 0, d.repetitions), 0);
   return total ? Math.round((done / total) * 100) : 0;
@@ -63,7 +66,13 @@ export function BottomNav() {
   const items: NavItem[] = [
     { key: "accueil", to: "/", label: "Accueil", icon: Home, active: pathname === "/" },
     { key: "coran", label: "Coran", icon: BookOpen, onClick: openCoran },
-    { key: "hadith", to: "/hadith", label: "Hadith", icon: ScrollText, active: pathname.startsWith("/hadith") },
+    {
+      key: "hadith",
+      to: "/hadith",
+      label: "Hadith",
+      icon: ScrollText,
+      active: pathname.startsWith("/hadith"),
+    },
     { key: "adhkar", label: "Adhkār", icon: Sparkles, onClick: openAdhkar },
     { key: "plus", label: "Plus", icon: MoreHorizontal, onClick: () => setSheet("plus") },
   ];

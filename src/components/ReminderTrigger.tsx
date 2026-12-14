@@ -32,7 +32,10 @@ export function ReminderTrigger({
         onChange={(e) =>
           e.target.value === "time"
             ? onChange({ anchor: undefined, anchorOffset: undefined })
-            : onChange({ anchor: e.target.value as PrayerKey, anchorOffset: value.anchorOffset ?? 0 })
+            : onChange({
+                anchor: e.target.value as PrayerKey,
+                anchorOffset: value.anchorOffset ?? 0,
+              })
         }
         className={field}
         aria-label="Déclenchement"

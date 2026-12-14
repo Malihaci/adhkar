@@ -22,12 +22,7 @@ import {
 import { AyahText } from "@/components/AyahText";
 
 import { morningAdhkar, eveningAdhkar, type Dhikr } from "@/data/adhkar";
-import {
-  VOICES,
-  PLAYBACK_RATES,
-  buildTimeMap,
-  calibrateTimeMap,
-} from "@/lib/afasyAudio";
+import { VOICES, PLAYBACK_RATES, buildTimeMap, calibrateTimeMap } from "@/lib/afasyAudio";
 import { ChoiceSelect } from "@/components/ChoiceSelect";
 import { ALL_ADHKAR } from "@/data/adhkar-occasions";
 import { readJSON, writeJSON } from "@/lib/storage";
@@ -82,7 +77,9 @@ function EcoutePage() {
   /** Chaque entrée = ce qui est récité à un moment (un dhikr, ou deux récités d'un seul tenant). */
   const entries: Dhikr[][] = useMemo(() => {
     if (!cues.length) return fullList.map((d) => [d]);
-    return cues.map((c) => c.ids.map((id) => ALL_ADHKAR.find((d) => d.id === id)).filter((d): d is Dhikr => !!d));
+    return cues.map((c) =>
+      c.ids.map((id) => ALL_ADHKAR.find((d) => d.id === id)).filter((d): d is Dhikr => !!d),
+    );
   }, [cues, fullList]);
   const list: Dhikr[] = useMemo(() => entries.map((e) => e[0]), [entries]);
 
@@ -105,7 +102,10 @@ function EcoutePage() {
   rateRef.current = rate;
 
   const baseMap = useMemo(
-    () => (cues.length ? cues.map((c) => c.start) : buildTimeMap(list, audio.duration, audio.startOffset)),
+    () =>
+      cues.length
+        ? cues.map((c) => c.start)
+        : buildTimeMap(list, audio.duration, audio.startOffset),
     [cues, list, audio.duration, audio.startOffset],
   );
 
@@ -118,10 +118,7 @@ function EcoutePage() {
   const timeMap = useMemo(
     () =>
       baseMap.map((t, i) =>
-        Math.min(
-          audio.duration - 1,
-          Math.max(i === 0 ? audio.startOffset : 0, t + shift),
-        ),
+        Math.min(audio.duration - 1, Math.max(i === 0 ? audio.startOffset : 0, t + shift)),
       ),
     [baseMap, shift, audio.duration, audio.startOffset],
   );
@@ -203,10 +200,7 @@ function EcoutePage() {
     (t: number) => {
       const el = audioRef.current;
       if (!el) return;
-      const clamped = Math.min(
-        audio.duration - 1,
-        Math.max(audio.startOffset, t),
-      );
+      const clamped = Math.min(audio.duration - 1, Math.max(audio.startOffset, t));
       try {
         el.currentTime = clamped;
       } catch {
@@ -245,20 +239,13 @@ function EcoutePage() {
 
   // Recalage : « ce dhikr commence maintenant »
   const syncHere = () => {
-    const next = calibrateTimeMap(
-      baseMap,
-      idx,
-      currentTime,
-      audio.duration,
-      audio.startOffset,
-    );
+    const next = calibrateTimeMap(baseMap, idx, currentTime, audio.duration, audio.startOffset);
     const delta = (next[idx] ?? 0) - (baseMap[idx] ?? 0);
     setShift(delta);
     writeJSON(calibKey(mode, audio.id), delta);
   };
 
-  const onScrub = (e: React.ChangeEvent<HTMLInputElement>) =>
-    seekSeconds(Number(e.target.value));
+  const onScrub = (e: React.ChangeEvent<HTMLInputElement>) => seekSeconds(Number(e.target.value));
 
   const dhikr = list[idx];
   const occ = cues[idx]?.occ ?? [];
@@ -270,7 +257,8 @@ function EcoutePage() {
   /** Partage l'enregistrement récité (lien du fichier audio). */
   const shareAudio = async () => {
     const url = new URL(audio.src, window.location.origin).href;
-    const title = mode === "morning" ? "Adhkār du matin (récitation)" : "Adhkār du soir (récitation)";
+    const title =
+      mode === "morning" ? "Adhkār du matin (récitation)" : "Adhkār du soir (récitation)";
     try {
       if (navigator.share) await navigator.share({ title, url });
       else await navigator.clipboard.writeText(url);
@@ -309,30 +297,30 @@ function EcoutePage() {
             )}
           </div>
         ) : (
-        <div className="surface-card flex flex-1 items-center gap-1 p-1">
-          <button
-            onClick={() => setMode("morning")}
-            className={cn(
-              "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition",
-              mode === "morning"
-                ? "bg-gold text-gold-foreground shadow-[var(--shadow-soft)]"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            <Sunrise className="size-4" /> Matin
-          </button>
-          <button
-            onClick={() => setMode("evening")}
-            className={cn(
-              "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition",
-              mode === "evening"
-                ? "bg-primary text-primary-foreground shadow-[var(--shadow-soft)]"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            <Moon className="size-4" /> Soir
-          </button>
-        </div>
+          <div className="surface-card flex flex-1 items-center gap-1 p-1">
+            <button
+              onClick={() => setMode("morning")}
+              className={cn(
+                "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition",
+                mode === "morning"
+                  ? "bg-gold text-gold-foreground shadow-[var(--shadow-soft)]"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <Sunrise className="size-4" /> Matin
+            </button>
+            <button
+              onClick={() => setMode("evening")}
+              className={cn(
+                "flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition",
+                mode === "evening"
+                  ? "bg-primary text-primary-foreground shadow-[var(--shadow-soft)]"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <Moon className="size-4" /> Soir
+            </button>
+          </div>
         )}
       </div>
 
@@ -352,16 +340,9 @@ function EcoutePage() {
               )}
             </h3>
           </div>
-          <span
-            className={cn(
-              "shrink-0 font-display text-lg font-bold tabular-nums",
-              accentText,
-            )}
-          >
+          <span className={cn("shrink-0 font-display text-lg font-bold tabular-nums", accentText)}>
             {idx + 1}
-            <span className="text-xs font-semibold text-muted-foreground">
-              /{list.length}
-            </span>
+            <span className="text-xs font-semibold text-muted-foreground">/{list.length}</span>
           </span>
         </header>
 
@@ -411,8 +392,12 @@ function EcoutePage() {
           </div>
 
           {playError && (
-            <p role="alert" className="mb-2 rounded-xl bg-destructive/10 px-3 py-2 text-xs text-destructive">
-              La lecture n'a pas pu démarrer (connexion ou fichier indisponible). Réessayez dans un instant.
+            <p
+              role="alert"
+              className="mb-2 rounded-xl bg-destructive/10 px-3 py-2 text-xs text-destructive"
+            >
+              La lecture n'a pas pu démarrer (connexion ou fichier indisponible). Réessayez dans un
+              instant.
             </p>
           )}
           {!cues.length && (
@@ -436,7 +421,12 @@ function EcoutePage() {
               key: "vitesse",
               label: `${rate}×`,
               icon: Gauge,
-              onClick: () => setRate(PLAYBACK_RATES[(PLAYBACK_RATES.findIndex((r) => r === rate) + 1) % PLAYBACK_RATES.length]),
+              onClick: () =>
+                setRate(
+                  PLAYBACK_RATES[
+                    (PLAYBACK_RATES.findIndex((r) => r === rate) + 1) % PLAYBACK_RATES.length
+                  ],
+                ),
             },
             {
               key: "play",
@@ -473,7 +463,9 @@ function EcoutePage() {
                 </div>
               ) : undefined
             }
-            actions={[{ label: "Partager la récitation", icon: Share2, onClick: () => void shareAudio() }]}
+            actions={[
+              { label: "Partager la récitation", icon: Share2, onClick: () => void shareAudio() },
+            ]}
           />
         )}
       </article>

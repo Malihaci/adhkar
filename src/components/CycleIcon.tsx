@@ -23,9 +23,14 @@ export function CycleIcon({
 }) {
   const k = simple && kind === "peak" ? "fertile" : kind;
   const c = (color: string) => (onDark ? "text-white" : color);
-  if (k === "period") return <Droplet aria-hidden className={cn("fill-current", c("text-rose-500"), className)} />;
-  if (k === "predicted") return <Droplet aria-hidden className={cn(c("text-rose-400"), className)} />;
-  if (k === "fertile") return <Sprout aria-hidden className={cn(c("text-emerald-600 dark:text-emerald-400"), className)} />;
+  if (k === "period")
+    return <Droplet aria-hidden className={cn("fill-current", c("text-rose-500"), className)} />;
+  if (k === "predicted")
+    return <Droplet aria-hidden className={cn(c("text-rose-400"), className)} />;
+  if (k === "fertile")
+    return (
+      <Sprout aria-hidden className={cn(c("text-emerald-600 dark:text-emerald-400"), className)} />
+    );
   if (k === "peak") return <Flower2 aria-hidden className={cn(c("text-pink-500"), className)} />;
   return (
     <span

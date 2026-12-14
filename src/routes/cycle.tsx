@@ -1,6 +1,16 @@
 import { useMemo, useRef, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, CalendarDays, Check, ChevronLeft, ChevronRight, Download, Droplet, Pencil, Upload } from "lucide-react";
+import {
+  ArrowLeft,
+  CalendarDays,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  Droplet,
+  Pencil,
+  Upload,
+} from "lucide-react";
 import { ChoiceSelect } from "@/components/ChoiceSelect";
 import { CycleIcon } from "@/components/CycleIcon";
 import { cn } from "@/lib/utils";
@@ -26,14 +36,31 @@ export const Route = createFileRoute("/cycle")({
   head: () => ({
     meta: [
       { title: "Mon cycle" },
-      { name: "description", content: "Dates des règles et prochaines règles estimées, enregistrées sur votre téléphone." },
+      {
+        name: "description",
+        content:
+          "Dates des règles et prochaines règles estimées, enregistrées sur votre téléphone.",
+      },
       { name: "robots", content: "noindex" },
     ],
   }),
   component: CyclePage,
 });
 
-const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const MONTHS = [
+  "janvier",
+  "février",
+  "mars",
+  "avril",
+  "mai",
+  "juin",
+  "juillet",
+  "août",
+  "septembre",
+  "octobre",
+  "novembre",
+  "décembre",
+];
 const fmtLong = (n: number) => {
   const [, m, d] = isoFromNum(n).split("-").map(Number);
   return `${d} ${MONTHS[m - 1]}`;
@@ -77,7 +104,11 @@ function CyclePage() {
   return (
     <div className="mx-auto flex min-h-[100dvh] max-w-2xl flex-col bg-background px-4 pb-24 pt-3">
       <header className="mb-2 flex items-center gap-3">
-        <Link to="/" aria-label="Accueil" className="grid size-10 shrink-0 place-items-center rounded-full border border-border">
+        <Link
+          to="/"
+          aria-label="Accueil"
+          className="grid size-10 shrink-0 place-items-center rounded-full border border-border"
+        >
           <ArrowLeft className="size-5" />
         </Link>
         <h1 className="font-display text-xl font-semibold">Mon cycle</h1>
@@ -93,9 +124,12 @@ function CyclePage() {
       {!stats.hasHistory ? (
         <section className="surface-card px-5 py-8 text-center">
           <Droplet className="mx-auto size-8 text-rose-500" />
-          <p className="mt-3 font-display text-lg font-semibold">Commencez par vos dernières règles</p>
+          <p className="mt-3 font-display text-lg font-semibold">
+            Commencez par vos dernières règles
+          </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Indiquez les jours de vos dernières règles : l'application calcule la date des prochaines.
+            Indiquez les jours de vos dernières règles : l'application calcule la date des
+            prochaines.
           </p>
           <button
             type="button"
@@ -110,26 +144,42 @@ function CyclePage() {
           <section className="surface-card shrink-0 px-4 py-3 text-center">
             {inPeriod ? (
               <>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Aujourd'hui</p>
-                <p className="font-display text-3xl font-bold leading-tight text-rose-500">Jour {periodDay}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  Aujourd'hui
+                </p>
+                <p className="font-display text-3xl font-bold leading-tight text-rose-500">
+                  Jour {periodDay}
+                </p>
                 <p className="text-sm text-muted-foreground">Règles en cours</p>
-                <p className="mt-1 text-xs text-foreground">Prière et jeûne : dispensés pendant cette période.</p>
+                <p className="mt-1 text-xs text-foreground">
+                  Prière et jeûne : dispensés pendant cette période.
+                </p>
               </>
             ) : (
               <>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Prochaines règles</p>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  Prochaines règles
+                </p>
                 {left != null && left >= 0 ? (
                   <p className="font-display text-3xl font-bold leading-tight text-primary">
                     {left === 0 ? "Aujourd'hui" : `${left} jour${left > 1 ? "s" : ""}`}
                   </p>
                 ) : (
-                  <p className="mt-1 font-display text-2xl font-bold text-primary">Attendues depuis {left != null ? -left : 0} j</p>
+                  <p className="mt-1 font-display text-2xl font-bold text-primary">
+                    Attendues depuis {left != null ? -left : 0} j
+                  </p>
                 )}
-                {nextN != null && <p className="text-sm text-muted-foreground">vers le {fmtLong(nextN)}</p>}
+                {nextN != null && (
+                  <p className="text-sm text-muted-foreground">vers le {fmtLong(nextN)}</p>
+                )}
                 <p className="mt-1 text-xs">
                   Probabilité de grossesse aujourd'hui :{" "}
                   <span className="font-semibold text-sky-600 dark:text-sky-400">
-                    {fert.get(todayN) === "peak" ? "très élevée" : fert.get(todayN) === "high" ? "élevée" : "faible"}
+                    {fert.get(todayN) === "peak"
+                      ? "très élevée"
+                      : fert.get(todayN) === "high"
+                        ? "élevée"
+                        : "faible"}
                   </span>
                 </p>
               </>
@@ -139,7 +189,9 @@ function CyclePage() {
               onClick={inPeriod ? endPeriod : startPeriod}
               className={cn(
                 "mt-2 h-10 w-full rounded-full text-sm font-bold active:scale-[0.98]",
-                inPeriod ? "border border-border bg-card text-foreground" : "bg-rose-500 text-white",
+                inPeriod
+                  ? "border border-border bg-card text-foreground"
+                  : "bg-rose-500 text-white",
               )}
             >
               {inPeriod ? "Mes règles sont terminées" : "Mes règles ont commencé"}
@@ -196,11 +248,21 @@ function CycleCalendar({ todayN, view }: { todayN: number; view: CycleView }) {
   return (
     <section className="surface-card mt-2 flex min-h-[20rem] flex-1 flex-col px-3 py-3">
       <div className="mb-2 flex shrink-0 items-center justify-between">
-        <button type="button" onClick={() => shift(-1)} aria-label="Mois précédent" className="grid size-9 place-items-center rounded-full border border-border">
+        <button
+          type="button"
+          onClick={() => shift(-1)}
+          aria-label="Mois précédent"
+          className="grid size-9 place-items-center rounded-full border border-border"
+        >
           <ChevronLeft className="size-4" />
         </button>
         <span className="text-xs text-muted-foreground">Touchez un jour pour le détail</span>
-        <button type="button" onClick={() => shift(1)} aria-label="Mois suivant" className="grid size-9 place-items-center rounded-full border border-border">
+        <button
+          type="button"
+          onClick={() => shift(1)}
+          aria-label="Mois suivant"
+          className="grid size-9 place-items-center rounded-full border border-border"
+        >
           <ChevronRight className="size-4" />
         </button>
       </div>
@@ -213,7 +275,13 @@ function CycleCalendar({ todayN, view }: { todayN: number; view: CycleView }) {
             <p className="mb-1 px-1 font-display text-sm font-semibold capitalize">
               {MONTHS[m]} {y}
             </p>
-            <div className="grid min-h-0 flex-1 grid-cols-7 gap-1 text-center [grid-template-rows:auto]" style={{ gridAutoRows: "1fr", gridTemplateRows: "auto repeat(" + Math.ceil((count + offset) / 7) + ", 1fr)" }}>
+            <div
+              className="grid min-h-0 flex-1 grid-cols-7 gap-1 text-center [grid-template-rows:auto]"
+              style={{
+                gridAutoRows: "1fr",
+                gridTemplateRows: "auto repeat(" + Math.ceil((count + offset) / 7) + ", 1fr)",
+              }}
+            >
               {["L", "M", "M", "J", "V", "S", "D"].map((d, i) => (
                 <span key={i} className="text-[11px] text-muted-foreground">
                   {d}
@@ -223,7 +291,9 @@ function CycleCalendar({ todayN, view }: { todayN: number; view: CycleView }) {
                 <span key={`o${i}`} />
               ))}
               {Array.from({ length: count }).map((_, i) => {
-                const n = dayNum(`${y}-${String(m + 1).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`);
+                const n = dayNum(
+                  `${y}-${String(m + 1).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`,
+                );
                 const kind = cycleDayKind(n, view);
                 const on = kind === "period";
                 const pred = kind === "predicted";
@@ -244,7 +314,9 @@ function CycleCalendar({ todayN, view }: { todayN: number; view: CycleView }) {
                     )}
                   >
                     {i + 1}
-                    {fertile && kind && <CycleIcon kind={kind} className="absolute -right-0.5 -top-0.5 size-3.5" />}
+                    {fertile && kind && (
+                      <CycleIcon kind={kind} className="absolute -right-0.5 -top-0.5 size-3.5" />
+                    )}
                   </button>
                 );
               })}
@@ -256,18 +328,31 @@ function CycleCalendar({ todayN, view }: { todayN: number; view: CycleView }) {
       <p className="min-h-5 shrink-0 text-center text-sm">
         {sel != null ? (
           <>
-            <span className="font-medium">{fmtLong(sel)}</span> · <span className="text-muted-foreground">{describe(sel)}</span>
+            <span className="font-medium">{fmtLong(sel)}</span> ·{" "}
+            <span className="text-muted-foreground">{describe(sel)}</span>
           </>
         ) : (
-          <span className="text-xs text-muted-foreground">Estimation à partir de vos cycles, pas une mesure.</span>
+          <span className="text-xs text-muted-foreground">
+            Estimation à partir de vos cycles, pas une mesure.
+          </span>
         )}
       </p>
       <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
-        <span className="flex items-center gap-1.5"><i className="size-2.5 rounded-full bg-rose-500" /> Règles</span>
-        <span className="flex items-center gap-1.5"><i className="size-2.5 rounded-full border border-dashed border-rose-400" /> Prévues</span>
-        <span className="flex items-center gap-1"><CycleIcon kind="fertile" className="size-3.5" /> Fertile</span>
-        <span className="flex items-center gap-1"><CycleIcon kind="peak" className="size-3.5" /> Très fertile</span>
-        <span className="flex items-center gap-1"><CycleIcon kind="ovulation" className="size-3.5" /> Ovulation estimée</span>
+        <span className="flex items-center gap-1.5">
+          <i className="size-2.5 rounded-full bg-rose-500" /> Règles
+        </span>
+        <span className="flex items-center gap-1.5">
+          <i className="size-2.5 rounded-full border border-dashed border-rose-400" /> Prévues
+        </span>
+        <span className="flex items-center gap-1">
+          <CycleIcon kind="fertile" className="size-3.5" /> Fertile
+        </span>
+        <span className="flex items-center gap-1">
+          <CycleIcon kind="peak" className="size-3.5" /> Très fertile
+        </span>
+        <span className="flex items-center gap-1">
+          <CycleIcon kind="ovulation" className="size-3.5" /> Ovulation estimée
+        </span>
       </div>
     </section>
   );
@@ -282,12 +367,17 @@ function ShowInCalendar() {
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold">Voir dans le calendrier hégirien</p>
         <p className="text-xs text-muted-foreground">
-          {on ? "Affiché, avec les jeûnes et les fêtes." : "Règles, prévisions et ovulation à côté des dates hégiriennes."}
+          {on
+            ? "Affiché, avec les jeûnes et les fêtes."
+            : "Règles, prévisions et ovulation à côté des dates hégiriennes."}
         </p>
       </div>
       <Link
         to="/calendrier"
-        className={cn("text-xs font-semibold text-primary underline-offset-2", on ? "underline" : "hidden")}
+        className={cn(
+          "text-xs font-semibold text-primary underline-offset-2",
+          on ? "underline" : "hidden",
+        )}
       >
         Ouvrir
       </Link>
@@ -328,10 +418,15 @@ function Backup({
 
   const exportData = () => {
     const today = isoOf(new Date());
-    const days = [...new Set([...data.days, ...[...markedDays(data, today)].map(isoFromNum)])].sort();
-    const blob = new Blob([JSON.stringify({ app: "nurmaliha-cycle", version: 1, days, manual: data.manual }, null, 2)], {
-      type: "application/json",
-    });
+    const days = [
+      ...new Set([...data.days, ...[...markedDays(data, today)].map(isoFromNum)]),
+    ].sort();
+    const blob = new Blob(
+      [JSON.stringify({ app: "nurmaliha-cycle", version: 1, days, manual: data.manual }, null, 2)],
+      {
+        type: "application/json",
+      },
+    );
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -348,7 +443,9 @@ function Backup({
       const json = JSON.parse(await file.text());
       const list: unknown = Array.isArray(json) ? json : json?.days;
       if (!Array.isArray(list)) throw new Error("format");
-      const valid = list.filter((x): x is string => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x));
+      const valid = list.filter(
+        (x): x is string => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x),
+      );
       if (!valid.length) throw new Error("vide");
       setData((d) => {
         const set = new Set(d.days);
@@ -365,10 +462,18 @@ function Backup({
   return (
     <section className="mt-3">
       <div className="grid grid-cols-2 gap-2">
-        <button type="button" onClick={exportData} className="flex h-11 items-center justify-center gap-2 rounded-full border border-border text-sm font-semibold">
+        <button
+          type="button"
+          onClick={exportData}
+          className="flex h-11 items-center justify-center gap-2 rounded-full border border-border text-sm font-semibold"
+        >
           <Download className="size-4" /> Exporter
         </button>
-        <button type="button" onClick={() => fileRef.current?.click()} className="flex h-11 items-center justify-center gap-2 rounded-full border border-border text-sm font-semibold">
+        <button
+          type="button"
+          onClick={() => fileRef.current?.click()}
+          className="flex h-11 items-center justify-center gap-2 rounded-full border border-border text-sm font-semibold"
+        >
           <Upload className="size-4" /> Importer
         </button>
       </div>
@@ -408,7 +513,10 @@ function EditView({
     for (let i = 0; i < stats.periodLength; i++) predicted.add(s + i);
   });
   const fert = useMemo(() => fertilityMap(fertileWindows(stats.next)), [stats.next]);
-  const ovulations = useMemo(() => new Set(fertileWindows(stats.next).map((w) => w.ovulation)), [stats.next]);
+  const ovulations = useMemo(
+    () => new Set(fertileWindows(stats.next).map((w) => w.ovulation)),
+    [stats.next],
+  );
   /** Premier jour touché : le jour touché ensuite remplit tout l'intervalle. */
   const [anchor, setAnchor] = useState<number | null>(null);
 
@@ -458,13 +566,23 @@ function EditView({
 
       <section className="surface-card px-3 py-4">
         <div className="mb-3 flex items-center justify-between">
-          <button type="button" onClick={() => shift(-1)} aria-label="Mois précédent" className="grid size-9 place-items-center rounded-full border border-border">
+          <button
+            type="button"
+            onClick={() => shift(-1)}
+            aria-label="Mois précédent"
+            className="grid size-9 place-items-center rounded-full border border-border"
+          >
             <ChevronLeft className="size-4" />
           </button>
           <p className="font-display text-base font-semibold capitalize">
             {MONTHS[month.m]} {month.y}
           </p>
-          <button type="button" onClick={() => shift(1)} aria-label="Mois suivant" className="grid size-9 place-items-center rounded-full border border-border">
+          <button
+            type="button"
+            onClick={() => shift(1)}
+            aria-label="Mois suivant"
+            className="grid size-9 place-items-center rounded-full border border-border"
+          >
             <ChevronRight className="size-4" />
           </button>
         </div>
@@ -478,7 +596,9 @@ function EditView({
             <span key={`o${i}`} />
           ))}
           {Array.from({ length: count }).map((_, i) => {
-            const n = dayNum(`${month.y}-${String(month.m + 1).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`);
+            const n = dayNum(
+              `${month.y}-${String(month.m + 1).padStart(2, "0")}-${String(i + 1).padStart(2, "0")}`,
+            );
             const on = marked.has(n);
             const future = n > todayN;
             const f = !on && !predicted.has(n) ? fert.get(n) : undefined;
@@ -492,7 +612,15 @@ function EditView({
                 aria-label={`${i + 1} ${MONTHS[month.m]}`}
                 className="flex flex-col items-center gap-0.5 py-0.5 disabled:opacity-40"
               >
-                <span className={cn("text-[13px]", on ? "font-bold text-rose-500" : "text-foreground", n === todayN && "underline")}>{i + 1}</span>
+                <span
+                  className={cn(
+                    "text-[13px]",
+                    on ? "font-bold text-rose-500" : "text-foreground",
+                    n === todayN && "underline",
+                  )}
+                >
+                  {i + 1}
+                </span>
                 <span
                   className={cn(
                     "grid size-7 place-items-center rounded-full border-2 text-[12px] text-white",
@@ -519,7 +647,8 @@ function EditView({
             <i className="size-2.5 rounded-full bg-rose-500" /> Règles
           </span>
           <span className="flex items-center gap-1.5">
-            <i className="size-2.5 rounded-full border border-dashed border-rose-400 bg-rose-500/10" /> Prévu
+            <i className="size-2.5 rounded-full border border-dashed border-rose-400 bg-rose-500/10" />{" "}
+            Prévu
           </span>
           <span className="flex items-center gap-1.5">
             <i className="size-2.5 rounded-full bg-sky-500/20" /> Fertile

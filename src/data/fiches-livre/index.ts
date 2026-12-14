@@ -4,7 +4,10 @@
  */
 import type { SourateFicheLivre } from "@/data/sourate-fiche-livre";
 
-const modules = import.meta.glob<SourateFicheLivre>("./s[0-9][0-9][0-9].ts", { eager: true, import: "default" });
+const modules = import.meta.glob<SourateFicheLivre>("./s[0-9][0-9][0-9].ts", {
+  eager: true,
+  import: "default",
+});
 
 export const FICHES_LIVRE: Record<number, SourateFicheLivre> = Object.fromEntries(
   Object.values(modules).map((f) => [f.surah, f]),

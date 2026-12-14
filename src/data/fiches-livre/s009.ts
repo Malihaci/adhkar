@@ -154,7 +154,8 @@ const fiche: SourateFicheLivre = {
           ar: "لماذا لا يوجد (بسم الله الرحمن الرحيم) في بداية السورة؟\nسأل ابن عباس (رضي الله عنهما) هذا السؤال لعثمان بن عفان (رضي الله عنه) فقال له: «إنَّ رسول الله ﷺ كان إذا نزل عليه الشيء، يدعو بعض من يكتب عنده، فيقول: ضعوا هذه في السورة التي فيها كذا وكذا، وكانت (الأنفال) من أول ما نزل بالمدينة، و(براءة) من آخر القرآن، وكانت قصتها شبيهة بقصتها، وقُبِض رسول الله ﷺ ولم يُبيِّن لنا أنها منها، فظننت أنها منها فَمِن ثَمَّ قرنت بينهما، ولم أكتب بينهما سطر (بسم الله الرحمن الرحيم)».",
           fr: "Pourquoi la sourate ne commence-t-elle pas par « Bismillāh ar-Raḥmān ar-Raḥīm » ?\nIbn ʿAbbās (qu'Allah les agrée) posa cette question à ʿUthmān ibn ʿAffān (qu'Allah l'agrée), qui lui répondit : « Quand quelque chose était révélé au Messager d'Allah ﷺ, il appelait l'un de ceux qui écrivaient pour lui et disait : “Placez ceci dans la sourate où l'on mentionne telle et telle chose.” Al-Anfāl fut parmi les premières révélées à Médine, et Barāʾa parmi les dernières du Coran ; leurs contenus se ressemblaient. Le Messager d'Allah ﷺ mourut sans nous avoir précisé si elle en faisait partie ; j'ai pensé qu'elle en faisait partie. C'est pourquoi je les ai mises l'une à côté de l'autre, sans écrire entre elles la ligne “Bismillāh ar-Raḥmān ar-Raḥīm”. »",
           refAr: "رواه الترمذي والنسائي والحاكم (مرقاة المصابيح: ٢٢٢٢) – حديث ضعيف",
-          refFr: "Rapporté par at-Tirmidhī, an-Nasāʾī et al-Ḥākim ; Mirqāt al-Mafātīḥ n° 2222, selon le livre « أول مرة أتدبر القرآن ». Hadith faible (ḍaʿīf).",
+          refFr:
+            "Rapporté par at-Tirmidhī, an-Nasāʾī et al-Ḥākim ; Mirqāt al-Mafātīḥ n° 2222, selon le livre « أول مرة أتدبر القرآن ». Hadith faible (ḍaʿīf).",
         },
       ],
     },

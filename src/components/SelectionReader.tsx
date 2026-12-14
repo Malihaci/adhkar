@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Volume2 } from "lucide-react";
-import { READ_ALOUD_ENABLED, detectLang, useReadAloud, withoutQuran, type ReadSegment } from "@/lib/readAloud";
+import {
+  READ_ALOUD_ENABLED,
+  detectLang,
+  useReadAloud,
+  withoutQuran,
+  type ReadSegment,
+} from "@/lib/readAloud";
 
 /**
  * Partout dans l'application : sélectionner un passage fait apparaître

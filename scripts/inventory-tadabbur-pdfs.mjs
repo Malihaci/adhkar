@@ -56,12 +56,13 @@ writeFileSync(
     {
       generatedAt: new Date().toISOString(),
       files: inventory,
-      note:
-        "Cartographie fine (offsets vers la pagination réelle du Mushaf, doublon confirmé) : voir scripts/pdf-page-mapping.json, établie par échantillonnage visuel direct, pas par ce script.",
+      note: "Cartographie fine (offsets vers la pagination réelle du Mushaf, doublon confirmé) : voir scripts/pdf-page-mapping.json, établie par échantillonnage visuel direct, pas par ce script.",
     },
     null,
     2,
   ),
   "utf8",
 );
-console.log(`\nEcrit scripts/tadabbur-pdf-inventory.json (${inventory.length} fichiers PDF trouvés dans sources/)`);
+console.log(
+  `\nEcrit scripts/tadabbur-pdf-inventory.json (${inventory.length} fichiers PDF trouvés dans sources/)`,
+);

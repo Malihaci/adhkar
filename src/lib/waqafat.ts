@@ -127,8 +127,7 @@ export function findMutashabihat(
   const cur = normalizeAr(current.arabic).split(" ").filter(Boolean);
   if (cur.length < minWords) return [];
   const grams = new Set<string>();
-  for (let i = 0; i + minWords <= cur.length; i++)
-    grams.add(cur.slice(i, i + minWords).join(" "));
+  for (let i = 0; i + minWords <= cur.length; i++) grams.add(cur.slice(i, i + minWords).join(" "));
 
   const out: SimilarAyah[] = [];
   for (const a of all) {
@@ -146,10 +145,7 @@ export function findMutashabihat(
 }
 
 /** Découpe un verset en mots en marquant ceux communs avec un autre verset. */
-export function diffWords(
-  a: string,
-  b: string,
-): { word: string; same: boolean }[] {
+export function diffWords(a: string, b: string): { word: string; same: boolean }[] {
   const setB = new Set(normalizeAr(b).split(" ").filter(Boolean));
   return a
     .split(/\s+/)

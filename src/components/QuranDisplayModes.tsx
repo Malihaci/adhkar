@@ -134,7 +134,8 @@ export function QuranDisplayModes({
               value={tafsir}
               onChange={(v) => {
                 const t = v as BelowSource;
-                if (t === "none" && !layers.arabic && !layers.francais && !layers.phonetique) return;
+                if (t === "none" && !layers.arabic && !layers.francais && !layers.phonetique)
+                  return;
                 onChange({ belowSource: t, belowMode: "ayah" });
               }}
             >

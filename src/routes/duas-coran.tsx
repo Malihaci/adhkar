@@ -1,7 +1,22 @@
 import { useMemo, useState } from "react";
 import { quranRefLabel } from "@/data/surah-names";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, Compass, Heart, HeartCrack, Home, Lamp, Leaf, Search, ShieldCheck, Sprout, Star, Users, type LucideIcon } from "lucide-react";
+import {
+  ArrowLeft,
+  BookOpen,
+  Compass,
+  Heart,
+  HeartCrack,
+  Home,
+  Lamp,
+  Leaf,
+  Search,
+  ShieldCheck,
+  Sprout,
+  Star,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { HUB_COLORS, HubCardBody, HubGrid, hubCardClass } from "@/components/HubCard";
 import { DhikrViewer } from "@/components/DhikrViewer";
 import { DUA_THEMES, duasCoran } from "@/data/duas-coran";
@@ -37,11 +52,7 @@ const THEME_ICONS: Record<string, LucideIcon> = {
   foi: Home,
 };
 
-const normalize = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
+const normalize = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 function DuasCoranPage() {
   const { t, i } = Route.useSearch();
@@ -72,7 +83,9 @@ function DuasCoranPage() {
     .filter(
       ({ d }) =>
         !q ||
-        normalize(`${d.title} ${d.translation} ${d.phonetic} ${d.reference} ${d.context ?? ""}`).includes(q),
+        normalize(
+          `${d.title} ${d.translation} ${d.phonetic} ${d.reference} ${d.context ?? ""}`,
+        ).includes(q),
     );
 
   return (
@@ -106,12 +119,23 @@ function DuasCoranPage() {
       {t === undefined && !q && (
         <HubGrid>
           <Link to="/duas-coran" search={{ t: "all", i: 0 }} className={hubCardClass}>
-            <HubCardBody label="Toutes" arabic="الكل" color={HUB_COLORS[0]} icon={<BookOpen />} note={duasCoran.length} />
+            <HubCardBody
+              label="Toutes"
+              arabic="الكل"
+              color={HUB_COLORS[0]}
+              icon={<BookOpen />}
+              note={duasCoran.length}
+            />
           </Link>
           {DUA_THEMES.map((th, n) => {
             const Icon = THEME_ICONS[th.key] ?? BookOpen;
             return (
-              <Link key={th.key} to="/duas-coran" search={{ t: th.key, i: 0 }} className={hubCardClass}>
+              <Link
+                key={th.key}
+                to="/duas-coran"
+                search={{ t: th.key, i: 0 }}
+                className={hubCardClass}
+              >
                 <HubCardBody
                   label={th.label}
                   arabic={th.ar}
@@ -126,30 +150,28 @@ function DuasCoranPage() {
       )}
 
       {(t !== undefined || q) && (
-      <ul className="space-y-2">
-        {shown.map(({ d, index }) => (
-          <li key={d.id}>
-            <Link
-              to="/duas-coran"
-              search={{ t: theme ?? "all", i: index }}
-              className="surface-card block rounded-2xl px-4 py-3 transition hover:border-primary/40"
-            >
-              <p className="font-medium text-foreground">{d.title}</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                {d.context}
-              </p>
-              <p className="mt-1 text-[11px] font-semibold text-primary">
-                {quranRefLabel(d.reference) ?? d.reference}
-              </p>
-            </Link>
-          </li>
-        ))}
-        {shown.length === 0 && (
-          <li className="rounded-2xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
-            Aucune invocation ne correspond.
-          </li>
-        )}
-      </ul>
+        <ul className="space-y-2">
+          {shown.map(({ d, index }) => (
+            <li key={d.id}>
+              <Link
+                to="/duas-coran"
+                search={{ t: theme ?? "all", i: index }}
+                className="surface-card block rounded-2xl px-4 py-3 transition hover:border-primary/40"
+              >
+                <p className="font-medium text-foreground">{d.title}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{d.context}</p>
+                <p className="mt-1 text-[11px] font-semibold text-primary">
+                  {quranRefLabel(d.reference) ?? d.reference}
+                </p>
+              </Link>
+            </li>
+          ))}
+          {shown.length === 0 && (
+            <li className="rounded-2xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
+              Aucune invocation ne correspond.
+            </li>
+          )}
+        </ul>
       )}
     </div>
   );

@@ -24,9 +24,7 @@ export function challengeReminderCandidate(now: Date): SmartCandidate | null {
   for (const c of challenges) {
     if (isChallengeEnded(c)) continue;
     const done =
-      c.type === "individual"
-        ? c.myCount >= c.target
-        : (c.lastKnownTotal ?? 0) >= c.target;
+      c.type === "individual" ? c.myCount >= c.target : (c.lastKnownTotal ?? 0) >= c.target;
     if (done) continue;
     return {
       id: `challenge-${c.id}-${day}`,
@@ -49,7 +47,8 @@ export function challengeReminderCandidate(now: Date): SmartCandidate | null {
     return {
       id: `friday-${day}`,
       title: "Défi du vendredi",
-      body: count > 0 ? `Continuer votre défi · ${count}/${friday.goal}` : "Votre compteur est prêt.",
+      body:
+        count > 0 ? `Continuer votre défi · ${count}/${friday.goal}` : "Votre compteur est prêt.",
       deepLink: `/compteur/${SALAT_DHIKR_ID}`,
       priority: 4,
       cta: "Continuer",

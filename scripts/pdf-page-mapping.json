@@ -9,7 +9,12 @@
     { "file": "11-20.pdf", "pdfPage": 1, "mushafPage": 202, "surah": "At-Tawbah", "juz": 11 },
     { "file": "11-20.pdf", "pdfPage": 200, "mushafPage": 401, "surah": "Al-Ankabut", "juz": 20 },
     { "file": "21-30.pdf", "pdfPage": 1, "mushafPage": 402, "surah": "Al-Ankabut", "juz": 21 },
-    { "file": "21-30.pdf", "pdfPage": 206, "mushafPage": null, "note": "page de colophon/imprimeur, pas du contenu — dernière page de contenu estimée à mushafPage 604 = pdfPage 203" }
+    {
+      "file": "21-30.pdf",
+      "pdfPage": 206,
+      "mushafPage": null,
+      "note": "page de colophon/imprimeur, pas du contenu — dernière page de contenu estimée à mushafPage 604 = pdfPage 203"
+    }
   ],
   "files": {
     "01.pdf": {

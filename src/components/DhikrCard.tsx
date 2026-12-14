@@ -1,5 +1,15 @@
 import { useState } from "react";
-import { Heart, RotateCcw, Minus, Plus, ChevronDown, Check, Pause, Play, Share2 } from "lucide-react";
+import {
+  Heart,
+  RotateCcw,
+  Minus,
+  Plus,
+  ChevronDown,
+  Check,
+  Pause,
+  Play,
+  Share2,
+} from "lucide-react";
 import type { Dhikr } from "@/data/adhkar";
 import { QuranDhikrText } from "@/components/QuranDhikrText";
 
@@ -40,33 +50,29 @@ export function DhikrCard({ dhikr, index }: Props) {
             {index + 1}
           </span>
           <div className="min-w-0">
-            <h3 className="truncate font-display text-lg font-semibold">
-              {dhikr.title}
-            </h3>
+            <h3 className="truncate font-display text-lg font-semibold">{dhikr.title}</h3>
             <p className="text-xs text-muted-foreground">
-              {dhikr.repetitions === 1
-                ? "1 fois"
-                : `${dhikr.repetitions} fois`}{" "}
-              · {dhikr.reference.split(",")[0]}
+              {dhikr.repetitions === 1 ? "1 fois" : `${dhikr.repetitions} fois`} ·{" "}
+              {dhikr.reference.split(",")[0]}
             </p>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-0.5">
           {dhikrAudio.available && (
-          <button
-            onClick={() => {
-              if (dhikrAudio.available) {
-                dhikrAudio.toggle();
-                return;
-              }
-              setAudioUnavailable(true);
-              window.setTimeout(() => setAudioUnavailable(false), 2500);
-            }}
-            aria-label={dhikrAudio.playing ? "Mettre en pause" : "Écouter ce dhikr"}
-            className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-primary"
-          >
-            {dhikrAudio.playing ? <Pause className="size-4" /> : <Play className="size-4" />}
-          </button>
+            <button
+              onClick={() => {
+                if (dhikrAudio.available) {
+                  dhikrAudio.toggle();
+                  return;
+                }
+                setAudioUnavailable(true);
+                window.setTimeout(() => setAudioUnavailable(false), 2500);
+              }}
+              aria-label={dhikrAudio.playing ? "Mettre en pause" : "Écouter ce dhikr"}
+              className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-primary"
+            >
+              {dhikrAudio.playing ? <Pause className="size-4" /> : <Play className="size-4" />}
+            </button>
           )}
           <button
             onClick={() => shareDhikr(dhikr, index)}
@@ -81,9 +87,7 @@ export function DhikrCard({ dhikr, index }: Props) {
             aria-pressed={fav}
             className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-gold"
           >
-            <Heart
-              className={cn("size-5 transition", fav && "fill-gold text-gold")}
-            />
+            <Heart className={cn("size-5 transition", fav && "fill-gold text-gold")} />
           </button>
         </div>
       </header>
@@ -126,14 +130,10 @@ export function DhikrCard({ dhikr, index }: Props) {
         )}
 
         {(tab === "ph" || tab === "all") && (
-          <p className="text-[15px] italic leading-relaxed text-foreground">
-            {dhikr.phonetic}
-          </p>
+          <p className="text-[15px] italic leading-relaxed text-foreground">{dhikr.phonetic}</p>
         )}
         {(tab === "fr" || tab === "all") && (
-          <p className="text-[15px] leading-relaxed text-foreground">
-            {dhikr.translation}
-          </p>
+          <p className="text-[15px] leading-relaxed text-foreground">{dhikr.translation}</p>
         )}
       </div>
 
@@ -141,9 +141,7 @@ export function DhikrCard({ dhikr, index }: Props) {
       <div className="mx-5 mb-4 rounded-2xl bg-secondary/60 p-4">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">
-              Compteur
-            </p>
+            <p className="text-xs uppercase tracking-wide text-muted-foreground">Compteur</p>
             <p className="mt-0.5 text-2xl font-semibold tabular-nums">
               {count}
               <span className="text-muted-foreground"> / {dhikr.repetitions}</span>
@@ -188,9 +186,7 @@ export function DhikrCard({ dhikr, index }: Props) {
                 key={i}
                 className={cn(
                   "size-3 rounded-full transition-all",
-                  i < count
-                    ? "bg-primary scale-100"
-                    : "bg-border scale-90",
+                  i < count ? "bg-primary scale-100" : "bg-border scale-90",
                 )}
               />
             ))}
@@ -220,9 +216,7 @@ export function DhikrCard({ dhikr, index }: Props) {
         aria-expanded={expanded}
       >
         <span>Explication & mérites</span>
-        <ChevronDown
-          className={cn("size-4 transition-transform", expanded && "rotate-180")}
-        />
+        <ChevronDown className={cn("size-4 transition-transform", expanded && "rotate-180")} />
       </button>
       {expanded && (
         <div className="space-y-4 border-t border-border bg-secondary/30 px-5 py-4 text-sm leading-relaxed">

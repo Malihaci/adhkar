@@ -51,7 +51,12 @@ export function offlineSupported(): boolean {
 }
 
 /** Prochaine tâche avec un plafond de parallélisme. */
-async function runPool<T>(items: T[], size: number, worker: (item: T) => Promise<void>, stop?: () => boolean) {
+async function runPool<T>(
+  items: T[],
+  size: number,
+  worker: (item: T) => Promise<void>,
+  stop?: () => boolean,
+) {
   let i = 0;
   const lanes = Array.from({ length: Math.min(size, items.length) }, async () => {
     while (i < items.length && !stop?.()) {
@@ -96,7 +101,9 @@ async function collectAppAssets(): Promise<string[]> {
     } catch {
       continue;
     }
-    for (const m of text.matchAll(/["'`(]\.{0,2}\/?((?:assets\/)?[A-Za-z0-9_.$@-]+\.(?:js|css))/g)) {
+    for (const m of text.matchAll(
+      /["'`(]\.{0,2}\/?((?:assets\/)?[A-Za-z0-9_.$@-]+\.(?:js|css))/g,
+    )) {
       push(`/assets/${m[1].replace(/^assets\//, "")}`);
     }
   }
@@ -112,7 +119,8 @@ async function collectFonts(): Promise<string[]> {
   for (const u of cssUrls) {
     try {
       const css = await (await fetch(u)).text();
-      for (const m of css.matchAll(/url\((https:\/\/fonts\.gstatic\.com[^)]+)\)/g)) files.push(m[1]);
+      for (const m of css.matchAll(/url\((https:\/\/fonts\.gstatic\.com[^)]+)\)/g))
+        files.push(m[1]);
     } catch {
       /* hors ligne */
     }
@@ -144,7 +152,10 @@ export async function downloadCorePack(
   const jobs: { url: string; init?: RequestInit; optional?: boolean }[] = [
     ...assets.map((url) => ({ url, optional: true })),
     ...fonts.map((url) => ({ url, optional: true })),
-    ...STATIC_ROUTES.map((url) => ({ url, init: { headers: { Accept: "text/html" } } as RequestInit })),
+    ...STATIC_ROUTES.map((url) => ({
+      url,
+      init: { headers: { Accept: "text/html" } } as RequestInit,
+    })),
     { url: chaptersUrl() },
     { url: fullQuranTextUrl() },
     ...Array.from({ length: TOTAL_PAGES }, (_, i) => ({ url: pageLayoutUrl(i + 1) })),
@@ -214,7 +225,9 @@ async function downloadAudioUrls(
 }
 
 export function surahAudioUrls(reciterId: string, surah: number, versesCount: number): string[] {
-  const urls = Array.from({ length: versesCount }, (_, i) => verseAudioUrl(reciterId, `${surah}:${i + 1}`));
+  const urls = Array.from({ length: versesCount }, (_, i) =>
+    verseAudioUrl(reciterId, `${surah}:${i + 1}`),
+  );
   if (surah !== 1 && surah !== 9) urls.unshift(basmalaAudioUrl(reciterId));
   return urls;
 }
@@ -240,8 +253,16 @@ export function adhkarAudioUrls(): string[] {
   return [AFASY_AUDIO.morning.src, AFASY_AUDIO.evening.src];
 }
 
-export function downloadAdhkarAudio(onProgress: (p: PackProgress) => void, shouldStop?: () => boolean) {
-  return downloadAudioUrls(adhkarAudioUrls(), "Audio des Adhkār (matin et soir)", onProgress, shouldStop);
+export function downloadAdhkarAudio(
+  onProgress: (p: PackProgress) => void,
+  shouldStop?: () => boolean,
+) {
+  return downloadAudioUrls(
+    adhkarAudioUrls(),
+    "Audio des Adhkār (matin et soir)",
+    onProgress,
+    shouldStop,
+  );
 }
 
 export async function isAudioCached(url: string): Promise<boolean> {
@@ -253,7 +274,11 @@ export async function isAudioCached(url: string): Promise<boolean> {
   }
 }
 
-export async function countCachedSurahVerses(reciterId: string, surah: number, versesCount: number): Promise<number> {
+export async function countCachedSurahVerses(
+  reciterId: string,
+  surah: number,
+  versesCount: number,
+): Promise<number> {
   if (!offlineSupported()) return 0;
   const cache = await audioCache();
   let n = 0;
@@ -358,10 +383,14 @@ export function maybeAutoDownloadCorePack(): void {
   } catch {
     return;
   }
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string; type?: string } })
-    .connection;
+  const conn = (
+    navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string; type?: string };
+    }
+  ).connection;
   if (conn?.saveData) return;
-  if (conn?.effectiveType && !["4g", "5g"].includes(conn.effectiveType) && conn.type !== "wifi") return;
+  if (conn?.effectiveType && !["4g", "5g"].includes(conn.effectiveType) && conn.type !== "wifi")
+    return;
   void downloadCorePack(() => undefined)
     .then(({ failed }) => {
       if (failed === 0) localStorage.setItem(DONE_KEY, "done");

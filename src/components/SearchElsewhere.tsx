@@ -29,7 +29,13 @@ export function SearchElsewhere({
       </p>
       <div className="grid grid-cols-2 gap-1.5">
         {current !== "coran" && (
-          <Link to="/quran/page/$page" params={{ page }} search={{ q }} onClick={onNavigate} className={cls}>
+          <Link
+            to="/quran/page/$page"
+            params={{ page }}
+            search={{ q }}
+            onClick={onNavigate}
+            className={cls}
+          >
             <BookOpen className="size-4 shrink-0 text-primary" /> le Coran
           </Link>
         )}

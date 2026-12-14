@@ -91,8 +91,16 @@ export function CounterPad({
 
       {goal ? (
         <div className="space-y-3">
-          <div className="h-3 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={count} aria-valuemax={goal}>
-            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${pct}%` }} />
+          <div
+            className="h-3 overflow-hidden rounded-full bg-muted"
+            role="progressbar"
+            aria-valuenow={count}
+            aria-valuemax={goal}
+          >
+            <div
+              className="h-full rounded-full bg-primary transition-all"
+              style={{ width: `${pct}%` }}
+            />
           </div>
           <ul className="flex flex-wrap justify-center gap-1.5">
             {steps.map((s) => (

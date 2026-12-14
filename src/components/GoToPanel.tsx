@@ -71,7 +71,11 @@ type RubBoundRow = (typeof RUB_BOUNDS)[number];
 /** Premiers mots d'une āyah (3 mots), alignés à droite, jamais coupés. */
 function ArLine({ text, className }: { text: string; className?: string }) {
   return (
-    <span lang="ar" dir="rtl" className={cn("min-w-0 flex-1 py-0.5 text-right font-arabic leading-[1.9]", className)}>
+    <span
+      lang="ar"
+      dir="rtl"
+      className={cn("min-w-0 flex-1 py-0.5 text-right font-arabic leading-[1.9]", className)}
+    >
       {text.split(" ").slice(0, 3).join(" ")} …
     </span>
   );
@@ -101,7 +105,12 @@ function Edge({
       )}
     >
       <span className="w-[6.2rem] shrink-0 leading-tight">
-        <span className={cn("block text-[10px] font-bold uppercase tracking-wider", start ? "text-primary" : "text-gold")}>
+        <span
+          className={cn(
+            "block text-[10px] font-bold uppercase tracking-wider",
+            start ? "text-primary" : "text-gold",
+          )}
+        >
           {start ? "Début" : "Fin"}
         </span>
         <span className="mt-0.5 block text-sm font-bold tabular-nums text-foreground">{ayah}</span>
@@ -142,19 +151,29 @@ function BoundRow({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
-    <li ref={current ? rowRef : undefined} className="rounded-2xl border border-border bg-background">
+    <li
+      ref={current ? rowRef : undefined}
+      className="rounded-2xl border border-border bg-background"
+    >
       <button
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-label={isOpen ? `Replier ${title}` : `Déplier ${title}`}
         className="flex w-full items-center gap-2 px-3 py-2.5 text-left"
       >
-        <ChevronDown className={cn("size-5 shrink-0 text-muted-foreground transition", !isOpen && "-rotate-90")} />
+        <ChevronDown
+          className={cn(
+            "size-5 shrink-0 text-muted-foreground transition",
+            !isOpen && "-rotate-90",
+          )}
+        />
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-2 text-base font-bold">
             {title}
             {current && (
-              <span className="rounded-full bg-primary/10 px-2 py-px text-[10px] font-semibold text-primary">ici</span>
+              <span className="rounded-full bg-primary/10 px-2 py-px text-[10px] font-semibold text-primary">
+                ici
+              </span>
             )}
           </span>
           <span className="block text-xs tabular-nums text-muted-foreground">{sub}</span>
@@ -162,8 +181,20 @@ function BoundRow({
       </button>
       {!isOpen && (
         <div className="space-y-1.5 px-3 pb-3">
-          <Edge kind="start" ayah={start[0]} page={start[1]} text={start[2]} onClick={() => go(start[1], start[0])} />
-          <Edge kind="end" ayah={end[3]} page={end[4]} text={end[5]} onClick={() => go(end[4], end[3])} />
+          <Edge
+            kind="start"
+            ayah={start[0]}
+            page={start[1]}
+            text={start[2]}
+            onClick={() => go(start[1], start[0])}
+          />
+          <Edge
+            kind="end"
+            ayah={end[3]}
+            page={end[4]}
+            text={end[5]}
+            onClick={() => go(end[4], end[3])}
+          />
         </div>
       )}
       {isOpen && children && <div className="px-3 pb-3">{children}</div>}
@@ -207,17 +238,39 @@ function HizbNode({
           const r = (h - 1) * 4 + k;
           const b = RUB_BOUNDS[r - 1];
           return (
-            <li key={k} className={cn("rounded-xl border px-2 py-1.5", r === rub ? "border-primary/50 bg-primary/5" : "border-border")}>
+            <li
+              key={k}
+              className={cn(
+                "rounded-xl border px-2 py-1.5",
+                r === rub ? "border-primary/50 bg-primary/5" : "border-border",
+              )}
+            >
               <p className="mb-1 flex items-baseline gap-2 px-1 text-xs">
                 <span className="text-sm font-bold">{k}/4</span>
-                {r === rub && <span className="rounded-full bg-primary/10 px-2 py-px text-[10px] font-semibold text-primary">ici</span>}
+                {r === rub && (
+                  <span className="rounded-full bg-primary/10 px-2 py-px text-[10px] font-semibold text-primary">
+                    ici
+                  </span>
+                )}
                 <span className="tabular-nums text-muted-foreground">
                   {b[0]} p. {b[1]} → {b[3]} p. {b[4]}
                 </span>
               </p>
               <div className="space-y-1">
-                <Edge kind="start" ayah={b[0]} page={b[1]} text={b[2]} onClick={() => go(b[1], b[0])} />
-                <Edge kind="end" ayah={b[3]} page={b[4]} text={b[5]} onClick={() => go(b[4], b[3])} />
+                <Edge
+                  kind="start"
+                  ayah={b[0]}
+                  page={b[1]}
+                  text={b[2]}
+                  onClick={() => go(b[1], b[0])}
+                />
+                <Edge
+                  kind="end"
+                  ayah={b[3]}
+                  page={b[4]}
+                  text={b[5]}
+                  onClick={() => go(b[4], b[3])}
+                />
               </div>
             </li>
           );
@@ -228,7 +281,17 @@ function HizbNode({
 }
 
 /** Recherche rapide par numéro (hizb 1–60 ou juz 1–30). */
-function NumSearch({ max, label, value, onChange }: { max: number; label: string; value: string; onChange: (v: string) => void }) {
+function NumSearch({
+  max,
+  label,
+  value,
+  onChange,
+}: {
+  max: number;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+}) {
   return (
     <input
       inputMode="numeric"
@@ -408,43 +471,43 @@ export function GoToPanel({
 
         {tab === "juz" && (
           <>
-          <NumSearch max={30} label="Juz" value={num} onChange={setNum} />
-          <ul className="space-y-2 pb-4">
-            {Array.from({ length: 30 }, (_, i) => i + 1)
-              .filter((j) => !num || j === Number(num))
-              .map((j) => {
-              const searched = !!num;
-              const first = RUB_BOUNDS[(j - 1) * 8];
-              const last = RUB_BOUNDS[j * 8 - 1];
-              return (
-                <BoundRow
-                  key={j}
-                  title={`Juz ${j}`}
-                  sub={`${first[0]} p. ${first[1]} → ${last[3]} p. ${last[4]}`}
-                  start={first}
-                  end={last}
-                  current={j === juz}
-                  isOpen={searched || open.has(`j${j}`)}
-                  onToggle={() => toggle(`j${j}`)}
-                  go={go}
-                >
-                  <ul className="space-y-2">
-                    {[1, 2].map((k) => (
-                      <HizbNode
-                        key={k}
-                        h={(j - 1) * 2 + k}
-                        current={hizb}
-                        rub={rub}
-                        open={searched ? new Set([...open, `h${(j - 1) * 2 + k}`]) : open}
-                        toggle={toggle}
-                        go={go}
-                      />
-                    ))}
-                  </ul>
-                </BoundRow>
-              );
-            })}
-          </ul>
+            <NumSearch max={30} label="Juz" value={num} onChange={setNum} />
+            <ul className="space-y-2 pb-4">
+              {Array.from({ length: 30 }, (_, i) => i + 1)
+                .filter((j) => !num || j === Number(num))
+                .map((j) => {
+                  const searched = !!num;
+                  const first = RUB_BOUNDS[(j - 1) * 8];
+                  const last = RUB_BOUNDS[j * 8 - 1];
+                  return (
+                    <BoundRow
+                      key={j}
+                      title={`Juz ${j}`}
+                      sub={`${first[0]} p. ${first[1]} → ${last[3]} p. ${last[4]}`}
+                      start={first}
+                      end={last}
+                      current={j === juz}
+                      isOpen={searched || open.has(`j${j}`)}
+                      onToggle={() => toggle(`j${j}`)}
+                      go={go}
+                    >
+                      <ul className="space-y-2">
+                        {[1, 2].map((k) => (
+                          <HizbNode
+                            key={k}
+                            h={(j - 1) * 2 + k}
+                            current={hizb}
+                            rub={rub}
+                            open={searched ? new Set([...open, `h${(j - 1) * 2 + k}`]) : open}
+                            toggle={toggle}
+                            go={go}
+                          />
+                        ))}
+                      </ul>
+                    </BoundRow>
+                  );
+                })}
+            </ul>
           </>
         )}
       </div>
@@ -517,7 +580,8 @@ export function SurahList<C extends SurahListChapter>({
                     ) : (
                       <MadinaMosqueIcon className="size-3.5 text-[#3f7a54] dark:text-[#6fe0b0]" />
                     )}
-                    {c.revelationPlace === "makkah" ? "Mecquoise" : "Médinoise"} · {c.versesCount} āyāt
+                    {c.revelationPlace === "makkah" ? "Mecquoise" : "Médinoise"} · {c.versesCount}{" "}
+                    āyāt
                   </span>
                 )}
               </span>

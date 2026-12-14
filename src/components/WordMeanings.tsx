@@ -42,7 +42,9 @@ export function WordMeanings({
         ))}
       </ul>
       <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
-        {showFr ? "Français : traduction automatique, non officielle" : "Sens des mots — texte arabe de la source"}
+        {showFr
+          ? "Français : traduction automatique, non officielle"
+          : "Sens des mots — texte arabe de la source"}
         <SourceInfo
           sourceTitle="القرآن تدبر وعمل — معاني الكلمات"
           editorialSource="مركز المنهاج"

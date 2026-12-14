@@ -20,7 +20,11 @@ export function QuranRefLink({
     setBusy(true);
     try {
       const page = await fetchVersePage(verseKey.split(",")[0]);
-      navigate({ to: "/quran/page/$page", params: { page: String(page) }, search: { mark: verseKey } });
+      navigate({
+        to: "/quran/page/$page",
+        params: { page: String(page) },
+        search: { mark: verseKey },
+      });
     } catch {
       setBusy(false);
     }

@@ -78,7 +78,9 @@ function CounterPage() {
   if (dhikrId !== FREE_COUNTER_ID && !dhikr) {
     return (
       <AppShell title="Compteur" hideSettings>
-        <p className="surface-card p-6 text-center text-sm text-muted-foreground">Dhikr introuvable.</p>
+        <p className="surface-card p-6 text-center text-sm text-muted-foreground">
+          Dhikr introuvable.
+        </p>
       </AppShell>
     );
   }
@@ -131,7 +133,10 @@ function CounterPage() {
                 return { ...c, [dhikrId]: { ...cur, count: Math.max(0, cur.count - todayCount) } };
               });
             } else {
-              setCounters((c) => ({ ...c, [dhikrId]: { ...(c[dhikrId] ?? { count: 0 }), count: 0 } }));
+              setCounters((c) => ({
+                ...c,
+                [dhikrId]: { ...(c[dhikrId] ?? { count: 0 }), count: 0 },
+              }));
             }
             setSessionTaps(0);
           }}
@@ -144,7 +149,9 @@ function CounterPage() {
           <div className="surface-card flex gap-3 p-4 text-sm">
             <Info className="mt-0.5 size-4 shrink-0 text-primary" />
             <p className="text-muted-foreground">
-              <span className="font-semibold text-foreground">Nombre rapporté : {reported.count}</span>
+              <span className="font-semibold text-foreground">
+                Nombre rapporté : {reported.count}
+              </span>
               <br />
               {reported.reference}
             </p>
@@ -198,7 +205,11 @@ function CounterPage() {
                     )}
                   >
                     <p className="text-xs font-semibold text-primary">{f.title}</p>
-                    <p lang="ar" dir="rtl" className="mt-1 font-arabic text-lg leading-relaxed text-foreground">
+                    <p
+                      lang="ar"
+                      dir="rtl"
+                      className="mt-1 font-arabic text-lg leading-relaxed text-foreground"
+                    >
                       {f.arabic}
                     </p>
                     <p className="mt-1 text-xs leading-snug text-muted-foreground">{f.french}</p>
@@ -217,7 +228,8 @@ function CounterPage() {
               </button>
             )}
             <p className="mt-3 text-[11px] leading-snug text-muted-foreground">
-              Remarque : la formule « mères des croyants » (Abū Dāwūd) est à vérifier auprès d'un savant quant à son degré d'authenticité ; les autres sont dans les deux Ṣaḥīḥ.
+              Remarque : la formule « mères des croyants » (Abū Dāwūd) est à vérifier auprès d'un
+              savant quant à son degré d'authenticité ; les autres sont dans les deux Ṣaḥīḥ.
             </p>
           </details>
         )}

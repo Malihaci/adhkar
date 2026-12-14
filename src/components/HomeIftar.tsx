@@ -24,9 +24,18 @@ export function HomeIftar() {
   if (Math.abs(now.getTime() - maghrib.getTime()) > WINDOW_MS) return null;
 
   return (
-    <section aria-label="Doua de l'iftar" className="rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gold">Doua de l'iftar</p>
-      <p lang="ar" dir="rtl" className="mt-2 py-2 text-center font-arabic text-[1.2rem] leading-[2.2] text-foreground">
+    <section
+      aria-label="Doua de l'iftar"
+      className="rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3"
+    >
+      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gold">
+        Doua de l'iftar
+      </p>
+      <p
+        lang="ar"
+        dir="rtl"
+        className="mt-2 py-2 text-center font-arabic text-[1.2rem] leading-[2.2] text-foreground"
+      >
         {IFTAR_DUA.arabic}
       </p>
       <p className="text-[13px] leading-snug text-foreground">{IFTAR_DUA.translation}</p>

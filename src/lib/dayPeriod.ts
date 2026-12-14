@@ -26,7 +26,13 @@ export function getDayPeriod(now: Date, timings: PrayerTimings | null): DayPerio
   const maghrib = minutesOf(timings?.Maghrib, FALLBACK.Maghrib);
   const isha = minutesOf(timings?.Isha, FALLBACK.Isha);
   const adhkar: AdhkarMoment =
-    t >= fajr && t < dhuhr ? "morning" : t >= asr && t < isha ? "evening" : t >= isha ? "sleep" : null;
+    t >= fajr && t < dhuhr
+      ? "morning"
+      : t >= asr && t < isha
+        ? "evening"
+        : t >= isha
+          ? "sleep"
+          : null;
   return { isDay: t >= fajr && t < maghrib, adhkar };
 }
 

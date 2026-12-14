@@ -114,7 +114,10 @@ function RappelsPage() {
 
   const testNotification = () => {
     if (permission !== "granted") return;
-    void showAppNotification("ʿAsr dans 15 min", { body: "Ceci est un test de notification.", tag: "test" });
+    void showAppNotification("ʿAsr dans 15 min", {
+      body: "Ceci est un test de notification.",
+      tag: "test",
+    });
   };
 
   const onPickFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -209,7 +212,11 @@ function RappelsPage() {
         {smart.enabled && (
           <p className="rounded-2xl border border-border bg-muted/30 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
             Adhkār (matin/soir) et Mon Wird sont désormais gérés par le mode intelligent — voir{" "}
-            <Link to="/parametres" search={{ section: "notifications" }} className="font-medium text-primary underline-offset-2 hover:underline">
+            <Link
+              to="/parametres"
+              search={{ section: "notifications" }}
+              className="font-medium text-primary underline-offset-2 hover:underline"
+            >
               ⚙️ Paramètres → Notifications
             </Link>
             .
@@ -258,7 +265,11 @@ function RappelsPage() {
                 )}
               </div>
               <div className="pl-[60px]">
-                <ReminderTrigger value={r} disabled={!r.enabled} onChange={(p) => patchReminder(r.id, p)} />
+                <ReminderTrigger
+                  value={r}
+                  disabled={!r.enabled}
+                  onChange={(p) => patchReminder(r.id, p)}
+                />
               </div>
             </div>
           ))}
@@ -359,8 +370,14 @@ function RappelsPage() {
                       value={r.fixed ? "fixed" : (r.offsetMinutes ?? 0)}
                       onChange={(e) =>
                         e.target.value === "fixed"
-                          ? patchReminder(r.id, { fixed: true, time: r.time || effective || "12:00" })
-                          : patchReminder(r.id, { fixed: false, offsetMinutes: Number(e.target.value) })
+                          ? patchReminder(r.id, {
+                              fixed: true,
+                              time: r.time || effective || "12:00",
+                            })
+                          : patchReminder(r.id, {
+                              fixed: false,
+                              offsetMinutes: Number(e.target.value),
+                            })
                       }
                       disabled={!r.enabled}
                       className="h-10 rounded-xl border border-border bg-background px-2 text-xs disabled:opacity-40"
@@ -402,8 +419,8 @@ function RappelsPage() {
           </div>
           <p className="mt-2 px-1 text-[11px] leading-relaxed text-muted-foreground">
             Horaire recalculé chaque jour à partir de la source active (mosquée ou calcul
-            automatique — Plus → Horaires de prière). Le son ne peut démarrer automatiquement que
-            si l'application est ouverte au premier plan ; sinon, toucher la notification le joue
+            automatique — Plus → Horaires de prière). Le son ne peut démarrer automatiquement que si
+            l'application est ouverte au premier plan ; sinon, toucher la notification le joue
             immédiatement (limite des applications web, voir rapport).
           </p>
         </div>

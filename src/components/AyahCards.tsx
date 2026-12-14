@@ -160,7 +160,10 @@ export function AyahCards({
                   <p
                     lang="ar"
                     dir="rtl"
-                    className={cn("select-text font-arabic font-bold text-foreground", ARABIC_SIZE[quran.textSize])}
+                    className={cn(
+                      "select-text font-arabic font-bold text-foreground",
+                      ARABIC_SIZE[quran.textSize],
+                    )}
                   >
                     {v.arabic}
                   </p>
@@ -173,7 +176,9 @@ export function AyahCards({
                 {showPh && <LazyBelow verseKey={v.key} source="phonetic" size={quran.textSize} />}
                 {tafsirOn && (
                   <div className="border-t border-border/50 pt-2">
-                    <p className="mb-1 text-[11px] font-semibold text-muted-foreground">{tafsirInfo?.label}</p>
+                    <p className="mb-1 text-[11px] font-semibold text-muted-foreground">
+                      {tafsirInfo?.label}
+                    </p>
                     <LazyBelow verseKey={v.key} source={source as never} size={quran.textSize} />
                   </div>
                 )}

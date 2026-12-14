@@ -24,8 +24,7 @@ export function splitBasmala(text: string): {
   if (at < 0 || at > 40) return { basmala: null, rest: text };
   let end = idxMap[at + 5] + 1;
   // inclure les diacritiques finaux + ponctuation
-  while (end < text.length && (DIACRITICS.test(text[end]) || /[.،\s]/.test(text[end])))
-    end++;
+  while (end < text.length && (DIACRITICS.test(text[end]) || /[.،\s]/.test(text[end]))) end++;
   return { basmala: text.slice(0, end).trim(), rest: text.slice(end).trim() };
 }
 

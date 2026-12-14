@@ -102,7 +102,8 @@ const fiche: SourateFicheLivre = {
           fr: "Le Messager d'Allah ﷺ a dit : « Celui qui a dormi sans faire une prière, ou l'a oubliée, qu'il la fasse quand il s'en souvient. » Puis il récita la parole d'Allah, exalté soit-Il : « et accomplis la prière (As-Salât) en souvenir de Moi » (20:14).",
           ayat: "14",
           refAr: "البخاري ومسلم",
-          refFr: "Rapporté par al-Bukhārī (n° 597) et Muslim (n° 684) ; la mention du sommeil est dans la version de Muslim",
+          refFr:
+            "Rapporté par al-Bukhārī (n° 597) et Muslim (n° 684) ; la mention du sommeil est dans la version de Muslim",
         },
         {
           ar: "سمعت عائشة (رضي الله عنها) أحد الأعراب يقول لجلسائه: أيُّ أخٍ كان في الدنيا أنْفَع لأَخِيه؟ قالوا: ما ندري قال: والله أنا أدري، هو موسى حين سأل لأخيه النُّبوة، قالت عائشة: فقلتُ: صدق والله.",

@@ -12,7 +12,10 @@ export function PlusButton({ className }: { className?: string }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Plus"
-        className={cn("grid size-12 shrink-0 place-items-center rounded-2xl bg-secondary text-foreground transition active:scale-95", className)}
+        className={cn(
+          "grid size-12 shrink-0 place-items-center rounded-2xl bg-secondary text-foreground transition active:scale-95",
+          className,
+        )}
       >
         <MoreHorizontal className="size-5" />
       </button>

@@ -32,7 +32,8 @@ export const ADHAN_CATALOG: AdhanOption[] = [
     title: "Adhān — Aaqib Azeez",
     source: "Wikimedia Commons (Atcovi)",
     license: "CC BY-SA 4.0",
-    audioUrl: "https://upload.wikimedia.org/wikipedia/commons/7/7d/The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3",
+    audioUrl:
+      "https://upload.wikimedia.org/wikipedia/commons/7/7d/The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3",
   },
 ];
 

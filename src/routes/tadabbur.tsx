@@ -23,7 +23,13 @@ import {
 } from "lucide-react";
 import { baqaraJuz1 } from "@/data/tadabbur";
 import { AyahText, Basmala, splitBasmala } from "@/components/AyahText";
-import { fetchAysarHidayat, fetchSurahList, fetchSurahText, fetchTafsir, type TafsirSlug } from "@/lib/quran";
+import {
+  fetchAysarHidayat,
+  fetchSurahList,
+  fetchSurahText,
+  fetchTafsir,
+  type TafsirSlug,
+} from "@/lib/quran";
 import { AysarHidayat } from "@/components/AysarHidayat";
 import { diffWords, findMutashabihat, parseWaqafat, summarize } from "@/lib/waqafat";
 import { cn } from "@/lib/utils";
@@ -169,7 +175,12 @@ function AyahStudyPage() {
   useEffect(() => {
     if (pending !== "last" || !ayahs?.length) return;
     const lastPage = ayahs[ayahs.length - 1].page;
-    setIdx(Math.max(0, ayahs.findIndex((a) => a.page === lastPage)));
+    setIdx(
+      Math.max(
+        0,
+        ayahs.findIndex((a) => a.page === lastPage),
+      ),
+    );
     setPending(null);
   }, [pending, ayahs]);
   const jump = (key: string) => {
@@ -242,7 +253,9 @@ function AyahStudyPage() {
               aria-label="Choisir une sourate"
               className="flex min-w-0 items-center gap-0.5 rounded-full px-1"
             >
-              <span className="truncate">{chapter?.nameFrench ?? meta?.frenchName ?? `Sourate ${surah}`}</span>
+              <span className="truncate">
+                {chapter?.nameFrench ?? meta?.frenchName ?? `Sourate ${surah}`}
+              </span>
               <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
             </button>
             <span>·</span>
@@ -300,26 +313,35 @@ function AyahStudyPage() {
                   ayahs={pageAyahs}
                   selected={ayah.n}
                   tajwid={tajwid}
-                  onSelect={(n) => setIdx(Math.max(0, (ayahs ?? []).findIndex((a) => a.n === n)))}
+                  onSelect={(n) =>
+                    setIdx(
+                      Math.max(
+                        0,
+                        (ayahs ?? []).findIndex((a) => a.n === n),
+                      ),
+                    )
+                  }
                 />
                 {/* Actions discrètes : petites icônes à droite, sous le texte. */}
                 <div className="mt-2 flex items-center justify-between gap-2 border-t border-border/40 pt-2">
-                  <p className="text-[10px] text-muted-foreground">Touchez une āyah pour l'étudier.</p>
+                  <p className="text-[10px] text-muted-foreground">
+                    Touchez une āyah pour l'étudier.
+                  </p>
                   <div className="flex shrink-0 items-center gap-1">
-                  <AyahAudio surah={surah} ayah={ayah.n} />
-                  <IconBtn label="Favori" active={favs.includes(ref)} onClick={toggleFav}>
-                    <Star className={cn("size-4", favs.includes(ref) && "fill-current")} />
-                  </IconBtn>
-                  <IconBtn label="Partager" onClick={share}>
-                    <Share2 className="size-4" />
-                  </IconBtn>
-                  <IconBtn
-                    label="Repères de tajwid"
-                    active={tajwid}
-                    onClick={() => setTajwid((t) => !t)}
-                  >
-                    <Sparkles className="size-4" />
-                  </IconBtn>
+                    <AyahAudio surah={surah} ayah={ayah.n} />
+                    <IconBtn label="Favori" active={favs.includes(ref)} onClick={toggleFav}>
+                      <Star className={cn("size-4", favs.includes(ref) && "fill-current")} />
+                    </IconBtn>
+                    <IconBtn label="Partager" onClick={share}>
+                      <Share2 className="size-4" />
+                    </IconBtn>
+                    <IconBtn
+                      label="Repères de tajwid"
+                      active={tajwid}
+                      onClick={() => setTajwid((t) => !t)}
+                    >
+                      <Sparkles className="size-4" />
+                    </IconBtn>
                   </div>
                 </div>
 
@@ -452,7 +474,9 @@ function AysarSection({ surah, ayah }: { surah: number; ayah: number }) {
   if (!items.length) return null;
   return (
     <section className="space-y-2">
-      <h3 className="text-sm font-bold text-foreground">Enseignements des āyāt — Aysar at-Tafāsīr</h3>
+      <h3 className="text-sm font-bold text-foreground">
+        Enseignements des āyāt — Aysar at-Tafāsīr
+      </h3>
       <AysarHidayat items={items} cachePrefix={`aysar:${surah}:${ayah}`} />
     </section>
   );
@@ -545,7 +569,11 @@ function PageText({
                       <span
                         key={i}
                         className={cn(
-                          MADD.test(w) ? "text-primary" : /[نم]\u0651/.test(w) ? "text-gold" : "text-foreground",
+                          MADD.test(w)
+                            ? "text-primary"
+                            : /[نم]\u0651/.test(w)
+                              ? "text-gold"
+                              : "text-foreground",
                         )}
                       >
                         {w}{" "}
@@ -1062,8 +1090,14 @@ function Overlay({
   children: React.ReactNode;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center sm:justify-center" onClick={onClose}>
-      <div onClick={(e) => e.stopPropagation()} className="animate-fade-in max-h-[80dvh] w-full overflow-y-auto rounded-t-3xl bg-card p-5 sm:max-w-md sm:rounded-3xl">
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center sm:justify-center"
+      onClick={onClose}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="animate-fade-in max-h-[80dvh] w-full overflow-y-auto rounded-t-3xl bg-card p-5 sm:max-w-md sm:rounded-3xl"
+      >
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-base font-bold text-foreground">{title}</h2>
           <button

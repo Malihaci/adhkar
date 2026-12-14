@@ -86,7 +86,9 @@ async function redis(cmds: (string | number)[][]) {
 
 async function deviceId(endpoint: string): Promise<string> {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(endpoint));
-  return Array.from(new Uint8Array(buf).slice(0, 16), (b) => b.toString(16).padStart(2, "0")).join("");
+  return Array.from(new Uint8Array(buf).slice(0, 16), (b) => b.toString(16).padStart(2, "0")).join(
+    "",
+  );
 }
 
 async function loadDevice(id: string): Promise<DeviceRecord | null> {
@@ -96,13 +98,19 @@ async function loadDevice(id: string): Promise<DeviceRecord | null> {
 
 async function saveDevice(id: string, rec: DeviceRecord) {
   const times = [...rec.schedule, ...rec.snooze].map((i) => i.at);
-  const cmds: (string | number)[][] = [["SET", `push:d:${id}`, JSON.stringify(rec), "EX", DEVICE_TTL_S]];
+  const cmds: (string | number)[][] = [
+    ["SET", `push:d:${id}`, JSON.stringify(rec), "EX", DEVICE_TTL_S],
+  ];
   cmds.push(times.length ? ["ZADD", "push:due", Math.min(...times), id] : ["ZREM", "push:due", id]);
   await redis(cmds);
 }
 
 async function dropDevice(id: string) {
-  await redis([["DEL", `push:d:${id}`], ["DEL", `push:p:${id}`], ["ZREM", "push:due", id]]);
+  await redis([
+    ["DEL", `push:d:${id}`],
+    ["DEL", `push:p:${id}`],
+    ["ZREM", "push:due", id],
+  ]);
 }
 
 // ───────────────────────── VAPID ─────────────────────────
@@ -188,7 +196,10 @@ async function sendPush(endpoint: string): Promise<number> {
 function fail(e: unknown): Response {
   if (e instanceof StorageUnavailableError) {
     return json(
-      { error: "Le stockage Redis n'est pas encore relié à ce serveur.", code: "storage_unavailable" },
+      {
+        error: "Le stockage Redis n'est pas encore relié à ce serveur.",
+        code: "storage_unavailable",
+      },
       503,
     );
   }
@@ -247,7 +258,10 @@ export async function handlePending(request: Request): Promise<Response> {
   try {
     const { endpoint } = endpointOnly.parse(await request.json());
     const id = await deviceId(endpoint);
-    const [list] = await redis([["LRANGE", `push:p:${id}`, 0, -1], ["DEL", `push:p:${id}`]]);
+    const [list] = await redis([
+      ["LRANGE", `push:p:${id}`, 0, -1],
+      ["DEL", `push:p:${id}`],
+    ]);
     const raw = Array.isArray(list.result) ? (list.result as string[]) : [];
     return json({ items: raw.map((s) => JSON.parse(s) as PushItem) });
   } catch (e) {
@@ -269,11 +283,17 @@ export async function handleTest(request: Request): Promise<Response> {
       url: "/rappels",
       tag: "push-test",
     };
-    await redis([["RPUSH", `push:p:${id}`, JSON.stringify(item)], ["EXPIRE", `push:p:${id}`, PENDING_TTL_S]]);
+    await redis([
+      ["RPUSH", `push:p:${id}`, JSON.stringify(item)],
+      ["EXPIRE", `push:p:${id}`, PENDING_TTL_S],
+    ]);
     const status = await sendPush(endpoint);
     if (status === 404 || status === 410) {
       await dropDevice(id);
-      return json({ ok: false, status, error: "Abonnement expiré : réactivez les notifications." }, 410);
+      return json(
+        { ok: false, status, error: "Abonnement expiré : réactivez les notifications." },
+        410,
+      );
     }
     return json({ ok: status >= 200 && status < 300, status });
   } catch (e) {
@@ -288,7 +308,8 @@ export async function handleTick(request: Request): Promise<Response> {
     if (secret) {
       const url = new URL(request.url);
       const given =
-        request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? url.searchParams.get("key");
+        request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ??
+        url.searchParams.get("key");
       if (given !== secret) return json({ error: "Non autorisé." }, 401);
     }
     const now = Date.now();
@@ -334,7 +355,9 @@ export async function handleTick(request: Request): Promise<Response> {
 
     for (let i = 0; i < ids.length; i += 10) {
       await Promise.all(
-        ids.slice(i, i + 10).map((id) => handle(id).catch((e) => console.error("push tick", id, e))),
+        ids
+          .slice(i, i + 10)
+          .map((id) => handle(id).catch((e) => console.error("push tick", id, e))),
       );
     }
     await redis([["DEL", "push:lock"]]);
