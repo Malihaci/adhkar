@@ -40,6 +40,27 @@ export async function translateToFrench(text: string, from: "ar" | "en"): Promis
       /* repli sur le service en ligne */
     }
   }
+  // Service en ligne : une demande à la fois (des dizaines de demandes en même
+  // temps sont refusées par Google), avec deux nouveaux essais espacés.
+  const run = googleQueue.then(() => translateOnline(text, from));
+  googleQueue = run.catch(() => undefined);
+  return run;
+}
+
+let googleQueue: Promise<unknown> = Promise.resolve();
+
+async function translateOnline(text: string, from: "ar" | "en"): Promise<string> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await translateOnlineOnce(text, from);
+    } catch (e) {
+      if (attempt >= 2) throw e;
+      await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+    }
+  }
+}
+
+async function translateOnlineOnce(text: string, from: "ar" | "en"): Promise<string> {
   const out: string[] = [];
   for (const para of text.split(/\n+/).filter((p) => p.trim())) {
     const pieces: string[] = [];
@@ -116,13 +137,27 @@ export function AutoTranslate({
   }
   if (state === "error") {
     const google = `https://translate.google.com/?sl=${from}&tl=fr&text=${encodeURIComponent(text.slice(0, 1500))}&op=translate`;
+    // Pas de traduction : on montre le texte source (arabe ou anglais) tel quel.
     return (
-      <p className="text-xs text-muted-foreground">
-        Traduction indisponible.{" "}
-        <a href={google} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary">
-          Ouvrir dans Google Traduction ↗
-        </a>
-      </p>
+      <div>
+        <p
+          lang={from}
+          dir={from === "ar" ? "rtl" : "ltr"}
+          className={
+            from === "ar"
+              ? "whitespace-pre-line text-right font-naskh text-[1.1rem] leading-[2.1] text-foreground"
+              : "whitespace-pre-line text-[1rem] leading-[1.9] text-foreground"
+          }
+        >
+          {text}
+        </p>
+        <p className="mt-1 text-[11px] text-muted-foreground">
+          Traduction indisponible pour le moment (texte original ci-dessus).{" "}
+          <a href={google} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary">
+            Google Traduction ↗
+          </a>
+        </p>
+      </div>
     );
   }
   return <p className="text-xs text-muted-foreground">Traduction…</p>;

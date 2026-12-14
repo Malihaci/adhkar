@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { fetchChapters, fetchVerseDetail, verseAudioUrl, defaultReciter } from "@/lib/mushaf";
 import { fetchAysarHidayat, fetchMokhtasarLessons, fetchSurahText, fetchTafsir, splitSaadiBlocks, tafsirGroupRange, type TafsirSlug } from "@/lib/quran";
-import { itemsForAyah, loadTadabburPage, pageLevelItems, type TaItem } from "@/lib/tadabbur-amal";
+import { itemsForAyah, loadTadabburPage, type TaItem } from "@/lib/tadabbur-amal";
 import { fetchHamidullahAyah } from "@/lib/hamidullah";
 import { useActionsProgress, useFavorites, useLocalState } from "@/lib/storage";
 import { formatVerseScope, getEtudeContent, type EtudeContent } from "@/lib/etude-content";
@@ -264,15 +264,10 @@ function EtudePage() {
     staleTime: Infinity,
   });
   const tawjihatLocal = onlyThisAyah(getEtudeContent(verseKey, "tawjihat"));
-  // Source 517 : points qui citent cette āyah (seule ou dans un groupe d'āyāt) ;
-  // sans rien de tel, repli sur les points de la page, étiquetés comme tels.
-  // Comme sur la page du livre : d'abord les points qui visent cette āyah, puis
-  // les autres points de la même page (chacun étiqueté avec sa propre āyah).
-  const forAyah = (category: "tadabbur" | "amal" | "tawjihat") => {
-    const hits = itemsForAyah(taPage, category, ayah);
-    const rest = pageLevelItems(taPage, category).filter((i) => !hits.includes(i));
-    return [...hits, ...rest];
-  };
+  // Source 517 : seulement les points qui citent cette āyah (seule ou dans un
+  // groupe d'āyāt). Les points des autres āyāt de la page ne sont pas montrés
+  // ici (décision de l'utilisateur, 14/12/2026) : sans point, l'onglet est masqué.
+  const forAyah = (category: "tadabbur" | "amal" | "tawjihat") => itemsForAyah(taPage, category, ayah);
   const taTadabbur = meditateItems.length ? [] : forAyah("tadabbur");
   const taAmal = agirItems.length ? [] : forAyah("amal");
   const taTawjihat = tawjihatLocal.length ? [] : forAyah("tawjihat");
@@ -728,8 +723,17 @@ function TaList({
   checkable?: boolean;
 }) {
   const { isCompleted, toggle } = useActionsProgress();
+  /** Points dont le texte arabe de la source est déplié (en français). */
+  const [arOpen, setArOpen] = useState<Set<string>>(() => new Set());
   if (!items.length) return null;
   const fr = lang !== "ar";
+  const toggleAr = (id: string) =>
+    setArOpen((s) => {
+      const n = new Set(s);
+      if (n.has(id)) n.delete(id);
+      else n.add(id);
+      return n;
+    });
   return (
     <div className="mt-2 space-y-3">
       {items.map((it) => (
@@ -787,8 +791,34 @@ function TaList({
               Je l'ai mise en pratique
             </label>
           )}
+          {fr && arOpen.has(it.id) && (
+            <div className="mt-3 rounded-xl bg-muted/50 px-3 py-2">
+              {it.question && (
+                <p lang="ar" dir="rtl" className="mb-2 text-right font-naskh text-base font-semibold leading-[2] text-primary">
+                  {it.question}
+                </p>
+              )}
+              <p lang="ar" dir="rtl" className="whitespace-pre-line text-right font-naskh text-[1.1rem] leading-[2.1] text-foreground">
+                {it.originalText}
+              </p>
+            </div>
+          )}
           <div className="mt-2 flex items-center gap-1 border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
-            {fr ? "Traduction automatique, non officielle · source arabe" : "Texte arabe de la source"}
+            {fr ? (
+              <>
+                Traduction automatique, non officielle ·{" "}
+                <button
+                  type="button"
+                  onClick={() => toggleAr(it.id)}
+                  aria-expanded={arOpen.has(it.id)}
+                  className="font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
+                >
+                  {arOpen.has(it.id) ? "masquer l'arabe" : "source arabe"}
+                </button>
+              </>
+            ) : (
+              "Texte arabe de la source"
+            )}
             <SourceInfo
               sourceTitle={it.sourceTitle}
               editorialSource="مركز المنهاج"
@@ -844,12 +874,12 @@ function SectionTitle({ ar, children }: { ar: boolean; children: ReactNode }) {
 
 const SOURCE_CHIPS: { key: StudyTab; label: string; ar: string }[] = [
   { key: "hamidullah", label: "Traduction — Muhammad Hamidullah", ar: "ترجمة حميد الله (بالفرنسية)" },
-  { key: "muyassar", label: "Tafsīr al-Muyassar", ar: "التفسير الميسر" },
   { key: "mukhtasar", label: "Tafsīr al-Mukhtasar", ar: "المختصر في التفسير" },
+  { key: "aysar", label: "Aysar at-Tafāsīr", ar: "أيسر التفاسير" },
+  { key: "muyassar", label: "Tafsīr al-Muyassar", ar: "التفسير الميسر" },
   { key: "saadi", label: "Tafsīr as-Saʿdī", ar: "تفسير السعدي" },
   { key: "ibnkathir", label: "Tafsīr Ibn Kathīr", ar: "تفسير ابن كثير" },
   { key: "qurtubi", label: "Tafsīr al-Qurṭubī", ar: "تفسير القرطبي" },
-  { key: "aysar", label: "Aysar at-Tafāsīr", ar: "أيسر التفاسير" },
   { key: "asbab", label: "Asbāb an-nuzūl", ar: "أسباب النزول" },
 ];
 

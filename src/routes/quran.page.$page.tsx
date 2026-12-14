@@ -1839,7 +1839,7 @@ function MushafPage() {
           {/* Métadonnées DANS la page (comme le Mushaf papier) : sourate à gauche,
               juz' à droite — jamais une barre d'application permanente. */}
           {verses?.[0] && (
-            <div className="flex min-h-8 shrink-0 items-center justify-between gap-2 px-2 pb-1 pt-0.5">
+            <div className="flex min-h-9 shrink-0 items-center justify-between gap-2 px-2 pb-1 pt-0.5">
               <button
                 type="button"
                 lang="ar"
@@ -1848,12 +1848,12 @@ function MushafPage() {
                   openNav("surah");
                 }}
                 aria-label="Changer de sourate"
-                className="inline-flex min-w-[4.25rem] items-center justify-center gap-1 rounded-md border border-gold/60 px-2.5 py-0 font-arabic text-[12.5px] font-bold leading-[1.7] text-[#140d05] dark:text-[#fbf5e6]"
+                className="inline-flex min-w-[5rem] items-center justify-center gap-1 rounded-md border border-gold/60 px-3 py-0.5 font-arabic text-[14.5px] font-bold leading-[1.7] text-[#140d05] dark:text-[#fbf5e6]"
               >
                 <span style={{ transform: `translateY(${surahChipInk}em)` }}>
                   {surahMeta?.nameArabic ?? ""}
                 </span>
-                <ChevronDown className="size-3 text-gold" />
+                <ChevronDown className="size-3.5 text-gold" />
               </button>
               <div lang="fr" dir="ltr" className="font-sans leading-none tabular-nums">
                 <PageNumberInput page={page} onGo={goToPageDirect} onEditing={setPageEditing} />
@@ -1866,12 +1866,12 @@ function MushafPage() {
                   openNav("juz");
                 }}
                 aria-label="Changer de juz"
-                className="inline-flex min-w-[4.25rem] items-center justify-center gap-1 rounded-md border border-gold/60 px-2.5 py-0 font-arabic text-[12.5px] font-bold leading-[1.7] text-[#140d05] dark:text-[#fbf5e6]"
+                className="inline-flex min-w-[5rem] items-center justify-center gap-1 rounded-md border border-gold/60 px-3 py-0.5 font-arabic text-[14.5px] font-bold leading-[1.7] text-[#140d05] dark:text-[#fbf5e6]"
               >
                 <span dir="rtl" style={{ transform: `translateY(${juzChipInk}em)` }}>
                   {juzChipText}
                 </span>
-                <ChevronDown className="size-3 text-gold" />
+                <ChevronDown className="size-3.5 text-gold" />
               </button>
             </div>
           )}
@@ -3275,7 +3275,7 @@ function PageNumberInput({
         setVal(String(page));
         onEditing(false);
       }}
-      className="w-14 rounded-md border-2 border-gold/70 bg-gold/10 px-1 py-0 text-center text-[14px] leading-[1.6] font-bold tabular-nums text-[#140d05] outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 dark:text-[#fbf5e6]"
+      className="w-16 rounded-md border-2 border-gold/70 bg-gold/10 px-1 py-0 text-center text-[16px] leading-[1.6] font-bold tabular-nums text-[#140d05] outline-none focus:border-gold focus:ring-2 focus:ring-gold/30 dark:text-[#fbf5e6]"
     />
   );
 }
@@ -3329,10 +3329,19 @@ function PageMeditateSheet({
     enabled: !!fs && !!fa,
     staleTime: Infinity,
   });
+  /** Français (traductions) ou arabe (textes des sources) pour Aysar et le sens des mots. */
+  const [lang, setLang] = useLocalState<"fr" | "ar">("meditate-page:lang", "fr");
+  const wordsBlock = words.length > 0 && (
+    <section className="pt-2">
+      <h3 className="mb-2 font-display text-base font-semibold">Sens des mots</h3>
+      <WordMeanings items={words} cachePrefix={`ta517-mots:p${page}`} showFr={lang === "fr"} />
+    </section>
+  );
   return (
-    <div className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-sm" onClick={onClose}>
+    // Fond transparent : la page du Mushaf reste visible au-dessus du volet.
+    <div className="fixed inset-0 z-50 flex items-end bg-transparent" onClick={onClose}>
       <div
-        className="flex max-h-[85dvh] w-full flex-col rounded-t-3xl border-t border-border bg-card"
+        className="flex max-h-[85dvh] w-full flex-col rounded-t-3xl border-t border-border bg-card shadow-[0_-10px_30px_-12px_rgba(0,0,0,.35)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-4 pb-3 pt-4">
@@ -3342,13 +3351,23 @@ function PageMeditateSheet({
               Page {page} · Tafsīr al-Mukhtasar (français)
             </p>
           </div>
-          <button
-            onClick={onClose}
-            aria-label="Fermer"
-            className="grid size-9 shrink-0 place-items-center rounded-full border border-border"
-          >
-            <X className="size-4" />
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setLang(lang === "fr" ? "ar" : "fr")}
+              aria-label={lang === "fr" ? "Afficher en arabe" : "Afficher en français"}
+              className="h-9 rounded-full border border-border px-3 text-xs font-semibold text-primary"
+            >
+              {lang === "fr" ? "AR" : "FR"}
+            </button>
+            <button
+              onClick={onClose}
+              aria-label="Fermer"
+              className="grid size-9 shrink-0 place-items-center rounded-full border border-border"
+            >
+              <X className="size-4" />
+            </button>
+          </div>
         </div>
         <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pb-6">
           {passages.map((p) => (
@@ -3364,6 +3383,7 @@ function PageMeditateSheet({
               </ol>
             </section>
           ))}
+          {wordsBlock}
           {aysarGroups.length > 0 && (
             <section className="space-y-3 pt-2">
               <h3 className="font-display text-base font-semibold">Enseignements des āyāt — Aysar at-Tafāsīr</h3>
@@ -3371,17 +3391,11 @@ function PageMeditateSheet({
                 <AysarHidayat
                   key={`${g.surah}:${g.from}`}
                   items={g.items}
-                  show="fr"
+                  show={lang}
                   cachePrefix={`aysar:${g.surah}:${g.from}`}
                   range={`${g.surah}:${g.from}${g.to > g.from ? `–${g.to}` : ""}`}
                 />
               ))}
-            </section>
-          )}
-          {words.length > 0 && (
-            <section className="pt-2">
-              <h3 className="mb-2 font-display text-base font-semibold">Sens des mots</h3>
-              <WordMeanings items={words} cachePrefix={`ta517-mots:p${page}`} />
             </section>
           )}
         </div>
