@@ -30,7 +30,9 @@ export function useInkOffset(text: string, family: string, weight = 700): number
       if (!fontAscent && !fontDescent) return; // navigateur sans ces mesures : pas de correction
       // Ligne centrée : ligne de base à (fa − fd)/2 sous le centre ; encre centrée
       // à (haut − bas)/2 au-dessus de la ligne de base.
-      const px = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2 - (fontAscent - fontDescent) / 2;
+      const px =
+        (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2 -
+        (fontAscent - fontDescent) / 2;
       setOffset(Math.max(-0.35, Math.min(0.35, px / 100)));
     };
     void run();

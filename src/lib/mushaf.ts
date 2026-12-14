@@ -48,7 +48,8 @@ export const qcfFontUrl = (page: number, variant: QcfVariant) =>
   variant === "v2"
     ? `https://verses.quran.com/fonts/quran/hafs/v2/woff2/p${clampPage(page)}.woff2`
     : `https://verses.quran.com/fonts/quran/hafs/v4/colrv1/woff2/p${clampPage(page)}.woff2`;
-export const qcfFamily = (page: number, variant: QcfVariant) => `QCF_${variant}_p${clampPage(page)}`;
+export const qcfFamily = (page: number, variant: QcfVariant) =>
+  `QCF_${variant}_p${clampPage(page)}`;
 
 const qcfLoaded = new Map<string, Promise<string>>();
 /** Charge (une seule fois) la police de la page ; renvoie le nom de famille. */
@@ -80,7 +81,12 @@ export async function fetchChapters(): Promise<Chapter[]> {
     versesCount: c.verses_count,
     pages: c.pages as [number, number],
     bismillahPre: !!c.bismillah_pre,
-    revelationPlace: c.revelation_place === "madinah" ? "madinah" : c.revelation_place === "makkah" ? "makkah" : undefined,
+    revelationPlace:
+      c.revelation_place === "madinah"
+        ? "madinah"
+        : c.revelation_place === "makkah"
+          ? "makkah"
+          : undefined,
   }));
 }
 
@@ -432,7 +438,10 @@ const segmentsCache = new Map<string, Promise<WordSegment[] | null>>();
  * alignement exact. Pour les récitateurs everyayah, l'API n'en fournit pas :
  * `null` (l'appelant estime alors le mot courant). Mis en cache par verset.
  */
-export function fetchVerseSegments(reciterId: string, verseKey: string): Promise<WordSegment[] | null> {
+export function fetchVerseSegments(
+  reciterId: string,
+  verseKey: string,
+): Promise<WordSegment[] | null> {
   const r = getReciter(reciterId);
   if (r.source !== "quran") return Promise.resolve(null);
   const cacheKey = `${r.ref}:${verseKey}`;
@@ -443,9 +452,7 @@ export function fetchVerseSegments(reciterId: string, verseKey: string): Promise
       .then((json) => {
         const raw = json?.verse?.audio?.segments as number[][] | undefined;
         if (!raw?.length) return null;
-        return raw
-          .filter((s) => s.length >= 4)
-          .map((s) => [s[1], s[2], s[3]] as WordSegment);
+        return raw.filter((s) => s.length >= 4).map((s) => [s[1], s[2], s[3]] as WordSegment);
       })
       .catch(() => null);
     segmentsCache.set(cacheKey, p);

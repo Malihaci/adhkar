@@ -10,7 +10,12 @@ import { ACTION_COLORS, ActionCard } from "@/components/ActionCard";
 const DHIKR_META = {
   morning: { label: "Adhkār du matin", sub: "À faire avant Dhuhr", to: "/matin", Icon: Sunrise },
   evening: { label: "Adhkār du soir", sub: "À faire avant ʿIshāʾ", to: "/soir", Icon: Moon },
-  sleep: { label: "Adhkār avant de dormir", sub: "Avant le coucher", to: "/coucher", Icon: Sparkles },
+  sleep: {
+    label: "Adhkār avant de dormir",
+    sub: "Avant le coucher",
+    to: "/coucher",
+    Icon: Sparkles,
+  },
 } as const;
 
 /**
@@ -29,11 +34,18 @@ export function HomeToday({
   const [wird] = useLocalState<WirdState | null>("adhkar:wird", null);
 
   const dhikrList =
-    moment === "morning" ? morningAdhkar : moment === "evening" ? eveningAdhkar : moment === "sleep" ? coucherAdhkar : null;
+    moment === "morning"
+      ? morningAdhkar
+      : moment === "evening"
+        ? eveningAdhkar
+        : moment === "sleep"
+          ? coucherAdhkar
+          : null;
   const status = dhikrList ? adhkarStatus(dhikrList, counts) : null;
   const meta = moment ? DHIKR_META[moment] : null;
 
-  let overdue: { day: number; startPage: number; endPage: number; yesterday: boolean } | null = null;
+  let overdue: { day: number; startPage: number; endPage: number; yesterday: boolean } | null =
+    null;
   let today: { day: number; startPage: number; endPage: number } | null = null;
   if (wird) {
     const schedule = effectiveSchedule(wird);
@@ -54,7 +66,11 @@ export function HomeToday({
       {status && !status.done && meta && moment && (
         <ActionCard
           to={meta.to}
-          search={moment === "morning" || moment === "evening" ? { i: status.firstUndoneIndex ?? 0 } : undefined}
+          search={
+            moment === "morning" || moment === "evening"
+              ? { i: status.firstUndoneIndex ?? 0 }
+              : undefined
+          }
           color={ACTION_COLORS.adhkar}
           icon={<meta.Icon />}
           title={meta.label}
@@ -86,7 +102,11 @@ export function HomeToday({
           search={{ end: overdue.endPage, shared: "wird" }}
           color={ACTION_COLORS.doux}
           icon={<BookOpen />}
-          title={overdue.yesterday ? "Lecture d'hier · non lue" : `Lecture restée en attente · jour ${overdue.day}`}
+          title={
+            overdue.yesterday
+              ? "Lecture d'hier · non lue"
+              : `Lecture restée en attente · jour ${overdue.day}`
+          }
           sub={`Pages ${overdue.startPage} → ${overdue.endPage}`}
           cta="Lire"
         />

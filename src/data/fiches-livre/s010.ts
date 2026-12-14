@@ -108,7 +108,8 @@ const fiche: SourateFicheLivre = {
           fr: "Allah dit : « À ceux qui agissent en bien est réservée la meilleure (récompense) et même davantage. Nulle fumée noircissante, nul avilissement ne couvriront leurs visages. Ceux-là sont les gens du Paradis, où ils demeureront éternellement » (10:26)\nLe Messager d'Allah ﷺ a dit : « “Le meilleur”, c'est le Paradis ; et “le surcroît”, c'est de regarder le noble Visage d'Allah. »",
           ayat: "26",
           refAr: "رواه مسلم",
-          refFr: "Rapporté par Muslim (n° 181, hadith de Ṣuhayb ; le livre en donne le sens résumé, la version de Muslim parle du voile levé et de la vue du Seigneur)",
+          refFr:
+            "Rapporté par Muslim (n° 181, hadith de Ṣuhayb ; le livre en donne le sens résumé, la version de Muslim parle du voile levé et de la vue du Seigneur)",
         },
       ],
     },

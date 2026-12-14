@@ -141,7 +141,11 @@ export function getLastReadIndex(category: DhikrCategory): number | null {
   if (typeof raw.at !== "number") return null;
   const d = new Date(raw.at);
   const n = new Date();
-  if (d.getFullYear() !== n.getFullYear() || d.getMonth() !== n.getMonth() || d.getDate() !== n.getDate()) {
+  if (
+    d.getFullYear() !== n.getFullYear() ||
+    d.getMonth() !== n.getMonth() ||
+    d.getDate() !== n.getDate()
+  ) {
     return null;
   }
   return typeof raw.index === "number" ? raw.index : null;
@@ -173,9 +177,7 @@ function normalizeFavorite(item: unknown): FavoriteEntry | null {
 
 export function useFavorites() {
   const [raw, setRaw, hydrated] = useLocalState<unknown[]>("adhkar:favorites", []);
-  const favorites = raw
-    .map(normalizeFavorite)
-    .filter((f): f is FavoriteEntry => f !== null);
+  const favorites = raw.map(normalizeFavorite).filter((f): f is FavoriteEntry => f !== null);
 
   const toggle = useCallback(
     (type: FavoriteType, id: string) => {
@@ -254,8 +256,7 @@ export function useTheme() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const resolvedTheme: "light" | "dark" =
-    mode === "auto" ? (systemDark ? "dark" : "light") : mode;
+  const resolvedTheme: "light" | "dark" = mode === "auto" ? (systemDark ? "dark" : "light") : mode;
 
   useEffect(() => {
     if (!isBrowser) return;

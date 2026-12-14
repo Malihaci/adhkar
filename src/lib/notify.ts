@@ -30,7 +30,8 @@ export async function showAppNotification(title: string, opts: NotifyOptions): P
     /* stockage indisponible */
   }
   try {
-    const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : undefined;
+    const reg =
+      "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : undefined;
     if (reg) {
       const actions = cta
         ? [

@@ -56,16 +56,16 @@
   --muted: oklch(0.955 0.012 150);
   --muted-foreground: oklch(0.32 0.04 165);
   --accent: oklch(0.94 0.04 90);
-  --accent-foreground: oklch(0.30 0.06 90);
+  --accent-foreground: oklch(0.3 0.06 90);
   --gold: oklch(0.76 0.12 85);
   --gold-foreground: oklch(0.24 0.04 85);
-  --destructive: oklch(0.55 0.20 27);
+  --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.90 0.015 150);
+  --border: oklch(0.9 0.015 150);
   --input: oklch(0.92 0.015 150);
-  --ring: oklch(0.55 0.10 165);
-  --shadow-soft: 0 1px 2px oklch(0.30 0.05 165 / 0.06), 0 8px 24px oklch(0.30 0.05 165 / 0.06);
-  --shadow-elevated: 0 10px 40px -10px oklch(0.30 0.05 165 / 0.25);
+  --ring: oklch(0.55 0.1 165);
+  --shadow-soft: 0 1px 2px oklch(0.3 0.05 165 / 0.06), 0 8px 24px oklch(0.3 0.05 165 / 0.06);
+  --shadow-elevated: 0 10px 40px -10px oklch(0.3 0.05 165 / 0.25);
 }
 
 .dark {
@@ -81,15 +81,15 @@
   --secondary-foreground: oklch(0.96 0.01 120);
   --muted: oklch(0.25 0.025 165);
   --muted-foreground: oklch(0.86 0.02 150);
-  --accent: oklch(0.30 0.05 90);
+  --accent: oklch(0.3 0.05 90);
   --accent-foreground: oklch(0.92 0.06 90);
   --gold: oklch(0.82 0.13 85);
   --gold-foreground: oklch(0.18 0.03 85);
-  --destructive: oklch(0.62 0.20 27);
+  --destructive: oklch(0.62 0.2 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.30 0.03 165 / 60%);
+  --border: oklch(0.3 0.03 165 / 60%);
   --input: oklch(0.32 0.03 165 / 60%);
-  --ring: oklch(0.70 0.12 165);
+  --ring: oklch(0.7 0.12 165);
   --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.4), 0 8px 24px oklch(0 0 0 / 0.35);
   --shadow-elevated: 0 20px 60px -20px oklch(0 0 0 / 0.6);
 }
@@ -98,7 +98,8 @@
   * {
     border-color: var(--color-border);
   }
-  html, body {
+  html,
+  body {
     overflow-x: clip;
     font-family: var(--font-sans);
     background-color: var(--color-background);
@@ -145,11 +146,21 @@ html[data-reduce-motion="true"] *::after {
 
 @utility hero-gradient {
   background:
-    radial-gradient(1200px 400px at 10% -10%, color-mix(in oklab, var(--primary) 20%, transparent), transparent 60%),
-    radial-gradient(900px 400px at 110% 10%, color-mix(in oklab, var(--gold) 22%, transparent), transparent 60%);
+    radial-gradient(
+      1200px 400px at 10% -10%,
+      color-mix(in oklab, var(--primary) 20%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 400px at 110% 10%,
+      color-mix(in oklab, var(--gold) 22%, transparent),
+      transparent 60%
+    );
 }
 
-body[data-immersive] [data-global-nav] { display: none; }
+body[data-immersive] [data-global-nav] {
+  display: none;
+}
 
 /* Lecture à voix haute : passage en cours. */
 .read-aloud-active {

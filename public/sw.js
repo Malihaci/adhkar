@@ -88,7 +88,14 @@ function showPushItem(it) {
     icon: "/icon-192.png",
     badge: "/icon-192.png",
     ...(actions ? { actions } : {}),
-    data: { url: it.url || "/", intent: it.intent, title: it.title, body: it.body, tag: it.tag, cta: it.cta },
+    data: {
+      url: it.url || "/",
+      intent: it.intent,
+      title: it.title,
+      body: it.body,
+      tag: it.tag,
+      cta: it.cta,
+    },
   });
 }
 
@@ -109,7 +116,10 @@ self.addEventListener("push", (event) => {
       } catch {
         /* réseau indisponible : notification générique ci-dessous */
       }
-      if (items === null) items = [{ title: "NurMaLiHa", body: "Un rappel vous attend.", url: "/", tag: "adhkar-generic" }];
+      if (items === null)
+        items = [
+          { title: "NurMaLiHa", body: "Un rappel vous attend.", url: "/", tag: "adhkar-generic" },
+        ];
       await Promise.all(items.map(showPushItem));
     })(),
   );

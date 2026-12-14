@@ -34,7 +34,8 @@ const fiche: SourateFicheLivre = {
           ar: "حديث «لقد أنزلت علي الليلة سورة، لهي أحب إلي مما طلع عليه الشمس».",
           fr: "Le hadith : « Cette nuit, une sourate m'a été révélée qui m'est plus chère que tout ce sur quoi le soleil se lève. »",
           refAr: "رواه الترمذي (صحيح الجامع: ٥١٢١)",
-          refFr: "Rapporté par at-Tirmidhī (le livre renvoie à Ṣaḥīḥ al-Jāmiʿ, n° 5121) ; aussi dans Ṣaḥīḥ al-Bukhārī, n° 4833",
+          refFr:
+            "Rapporté par at-Tirmidhī (le livre renvoie à Ṣaḥīḥ al-Jāmiʿ, n° 5121) ; aussi dans Ṣaḥīḥ al-Bukhārī, n° 4833",
         },
       ],
     },
@@ -129,7 +130,8 @@ const fiche: SourateFicheLivre = {
           fr: "Tous les Compagnons qui ont prêté serment au Prophète ﷺ sous l'arbre sont des gens du Paradis, sans châtiment préalable.\nD'après Jābir ibn ʿAbdillāh (qu'Allah l'agrée), le Messager d'Allah ﷺ a dit : « N'entrera pas dans le Feu aucun de ceux qui ont prêté serment sous l'arbre… »",
           ayat: "18",
           refAr: "رواه أبو داود والترمذي (صحيح الجامع: ١٧١٩)",
-          refFr: "Rapporté par Abū Dāwūd et at-Tirmidhī (le livre renvoie à Ṣaḥīḥ al-Jāmiʿ, n° 1719)",
+          refFr:
+            "Rapporté par Abū Dāwūd et at-Tirmidhī (le livre renvoie à Ṣaḥīḥ al-Jāmiʿ, n° 1719)",
         },
         {
           ar: "كفى فضلاً للصحابة أن الله تعالى ذكرهم في الكتب السماوية (التوراة والإنجيل والقرآن الكريم).",

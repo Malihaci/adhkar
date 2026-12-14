@@ -44,23 +44,123 @@ interface Tile {
 }
 
 const OCCASIONS: Tile[] = [
-  { id: "reveil", label: "Réveil", arabic: "الاستيقاظ", color: HUB_COLORS[0], icon: <Sunrise />, to: "/reveil" },
-  { id: "dormir", label: "Avant de dormir", arabic: "النوم", color: HUB_COLORS[7], icon: <Moon />, to: "/adhkar-adab", g: "dormir" },
-  { id: "priere", label: "Prière", arabic: "الصلاة", color: HUB_COLORS[5], icon: <Sparkles />, to: "/adhkar-adab", g: "priere" },
-  { id: "maison", label: "Maison", arabic: "البيت", color: HUB_COLORS[3], icon: <DoorOpen />, to: "/adhkar-adab", g: "maison" },
-  { id: "voyage", label: "Voyage", arabic: "السفر", color: HUB_COLORS[1], icon: <Luggage />, to: "/adhkar-adab", g: "voyage" },
-  { id: "repas", label: "Repas", arabic: "الطعام", color: HUB_COLORS[6], icon: <UtensilsCrossed />, to: "/adhkar-adab", g: "repas" },
-  { id: "sante", label: "Santé, épreuves", arabic: "المرض", color: HUB_COLORS[4], icon: <HeartPulse />, to: "/adhkar-adab", g: "sante" },
-  { id: "social", label: "Vie sociale", arabic: "المعاشرة", color: HUB_COLORS[2], icon: <Users />, to: "/adhkar-adab", g: "social" },
+  {
+    id: "reveil",
+    label: "Réveil",
+    arabic: "الاستيقاظ",
+    color: HUB_COLORS[0],
+    icon: <Sunrise />,
+    to: "/reveil",
+  },
+  {
+    id: "dormir",
+    label: "Avant de dormir",
+    arabic: "النوم",
+    color: HUB_COLORS[7],
+    icon: <Moon />,
+    to: "/adhkar-adab",
+    g: "dormir",
+  },
+  {
+    id: "priere",
+    label: "Prière",
+    arabic: "الصلاة",
+    color: HUB_COLORS[5],
+    icon: <Sparkles />,
+    to: "/adhkar-adab",
+    g: "priere",
+  },
+  {
+    id: "maison",
+    label: "Maison",
+    arabic: "البيت",
+    color: HUB_COLORS[3],
+    icon: <DoorOpen />,
+    to: "/adhkar-adab",
+    g: "maison",
+  },
+  {
+    id: "voyage",
+    label: "Voyage",
+    arabic: "السفر",
+    color: HUB_COLORS[1],
+    icon: <Luggage />,
+    to: "/adhkar-adab",
+    g: "voyage",
+  },
+  {
+    id: "repas",
+    label: "Repas",
+    arabic: "الطعام",
+    color: HUB_COLORS[6],
+    icon: <UtensilsCrossed />,
+    to: "/adhkar-adab",
+    g: "repas",
+  },
+  {
+    id: "sante",
+    label: "Santé, épreuves",
+    arabic: "المرض",
+    color: HUB_COLORS[4],
+    icon: <HeartPulse />,
+    to: "/adhkar-adab",
+    g: "sante",
+  },
+  {
+    id: "social",
+    label: "Vie sociale",
+    arabic: "المعاشرة",
+    color: HUB_COLORS[2],
+    icon: <Users />,
+    to: "/adhkar-adab",
+    g: "social",
+  },
 ];
 const INVOCATIONS: Tile[] = [
-  { id: "coran", label: "Duʿāʾ du Coran", arabic: "أدعية القرآن", color: HUB_COLORS[2], icon: <BookOpen />, to: "/duas-coran" },
-  { id: "ruqya", label: "Ruqya", arabic: "الرقية الشرعية", color: HUB_COLORS[1], icon: <ShieldPlus />, to: "/adhkar-adab", g: "ruqya" },
-  { id: "tasbih", label: "Tasbīḥ, istighfār", arabic: "التسبيح", color: HUB_COLORS[0], icon: <Repeat2 />, to: "/adhkar-adab", g: "tasbih" },
+  {
+    id: "coran",
+    label: "Duʿāʾ du Coran",
+    arabic: "أدعية القرآن",
+    color: HUB_COLORS[2],
+    icon: <BookOpen />,
+    to: "/duas-coran",
+  },
+  {
+    id: "ruqya",
+    label: "Ruqya",
+    arabic: "الرقية الشرعية",
+    color: HUB_COLORS[1],
+    icon: <ShieldPlus />,
+    to: "/adhkar-adab",
+    g: "ruqya",
+  },
+  {
+    id: "tasbih",
+    label: "Tasbīḥ, istighfār",
+    arabic: "التسبيح",
+    color: HUB_COLORS[0],
+    icon: <Repeat2 />,
+    to: "/adhkar-adab",
+    g: "tasbih",
+  },
 ];
 const OUTILS: Tile[] = [
-  { id: "compteur", label: "Compteur", arabic: "العداد", color: HUB_COLORS[3], icon: <Hash />, to: "/compteur" },
-  { id: "defis", label: "Mes défis", arabic: "التحديات", color: HUB_COLORS[4], icon: <Swords />, to: "/defis" },
+  {
+    id: "compteur",
+    label: "Compteur",
+    arabic: "العداد",
+    color: HUB_COLORS[3],
+    icon: <Hash />,
+    to: "/compteur",
+  },
+  {
+    id: "defis",
+    label: "Mes défis",
+    arabic: "التحديات",
+    color: HUB_COLORS[4],
+    icon: <Swords />,
+    to: "/defis",
+  },
 ];
 const ALL_TILES = [...OCCASIONS, ...INVOCATIONS, ...OUTILS];
 
@@ -76,11 +176,20 @@ export function AdhkarSheet({
   const [favs, setFavs] = useLocalState<string[]>("adhkar:fav-tiles", []);
   const [query, setQuery] = useState("");
   const found = useMemo(() => (query.trim() ? searchAdhkar(query, 30) : []), [query]);
-  const favTiles = favs.map((id) => ALL_TILES.find((t) => t.id === id)).filter((t): t is Tile => !!t);
+  const favTiles = favs
+    .map((id) => ALL_TILES.find((t) => t.id === id))
+    .filter((t): t is Tile => !!t);
 
-  const toggle = (id: string) => setFavs(favs.includes(id) ? favs.filter((x) => x !== id) : [...favs, id]);
+  const toggle = (id: string) =>
+    setFavs(favs.includes(id) ? favs.filter((x) => x !== id) : [...favs, id]);
   const renderTile = (t: Tile) => (
-    <TileCard key={t.id} tile={t} fav={favs.includes(t.id)} onToggle={() => toggle(t.id)} onClose={onClose} />
+    <TileCard
+      key={t.id}
+      tile={t}
+      fav={favs.includes(t.id)}
+      onToggle={() => toggle(t.id)}
+      onClose={onClose}
+    />
   );
 
   return (
@@ -136,10 +245,16 @@ export function AdhkarSheet({
                   className="surface-card block rounded-2xl px-4 py-3 transition hover:border-primary/40"
                 >
                   <span className="block text-sm font-medium text-foreground">{x.title}</span>
-                  <span lang="ar" dir="rtl" className="mt-1 line-clamp-2 block font-arabic text-lg leading-[1.9] text-primary">
+                  <span
+                    lang="ar"
+                    dir="rtl"
+                    className="mt-1 line-clamp-2 block font-arabic text-lg leading-[1.9] text-primary"
+                  >
                     {x.arabic}
                   </span>
-                  <span className="line-clamp-2 text-xs text-muted-foreground">{x.translation}</span>
+                  <span className="line-clamp-2 text-xs text-muted-foreground">
+                    {x.translation}
+                  </span>
                 </Link>
               </li>
             ))}
@@ -204,7 +319,9 @@ export function AdhkarSheet({
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-4">
-      <h3 className="mb-2 px-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{title}</h3>
+      <h3 className="mb-2 px-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        {title}
+      </h3>
       {children}
     </section>
   );
@@ -226,11 +343,18 @@ function TileCard({
   onToggle: () => void;
   onClose: () => void;
 }) {
-  const body = <HubCardBody label={tile.label} arabic={tile.arabic} color={tile.color} icon={tile.icon} />;
+  const body = (
+    <HubCardBody label={tile.label} arabic={tile.arabic} color={tile.color} icon={tile.icon} />
+  );
   return (
     <div className="relative">
       {tile.g ? (
-        <Link to="/adhkar-adab" search={{ g: tile.g }} onClick={onClose} className={`${hubCardClass} h-full`}>
+        <Link
+          to="/adhkar-adab"
+          search={{ g: tile.g }}
+          onClick={onClose}
+          className={`${hubCardClass} h-full`}
+        >
           {body}
         </Link>
       ) : (
@@ -245,7 +369,9 @@ function TileCard({
         aria-pressed={fav}
         className="absolute right-0.5 top-0.5 grid size-7 place-items-center rounded-full"
       >
-        <Star className={fav ? "size-3.5 fill-gold text-gold" : "size-3.5 text-muted-foreground/60"} />
+        <Star
+          className={fav ? "size-3.5 fill-gold text-gold" : "size-3.5 text-muted-foreground/60"}
+        />
       </button>
     </div>
   );
@@ -288,11 +414,18 @@ function MomentRow({
             <span className="block font-display text-[0.92rem] font-bold leading-tight text-foreground">
               {label} <span className="text-[11px] font-medium text-muted-foreground">{pct}%</span>
             </span>
-            <span lang="ar" dir="rtl" className="block text-left font-arabic text-[0.8rem] leading-tight text-[var(--c)]">
+            <span
+              lang="ar"
+              dir="rtl"
+              className="block text-left font-arabic text-[0.8rem] leading-tight text-[var(--c)]"
+            >
               {arabic}
             </span>
           </span>
-          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+          <span
+            aria-hidden
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"
+          >
             <BookOpen className="size-4" />
           </span>
         </Link>

@@ -21,7 +21,15 @@ import {
   X,
 } from "lucide-react";
 import { fetchChapters, fetchVerseDetail, verseAudioUrl, defaultReciter } from "@/lib/mushaf";
-import { fetchAysarHidayat, fetchMokhtasarLessons, fetchSurahText, fetchTafsir, splitSaadiBlocks, tafsirGroupRange, type TafsirSlug } from "@/lib/quran";
+import {
+  fetchAysarHidayat,
+  fetchMokhtasarLessons,
+  fetchSurahText,
+  fetchTafsir,
+  splitSaadiBlocks,
+  tafsirGroupRange,
+  type TafsirSlug,
+} from "@/lib/quran";
 import { itemsForAyah, loadTadabburPage, type TaItem } from "@/lib/tadabbur-amal";
 import { fetchHamidullahAyah } from "@/lib/hamidullah";
 import { useActionsProgress, useFavorites, useLocalState } from "@/lib/storage";
@@ -163,7 +171,10 @@ function EtudePage() {
   // Dernière āyah étudiée : le ▶ du Mushaf y reprend la lecture au retour.
   useEffect(() => {
     try {
-      window.localStorage.setItem("nm-quran-resume", JSON.stringify({ key: verseKey, at: Date.now() }));
+      window.localStorage.setItem(
+        "nm-quran-resume",
+        JSON.stringify({ key: verseKey, at: Date.now() }),
+      );
     } catch {
       /* stockage indisponible */
     }
@@ -249,7 +260,9 @@ function EtudePage() {
     queryFn: fetchMokhtasarLessons,
     staleTime: Infinity,
   });
-  const mkHasLessons = !!mkLessons?.some((x) => x.surah === surah && ayah >= x.from && ayah <= x.to);
+  const mkHasLessons = !!mkLessons?.some(
+    (x) => x.surah === surah && ayah >= x.from && ayah <= x.to,
+  );
   // « القرآن تدبر وعمل » (source 517) : le contenu local relu à la main reste
   // prioritaire ; la source n'est utilisée que pour une catégorie sans contenu local.
   const { data: surahText } = useQuery({
@@ -267,7 +280,8 @@ function EtudePage() {
   // Source 517 : seulement les points qui citent cette āyah (seule ou dans un
   // groupe d'āyāt). Les points des autres āyāt de la page ne sont pas montrés
   // ici (décision de l'utilisateur, 14/12/2026) : sans point, l'onglet est masqué.
-  const forAyah = (category: "tadabbur" | "amal" | "tawjihat") => itemsForAyah(taPage, category, ayah);
+  const forAyah = (category: "tadabbur" | "amal" | "tawjihat") =>
+    itemsForAyah(taPage, category, ayah);
   const taTadabbur = meditateItems.length ? [] : forAyah("tadabbur");
   const taAmal = agirItems.length ? [] : forAyah("amal");
   const taTawjihat = tawjihatLocal.length ? [] : forAyah("tawjihat");
@@ -287,7 +301,8 @@ function EtudePage() {
     staleTime: Infinity,
   });
   const hasMed = plusCount.tadabbur > 0;
-  const hasAct = plusCount.amal > 0 || plusCount.tawjihat > 0 || plusCount.today > 0 || hidayat.length > 0;
+  const hasAct =
+    plusCount.amal > 0 || plusCount.tawjihat > 0 || plusCount.today > 0 || hidayat.length > 0;
   const visibleTabs = (["med", "act"] as const).filter((k) => (k === "med" ? hasMed : hasAct));
   // Onglet choisi masqué (sans contenu pour cette āyah) : on montre l'autre.
   const shownTab: MainTab = visibleTabs.includes(main) ? main : (visibleTabs[0] ?? main);
@@ -479,7 +494,12 @@ function EtudePage() {
                 <span className={cn("truncate", ar && "font-arabic")}>
                   <span className="font-semibold">{sourceLabel(tab)}</span>
                 </span>
-                <ChevronDown className={cn("size-4 shrink-0 text-muted-foreground transition", sourceOpen && "rotate-180")} />
+                <ChevronDown
+                  className={cn(
+                    "size-4 shrink-0 text-muted-foreground transition",
+                    sourceOpen && "rotate-180",
+                  )}
+                />
               </button>
               <button
                 type="button"
@@ -511,7 +531,9 @@ function EtudePage() {
                         className={cn(
                           "flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-start text-sm",
                           ar && "font-arabic",
-                          tab === c.key ? "bg-primary/10 font-semibold text-primary" : "hover:bg-muted",
+                          tab === c.key
+                            ? "bg-primary/10 font-semibold text-primary"
+                            : "hover:bg-muted",
                         )}
                       >
                         {sourceLabel(c.key)}
@@ -591,12 +613,17 @@ function EtudePage() {
                     className={cn(
                       "relative flex-1 py-3 text-center font-semibold transition",
                       ar ? "font-arabic text-base" : "text-[14px]",
-                      shownTab === key ? "text-primary" : "text-muted-foreground hover:text-foreground",
+                      shownTab === key
+                        ? "text-primary"
+                        : "text-muted-foreground hover:text-foreground",
                     )}
                   >
                     {ar ? MAIN_TABS[key].ar : MAIN_TABS[key].fr}
                     {shownTab === key && (
-                      <span className="absolute inset-x-6 bottom-0 h-[3px] rounded-full bg-primary" aria-hidden />
+                      <span
+                        className="absolute inset-x-6 bottom-0 h-[3px] rounded-full bg-primary"
+                        aria-hidden
+                      />
                     )}
                   </button>
                 ))}
@@ -615,7 +642,9 @@ function EtudePage() {
                   <>
                     {plusCount.amal > 0 && (
                       <section>
-                        <SectionTitle ar={ar}>{ar ? "العمل بالآيات" : "Mettre en pratique"}</SectionTitle>
+                        <SectionTitle ar={ar}>
+                          {ar ? "العمل بالآيات" : "Mettre en pratique"}
+                        </SectionTitle>
                         <AgirSection items={agirItems} />
                         <TaList items={taAmal} lang={lang} ayah={ayah} checkable />
                       </section>
@@ -629,9 +658,15 @@ function EtudePage() {
                     )}
                     {hidayat.length > 0 && (
                       <section>
-                        <SectionTitle ar={ar}>{ar ? "هداية الآيات" : "Enseignements des āyāt"}</SectionTitle>
+                        <SectionTitle ar={ar}>
+                          {ar ? "هداية الآيات" : "Enseignements des āyāt"}
+                        </SectionTitle>
                         <div dir="ltr">
-                          <AysarHidayat items={hidayat} show={ar ? "ar" : "fr"} cachePrefix={`aysar:${surah}:${ayah}`} />
+                          <AysarHidayat
+                            items={hidayat}
+                            show={ar ? "ar" : "fr"}
+                            cachePrefix={`aysar:${surah}:${ayah}`}
+                          />
                         </div>
                       </section>
                     )}
@@ -649,7 +684,6 @@ function EtudePage() {
         </div>
       </div>
 
-
       {surahOpen && (
         <SurahPickerSheet
           chapters={chapters ?? []}
@@ -657,7 +691,11 @@ function EtudePage() {
           onClose={() => setSurahOpen(false)}
           onPick={(c) => {
             setSurahOpen(false);
-            navigate({ to: "/etude/$surah/$ayah", params: { surah: String(c.id), ayah: "1" }, search });
+            navigate({
+              to: "/etude/$surah/$ayah",
+              params: { surah: String(c.id), ayah: "1" },
+              search,
+            });
           }}
         />
       )}
@@ -679,7 +717,15 @@ function EtudePage() {
  * français disponibles dans nos sources), avec traduction automatique
  * facultative, étiquetée non officielle. Une āyah sans cause rapportée l'indique.
  */
-function AsbabPanel({ surah, ayah, items }: { surah: number; ayah: number; items: EtudeContent[] }) {
+function AsbabPanel({
+  surah,
+  ayah,
+  items,
+}: {
+  surah: number;
+  ayah: number;
+  items: EtudeContent[];
+}) {
   const { data: raw, isPending } = useQuery({
     queryKey: ["asbab-wahidi", surah, ayah],
     queryFn: () => fetchTafsir("en-asbab-al-nuzul-by-al-wahidi", surah, ayah),
@@ -766,16 +812,28 @@ function TaList({
           ) : (
             <>
               {it.question && (
-                <p lang="ar" dir="rtl" className="mb-3 text-right font-naskh text-base font-semibold leading-[2] text-primary">
+                <p
+                  lang="ar"
+                  dir="rtl"
+                  className="mb-3 text-right font-naskh text-base font-semibold leading-[2] text-primary"
+                >
                   {it.question}
                 </p>
               )}
               {it.quote && (
-                <p lang="ar" dir="rtl" className="mb-2 font-naskh text-right text-lg leading-[2] text-muted-foreground">
+                <p
+                  lang="ar"
+                  dir="rtl"
+                  className="mb-2 font-naskh text-right text-lg leading-[2] text-muted-foreground"
+                >
                   {it.quote}
                 </p>
               )}
-              <p lang="ar" dir="rtl" className="whitespace-pre-line text-right font-naskh text-[1.15rem] font-medium leading-[2.1] text-foreground">
+              <p
+                lang="ar"
+                dir="rtl"
+                className="whitespace-pre-line text-right font-naskh text-[1.15rem] font-medium leading-[2.1] text-foreground"
+              >
                 {it.originalText}
               </p>
             </>
@@ -794,11 +852,19 @@ function TaList({
           {fr && arOpen.has(it.id) && (
             <div className="mt-3 rounded-xl bg-muted/50 px-3 py-2">
               {it.question && (
-                <p lang="ar" dir="rtl" className="mb-2 text-right font-naskh text-base font-semibold leading-[2] text-primary">
+                <p
+                  lang="ar"
+                  dir="rtl"
+                  className="mb-2 text-right font-naskh text-base font-semibold leading-[2] text-primary"
+                >
                   {it.question}
                 </p>
               )}
-              <p lang="ar" dir="rtl" className="whitespace-pre-line text-right font-naskh text-[1.1rem] leading-[2.1] text-foreground">
+              <p
+                lang="ar"
+                dir="rtl"
+                className="whitespace-pre-line text-right font-naskh text-[1.1rem] leading-[2.1] text-foreground"
+              >
                 {it.originalText}
               </p>
             </div>
@@ -855,7 +921,15 @@ function MokhtasarLessons({ surah, ayah }: { surah: number; ayah: number }) {
   );
 }
 
-type StudyTab = "hamidullah" | "mukhtasar" | "muyassar" | "saadi" | "ibnkathir" | "qurtubi" | "aysar" | "asbab";
+type StudyTab =
+  | "hamidullah"
+  | "mukhtasar"
+  | "muyassar"
+  | "saadi"
+  | "ibnkathir"
+  | "qurtubi"
+  | "aysar"
+  | "asbab";
 type TafsirTab = Exclude<StudyTab, "asbab" | "hamidullah">;
 type StudyLang = "fr" | "ar";
 type MainTab = "med" | "act";
@@ -868,12 +942,18 @@ const MAIN_TABS: Record<MainTab, { fr: string; ar: string }> = {
 /** Titre de rubrique, dans la langue choisie seulement. */
 function SectionTitle({ ar, children }: { ar: boolean; children: ReactNode }) {
   return (
-    <h3 className={cn("mb-2 font-bold text-foreground", ar ? "font-arabic text-base" : "text-sm")}>{children}</h3>
+    <h3 className={cn("mb-2 font-bold text-foreground", ar ? "font-arabic text-base" : "text-sm")}>
+      {children}
+    </h3>
   );
 }
 
 const SOURCE_CHIPS: { key: StudyTab; label: string; ar: string }[] = [
-  { key: "hamidullah", label: "Traduction — Muhammad Hamidullah", ar: "ترجمة حميد الله (بالفرنسية)" },
+  {
+    key: "hamidullah",
+    label: "Traduction — Muhammad Hamidullah",
+    ar: "ترجمة حميد الله (بالفرنسية)",
+  },
   { key: "mukhtasar", label: "Tafsīr al-Mukhtasar", ar: "المختصر في التفسير" },
   { key: "aysar", label: "Aysar at-Tafāsīr", ar: "أيسر التفاسير" },
   { key: "muyassar", label: "Tafsīr al-Muyassar", ar: "التفسير الميسر" },
@@ -883,10 +963,7 @@ const SOURCE_CHIPS: { key: StudyTab; label: string; ar: string }[] = [
   { key: "asbab", label: "Asbāb an-nuzūl", ar: "أسباب النزول" },
 ];
 
-const TAFSIR_META: Record<
-  TafsirTab,
-  { title: string; note: string; hasFrench: boolean }
-> = {
+const TAFSIR_META: Record<TafsirTab, { title: string; note: string; hasFrench: boolean }> = {
   mukhtasar: {
     title: "Al-Mukhtasar fî at-tafsîr al-Qur'ân al-karîm",
     note: "Markaz Tafsîr — un texte par āyah.",
@@ -897,7 +974,11 @@ const TAFSIR_META: Record<
     note: "Complexe du Roi Fahd — explication simplifiée.",
     hasFrench: false,
   },
-  qurtubi: { title: "Tafsîr al-Qurtubî", note: "Al-Imâm al-Qurtubî — Al-Jâmiʿ li-ahkâm al-Qur'ân.", hasFrench: false },
+  qurtubi: {
+    title: "Tafsîr al-Qurtubî",
+    note: "Al-Imâm al-Qurtubî — Al-Jâmiʿ li-ahkâm al-Qur'ân.",
+    hasFrench: false,
+  },
   saadi: { title: "Tafsîr as-Saʿdî", note: "Cheikh ʿAbd ar-Rahmân as-Saʿdî.", hasFrench: false },
   ibnkathir: { title: "Tafsîr Ibn Kathîr", note: "Al-Hâfiz Ibn Kathîr.", hasFrench: false },
   aysar: {
@@ -1060,7 +1141,9 @@ function TafsirReader({
                   blk.selected ? "border-primary bg-primary/5" : "border-border bg-card",
                 )}
               >
-                {blk.label && <p className="mb-1 text-[11px] font-bold text-primary">{blk.label}</p>}
+                {blk.label && (
+                  <p className="mb-1 text-[11px] font-bold text-primary">{blk.label}</p>
+                )}
                 {noFrench ? (
                   <AutoTranslate
                     cacheKey={`${arSlug}:${surah}:${ayah}:${blk.key}`}

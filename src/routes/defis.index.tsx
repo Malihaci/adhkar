@@ -82,7 +82,9 @@ function ChallengesPage() {
                 key={g}
                 onClick={() => setFriday({ goal: g })}
                 className={`min-h-11 min-w-14 rounded-full border px-4 text-sm font-semibold tabular-nums ${
-                  friday.goal === g ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"
+                  friday.goal === g
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-card"
                 }`}
               >
                 {g}

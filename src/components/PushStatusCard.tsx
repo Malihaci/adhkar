@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { BellRing, CheckCircle2, TriangleAlert } from "lucide-react";
-import { disablePush, enablePush, getPushState, sendPushTest, type PushState } from "@/lib/pushSync";
+import {
+  disablePush,
+  enablePush,
+  getPushState,
+  sendPushTest,
+  type PushState,
+} from "@/lib/pushSync";
 
 /** Planificateur actif = il a tourné dans les 3 dernières minutes. */
 const TICK_FRESH_MS = 3 * 60_000;
@@ -42,7 +48,8 @@ export function PushStatusCard() {
 
   if (!state) return null;
 
-  const tickOk = state.kind === "on" && state.lastTick !== null && Date.now() - state.lastTick < TICK_FRESH_MS;
+  const tickOk =
+    state.kind === "on" && state.lastTick !== null && Date.now() - state.lastTick < TICK_FRESH_MS;
 
   return (
     <div className="surface-card space-y-3 px-4 py-3.5">
@@ -55,10 +62,12 @@ export function PushStatusCard() {
           <p className="text-xs leading-relaxed text-muted-foreground">
             {state.kind === "unsupported" &&
               "Ce navigateur ne gère pas les notifications push. Sur iPhone, ajoutez d'abord l'app à l'écran d'accueil."}
-            {state.kind === "denied" && "Notifications bloquées : réactivez-les dans les réglages du navigateur."}
+            {state.kind === "denied" &&
+              "Notifications bloquées : réactivez-les dans les réglages du navigateur."}
             {state.kind === "server-missing" &&
               "Le serveur de notifications n'est pas encore activé (il manque la base Redis côté Vercel)."}
-            {state.kind === "off" && "Recevez vos rappels à l'heure choisie, écran verrouillé ou application fermée."}
+            {state.kind === "off" &&
+              "Recevez vos rappels à l'heure choisie, écran verrouillé ou application fermée."}
             {state.kind === "on" &&
               (tickOk
                 ? "Actif. Les rappels arrivent à l'heure choisie, même si l'app est fermée."
@@ -71,7 +80,11 @@ export function PushStatusCard() {
         <p
           className={`flex items-center gap-2 text-xs ${tickOk ? "text-primary" : "text-amber-600 dark:text-amber-400"}`}
         >
-          {tickOk ? <CheckCircle2 className="size-4 shrink-0" /> : <TriangleAlert className="size-4 shrink-0" />}
+          {tickOk ? (
+            <CheckCircle2 className="size-4 shrink-0" />
+          ) : (
+            <TriangleAlert className="size-4 shrink-0" />
+          )}
           {state.lastTick
             ? `Planificateur : dernière vérification ${ago(state.lastTick)}`
             : "Planificateur : jamais appelé (voir la configuration du cron)"}

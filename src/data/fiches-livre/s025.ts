@@ -90,7 +90,8 @@ const fiche: SourateFicheLivre = {
           fr: "Allah dit : « sauf celui qui se repent, croit et accomplit une bonne œuvre, alors ceux-là Allah changera leurs mauvaises actions en bonnes, et Allah est Pardonneur et Miséricordieux » (25:70)\nLes savants ont deux avis sur le sens du changement des mauvaises actions en bonnes :\n1. Allah, exalté soit-Il, change leurs mauvaises œuvres d'avant le repentir en bonnes œuvres après le repentir : Il change l'association en sincérité, la débauche en chasteté et en vertu, l'adoration des idoles en adoration d'Allah l'Unique.\n2. Allah, exalté soit-Il, change réellement les mauvaises actions inscrites dans les registres en bonnes actions.\nEn faveur de ce second avis, la parole du Prophète : « Des gens souhaiteront avoir commis davantage de mauvaises actions. » On demanda : « Pourquoi, ô Messager d'Allah ? » Il dit : « Ce sont ceux dont Allah a changé les mauvaises actions en bonnes. »",
           ayat: "70",
           refAr: "رواه الحاكم وصححه الألباني (الصحيحة: ٢١٧٧)",
-          refFr: "Rapporté par al-Ḥākim, authentifié par al-Albānī ; as-Silsila aṣ-Ṣaḥīḥa n° 2177 (selon le livre)",
+          refFr:
+            "Rapporté par al-Ḥākim, authentifié par al-Albānī ; as-Silsila aṣ-Ṣaḥīḥa n° 2177 (selon le livre)",
         },
         {
           ar: "﴿وَجَعَلْنَا بَعْضَكُمْ لِبَعْضٍ فِتْنَةً أَتَصْبِرُونَ ۗ وَكَانَ رَبُّكَ بَصِيرًا ﴿٢٠﴾﴾.\nأي أن الدنيا دار بلاء وامتحان، فأراد الله سبحانه أن يجعل بعض العبيد فتنة لبعض على العموم، في جميع الناس، فالصحيح فتنة للمريض، والغني فتنة للفقير، والفقير الصابر فتنة للغني، والحليم فتنة لسريع الغضب، والقوي فتنة للضعيف، والبصير فتنة للأعمى، وصاحب العيال فتنة للعقيم... وهكذا.\nوأنشد بعضهم:\nصغيرٌ يطلب الكِبَرَ ... وشيخ وَدَّ لو صَغِرَ\nورَبُّ المال في تَعبٍ ... وفي تعبٍ مَن افْتَقرَ\nوذو الأولاد مهمومٌ ... وطالِبُهُم قد انْفَطرَ\nومَنْ فَقَدَ الجمالَ شَكَى ... وقد يشكو الذي بَهَرَ\nفهل حاروا مع الأَقْدارِ ... أَمْ هُمْ حَيَّروا القَدرَ",

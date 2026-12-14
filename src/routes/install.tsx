@@ -109,11 +109,13 @@ function InstallPage() {
                 Installer depuis Chrome
               </p>
               <Step n={1} icon={<RotateCw className="size-4" />}>
-                Rechargez cette page, puis touchez à nouveau <strong>Installer l'application</strong>.
+                Rechargez cette page, puis touchez à nouveau{" "}
+                <strong>Installer l'application</strong>.
               </Step>
               <Step n={2} icon={<MoreVertical className="size-4" />}>
                 Sinon, ouvrez le menu <strong>⋮</strong> de Chrome et touchez{" "}
-                <strong>Installer l'application</strong> (ou <strong>Ajouter à l'écran d'accueil</strong>).
+                <strong>Installer l'application</strong> (ou{" "}
+                <strong>Ajouter à l'écran d'accueil</strong>).
               </Step>
               <Step n={3} icon={<Check className="size-4" />}>
                 L'icône NurMaLiHa apparaît dans la liste de vos applications.
@@ -134,7 +136,15 @@ function InstallPage() {
   );
 }
 
-function Step({ n, icon, children }: { n: number; icon: React.ReactNode; children: React.ReactNode }) {
+function Step({
+  n,
+  icon,
+  children,
+}: {
+  n: number;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
     <div className="flex items-start gap-3 rounded-2xl bg-muted/50 px-4 py-3">
       <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary/15 text-xs font-semibold text-primary">

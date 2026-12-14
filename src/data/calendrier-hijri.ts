@@ -248,7 +248,14 @@ export function hijriEvents(month: number, day: number): CalEvent[] {
 
   // Dhou al-hijja
   if (month === 12) {
-    if (day === 1) list.push({ ...DIX_DHUL_HIJJA, id: "1-dhul-hijja", title: "1er Dhou al-hijja", dot: "evenement", tags: ["evenement", "dix"] });
+    if (day === 1)
+      list.push({
+        ...DIX_DHUL_HIJJA,
+        id: "1-dhul-hijja",
+        title: "1er Dhou al-hijja",
+        dot: "evenement",
+        tags: ["evenement", "dix"],
+      });
     else if (day >= 2 && day <= 7) list.push(DIX_DHUL_HIJJA);
     if (day === 8)
       list.push({

@@ -19,7 +19,7 @@ export const Route = createFileRoute("/soir")({
     ],
   }),
   validateSearch: (search: Record<string, unknown>): { i?: number } => ({
-    i: search['i'] !== undefined ? Number(search['i']) : undefined,
+    i: search["i"] !== undefined ? Number(search["i"]) : undefined,
   }),
   component: SoirPage,
 });

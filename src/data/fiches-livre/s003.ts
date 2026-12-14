@@ -40,7 +40,8 @@ const fiche: SourateFicheLivre = {
           fr: "Le Messager d'Allah ﷺ a dit : « Le nom suprême d'Allah est dans ces deux āyāt : « Et votre Divinité est une divinité unique. Pas de divinité à part lui, le Tout Miséricordieux, le Très Miséricordieux » (2:163) et le début de la sourate Āl ʿImrān : « Allah! Pas de divinité à part Lui, le Vivant, Celui qui subsiste par Lui-même (Al Qayyum) » (3:2) »",
           ayat: "2",
           refAr: "رواه أبو داود والترمذي وابن ماجه (صحيح الترغيب والترهيب ١٦٤٢)",
-          refFr: "Rapporté par Abū Dāwūd, at-Tirmidhī et Ibn Mājah ; Ṣaḥīḥ at-Targhīb n° 1642 (selon le livre)",
+          refFr:
+            "Rapporté par Abū Dāwūd, at-Tirmidhī et Ibn Mājah ; Ṣaḥīḥ at-Targhīb n° 1642 (selon le livre)",
         },
         {
           ar: "والحديث السابق في فضلها مع سورة البقرة.",

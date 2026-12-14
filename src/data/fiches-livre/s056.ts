@@ -96,7 +96,8 @@ const fiche: SourateFicheLivre = {
           fr: "Les rapprochés d'Allah seront peu nombreux le Jour de la Résurrection, surtout parmi les derniers, c'est-à-dire la fin de la communauté du Prophète ﷺ.\nPourtant il ﷺ a dit : « Dans chaque génération de ma communauté, il y a des devanciers. » Ô Allah, ne nous prive pas de Ta grâce et fais de nous l'un d'eux.",
           ayat: "13, 14",
           refAr: "رواه أبو نعيم (صحيح الجامع: ٤٢٦٧)",
-          refFr: "Hadith rapporté par Abū Nuʿaym ; le livre renvoie à Ṣaḥīḥ al-Jāmiʿ d'al-Albānī, n° 4267",
+          refFr:
+            "Hadith rapporté par Abū Nuʿaym ; le livre renvoie à Ṣaḥīḥ al-Jāmiʿ d'al-Albānī, n° 4267",
         },
         {
           ar: "قال تعالى: ﴿نَحْنُ جَعَلْنَـٰهَا تَذْكِرَةً وَمَتَـٰعًا لِّلْمُقْوِينَ ﴿٧٣﴾﴾ أي (نار الدنيا).\nخَصّ الله تعالى (المُقْوِين): (المسافرين) بالذكر هنا (مع أن منفعة النار للمقيمين وللمسافرين)؛ تنبيهاً لعباده على أنهم مسافرون في هذه الدنيا، ليسوا مقيمين ولا مستوطنين.",

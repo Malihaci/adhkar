@@ -48,7 +48,8 @@ const fiche: SourateFicheLivre = {
           ar: "قال ﷺ: «إن سورة في القرآن، ثلاثون آية، شفعت لرجل حتى غفر له، وهي: تبارك الذي بيده الملك».",
           fr: "Le Prophète ﷺ a dit : « Il y a dans le Coran une sourate de trente āyāt qui a intercédé pour un homme jusqu'à ce qu'il soit pardonné : c'est “Tabāraka alladhī bi-yadihi al-mulk”. »",
           refAr: "رواه أبو داود والترمذي (صحيح الجامع: ٣٦٤٣)",
-          refFr: "Rapporté par Abū Dāwūd et at-Tirmidhī ; jugé authentique dans Ṣaḥīḥ al-Jāmiʿ n° 3643 (selon le livre)",
+          refFr:
+            "Rapporté par Abū Dāwūd et at-Tirmidhī ; jugé authentique dans Ṣaḥīḥ al-Jāmiʿ n° 3643 (selon le livre)",
         },
       ],
     },

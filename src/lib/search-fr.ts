@@ -77,7 +77,11 @@ function queryWords(q: string): string[] {
  * Phrase exacte d'abord (mots qui se suivent, chacun au début d'un mot du texte) ;
  * s'il n'y en a aucune, versets contenant tous les mots, dans n'importe quel ordre.
  */
-export function searchFr(rawQuery: string, folded: FoldedFr[], surah?: number): LocalSearchResult[] {
+export function searchFr(
+  rawQuery: string,
+  folded: FoldedFr[],
+  surah?: number,
+): LocalSearchResult[] {
   const words = queryWords(rawQuery);
   if (words.join("").length < 2) return [];
   const pool = surah ? folded.filter((f) => f.v.key.startsWith(surah + ":")) : folded;
@@ -135,7 +139,10 @@ const latin = (s: string) =>
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]/g, "");
 const arabicLetters = (s: string) =>
-  s.replace(/[ً-ٰٟـ]/g, "").replace(/[أإآٱ]/g, "ا").replace(/^ال/, "");
+  s
+    .replace(/[ً-ٰٟـ]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/^ال/, "");
 
 /**
  * « sourate Fatir ô hommes… » / « سورة فاطر يا أيها الناس » : retire le nom de
@@ -149,7 +156,9 @@ export function splitSurahPrefix(
   let toks = raw
     .trim()
     .split(/\s+/)
-    .filter((w) => w && !/^(verset|versets|ayah|aya|ayat|āyah|āyāt|آية|الآية|اية|الاية)$/iu.test(w));
+    .filter(
+      (w) => w && !/^(verset|versets|ayah|aya|ayat|āyah|āyāt|آية|الآية|اية|الاية)$/iu.test(w),
+    );
   // « … sourate Fatir » en fin de phrase : ramené en tête.
   const k = toks.findIndex((w) => /^(sourate|surah|sura|surat|سورة|سوره)$/iu.test(w));
   if (k > 0) toks = [...toks.slice(k), ...toks.slice(0, k)];
@@ -172,7 +181,11 @@ export function splitSurahPrefix(
         const simple = latin(ch.nameSimple).replace(ARTICLE_LAT, "");
         if (!lat) return false;
         // « baqara » = « Al-Baqarah » (h final omis)
-        if (simple === lat || (lat.length >= 4 && simple.startsWith(lat) && simple.length - lat.length <= 1)) return true;
+        if (
+          simple === lat ||
+          (lat.length >= 4 && simple.startsWith(lat) && simple.length - lat.length <= 1)
+        )
+          return true;
         // nom français (« la vache ») seulement après « sourate » : trop proche des mots du texte
         return explicit && latin(ch.nameFrench) === latin(name);
       });
@@ -189,7 +202,10 @@ const ARTICLE_LAT = /^(adh|ash|les|al|an|ar|as|at|ad|az|le|la|l)(?=[a-z]{3})/;
  * « la vache », « فاطر », « سورة البقرة », « sourate 35 »). Au plus 5.
  */
 export function findSurahsByName(raw: string, chapters: Chapter[]): Chapter[] {
-  const q = raw.trim().replace(/^(?:sourate|surah|sura|surat|سورة|سوره)\s*/iu, "").trim();
+  const q = raw
+    .trim()
+    .replace(/^(?:sourate|surah|sura|surat|سورة|سوره)\s*/iu, "")
+    .trim();
   if (!q || !chapters.length) return [];
   const prefixed = q !== raw.trim();
   if (/^\d{1,3}$/.test(q)) {
@@ -199,7 +215,9 @@ export function findSurahsByName(raw: string, chapters: Chapter[]): Chapter[] {
   if (isArabicQuery(q)) {
     const a = arabicLetters(q.replace(/\s+/g, ""));
     if (a.length < 2) return [];
-    return chapters.filter((c) => arabicLetters(c.nameArabic.replace(/\s+/g, "")).startsWith(a)).slice(0, 5);
+    return chapters
+      .filter((c) => arabicLetters(c.nameArabic.replace(/\s+/g, "")).startsWith(a))
+      .slice(0, 5);
   }
   const l = latin(q).replace(ARTICLE_LAT, "");
   if (l.length < 3) return [];
@@ -217,7 +235,11 @@ export function findSurahsByName(raw: string, chapters: Chapter[]): Chapter[] {
  * puis sourate (nom, numéro) et numéro de l'āyah. Traduction lue dans le fichier
  * local (hors ligne) ; si elle manque, arabe + référence seulement.
  */
-export async function ayahCopyText(key: string, arabic: string | undefined, chapters: Chapter[]): Promise<string> {
+export async function ayahCopyText(
+  key: string,
+  arabic: string | undefined,
+  chapters: Chapter[],
+): Promise<string> {
   const [s, a] = key.split(":").map(Number);
   const meta = chapters.find((c) => c.id === s);
   const ref = meta
@@ -234,7 +256,9 @@ export async function copyAsync(build: () => Promise<string>): Promise<boolean> 
   try {
     if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
       await navigator.clipboard.write([
-        new ClipboardItem({ "text/plain": build().then((t) => new Blob([t], { type: "text/plain" })) }),
+        new ClipboardItem({
+          "text/plain": build().then((t) => new Blob([t], { type: "text/plain" })),
+        }),
       ]);
       return true;
     }

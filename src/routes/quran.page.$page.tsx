@@ -1,4 +1,12 @@
-import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -27,7 +35,16 @@ import {
 } from "lucide-react";
 import { fetchHamidullahAyah } from "@/lib/hamidullah";
 import { SearchElsewhere } from "@/components/SearchElsewhere";
-import { ayahCopyText, copyAsync, findSurahsByName, foldFrVerses, isArabicQuery, loadHamidullahAll, searchFr, splitSurahPrefix } from "@/lib/search-fr";
+import {
+  ayahCopyText,
+  copyAsync,
+  findSurahsByName,
+  foldFrVerses,
+  isArabicQuery,
+  loadHamidullahAll,
+  searchFr,
+  splitSurahPrefix,
+} from "@/lib/search-fr";
 import { isStandaloneDisplay } from "@/lib/pwaInstall";
 import { spokenToQuery } from "@/lib/voiceSearch";
 import { VoiceSearchButton } from "@/components/VoiceSearchButton";
@@ -72,8 +89,19 @@ import {
   type PageVerse,
 } from "@/lib/mushaf";
 import { useLocalState, useFavorites } from "@/lib/storage";
-import { usePreferences, setQuranOverride, type BelowMode, type BelowSource, type QuranPreferences } from "@/lib/preferences";
-import { fetchAysarHidayat, fetchMokhtasarLessons, fetchTafsir, type MokhtasarPassage } from "@/lib/quran";
+import {
+  usePreferences,
+  setQuranOverride,
+  type BelowMode,
+  type BelowSource,
+  type QuranPreferences,
+} from "@/lib/preferences";
+import {
+  fetchAysarHidayat,
+  fetchMokhtasarLessons,
+  fetchTafsir,
+  type MokhtasarPassage,
+} from "@/lib/quran";
 import { AysarHidayat } from "@/components/AysarHidayat";
 import { parseTadabburText } from "@/lib/tadabbur-amal";
 import { WordMeanings } from "@/components/WordMeanings";
@@ -103,9 +131,18 @@ interface Search {
   tj?: string;
 }
 
-const SHARED_SOURCES = ["none", "fr", "phonetic", "mukhtasar-fr", "muyassar", "mukhtasar-ar", "saadi"];
+const SHARED_SOURCES = [
+  "none",
+  "fr",
+  "phonetic",
+  "mukhtasar-fr",
+  "muyassar",
+  "mukhtasar-ar",
+  "saadi",
+];
 const SHARED_SIZES = ["normal", "large", "xlarge"];
-const oneOf = (v: unknown, list: string[]) => (typeof v === "string" && list.includes(v) ? v : undefined);
+const oneOf = (v: unknown, list: string[]) =>
+  typeof v === "string" && list.includes(v) ? v : undefined;
 
 /** Recherche en cours : liste ordonnée des résultats, position, page d'origine. */
 interface SearchSession {
@@ -148,7 +185,16 @@ export const Route = createFileRoute("/quran/page/$page")({
 });
 
 /** Portée de lecture choisie dans Options — détermine la file construite. */
-type ReadMode = "ayah" | "page" | "pageToEnd" | "surahEnd" | "surah" | "juz" | "hizb" | "toEnd" | "range";
+type ReadMode =
+  | "ayah"
+  | "page"
+  | "pageToEnd"
+  | "surahEnd"
+  | "surah"
+  | "juz"
+  | "hizb"
+  | "toEnd"
+  | "range";
 
 const ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
 const toArabic = (n: number) =>
@@ -157,7 +203,39 @@ const toArabic = (n: number) =>
     .map((d) => ARABIC_DIGITS[Number(d)])
     .join("");
 
-const JUZ_ORDINALS_AR = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر", "الخامس عشر", "السادس عشر", "السابع عشر", "الثامن عشر", "التاسع عشر", "العشرون", "الحادي والعشرون", "الثاني والعشرون", "الثالث والعشرون", "الرابع والعشرون", "الخامس والعشرون", "السادس والعشرون", "السابع والعشرون", "الثامن والعشرون", "التاسع والعشرون", "الثلاثون"];
+const JUZ_ORDINALS_AR = [
+  "",
+  "الأول",
+  "الثاني",
+  "الثالث",
+  "الرابع",
+  "الخامس",
+  "السادس",
+  "السابع",
+  "الثامن",
+  "التاسع",
+  "العاشر",
+  "الحادي عشر",
+  "الثاني عشر",
+  "الثالث عشر",
+  "الرابع عشر",
+  "الخامس عشر",
+  "السادس عشر",
+  "السابع عشر",
+  "الثامن عشر",
+  "التاسع عشر",
+  "العشرون",
+  "الحادي والعشرون",
+  "الثاني والعشرون",
+  "الثالث والعشرون",
+  "الرابع والعشرون",
+  "الخامس والعشرون",
+  "السادس والعشرون",
+  "السابع والعشرون",
+  "الثامن والعشرون",
+  "التاسع والعشرون",
+  "الثلاثون",
+];
 
 function parseSelection(sel: string | undefined, verses: PageVerse[]): string[] {
   if (!sel) return [];
@@ -289,7 +367,8 @@ function MushafPage() {
       const w = readJSON<WirdState | null>("adhkar:wird", null);
       if (!w) return;
       const next = effectiveSchedule(w).find((d) => d.day === w.lastCompletedDay + 1);
-      if (next && page === next.endPage) writeJSON("adhkar:wird", { ...w, lastCompletedDay: next.day });
+      if (next && page === next.endPage)
+        writeJSON("adhkar:wird", { ...w, lastCompletedDay: next.day });
     } catch {
       /* stockage indisponible */
     }
@@ -342,7 +421,8 @@ function MushafPage() {
   const rememberPosition = (key: string | null) => {
     setResumeKey(key);
     try {
-      if (key) window.localStorage.setItem("nm-quran-resume", JSON.stringify({ key, at: Date.now() }));
+      if (key)
+        window.localStorage.setItem("nm-quran-resume", JSON.stringify({ key, at: Date.now() }));
       else window.localStorage.removeItem("nm-quran-resume");
     } catch {
       /* stockage indisponible */
@@ -387,9 +467,13 @@ function MushafPage() {
   /** Fin de page atteinte (mode volet) : la barre du bas apparaît puis se replie. */
   const atEndRef = useRef(false);
   const panelModeEarly =
-    (prefs.quran.belowSource ?? "none") !== "none" && (prefs.quran.belowMode ?? "panel") === "panel";
+    (prefs.quran.belowSource ?? "none") !== "none" &&
+    (prefs.quran.belowMode ?? "panel") === "panel";
   /** Barre du bas : fixe par défaut ; pliable (flèche ou balayage), choix mémorisé par mode. */
-  const [barFoldPref, setBarFoldPref] = useLocalState<{ plain?: boolean; panel?: boolean }>("quran:bar-folded", {});
+  const [barFoldPref, setBarFoldPref] = useLocalState<{ plain?: boolean; panel?: boolean }>(
+    "quran:bar-folded",
+    {},
+  );
   const [landscape, setLandscape] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(orientation: landscape)");
@@ -403,7 +487,11 @@ function MushafPage() {
   const setBarFolded = (v: boolean) => setBarFoldPref({ ...barFoldPref, [barMode]: v });
   const barTouchY = useRef<number | null>(null);
   const immersiveBlocked =
-    (selected.length > 0 && !panelModeEarly) || optionsOpen || searchOpen || showNav || meditateOpen;
+    (selected.length > 0 && !panelModeEarly) ||
+    optionsOpen ||
+    searchOpen ||
+    showNav ||
+    meditateOpen;
   const immersiveBlockedRef = useRef(immersiveBlocked);
   immersiveBlockedRef.current = immersiveBlocked;
 
@@ -818,7 +906,11 @@ function MushafPage() {
           }
           setCurWord((prev) => (prev === pos ? prev : pos));
         }
-        const endAt = segs?.length ? segs[segs.length - 1][2] + 120 : dur > 0 ? dur - 200 : Infinity;
+        const endAt = segs?.length
+          ? segs[segs.length - 1][2] + 120
+          : dur > 0
+            ? dur - 200
+            : Infinity;
         if (t >= endAt && earlyFiredRef.current !== loadSessionRef.current) {
           earlyFiredRef.current = loadSessionRef.current;
           onEndedRef.current();
@@ -1024,10 +1116,13 @@ function MushafPage() {
   const belowSource = prefs.quran.belowSource ?? "none";
   const belowPanelOn = belowSource !== "none" && (prefs.quran.belowMode ?? "panel") === "panel";
   const playingKey = current && current !== BASMALA_BRIDGE_KEY ? current : undefined;
-  const startKey = resumeKey && verses?.some((v) => v.key === resumeKey) ? resumeKey : verses?.[0]?.key;
+  const startKey =
+    resumeKey && verses?.some((v) => v.key === resumeKey) ? resumeKey : verses?.[0]?.key;
   /** Āyāt surlignées (liste « s:a,s:b » venue d'un lien). */
   const markKeys = new Set((search.mark ?? "").split(",").filter(Boolean));
-  const focusKey = playing ? (playingKey ?? selected[0] ?? startKey) : (selected[0] ?? playingKey ?? startKey);
+  const focusKey = playing
+    ? (playingKey ?? selected[0] ?? startKey)
+    : (selected[0] ?? playingKey ?? startKey);
   const [belowH, setBelowH] = useState(0);
   const belowVisible = belowPanelOn && !!focusKey;
   // Garde l'āyah suivie visible au-dessus du volet.
@@ -1041,7 +1136,8 @@ function MushafPage() {
       const el = box?.querySelector<HTMLElement>(`[data-word-key="${focusKey}"]`);
       if (!box || !el) return;
       const r = el.getBoundingClientRect();
-      const visibleBottom = window.innerHeight - (belowVisible ? belowH : 0) - (barFolded ? 56 : 84);
+      const visibleBottom =
+        window.innerHeight - (belowVisible ? belowH : 0) - (barFolded ? 56 : 84);
       if (r.bottom > visibleBottom || r.top < 56) {
         box.scrollBy({ top: r.top - Math.max(80, visibleBottom / 3), behavior: "smooth" });
       }
@@ -1052,9 +1148,11 @@ function MushafPage() {
 
   /** Ayah de référence : la 1re sélectionnée, sinon la 1re de la page. */
   /** Sans sélection : l’āyah mémorisée, si elle est sur cette page. */
-  const resumeVerse = !selected.length && resumeKey ? verses?.find((v) => v.key === resumeKey) : undefined;
+  const resumeVerse =
+    !selected.length && resumeKey ? verses?.find((v) => v.key === resumeKey) : undefined;
   const anchorVerse =
-    (selected.length ? verses?.find((v) => v.key === selected[0]) : (resumeVerse ?? verses?.[0])) ?? verses?.[0];
+    (selected.length ? verses?.find((v) => v.key === selected[0]) : (resumeVerse ?? verses?.[0])) ??
+    verses?.[0];
   const anchor = {
     key: anchorVerse?.key ?? "",
     surah: anchorVerse?.surah ?? surahOnPage,
@@ -1281,8 +1379,10 @@ function MushafPage() {
     { key: "xlarge" as const, value: 1, label: "Très grand" },
   ] as const;
   const textSize =
-    TEXT_SIZE_LEVELS.find((l) => l.key === prefs.quran.textSize)?.value ?? TEXT_SIZE_LEVELS[1].value;
-  const setTextSize = (key: (typeof TEXT_SIZE_LEVELS)[number]["key"]) => updateQuran({ textSize: key });
+    TEXT_SIZE_LEVELS.find((l) => l.key === prefs.quran.textSize)?.value ??
+    TEXT_SIZE_LEVELS[1].value;
+  const setTextSize = (key: (typeof TEXT_SIZE_LEVELS)[number]["key"]) =>
+    updateQuran({ textSize: key });
   /** Toujours à jour pour que `fit()` (fermeture recréée seulement quand
    * `lines` change) lise le niveau de taille courant sans figurer dans ses
    * dépendances — un changement de taille seul ne doit jamais refaire la
@@ -1688,7 +1788,9 @@ function MushafPage() {
       return;
     }
     const t = e.touches[0];
-    if (Math.hypot(t.clientX - gesture.current.x, t.clientY - gesture.current.y) > LONG_PRESS_SLOP_PX) {
+    if (
+      Math.hypot(t.clientX - gesture.current.x, t.clientY - gesture.current.y) > LONG_PRESS_SLOP_PX
+    ) {
       clearLongPress();
     }
   };
@@ -1804,7 +1906,9 @@ function MushafPage() {
           déborder en largeur (voir le fit ci-dessus, seule contrainte dure). */}
       <div
         ref={boxRef}
-        style={{ paddingBottom: `calc(${belowVisible ? belowH + 12 : 8}px + ${barFolded ? "2.75rem" : "5.75rem"} + env(safe-area-inset-bottom))` }}
+        style={{
+          paddingBottom: `calc(${belowVisible ? belowH + 12 : 8}px + ${barFolded ? "2.75rem" : "5.75rem"} + env(safe-area-inset-bottom))`,
+        }}
         className="absolute inset-0 overflow-x-hidden overflow-y-auto px-0.5 pb-[max(0.25rem,env(safe-area-inset-bottom))] pt-[max(0.25rem,env(safe-area-inset-top))]"
         onTouchStart={onSheetTouchStart}
         onTouchMove={onSheetTouchMove}
@@ -1843,178 +1947,185 @@ function MushafPage() {
             onGoPage={goToPageDirect}
           />
         ) : (
-        <div ref={fitBoxRef} className="mx-auto flex flex-col">
-          {/* Métadonnées DANS la page (comme le Mushaf papier) : sourate à gauche,
+          <div ref={fitBoxRef} className="mx-auto flex flex-col">
+            {/* Métadonnées DANS la page (comme le Mushaf papier) : sourate à gauche,
               juz' à droite — jamais une barre d'application permanente. */}
-          {verses?.[0] && (
-            <div className="flex min-h-9 shrink-0 items-center justify-between gap-2 px-2 pb-1 pt-0.5">
-              <button
-                type="button"
-                lang="ar"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  openNav("surah");
-                }}
-                aria-label="Changer de sourate"
-                className="inline-flex min-w-[5rem] items-center justify-center gap-1 rounded-md border border-gold/60 px-3 py-0.5 font-arabic text-[14.5px] font-bold leading-[1.7] text-[#140d05] dark:text-[#fbf5e6]"
-              >
-                <span style={{ transform: `translateY(${surahChipInk}em)` }}>
-                  {surahMeta?.nameArabic ?? ""}
-                </span>
-                <ChevronDown className="size-3.5 text-gold" />
-              </button>
-              <div lang="fr" dir="ltr" className="font-sans leading-none tabular-nums">
-                <PageNumberInput page={page} onGo={goToPageDirect} onEditing={setPageEditing} />
-              </div>
-              <button
-                type="button"
-                lang="ar"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  openNav("juz");
-                }}
-                aria-label="Changer de juz"
-                className="inline-flex min-w-[5rem] items-center justify-center gap-1 rounded-md border border-gold/60 px-3 py-0.5 font-arabic text-[14.5px] font-bold leading-[1.7] text-[#140d05] dark:text-[#fbf5e6]"
-              >
-                <span dir="rtl" style={{ transform: `translateY(${juzChipInk}em)` }}>
-                  {juzChipText}
-                </span>
-                <ChevronDown className="size-3.5 text-gold" />
-              </button>
-            </div>
-          )}
-          {/* Cadre de page ouvert côté reliure : page impaire (à droite) sans
-              trait à gauche, page paire (à gauche) sans trait à droite. */}
-          <div
-            className={cn(
-              "flex flex-1 flex-col border-y-[3px] border-double border-gold/70",
-              page % 2 === 1 ? "border-r-[3px] pr-1.5" : "border-l-[3px] pl-1.5",
-            )}
-          >
-          <div
-            ref={sheetRef}
-            style={{ fontSize: fontPx } as React.CSSProperties}
-            // Sélection de texte NATIVE volontairement conservée ici (§21
-            // mission "Coran direct") : un appui long doit pouvoir
-            // sélectionner une partie précise du texte et utiliser le
-            // "Copier" du système — ne plus bloquer ce geste globalement
-            // (l'ancien `mushaf-no-callout`/user-select:none empêchait
-            // aussi bien le menu natif Android que toute sélection
-            // partielle, ce qui est désormais explicitement indésirable).
-            className={cn(
-              "flex w-full flex-1 select-none flex-col [-webkit-touch-callout:none] [-webkit-tap-highlight-color:transparent]",
-              // Pages 1 et 2 du Mushaf de Médine : bloc de texte centré (lignes
-              // courtes, interligne régulier) au lieu de lignes étirées.
-              centeredPage ? "justify-center gap-[0.45em] px-[3%]" : "justify-between gap-[0.12em]",
-            )}
-            onContextMenu={onSheetContextMenu}
-          >
-            {(lines ?? []).map((line, li) => {
-              const startSurah = surahStartAtLine.get(li);
-              const meta = startSurah ? chapters?.find((c) => c.id === startSurah) : undefined;
-              const showBasmala = !!startSurah && startSurah !== 1 && startSurah !== 9;
-              return (
-                <div key={line.n} className="contents">
-                  {startSurah && (
-                    <SurahBanner
-                      nameArabic={meta?.nameArabic ?? ""}
-                      surah={startSurah}
-                      versesCount={meta?.versesCount}
-                    />
-                  )}
-                  {showBasmala && (
-                    <p
-                      lang="ar"
-                      dir="rtl"
-                      className="text-center font-arabic text-[0.85em] leading-[1.9] text-[#140d05] dark:text-[#fbf5e6]"
-                    >
-                      بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-                    </p>
-                  )}
-                  <div
-                    data-mushaf-line
-                    lang="ar"
-                    dir="rtl"
-                    style={
-                      qcfName
-                        ? {
-                            fontFamily: `"${qcfName}"`,
-                            fontWeight: 400,
-                            // Encre plus dense, sans toucher aux glyphes.
-                            WebkitTextStroke: "0.02em currentColor",
-                          }
-                        : undefined
-                    }
-                    className={cn(
-                      "flex items-baseline whitespace-nowrap leading-[var(--lh,1.9)] text-[#140d05] dark:text-[#fbf5e6]",
-                      centeredPage ? "justify-center gap-x-[0.3em]" : "justify-between",
-                    )}
-                  >
-                    {line.words.map((w, wi) => {
-                      const isSel = selected.includes(w.key);
-                      const isMark = markKeys.has(w.key);
-                      const isPlayingAyah = current === w.key;
-                      // Mot récité (vert) ; tant qu'on ne le connaît pas, l'ayah entière.
-                      const isPlayingWord = isPlayingAyah && curWord != null && w.pos === curWord;
-                      const isPlaying = isPlayingAyah && curWord == null && !wordSync;
-                      return (
-                        <span
-                          key={`${w.key}-${wi}`}
-                          role="button"
-                          tabIndex={-1}
-                          data-word-key={w.key}
-                          className={cn(
-                            // Surlignage de sélection volontairement très discret
-                            // (simple teinte, pas de changement de couleur de texte)
-                            // pour éviter l'effet "gros rectangles" — même boîte,
-                            // même rayon, aucun reflow (§12 mission menu ayah).
-                            "rounded px-[0.02em] transition-colors",
-                            // Le médaillon se centre sur la ligne (pas sur la
-                            // ligne de base du texte) : position identique sur
-                            // toutes les pages.
-                            w.end && "self-center",
-                            isMark && "bg-[#8fd1ae]/40",
-                            isSel && "bg-primary/15",
-                            isPlaying && "bg-[#8fd1ae]/30",
-                            isPlayingWord && "bg-[#8fd1ae]/45",
-                          )}
-                        >
-                          {w.end ? (
-                            // Numéro de fin d'āyah en chiffres français (le glyphe
-                            // imprimé de la police affiche des chiffres arabes).
-                            // Médaillon d'1,1 em (taille du PARENT) ; le chiffre est un
-                            // enfant à part, centré en flex avec line-height 1, de sorte
-                            // que la taille du cercle ne dépend pas de celle du chiffre.
-                            <span
-                              lang="fr"
-                              dir="ltr"
-                              style={{ WebkitTextStroke: 0 }}
-                              className="flex size-[1.1em] items-center justify-center rounded-full border-[1.5px] border-gold text-gold"
-                            >
-                              <span
-                                className={cn(
-                                  "block font-sans font-bold leading-none tabular-nums",
-                                  w.ayah > 99 ? "text-[0.46em]" : w.ayah > 9 ? "text-[0.56em]" : "text-[0.66em]",
-                                )}
-                              >
-                                {w.ayah}
-                              </span>
-                            </span>
-                          ) : (
-                            (w.code ?? w.text)
-                          )}
-                        </span>
-                      );
-                    })}
-                  </div>
+            {verses?.[0] && (
+              <div className="flex min-h-9 shrink-0 items-center justify-between gap-2 px-2 pb-1 pt-0.5">
+                <button
+                  type="button"
+                  lang="ar"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openNav("surah");
+                  }}
+                  aria-label="Changer de sourate"
+                  className="inline-flex min-w-[5rem] items-center justify-center gap-1 rounded-md border border-gold/60 px-3 py-0.5 font-arabic text-[14.5px] font-bold leading-[1.7] text-[#140d05] dark:text-[#fbf5e6]"
+                >
+                  <span style={{ transform: `translateY(${surahChipInk}em)` }}>
+                    {surahMeta?.nameArabic ?? ""}
+                  </span>
+                  <ChevronDown className="size-3.5 text-gold" />
+                </button>
+                <div lang="fr" dir="ltr" className="font-sans leading-none tabular-nums">
+                  <PageNumberInput page={page} onGo={goToPageDirect} onEditing={setPageEditing} />
                 </div>
-              );
-            })}
+                <button
+                  type="button"
+                  lang="ar"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openNav("juz");
+                  }}
+                  aria-label="Changer de juz"
+                  className="inline-flex min-w-[5rem] items-center justify-center gap-1 rounded-md border border-gold/60 px-3 py-0.5 font-arabic text-[14.5px] font-bold leading-[1.7] text-[#140d05] dark:text-[#fbf5e6]"
+                >
+                  <span dir="rtl" style={{ transform: `translateY(${juzChipInk}em)` }}>
+                    {juzChipText}
+                  </span>
+                  <ChevronDown className="size-3.5 text-gold" />
+                </button>
+              </div>
+            )}
+            {/* Cadre de page ouvert côté reliure : page impaire (à droite) sans
+              trait à gauche, page paire (à gauche) sans trait à droite. */}
+            <div
+              className={cn(
+                "flex flex-1 flex-col border-y-[3px] border-double border-gold/70",
+                page % 2 === 1 ? "border-r-[3px] pr-1.5" : "border-l-[3px] pl-1.5",
+              )}
+            >
+              <div
+                ref={sheetRef}
+                style={{ fontSize: fontPx } as React.CSSProperties}
+                // Sélection de texte NATIVE volontairement conservée ici (§21
+                // mission "Coran direct") : un appui long doit pouvoir
+                // sélectionner une partie précise du texte et utiliser le
+                // "Copier" du système — ne plus bloquer ce geste globalement
+                // (l'ancien `mushaf-no-callout`/user-select:none empêchait
+                // aussi bien le menu natif Android que toute sélection
+                // partielle, ce qui est désormais explicitement indésirable).
+                className={cn(
+                  "flex w-full flex-1 select-none flex-col [-webkit-touch-callout:none] [-webkit-tap-highlight-color:transparent]",
+                  // Pages 1 et 2 du Mushaf de Médine : bloc de texte centré (lignes
+                  // courtes, interligne régulier) au lieu de lignes étirées.
+                  centeredPage
+                    ? "justify-center gap-[0.45em] px-[3%]"
+                    : "justify-between gap-[0.12em]",
+                )}
+                onContextMenu={onSheetContextMenu}
+              >
+                {(lines ?? []).map((line, li) => {
+                  const startSurah = surahStartAtLine.get(li);
+                  const meta = startSurah ? chapters?.find((c) => c.id === startSurah) : undefined;
+                  const showBasmala = !!startSurah && startSurah !== 1 && startSurah !== 9;
+                  return (
+                    <div key={line.n} className="contents">
+                      {startSurah && (
+                        <SurahBanner
+                          nameArabic={meta?.nameArabic ?? ""}
+                          surah={startSurah}
+                          versesCount={meta?.versesCount}
+                        />
+                      )}
+                      {showBasmala && (
+                        <p
+                          lang="ar"
+                          dir="rtl"
+                          className="text-center font-arabic text-[0.85em] leading-[1.9] text-[#140d05] dark:text-[#fbf5e6]"
+                        >
+                          بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+                        </p>
+                      )}
+                      <div
+                        data-mushaf-line
+                        lang="ar"
+                        dir="rtl"
+                        style={
+                          qcfName
+                            ? {
+                                fontFamily: `"${qcfName}"`,
+                                fontWeight: 400,
+                                // Encre plus dense, sans toucher aux glyphes.
+                                WebkitTextStroke: "0.02em currentColor",
+                              }
+                            : undefined
+                        }
+                        className={cn(
+                          "flex items-baseline whitespace-nowrap leading-[var(--lh,1.9)] text-[#140d05] dark:text-[#fbf5e6]",
+                          centeredPage ? "justify-center gap-x-[0.3em]" : "justify-between",
+                        )}
+                      >
+                        {line.words.map((w, wi) => {
+                          const isSel = selected.includes(w.key);
+                          const isMark = markKeys.has(w.key);
+                          const isPlayingAyah = current === w.key;
+                          // Mot récité (vert) ; tant qu'on ne le connaît pas, l'ayah entière.
+                          const isPlayingWord =
+                            isPlayingAyah && curWord != null && w.pos === curWord;
+                          const isPlaying = isPlayingAyah && curWord == null && !wordSync;
+                          return (
+                            <span
+                              key={`${w.key}-${wi}`}
+                              role="button"
+                              tabIndex={-1}
+                              data-word-key={w.key}
+                              className={cn(
+                                // Surlignage de sélection volontairement très discret
+                                // (simple teinte, pas de changement de couleur de texte)
+                                // pour éviter l'effet "gros rectangles" — même boîte,
+                                // même rayon, aucun reflow (§12 mission menu ayah).
+                                "rounded px-[0.02em] transition-colors",
+                                // Le médaillon se centre sur la ligne (pas sur la
+                                // ligne de base du texte) : position identique sur
+                                // toutes les pages.
+                                w.end && "self-center",
+                                isMark && "bg-[#8fd1ae]/40",
+                                isSel && "bg-primary/15",
+                                isPlaying && "bg-[#8fd1ae]/30",
+                                isPlayingWord && "bg-[#8fd1ae]/45",
+                              )}
+                            >
+                              {w.end ? (
+                                // Numéro de fin d'āyah en chiffres français (le glyphe
+                                // imprimé de la police affiche des chiffres arabes).
+                                // Médaillon d'1,1 em (taille du PARENT) ; le chiffre est un
+                                // enfant à part, centré en flex avec line-height 1, de sorte
+                                // que la taille du cercle ne dépend pas de celle du chiffre.
+                                <span
+                                  lang="fr"
+                                  dir="ltr"
+                                  style={{ WebkitTextStroke: 0 }}
+                                  className="flex size-[1.1em] items-center justify-center rounded-full border-[1.5px] border-gold text-gold"
+                                >
+                                  <span
+                                    className={cn(
+                                      "block font-sans font-bold leading-none tabular-nums",
+                                      w.ayah > 99
+                                        ? "text-[0.46em]"
+                                        : w.ayah > 9
+                                          ? "text-[0.56em]"
+                                          : "text-[0.66em]",
+                                    )}
+                                  >
+                                    {w.ayah}
+                                  </span>
+                                </span>
+                              ) : (
+                                (w.code ?? w.text)
+                              )}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            {tajweedMode && <TajweedLegend className="mt-1" />}
+            {tajweedMode && <div className="h-20" aria-hidden />}
           </div>
-          </div>
-          {tajweedMode && <TajweedLegend className="mt-1" />}
-          {tajweedMode && <div className="h-20" aria-hidden />}
-        </div>
         )}
       </div>
 
@@ -2102,7 +2213,8 @@ function MushafPage() {
           aria-label="Commandes du Mushaf"
           onTouchStart={(e) => (barTouchY.current = e.touches[0].clientY)}
           onTouchEnd={(e) => {
-            if (barTouchY.current !== null && e.changedTouches[0].clientY - barTouchY.current > 28) setBarFolded(true);
+            if (barTouchY.current !== null && e.changedTouches[0].clientY - barTouchY.current > 28)
+              setBarFolded(true);
             barTouchY.current = null;
           }}
           className={cn(
@@ -2122,50 +2234,80 @@ function MushafPage() {
           </button>
           <div className="flex items-end justify-around">
             <BarBtn to="/" label="Accueil" icon={<Home className="size-6" strokeWidth={1.75} />} />
-            <BarBtn label="Chercher" icon={<Search className="size-6" strokeWidth={1.75} />} onClick={() => setSearchOpen(true)} />
+            <BarBtn
+              label="Chercher"
+              icon={<Search className="size-6" strokeWidth={1.75} />}
+              onClick={() => setSearchOpen(true)}
+            />
             <button
               onClick={() =>
-                isCurrentSession ? toggle() : resumeVerse ? void playSurahEndFromAnchor() : playFromAnchor()
+                isCurrentSession
+                  ? toggle()
+                  : resumeVerse
+                    ? void playSurahEndFromAnchor()
+                    : playFromAnchor()
               }
               aria-label={playing ? "Pause" : "Lecture"}
               className="-mt-5 flex flex-col items-center gap-0.5 px-2 active:scale-95"
             >
               <span className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_14px_-4px_rgba(31,122,87,.6)] ring-4 ring-card/85">
-                {playing ? <Pause className="size-6" strokeWidth={1.75} /> : <Play className="size-6" strokeWidth={1.75} />}
+                {playing ? (
+                  <Pause className="size-6" strokeWidth={1.75} />
+                ) : (
+                  <Play className="size-6" strokeWidth={1.75} />
+                )}
               </span>
-              <span className="text-[11px] font-medium leading-tight text-muted-foreground">{playing ? "Pause" : "Lire"}</span>
+              <span className="text-[11px] font-medium leading-tight text-muted-foreground">
+                {playing ? "Pause" : "Lire"}
+              </span>
             </button>
             {pagePassages.length > 0 ? (
-              <BarBtn label="Méditer" icon={<Lightbulb className="size-6" strokeWidth={1.75} />} onClick={() => setMeditateOpen(true)} />
+              <BarBtn
+                label="Méditer"
+                icon={<Lightbulb className="size-6" strokeWidth={1.75} />}
+                onClick={() => setMeditateOpen(true)}
+              />
             ) : (
-              <BarBtn label="Étudier" icon={<Sparkles className="size-6" strokeWidth={1.75} />} onClick={() => setSearchOpen(true)} hidden />
+              <BarBtn
+                label="Étudier"
+                icon={<Sparkles className="size-6" strokeWidth={1.75} />}
+                onClick={() => setSearchOpen(true)}
+                hidden
+              />
             )}
-            <BarBtn label="Options" icon={<Settings2 className="size-6" strokeWidth={1.75} />} onClick={() => setOptionsOpen(true)} />
+            <BarBtn
+              label="Options"
+              icon={<Settings2 className="size-6" strokeWidth={1.75} />}
+              onClick={() => setOptionsOpen(true)}
+            />
           </div>
         </nav>
       )}
 
       <div
-          onTouchStart={(e) => (barTouchY.current = e.touches[0].clientY)}
-          onTouchEnd={(e) => {
-            if (barTouchY.current !== null && barTouchY.current - e.changedTouches[0].clientY > 24) setBarFolded(false);
-            barTouchY.current = null;
-          }}
-          style={{ bottom: "calc(0.5rem + env(safe-area-inset-bottom))" }}
-          className={cn(
-            "fixed right-3 z-[27] flex items-center rounded-full border border-border/60 bg-card/90 p-1 shadow-[0_6px_18px_-8px_rgba(0,0,0,.35)] backdrop-blur-xl transition-all duration-300",
-            !barFolded || pageEditing ? "pointer-events-none translate-y-[160%] opacity-0" : "opacity-100",
-          )}
+        onTouchStart={(e) => (barTouchY.current = e.touches[0].clientY)}
+        onTouchEnd={(e) => {
+          if (barTouchY.current !== null && barTouchY.current - e.changedTouches[0].clientY > 24)
+            setBarFolded(false);
+          barTouchY.current = null;
+        }}
+        style={{ bottom: "calc(0.5rem + env(safe-area-inset-bottom))" }}
+        className={cn(
+          "fixed right-3 z-[27] flex items-center rounded-full border border-border/60 bg-card/90 p-1 shadow-[0_6px_18px_-8px_rgba(0,0,0,.35)] backdrop-blur-xl transition-all duration-300",
+          !barFolded || pageEditing
+            ? "pointer-events-none translate-y-[160%] opacity-0"
+            : "opacity-100",
+        )}
+      >
+        <button
+          type="button"
+          onClick={() => setBarFolded(false)}
+          aria-label="Déplier la barre"
+          className="grid h-9 w-14 place-items-center rounded-full text-muted-foreground"
         >
-          <button
-            type="button"
-            onClick={() => setBarFolded(false)}
-            aria-label="Déplier la barre"
-            className="grid h-9 w-14 place-items-center rounded-full text-muted-foreground"
-          >
-            <ChevronUp className="size-5" />
-          </button>
-          </div>
+          <ChevronUp className="size-5" />
+        </button>
+      </div>
 
       {searchNav && !searchOpen && (
         <div
@@ -2222,8 +2364,6 @@ function MushafPage() {
           </span>
         </div>
       )}
-
-
 
       {showNav && (
         <GoToPanel
@@ -2311,25 +2451,32 @@ function MushafPage() {
               onClick={() => {
                 const ask = shareAsk;
                 setShareAsk(null);
-                void (ask.verse ? shareSelectedVerse(ask.sel as string, false) : share(ask.sel, false));
+                void (ask.verse
+                  ? shareSelectedVerse(ask.sel as string, false)
+                  : share(ask.sel, false));
               }}
               className="mb-2 flex w-full flex-col rounded-2xl border border-border px-4 py-3 text-left active:scale-[0.99]"
             >
               <span className="text-sm font-semibold text-foreground">La page seule</span>
-              <span className="text-xs text-muted-foreground">Le destinataire la lit avec ses propres réglages.</span>
+              <span className="text-xs text-muted-foreground">
+                Le destinataire la lit avec ses propres réglages.
+              </span>
             </button>
             <button
               type="button"
               onClick={() => {
                 const ask = shareAsk;
                 setShareAsk(null);
-                void (ask.verse ? shareSelectedVerse(ask.sel as string, true) : share(ask.sel, true));
+                void (ask.verse
+                  ? shareSelectedVerse(ask.sel as string, true)
+                  : share(ask.sel, true));
               }}
               className="flex w-full flex-col rounded-2xl border border-primary/40 bg-primary/10 px-4 py-3 text-left active:scale-[0.99]"
             >
               <span className="text-sm font-semibold text-foreground">Avec mon affichage</span>
               <span className="text-xs text-muted-foreground">
-                Même contenu sous le Mushaf, même taille. Chez lui, c'est temporaire : il peut revenir au sien.
+                Même contenu sous le Mushaf, même taille. Chez lui, c'est temporaire : il peut
+                revenir au sien.
               </span>
             </button>
           </div>
@@ -2339,8 +2486,14 @@ function MushafPage() {
       {optionsOpen && (
         // Mobile/tablette : bottom sheet inchangée. Desktop (lg+) : panneau
         // latéral droit ~420px — n'occupe jamais la quasi-totalité de l'écran.
-        <div className="fixed inset-0 z-50 flex items-end lg:items-stretch lg:justify-end" onClick={() => setOptionsOpen(false)}>
-          <div onClick={(e) => e.stopPropagation()} className="flex max-h-[85dvh] w-full flex-col rounded-t-3xl border-t border-border bg-card lg:max-h-none lg:w-[420px] lg:rounded-none lg:rounded-l-3xl lg:border-l lg:border-t-0">
+        <div
+          className="fixed inset-0 z-50 flex items-end lg:items-stretch lg:justify-end"
+          onClick={() => setOptionsOpen(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex max-h-[85dvh] w-full flex-col rounded-t-3xl border-t border-border bg-card lg:max-h-none lg:w-[420px] lg:rounded-none lg:rounded-l-3xl lg:border-l lg:border-t-0"
+          >
             <div className="flex items-center justify-between px-4 pb-3 pt-4">
               <h2 className="font-display text-lg font-semibold">Récitation</h2>
               <button
@@ -2389,8 +2542,9 @@ function MushafPage() {
                   ] as { id: ReadMode; label: string; surah?: number }[]
                 ).map((o) => ({ ...o, value: o.id + "|" + (o.surah ?? "") }));
                 const cur =
-                  opts.find((o) => o.id === readMode && (o.id !== "surah" || o.surah === scopeSurah))?.value ??
-                  opts[0].value;
+                  opts.find(
+                    (o) => o.id === readMode && (o.id !== "surah" || o.surah === scopeSurah),
+                  )?.value ?? opts[0].value;
                 return (
                   <ChoiceSelect
                     title="Que lire"
@@ -2418,7 +2572,9 @@ function MushafPage() {
 
               {readMode === "range" && (
                 <div className="mb-2 space-y-2">
-                  <p className="text-xs font-semibold text-muted-foreground">Sélectionner l'intervalle</p>
+                  <p className="text-xs font-semibold text-muted-foreground">
+                    Sélectionner l'intervalle
+                  </p>
                   <VersePick
                     label="Verset initial"
                     value={rangeStart || anchor.key}
@@ -2432,7 +2588,9 @@ function MushafPage() {
                     onChange={setRangeEnd}
                     last
                   />
-                  {rangeInvalidReason && <p className="text-xs text-destructive">{rangeInvalidReason}</p>}
+                  {rangeInvalidReason && (
+                    <p className="text-xs text-destructive">{rangeInvalidReason}</p>
+                  )}
                 </div>
               )}
 
@@ -2524,14 +2682,21 @@ function MushafPage() {
                       role="switch"
                       aria-checked={isFullscreen}
                       aria-label="Plein écran"
-                      className={cn("relative h-7 w-12 shrink-0 rounded-full transition-colors", isFullscreen ? "bg-primary" : "bg-muted")}
+                      className={cn(
+                        "relative h-7 w-12 shrink-0 rounded-full transition-colors",
+                        isFullscreen ? "bg-primary" : "bg-muted",
+                      )}
                     >
-                      <span className={cn("absolute top-1 size-5 rounded-full bg-background shadow transition-all", isFullscreen ? "left-6" : "left-1")} />
+                      <span
+                        className={cn(
+                          "absolute top-1 size-5 rounded-full bg-background shadow transition-all",
+                          isFullscreen ? "left-6" : "left-1",
+                        )}
+                      />
                     </button>
                   </div>
                 )}
               </div>
-
             </div>
 
             {/* Footer sticky : une seule action pour appliquer la config et lancer. */}
@@ -2540,7 +2705,9 @@ function MushafPage() {
               style={{ paddingBottom: "calc(0.875rem + env(safe-area-inset-bottom))" }}
             >
               {readMode === "range" && !canPlay && (
-                <p className="mb-2 text-center text-xs text-muted-foreground">{rangeInvalidReason}</p>
+                <p className="mb-2 text-center text-xs text-muted-foreground">
+                  {rangeInvalidReason}
+                </p>
               )}
               {/* Les réglages sont déjà appliqués : « Appliquer » referme la feuille.
                   On ne relance la récitation que si elle était en cours. */}
@@ -2600,11 +2767,10 @@ function PillRow({
   );
 }
 
-
 /** Première page de chaque juz dans le Mushaf de Médine (604 pages). */
 const JUZ_START_PAGE = [
-  1, 22, 42, 62, 82, 102, 122, 142, 162, 182, 202, 222, 242, 262, 282, 302, 322, 342, 362, 382,
-  402, 422, 442, 462, 482, 502, 522, 542, 562, 582,
+  1, 22, 42, 62, 82, 102, 122, 142, 162, 182, 202, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402,
+  422, 442, 462, 482, 502, 522, 542, 562, 582,
 ];
 
 /** Bandeau de début de sourate, façon Mushaf de Médine : double filet, deux
@@ -2612,25 +2778,71 @@ const JUZ_START_PAGE = [
  * accolade qui porte le nom. La taille du nom suit la hauteur du bandeau (et
  * non celle du texte), il ne peut donc jamais déborder du cartouche. La petite
  * feuille (panneau de gauche) ouvre la fiche de la sourate. */
-function SurahBanner({ nameArabic, surah, versesCount }: { nameArabic: string; surah: number; versesCount?: number }) {
+function SurahBanner({
+  nameArabic,
+  surah,
+  versesCount,
+}: {
+  nameArabic: string;
+  surah: number;
+  versesCount?: number;
+}) {
   const ogee =
     "M96 30C104 15 114 8 130 8H270C286 8 296 15 304 30C296 45 286 52 270 52H130C114 52 104 45 96 30Z";
   const name = `سُورَةُ ${nameArabic}`;
   const ink = useInkOffset(name, '"Amiri Quran"');
-  const size = name.length > 16 ? "text-[28cqh]" : name.length > 12 ? "text-[33cqh]" : "text-[38cqh]";
+  const size =
+    name.length > 16 ? "text-[28cqh]" : name.length > 12 ? "text-[33cqh]" : "text-[38cqh]";
   return (
     <div className="relative my-[0.15em] aspect-[400/60] w-full text-[#140d05] [container-type:size] dark:text-[#fbf5e3]">
       <svg viewBox="0 0 400 60" className="absolute inset-0 size-full" aria-hidden>
         <defs>
           <pattern id="sb-orn" width="9" height="9" patternUnits="userSpaceOnUse">
-            <path d="M4.5 .8 8.2 4.5 4.5 8.2 .8 4.5Z" fill="none" stroke="currentColor" strokeWidth=".7" />
+            <path
+              d="M4.5 .8 8.2 4.5 4.5 8.2 .8 4.5Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth=".7"
+            />
             <circle cx="4.5" cy="4.5" r="1" fill="currentColor" />
           </pattern>
         </defs>
-        <rect x="1" y="1" width="398" height="58" className="fill-background" stroke="currentColor" strokeWidth="2.2" />
-        <rect x="5" y="5" width="390" height="50" fill="none" stroke="currentColor" strokeWidth="1" />
-        <rect x="8" y="8" width="92" height="44" fill="url(#sb-orn)" stroke="currentColor" strokeWidth=".8" />
-        <rect x="300" y="8" width="92" height="44" fill="url(#sb-orn)" stroke="currentColor" strokeWidth=".8" />
+        <rect
+          x="1"
+          y="1"
+          width="398"
+          height="58"
+          className="fill-background"
+          stroke="currentColor"
+          strokeWidth="2.2"
+        />
+        <rect
+          x="5"
+          y="5"
+          width="390"
+          height="50"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+        />
+        <rect
+          x="8"
+          y="8"
+          width="92"
+          height="44"
+          fill="url(#sb-orn)"
+          stroke="currentColor"
+          strokeWidth=".8"
+        />
+        <rect
+          x="300"
+          y="8"
+          width="92"
+          height="44"
+          fill="url(#sb-orn)"
+          stroke="currentColor"
+          strokeWidth=".8"
+        />
         <path d={ogee} className="fill-background" stroke="currentColor" strokeWidth="2" />
         <path
           d={ogee}
@@ -2669,12 +2881,13 @@ function SurahBanner({ nameArabic, surah, versesCount }: { nameArabic: string; s
         className="pointer-events-none absolute right-[13.5%] top-1/2 flex -translate-y-1/2 translate-x-1/2 flex-col items-center rounded-md bg-background/85 px-[2%] py-[1.5%] font-sans font-bold leading-none"
       >
         <span className="text-[30cqh]">{surah}</span>
-        {versesCount ? <span className="mt-[2cqh] text-[17cqh] font-semibold opacity-80">({versesCount})</span> : null}
+        {versesCount ? (
+          <span className="mt-[2cqh] text-[17cqh] font-semibold opacity-80">({versesCount})</span>
+        ) : null}
       </span>
     </div>
   );
 }
-
 
 /**
  * Recherche V1 — texte arabe uniquement (tolérante aux harakat côté API).
@@ -2768,13 +2981,21 @@ function SearchPanel({
   const scoped = useMemo(() => splitSurahPrefix(query, chapters), [query, chapters]);
 
   // Texte complet du Coran : un seul téléchargement (mis en cache).
-  const { data: fullText, isFetching: fetchingAr, isError: errorAr } = useQuery({
+  const {
+    data: fullText,
+    isFetching: fetchingAr,
+    isError: errorAr,
+  } = useQuery({
     queryKey: ["quran-full-text"],
     queryFn: fetchFullQuranText,
     staleTime: Infinity,
     enabled: query.length >= 2 && !isReference,
   });
-  const { data: frText, isFetching: fetchingFr, isError: errorFr } = useQuery({
+  const {
+    data: frText,
+    isFetching: fetchingFr,
+    isError: errorFr,
+  } = useQuery({
     queryKey: ["hamidullah-full-text"],
     queryFn: loadHamidullahAll,
     staleTime: Infinity,
@@ -2840,7 +3061,9 @@ function SearchPanel({
     const idx = results.findIndex((r) => r.key === key);
     if (idx >= 0 && idx >= shownCount) setShownCount(idx + 1);
     window.setTimeout(() => {
-      document.getElementById("res-" + key.replace(":", "-"))?.scrollIntoView({ block: "start", behavior: "smooth" });
+      document
+        .getElementById("res-" + key.replace(":", "-"))
+        ?.scrollIntoView({ block: "start", behavior: "smooth" });
     }, 60);
   };
   const countBySurah = useMemo(() => {
@@ -2875,7 +3098,10 @@ function SearchPanel({
 
   return (
     <div className="fixed inset-0 z-50 flex items-end" onClick={onClose}>
-      <div onClick={(e) => e.stopPropagation()} className="relative flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl border-t border-border bg-card">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative flex h-[92dvh] w-full flex-col overflow-hidden rounded-t-3xl border-t border-border bg-card"
+      >
         <div className="flex shrink-0 items-center justify-between px-4 pt-4">
           <h2 className="font-display text-lg font-semibold">Recherche</h2>
           <button
@@ -2889,36 +3115,42 @@ function SearchPanel({
 
         <div className="shrink-0 px-4 pb-3 pt-3">
           <div className="flex items-center gap-2">
-          <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              autoFocus
-              dir={isArabicQuery(raw) ? "rtl" : "ltr"}
-              value={raw}
-              onChange={(e) => setRaw(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") remember(raw);
-              }}
-              placeholder="Rechercher dans le Coran…"
-              aria-label="Rechercher dans le Coran"
-              className="h-12 w-full rounded-full border border-border bg-background pl-12 pr-11 font-arabic text-[17px] outline-none transition placeholder:font-sans placeholder:text-[14px] placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
-            />
-            {raw && (
-              <button
-                onClick={() => setRaw("")}
-                aria-label="Effacer"
-                className="absolute left-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition hover:bg-muted"
-              >
-                <X className="size-4" />
-              </button>
-            )}
-          </div>
-          <VoiceSearchButton onText={(t) => setRaw(spokenToQuery(t))} />
+            <div className="relative min-w-0 flex-1">
+              <Search className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                autoFocus
+                dir={isArabicQuery(raw) ? "rtl" : "ltr"}
+                value={raw}
+                onChange={(e) => setRaw(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") remember(raw);
+                }}
+                placeholder="Rechercher dans le Coran…"
+                aria-label="Rechercher dans le Coran"
+                className="h-12 w-full rounded-full border border-border bg-background pl-12 pr-11 font-arabic text-[17px] outline-none transition placeholder:font-sans placeholder:text-[14px] placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
+              />
+              {raw && (
+                <button
+                  onClick={() => setRaw("")}
+                  aria-label="Effacer"
+                  className="absolute left-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition hover:bg-muted"
+                >
+                  <X className="size-4" />
+                </button>
+              )}
+            </div>
+            <VoiceSearchButton onText={(t) => setRaw(spokenToQuery(t))} />
           </div>
           <ul className="mt-1.5 space-y-0.5 px-1 text-[11px] leading-snug text-muted-foreground/70">
-            <li>Arabe ou français, détecté tout seul à l'écrit. Micro : choisir عربي ou Français.</li>
             <li>
-              Un verset : « <span lang="ar" dir="rtl">كتب عليكم القتال</span> » ou « ô hommes »
+              Arabe ou français, détecté tout seul à l'écrit. Micro : choisir عربي ou Français.
+            </li>
+            <li>
+              Un verset : «{" "}
+              <span lang="ar" dir="rtl">
+                كتب عليكم القتال
+              </span>{" "}
+              » ou « ô hommes »
             </li>
             <li>Dans une sourate : « Fatir ô hommes »</li>
             <li>Une āyah précise : « 2:255 » (sourate 2, āyah 255) · une page : « page 42 »</li>
@@ -2950,7 +3182,11 @@ function SearchPanel({
                         {c.nameFrench} · {c.versesCount} āyāt · page {c.pages[0]}
                       </span>
                     </span>
-                    <span lang="ar" dir="rtl" className="shrink-0 font-arabic text-lg leading-[2] text-foreground">
+                    <span
+                      lang="ar"
+                      dir="rtl"
+                      className="shrink-0 font-arabic text-lg leading-[2] text-foreground"
+                    >
                       {c.nameArabic}
                     </span>
                   </button>
@@ -2993,7 +3229,9 @@ function SearchPanel({
               }}
               className="flex w-full items-center justify-between gap-2 rounded-2xl border border-primary/40 bg-primary/5 px-4 py-3 text-left transition hover:bg-primary/10"
             >
-              <span className="text-sm font-medium text-foreground">Ouvrir la page {parsed.page}</span>
+              <span className="text-sm font-medium text-foreground">
+                Ouvrir la page {parsed.page}
+              </span>
               <span className="shrink-0 text-xs font-medium tabular-nums text-primary">/ 604</span>
             </button>
           ) : parsed.kind === "page-suggestion" ? (
@@ -3001,11 +3239,15 @@ function SearchPanel({
               onClick={() => onGoToPage(parsed.page)}
               className="flex w-full items-center justify-between gap-2 rounded-2xl border border-border/60 bg-background px-4 py-3 text-left transition hover:border-primary/40 hover:bg-muted"
             >
-              <span className="text-sm font-medium text-foreground">Aller à la page {parsed.page}</span>
+              <span className="text-sm font-medium text-foreground">
+                Aller à la page {parsed.page}
+              </span>
               <span className="shrink-0 text-xs text-muted-foreground">/ 604</span>
             </button>
           ) : parsed.kind === "invalid-page" ? (
-            <p className="py-10 text-center text-sm text-muted-foreground">Le Mushaf contient 604 pages.</p>
+            <p className="py-10 text-center text-sm text-muted-foreground">
+              Le Mushaf contient 604 pages.
+            </p>
           ) : query.length < 2 ? (
             history.length > 0 ? (
               <div>
@@ -3068,7 +3310,9 @@ function SearchPanel({
             </p>
           ) : results.length === 0 ? (
             surahHits.length > 0 ? null : (
-              <p className="py-10 text-center text-sm text-muted-foreground">Aucun résultat pour « {query} ».</p>
+              <p className="py-10 text-center text-sm text-muted-foreground">
+                Aucun résultat pour « {query} ».
+              </p>
             )
           ) : (
             <>
@@ -3080,7 +3324,9 @@ function SearchPanel({
                   </div>
                   <div>
                     <p className="text-xl font-bold tabular-nums">{countBySurah.size}</p>
-                    <p className="text-[11px] text-muted-foreground">sourate{countBySurah.size > 1 ? "s" : ""}</p>
+                    <p className="text-[11px] text-muted-foreground">
+                      sourate{countBySurah.size > 1 ? "s" : ""}
+                    </p>
                   </div>
                 </div>
                 <div className="mt-2 max-h-36 space-y-1.5 overflow-y-auto border-t border-border/50 pt-2">
@@ -3129,7 +3375,9 @@ function SearchPanel({
                             <div className="flex items-center justify-between px-3 pt-2 text-xs font-medium tabular-nums text-muted-foreground">
                               <span>
                                 {r.key}
-                                {pageOf(r.key) ? <span className="ml-2 font-normal">· page {pageOf(r.key)}</span> : null}
+                                {pageOf(r.key) ? (
+                                  <span className="ml-2 font-normal">· page {pageOf(r.key)}</span>
+                                ) : null}
                                 {navigatingKey === r.key && (
                                   <span className="ml-2 inline-flex items-center gap-1 text-primary">
                                     <Loader2 className="size-3 animate-spin" /> Ouverture…
@@ -3171,7 +3419,10 @@ function SearchPanel({
                                   <Highlighted text={r.text} ranges={r.ranges} />
                                 </p>
                               ) : (
-                                <p lang="fr" className="text-[0.95rem] leading-relaxed text-foreground">
+                                <p
+                                  lang="fr"
+                                  className="text-[0.95rem] leading-relaxed text-foreground"
+                                >
                                   <Highlighted text={r.text} ranges={r.ranges} />
                                 </p>
                               )}
@@ -3333,7 +3584,8 @@ function PageMeditateSheet({
   const [fs, fa] = (firstKey ?? "").split(":").map(Number);
   const { data: words = [] } = useQuery({
     queryKey: ["ta517-words", page],
-    queryFn: async () => parseTadabburText(await fetchTafsir("tadabbur-wa-amal", fs, fa)).wordMeanings,
+    queryFn: async () =>
+      parseTadabburText(await fetchTafsir("tadabbur-wa-amal", fs, fa)).wordMeanings,
     enabled: !!fs && !!fa,
     staleTime: Infinity,
   });
@@ -3379,9 +3631,13 @@ function PageMeditateSheet({
         </div>
         <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 pb-6">
           {passages.map((p) => (
-            <section key={`${p.surah}:${p.from}`} className="rounded-2xl border border-border bg-background p-4">
+            <section
+              key={`${p.surah}:${p.from}`}
+              className="rounded-2xl border border-border bg-background p-4"
+            >
               <p className="mb-2 text-[11px] font-medium text-muted-foreground">
-                {chapters.find((c) => c.id === p.surah)?.nameFrench ?? p.surah} · āyāt {p.surah}:{p.from}
+                {chapters.find((c) => c.id === p.surah)?.nameFrench ?? p.surah} · āyāt {p.surah}:
+                {p.from}
                 {p.to > p.from ? `–${p.to}` : ""}
               </p>
               <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-foreground">
@@ -3394,7 +3650,9 @@ function PageMeditateSheet({
           {wordsBlock}
           {aysarGroups.length > 0 && (
             <section className="space-y-3 pt-2">
-              <h3 className="font-display text-base font-semibold">Enseignements des āyāt — Aysar at-Tafāsīr</h3>
+              <h3 className="font-display text-base font-semibold">
+                Enseignements des āyāt — Aysar at-Tafāsīr
+              </h3>
               {aysarGroups.map((g) => (
                 <AysarHidayat
                   key={`${g.surah}:${g.from}`}

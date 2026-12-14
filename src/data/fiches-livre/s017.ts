@@ -145,7 +145,8 @@ const fiche: SourateFicheLivre = {
           fr: "Le rassemblement des Enfants d'Israël en un seul lieu à l'approche de l'Heure, pour qu'il soit facile d'en finir avec eux.\nLe Messager d'Allah ﷺ a dit, en parlant de l'épreuve de l'Antéchrist (ad-Dajjāl) : « … Puis Allah donne aux musulmans le dessus sur lui : ils le tuent et tuent ses partisans, au point que le juif se cachera sous un arbre ou une pierre, et la pierre ou l'arbre dira au musulman : “Voici un juif sous moi, tue-le.” »",
           ayat: "104",
           refAr: "رواه أحمد وأصله في الصحيحين",
-          refFr: "Rapporté par Aḥmad ; son origine est dans les deux Ṣaḥīḥ (selon le livre ; cf. al-Bukhārī n° 2926)",
+          refFr:
+            "Rapporté par Aḥmad ; son origine est dans les deux Ṣaḥīḥ (selon le livre ; cf. al-Bukhārī n° 2926)",
         },
       ],
     },

@@ -23,7 +23,9 @@ function CounterHub() {
   const today = log[todayKey()] ?? {};
   const todayEntries = Object.entries(today).filter(([, n]) => n > 0);
   const weekStart = Date.now() - 7 * 86400_000;
-  const finished = challenges.filter((c) => c.reached && new Date(c.endsAt).getTime() >= weekStart).length;
+  const finished = challenges.filter(
+    (c) => c.reached && new Date(c.endsAt).getTime() >= weekStart,
+  ).length;
 
   return (
     <AppShell title="Compteur de dhikr" subtitle="Choisissez un dhikr" hideSettings>
@@ -38,7 +40,11 @@ function CounterHub() {
             >
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-foreground">{dhikrShortTitle(d.id)}</p>
-                <p lang="ar" dir="rtl" className="truncate font-arabic text-lg text-muted-foreground">
+                <p
+                  lang="ar"
+                  dir="rtl"
+                  className="truncate font-arabic text-lg text-muted-foreground"
+                >
                   {d.arabic}
                 </p>
               </div>
@@ -74,7 +80,9 @@ function CounterHub() {
         </Link>
 
         <div className="surface-card space-y-2 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Aujourd'hui</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Aujourd'hui
+          </p>
           {todayEntries.length ? (
             todayEntries.map(([id, n]) => (
               <p key={id} className="flex justify-between text-sm">

@@ -37,42 +37,46 @@ export function AppShell({
   return (
     <div className={cn("min-h-dvh bg-background", homeHeader ? "pb-6" : "pb-24")}>
       {!homeHeader && (
-      <header className="hero-gradient sticky top-0 z-30 border-b border-border/60 bg-background/80 backdrop-blur-lg">
-        <div
-          className={cn(
-            "mx-auto flex max-w-3xl items-center gap-4 px-5",
-            homeHeader ? "justify-center py-3" : "justify-between py-4",
-          )}
-        >
-          {homeHeader ? (
-            <p lang="ar" dir="rtl" className="font-arabic text-lg text-foreground">
-              بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ
-            </p>
-          ) : (
-            <>
-              <div className="min-w-0">
-                <h1 className="truncate font-display text-2xl font-semibold">{title}</h1>
-                {subtitle && <p className="mt-0.5 text-sm text-muted-foreground">{subtitle}</p>}
-              </div>
-              {titleAr && (
-                <p lang="ar" dir="rtl" className="shrink-0 font-arabic text-xl leading-[2] text-muted-foreground">
-                  {titleAr}
-                </p>
-              )}
-              {!hideSettings && (
-                <Link
-                  to={settingsHref}
-                  search={settingsSearch}
-                  aria-label="Paramètres"
-                  className="grid size-11 shrink-0 place-items-center rounded-full border border-border bg-card text-foreground transition hover:border-primary/40 hover:text-primary"
-                >
-                  <Settings className="size-5" />
-                </Link>
-              )}
-            </>
-          )}
-        </div>
-      </header>
+        <header className="hero-gradient sticky top-0 z-30 border-b border-border/60 bg-background/80 backdrop-blur-lg">
+          <div
+            className={cn(
+              "mx-auto flex max-w-3xl items-center gap-4 px-5",
+              homeHeader ? "justify-center py-3" : "justify-between py-4",
+            )}
+          >
+            {homeHeader ? (
+              <p lang="ar" dir="rtl" className="font-arabic text-lg text-foreground">
+                بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ
+              </p>
+            ) : (
+              <>
+                <div className="min-w-0">
+                  <h1 className="truncate font-display text-2xl font-semibold">{title}</h1>
+                  {subtitle && <p className="mt-0.5 text-sm text-muted-foreground">{subtitle}</p>}
+                </div>
+                {titleAr && (
+                  <p
+                    lang="ar"
+                    dir="rtl"
+                    className="shrink-0 font-arabic text-xl leading-[2] text-muted-foreground"
+                  >
+                    {titleAr}
+                  </p>
+                )}
+                {!hideSettings && (
+                  <Link
+                    to={settingsHref}
+                    search={settingsSearch}
+                    aria-label="Paramètres"
+                    className="grid size-11 shrink-0 place-items-center rounded-full border border-border bg-card text-foreground transition hover:border-primary/40 hover:text-primary"
+                  >
+                    <Settings className="size-5" />
+                  </Link>
+                )}
+              </>
+            )}
+          </div>
+        </header>
       )}
       <main className={cn("mx-auto max-w-3xl px-4 sm:px-5", homeHeader ? "pb-36 pt-3" : "py-6")}>
         {children}

@@ -26,8 +26,6 @@ Temps restant avant le prochain adhkar
 
 Citation du Coran ou Hadith du jour
 
-
-
 2. Liste des Adhkar
 
 Chaque dhikr doit comporter :
@@ -42,13 +40,9 @@ Exemple :
 
 Allahumma bika asbahna wa bika amsayna…
 
-
-
 Traduction française
 
 Traduction claire.
-
-
 
 Explication
 
@@ -61,8 +55,6 @@ dans quelles situations le réciter
 ce qu’il apporte
 
 pourquoi le Prophète ﷺ le récitait
-
-
 
 Mérites
 
@@ -95,8 +87,6 @@ At-Tirmidhi
 An-Nasa’i
 
 Ne jamais utiliser de hadith faible.
-
-
 
 3. Compteur intelligent
 
@@ -138,8 +128,6 @@ diminuer
 
 Animation fluide.
 
-
-
 4. Barre de progression
 
 Afficher :
@@ -158,8 +146,6 @@ Progression du matin
 
 Même chose pour le soir.
 
-
-
 5. Notifications
 
 Notifications personnalisables :
@@ -176,13 +162,9 @@ Avant de dormir
 
 Personnalisation des horaires selon la localisation.
 
-
-
 6. Favoris
 
 Pouvoir enregistrer des adhkar favoris.
-
-
 
 7. Recherche
 

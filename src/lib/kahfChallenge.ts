@@ -61,8 +61,7 @@ export function useKahfChallenge() {
     (page: number) => {
       if (!friday || page < AL_KAHF_PAGE || page > AL_KAHF_LAST_PAGE) return;
       const saved = readJSON<KahfState | null>(KEY, null);
-      const base: KahfState =
-        saved?.friday === friday ? saved : { friday, page: 0, done: false };
+      const base: KahfState = saved?.friday === friday ? saved : { friday, page: 0, done: false };
       const next: KahfState = {
         friday,
         page: Math.max(base.page, page),

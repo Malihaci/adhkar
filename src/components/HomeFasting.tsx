@@ -11,7 +11,8 @@ function when(n: FastNotice, now: Date): { label: string; line: string } {
     const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + n.inDays);
     const name = d.toLocaleDateString("fr-FR", { weekday: "long" });
     const day = name.charAt(0).toUpperCase() + name.slice(1);
-    if (n.inDays === 0) return { label: `Aujourd'hui · ${day}`, line: "Il serait bien de jeûner aujourd'hui." };
+    if (n.inDays === 0)
+      return { label: `Aujourd'hui · ${day}`, line: "Il serait bien de jeûner aujourd'hui." };
     return {
       label: `Demain · ${day}`,
       line: "Il serait bien de jeûner demain. Pensez à l'intention avant le Fajr.",

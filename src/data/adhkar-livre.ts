@@ -24,9 +24,12 @@ export const livreAdhkar: Dhikr[] = [
     theme: "merites",
     title: "Mérite de la quête du savoir (1/3)",
     titleAr: "فَضْلُ طَلَبِ الْعِلْمِ",
-    arabic: "مَنْ سَلَكَ طَرِيقاً يَلْتَمِسُ فِيهِ عِلْماً؛ سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقاً إِلَى الْجَنَّةِ",
-    phonetic: "Man salaka tarîqan yaltamisu fîhi 'ilman, sahhala-llâhu lahu bihi tarîqan ilâ-l-jannah",
-    translation: "Quiconque emprunte un chemin en y cherchant un savoir, Allah lui facilite par là un chemin vers le Paradis.",
+    arabic:
+      "مَنْ سَلَكَ طَرِيقاً يَلْتَمِسُ فِيهِ عِلْماً؛ سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقاً إِلَى الْجَنَّةِ",
+    phonetic:
+      "Man salaka tarîqan yaltamisu fîhi 'ilman, sahhala-llâhu lahu bihi tarîqan ilâ-l-jannah",
+    translation:
+      "Quiconque emprunte un chemin en y cherchant un savoir, Allah lui facilite par là un chemin vers le Paradis.",
     repetitions: 1,
     explanation: "Hadith du chapitre 1 du livre : le Prophète ﷺ a dit.",
     merits: "",
@@ -58,9 +61,12 @@ export const livreAdhkar: Dhikr[] = [
     theme: "merites",
     title: "Mérite de la quête du savoir (3/3)",
     titleAr: "فَضْلُ طَلَبِ الْعِلْمِ",
-    arabic: "إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ",
-    phonetic: "Idhâ mâta-l-insânu inqata'a 'anhu 'amaluhu illâ min thalâthah : illâ min sadaqatin jâriyah, aw 'ilmin yuntafa'u bih, aw waladin sâlihin yad'û lah",
-    translation: "Quand l'homme meurt, ses œuvres s'interrompent, sauf trois : une aumône continue, un savoir dont on tire profit, ou un enfant pieux qui invoque pour lui.",
+    arabic:
+      "إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ",
+    phonetic:
+      "Idhâ mâta-l-insânu inqata'a 'anhu 'amaluhu illâ min thalâthah : illâ min sadaqatin jâriyah, aw 'ilmin yuntafa'u bih, aw waladin sâlihin yad'û lah",
+    translation:
+      "Quand l'homme meurt, ses œuvres s'interrompent, sauf trois : une aumône continue, un savoir dont on tire profit, ou un enfant pieux qui invoque pour lui.",
     repetitions: 1,
     explanation: "Hadith du chapitre 1 du livre : le Prophète ﷺ a dit.",
     merits: "",
@@ -92,9 +98,12 @@ export const livreAdhkar: Dhikr[] = [
     theme: "merites",
     title: "Mérite d'apprendre le Coran (2/3)",
     titleAr: "فَضْلُ تَعَلُّمِ الْقُرْآنِ",
-    arabic: "مَثَلُ الَّذِي يَقْرَأُ الْقُرْآنَ وَهُوَ حَافِظٌ لَهُ مَعَ السَّفَرَةِ الْكِرَامِ الْبَرَرَةِ، وَمَثَلُ الَّذِي يَقْرَأُ وَهُوَ يَتَعَاهَدُهُ وَهُوَ عَلَيْهِ شَدِيدٌ؛ فَلَهُ أَجْرَانِ",
-    phonetic: "Mathalu-lladhî yaqra'u-l-qur'âna wa huwa hâfizun lahu ma'a-s-safarati-l-kirâmi-l-bararah, wa mathalu-lladhî yaqra'u wa huwa yata'âhaduhu wa huwa 'alayhi shadîdun falahu ajrân",
-    translation: "Celui qui récite le Coran en le sachant par cœur sera avec les nobles et vertueux scribes (les anges). Et celui qui le récite en le répétant régulièrement, alors que cela lui est difficile, aura deux récompenses. (Dans le livre : as-safara = les anges ; al-kirâm = les honorés auprès d'Allah ; al-barara = les obéissants.)",
+    arabic:
+      "مَثَلُ الَّذِي يَقْرَأُ الْقُرْآنَ وَهُوَ حَافِظٌ لَهُ مَعَ السَّفَرَةِ الْكِرَامِ الْبَرَرَةِ، وَمَثَلُ الَّذِي يَقْرَأُ وَهُوَ يَتَعَاهَدُهُ وَهُوَ عَلَيْهِ شَدِيدٌ؛ فَلَهُ أَجْرَانِ",
+    phonetic:
+      "Mathalu-lladhî yaqra'u-l-qur'âna wa huwa hâfizun lahu ma'a-s-safarati-l-kirâmi-l-bararah, wa mathalu-lladhî yaqra'u wa huwa yata'âhaduhu wa huwa 'alayhi shadîdun falahu ajrân",
+    translation:
+      "Celui qui récite le Coran en le sachant par cœur sera avec les nobles et vertueux scribes (les anges). Et celui qui le récite en le répétant régulièrement, alors que cela lui est difficile, aura deux récompenses. (Dans le livre : as-safara = les anges ; al-kirâm = les honorés auprès d'Allah ; al-barara = les obéissants.)",
     repetitions: 1,
     explanation: "Hadith du chapitre 2 du livre : le Prophète ﷺ a dit.",
     merits: "",
@@ -111,7 +120,8 @@ export const livreAdhkar: Dhikr[] = [
     titleAr: "فَضْلُ تَعَلُّمِ الْقُرْآنِ",
     arabic: "اقْرَؤُوا الْقُرْآنَ؛ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعاً لِأَصْحَابِهِ",
     phonetic: "Iqra'û-l-qur'âna fa-innahu ya'tî yawma-l-qiyâmati shafî'an li-ashâbih",
-    translation: "Récitez le Coran, car il viendra au Jour de la Résurrection intercéder en faveur de ses compagnons.",
+    translation:
+      "Récitez le Coran, car il viendra au Jour de la Résurrection intercéder en faveur de ses compagnons.",
     repetitions: 1,
     explanation: "Hadith du chapitre 2 du livre : le Prophète ﷺ a dit.",
     merits: "",
@@ -126,9 +136,12 @@ export const livreAdhkar: Dhikr[] = [
     theme: "merites",
     title: "Mérite des assemblées de rappel",
     titleAr: "فَضْلُ مَجَالِسِ الذِّكْرِ",
-    arabic: "وَمَا اجْتَمَعَ قَوْمٌ فِي بَيْتٍ مِنْ بُيُوتِ اللَّهِ، يَتْلُونَ كِتَابَ اللَّهِ، وَيَتَدَارَسُونَهُ بَيْنَهُمْ؛ إِلَّا نَزَلَتْ عَلَيْهِمُ السَّكِينَةُ، وَغَشِيَتْهُمُ الرَّحْمَةُ، وَحَفَّتْهُمُ الْمَلَائِكَةُ، وَذَكَرَهُمُ اللَّهُ فِيمَنْ عِنْدَهُ",
-    phonetic: "Wa mâ ajtama'a qawmun fî baytin min buyûti-llâh, yatlûna kitâba-llâh wa yatadârasûnahu baynahum, illâ nazalat 'alayhimu-s-sakînah, wa ghashiyat-humu-r-rahmah, wa haffat-humu-l-malâ'ikah, wa dhakarahumu-llâhu fîman 'indah",
-    translation: "Jamais des gens ne se réunissent dans une maison d'Allah pour réciter le Livre d'Allah et l'étudier entre eux, sans que la sérénité (as-sakîna : le calme et la quiétude) descende sur eux, que la miséricorde les couvre, que les anges les entourent et qu'Allah les mentionne auprès de ceux qui sont auprès de Lui.",
+    arabic:
+      "وَمَا اجْتَمَعَ قَوْمٌ فِي بَيْتٍ مِنْ بُيُوتِ اللَّهِ، يَتْلُونَ كِتَابَ اللَّهِ، وَيَتَدَارَسُونَهُ بَيْنَهُمْ؛ إِلَّا نَزَلَتْ عَلَيْهِمُ السَّكِينَةُ، وَغَشِيَتْهُمُ الرَّحْمَةُ، وَحَفَّتْهُمُ الْمَلَائِكَةُ، وَذَكَرَهُمُ اللَّهُ فِيمَنْ عِنْدَهُ",
+    phonetic:
+      "Wa mâ ajtama'a qawmun fî baytin min buyûti-llâh, yatlûna kitâba-llâh wa yatadârasûnahu baynahum, illâ nazalat 'alayhimu-s-sakînah, wa ghashiyat-humu-r-rahmah, wa haffat-humu-l-malâ'ikah, wa dhakarahumu-llâhu fîman 'indah",
+    translation:
+      "Jamais des gens ne se réunissent dans une maison d'Allah pour réciter le Livre d'Allah et l'étudier entre eux, sans que la sérénité (as-sakîna : le calme et la quiétude) descende sur eux, que la miséricorde les couvre, que les anges les entourent et qu'Allah les mentionne auprès de ceux qui sont auprès de Lui.",
     repetitions: 1,
     explanation: "Hadith du chapitre 3 du livre : le Prophète ﷺ a dit.",
     merits: "",
@@ -145,13 +158,13 @@ export const livreAdhkar: Dhikr[] = [
     titleAr: "دُخُولُ الْخَلَاءِ",
     arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
     phonetic: "Allâhumma innî a'ûdhu bika mina-l-khubuthi wa-l-khabâ'ith",
-    translation:
-      "Ô Allah, je cherche refuge auprès de Toi contre les démons mâles et femelles.",
+    translation: "Ô Allah, je cherche refuge auprès de Toi contre les démons mâles et femelles.",
     repetitions: 1,
     explanation:
       "Le Prophète ﷺ disait cette invocation lorsqu'il entrait aux toilettes. Dans le livre : al-khubuth = les démons mâles ; al-khabâ'ith = les démons femelles.",
     merits: "",
-    reference: "Source : Muttafaq ʿalayh (al-Bukhari et Muslim) — Al-Adhkâr wa-l-Âdâb (ʿAbd al-Muḥsin al-Qāsim), chapitre 4",
+    reference:
+      "Source : Muttafaq ʿalayh (al-Bukhari et Muslim) — Al-Adhkâr wa-l-Âdâb (ʿAbd al-Muḥsin al-Qāsim), chapitre 4",
     context: "Avant d'entrer aux toilettes",
     propheticEvidenceType: "A",
     collection: "Al-Bukhari et Muslim",
@@ -170,7 +183,8 @@ export const livreAdhkar: Dhikr[] = [
     explanation:
       "Le Prophète ﷺ disait « Ghufrânaka » en sortant des toilettes. Dans le livre : c'est-à-dire « Allâhumma ighfir lî » (Ô Allah, pardonne-moi).",
     merits: "",
-    reference: "Source : rapporté par Ahmad — Al-Adhkâr wa-l-Âdâb (ʿAbd al-Muḥsin al-Qāsim), chapitre 5",
+    reference:
+      "Source : rapporté par Ahmad — Al-Adhkâr wa-l-Âdâb (ʿAbd al-Muḥsin al-Qāsim), chapitre 5",
     context: "En sortant des toilettes",
     propheticEvidenceType: "A",
     collection: "Ahmad",
@@ -182,7 +196,8 @@ export const livreAdhkar: Dhikr[] = [
     theme: "purification",
     title: "Après les ablutions",
     titleAr: "إِذَا فَرَغَ مِنَ الْوُضُوءِ",
-    arabic: "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَنَّ مُحَمَّداً عَبْدُ اللَّهِ وَرَسُولُهُ",
+    arabic:
+      "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَنَّ مُحَمَّداً عَبْدُ اللَّهِ وَرَسُولُهُ",
     phonetic: "Ash-hadu an lâ ilâha illa-llâh, wa anna Muhammadan 'abdu-llâhi wa rasûluh",
     translation:
       "Je témoigne qu'il n'y a de divinité digne d'adoration qu'Allah, et que Muhammad est Son serviteur et Son messager.",
@@ -190,7 +205,8 @@ export const livreAdhkar: Dhikr[] = [
     explanation:
       "Le Prophète ﷺ a dit : « Il n'est personne parmi vous qui fasse ses ablutions, en les parachevant, puis dise : ‹ Je témoigne… ›, sans que lui soient ouvertes les huit portes du Paradis : il entrera par celle qu'il veut. »",
     merits: "",
-    reference: "Source : rapporté par Muslim — Al-Adhkâr wa-l-Âdâb (ʿAbd al-Muḥsin al-Qāsim), chapitre 6",
+    reference:
+      "Source : rapporté par Muslim — Al-Adhkâr wa-l-Âdâb (ʿAbd al-Muḥsin al-Qāsim), chapitre 6",
     context: "Une fois les ablutions terminées",
     propheticEvidenceType: "B",
     collection: "Muslim",
@@ -204,7 +220,8 @@ export const livreAdhkar: Dhikr[] = [
     titleAr: "بَعْدَ الْوُضُوءِ",
     arabic: "اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",
     phonetic: "Allâhumma-j'alnî mina-t-tawwâbîn, wa-j'alnî mina-l-mutatahhirîn",
-    translation: "Ô Allah, fais de moi l'un de ceux qui se repentent et l'un de ceux qui se purifient.",
+    translation:
+      "Ô Allah, fais de moi l'un de ceux qui se repentent et l'un de ceux qui se purifient.",
     repetitions: 1,
     explanation: "Invocation rapportée après les ablutions, à la suite de la chahāda.",
     merits: "",
@@ -220,9 +237,12 @@ export const livreAdhkar: Dhikr[] = [
     theme: "purification",
     title: "Après les ablutions : Subhānaka Allāhumma",
     titleAr: "بَعْدَ الْوُضُوءِ",
-    arabic: "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
-    phonetic: "Subhânaka-llâhumma wa bihamdik, ash-hadu an lâ ilâha illâ anta, astaghfiruka wa atûbu ilayk",
-    translation: "Gloire et louange à Toi, ô Allah. Je témoigne qu'il n'y a de divinité digne d'adoration que Toi ; je Te demande pardon et je me repens à Toi.",
+    arabic:
+      "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+    phonetic:
+      "Subhânaka-llâhumma wa bihamdik, ash-hadu an lâ ilâha illâ anta, astaghfiruka wa atûbu ilayk",
+    translation:
+      "Gloire et louange à Toi, ô Allah. Je témoigne qu'il n'y a de divinité digne d'adoration que Toi ; je Te demande pardon et je me repens à Toi.",
     repetitions: 1,
     explanation: "Invocation rapportée après les ablutions.",
     merits: "",

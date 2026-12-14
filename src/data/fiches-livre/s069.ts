@@ -87,7 +87,8 @@ const fiche: SourateFicheLivre = {
           fr: "Les plus grandes et les plus belles créatures d'Allah sont le Trône (al-ʿArsh), puis le Repose-pieds (al-Kursī).\nLe Prophète ﷺ a dit : « Les sept cieux, comparés au Kursī, ne sont qu'un anneau jeté dans un désert, et la supériorité du Trône sur le Kursī est comme celle de ce désert sur cet anneau. » (as-Silsila aṣ-Ṣaḥīḥa n° 174, selon le livre)\nAl-falāt : la terre vaste, aux limites lointaines.\nLe Messager d'Allah ﷺ a dit : « Entre le ciel et la terre, il y a cinq cents ans de marche ; entre chaque ciel et le suivant, cinq cents ans ; l'épaisseur de chaque ciel, cinq cents ans ; entre le septième ciel et le Kursī, cinq cents ans ; entre le Kursī et l'eau, cinq cents ans ; le Trône est au-dessus de l'eau, et Allah, béni et exalté soit-Il, est au-dessus du Trône ; rien de vos actes ne Lui est caché. »",
           ayat: "17",
           refAr: "العظمة: أبو الشيخ الأصفهاني، وصححه ابن القيم والذهبي",
-          refFr: "Second hadith : al-ʿAẓama d'Abū ash-Shaykh al-Aṣbahānī ; authentifié par Ibn al-Qayyim et adh-Dhahabī (selon le livre)",
+          refFr:
+            "Second hadith : al-ʿAẓama d'Abū ash-Shaykh al-Aṣbahānī ; authentifié par Ibn al-Qayyim et adh-Dhahabī (selon le livre)",
         },
       ],
     },

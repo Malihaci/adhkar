@@ -1,4 +1,14 @@
-import { Children, Fragment, isValidElement, useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
+import {
+  Children,
+  Fragment,
+  isValidElement,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { createPortal } from "react-dom";
 import { Check, ChevronDown, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -18,7 +28,11 @@ interface Opt {
 function collect(children: ReactNode, group: string | undefined, out: Opt[]) {
   Children.forEach(children, (child) => {
     if (!isValidElement(child)) return;
-    const el = child as ReactElement<{ value?: string | number; label?: string; children?: ReactNode }>;
+    const el = child as ReactElement<{
+      value?: string | number;
+      label?: string;
+      children?: ReactNode;
+    }>;
     if (el.type === "option") {
       out.push({
         value: String(el.props.value ?? ""),
@@ -86,69 +100,75 @@ export function ChoiceSelect({
         <ChevronDown className="size-4 shrink-0 text-muted-foreground" />
       </button>
 
-      {open && typeof document !== "undefined" && createPortal(
-        <div
-          className="fixed inset-0 z-[60] flex items-end bg-black/45 backdrop-blur-[2px]"
-          onClick={() => setOpen(false)}
-        >
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            role="listbox"
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-[75dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border-t border-border bg-card pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[var(--shadow-elevated)]"
+            className="fixed inset-0 z-[60] flex items-end bg-black/45 backdrop-blur-[2px]"
+            onClick={() => setOpen(false)}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between bg-card/95 px-5 pb-2 pt-4 backdrop-blur">
-              <p className="font-display text-base font-semibold">{title ?? ariaLabel ?? "Choisir"}</p>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Fermer"
-                className="grid size-8 place-items-center rounded-full text-muted-foreground hover:bg-muted"
-              >
-                <X className="size-4" />
-              </button>
-            </div>
-            <ul className="px-2">
-              {opts.map((o) => {
-                const head = o.group && o.group !== lastGroup ? o.group : null;
-                lastGroup = o.group;
-                const on = o.value === String(value);
-                return (
-                  <Fragment key={o.value}>
-                    {head && (
-                      <li
-                        aria-hidden
-                        className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground"
-                      >
-                        {head}
+            <div
+              role="listbox"
+              onClick={(e) => e.stopPropagation()}
+              className="max-h-[75dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border-t border-border bg-card pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[var(--shadow-elevated)]"
+            >
+              <div className="sticky top-0 z-10 flex items-center justify-between bg-card/95 px-5 pb-2 pt-4 backdrop-blur">
+                <p className="font-display text-base font-semibold">
+                  {title ?? ariaLabel ?? "Choisir"}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Fermer"
+                  className="grid size-8 place-items-center rounded-full text-muted-foreground hover:bg-muted"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+              <ul className="px-2">
+                {opts.map((o) => {
+                  const head = o.group && o.group !== lastGroup ? o.group : null;
+                  lastGroup = o.group;
+                  const on = o.value === String(value);
+                  return (
+                    <Fragment key={o.value}>
+                      {head && (
+                        <li
+                          aria-hidden
+                          className="px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted-foreground"
+                        >
+                          {head}
+                        </li>
+                      )}
+                      <li>
+                        <button
+                          ref={on ? selectedRef : undefined}
+                          type="button"
+                          role="option"
+                          aria-selected={on}
+                          onClick={() => {
+                            onChange(o.value);
+                            setOpen(false);
+                          }}
+                          className={cn(
+                            "flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] transition active:bg-muted",
+                            on
+                              ? "bg-primary/10 font-semibold text-primary"
+                              : "text-foreground hover:bg-muted/60",
+                          )}
+                        >
+                          <span className="min-w-0">{o.label}</span>
+                          {on && <Check className="size-4 shrink-0" />}
+                        </button>
                       </li>
-                    )}
-                    <li>
-                      <button
-                        ref={on ? selectedRef : undefined}
-                        type="button"
-                        role="option"
-                        aria-selected={on}
-                        onClick={() => {
-                          onChange(o.value);
-                          setOpen(false);
-                        }}
-                        className={cn(
-                          "flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] transition active:bg-muted",
-                          on ? "bg-primary/10 font-semibold text-primary" : "text-foreground hover:bg-muted/60",
-                        )}
-                      >
-                        <span className="min-w-0">{o.label}</span>
-                        {on && <Check className="size-4 shrink-0" />}
-                      </button>
-                    </li>
-                  </Fragment>
-                );
-              })}
-            </ul>
-          </div>
-        </div>,
-        document.body,
-      )}
+                    </Fragment>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

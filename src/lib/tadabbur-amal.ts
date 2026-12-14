@@ -60,12 +60,11 @@ const RESOURCE_ID = 517;
 const HEADERS: Record<string, TaCategory | "words"> = {
   "الوقفات التدبرية": "tadabbur",
   "العمل بالآيات": "amal",
-  "التوجيهات": "tawjihat",
+  التوجيهات: "tawjihat",
   "معاني الكلمات": "words",
 };
 
-const toNumber = (s: string) =>
-  Number(s.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))));
+const toNumber = (s: string) => Number(s.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))));
 
 /** Comparaison uniquement : sans voyelles, signes coraniques, chiffres, espaces. */
 export function normalizeArabic(s: string): string {
@@ -80,9 +79,7 @@ export function normalizeArabic(s: string): string {
     .replace(/\s+/g, "");
 }
 
-function parsePoints(
-  lines: string[],
-): { number: string; chunk: string[]; broken: boolean }[] {
+function parsePoints(lines: string[]): { number: string; chunk: string[]; broken: boolean }[] {
   const points: { number: string; chunk: string[]; broken: boolean }[] = [];
   let prev = 0;
   let broken = false;
@@ -240,7 +237,11 @@ export function attachPoints(
 }
 
 /** Points d'une page qui concernent réellement `ayah` (jamais ceux de portée PAGE). */
-export function itemsForAyah(page: TaPage | undefined, category: TaCategory, ayah: number): TaItem[] {
+export function itemsForAyah(
+  page: TaPage | undefined,
+  category: TaCategory,
+  ayah: number,
+): TaItem[] {
   if (!page) return [];
   return page.items.filter(
     (i) =>
@@ -292,7 +293,9 @@ export function loadTadabburPage(surah: number, ayah: number, ayahs: AyahText[])
   if (!p) {
     p = fetchRaw(surah, ayah)
       .then((text) =>
-        text ? attachPoints(parseTadabburText(text), surah, page, ayahs) : { items: [], wordMeanings: [] },
+        text
+          ? attachPoints(parseTadabburText(text), surah, page, ayahs)
+          : { items: [], wordMeanings: [] },
       )
       .catch(() => ({ items: [], wordMeanings: [] }));
     pageCache.set(key, p);

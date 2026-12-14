@@ -12,7 +12,15 @@ import {
   type CalTag,
 } from "@/data/calendrier-hijri";
 import { HIJRI_MONTHS, HIJRI_OFFSET_KEY, hijriFr, hijriParts } from "@/lib/dateFr";
-import { cycleDayKind, cycleView, dayNum, describeCycleDay, isoOf, useCycle, useCycleInCalendar } from "@/lib/cycle";
+import {
+  cycleDayKind,
+  cycleView,
+  dayNum,
+  describeCycleDay,
+  isoOf,
+  useCycle,
+  useCycleInCalendar,
+} from "@/lib/cycle";
 import { useLocalState } from "@/lib/storage";
 import { cn } from "@/lib/utils";
 
@@ -22,7 +30,8 @@ export const Route = createFileRoute("/calendrier")({
       { title: "Calendrier hégirien" },
       {
         name: "description",
-        content: "Calendrier grégorien et hégirien : Ramadan, ʿĪd, Hajj, ʿArafa, Mouharram, jours blancs.",
+        content:
+          "Calendrier grégorien et hégirien : Ramadan, ʿĪd, Hajj, ʿArafa, Mouharram, jours blancs.",
       },
     ],
   }),
@@ -81,7 +90,11 @@ function addDays(d: Date, n: number) {
   return noon(d.getFullYear(), d.getMonth(), d.getDate() + n);
 }
 function sameDay(a: Date, b: Date) {
-  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  return (
+    a.getFullYear() === b.getFullYear() &&
+    a.getMonth() === b.getMonth() &&
+    a.getDate() === b.getDate()
+  );
 }
 function dayKey(d: Date) {
   return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
@@ -98,11 +111,18 @@ function gregMonthLabel(d: Date) {
 }
 function gregDayLabel(d: Date) {
   return capitalize(
-    new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d),
+    new Intl.DateTimeFormat("fr-FR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }).format(d),
   );
 }
 function shortGreg(d: Date) {
-  return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short" }).format(d).replace(".", "");
+  return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short" })
+    .format(d)
+    .replace(".", "");
 }
 
 /** Premier jour (grégorien) du mois hijri qui contient `d`. */
@@ -212,7 +232,9 @@ function CalendrierPage() {
   if (!grid || !selected || !today || !sel) {
     return (
       <AppShell title="Calendrier" titleAr="التقويم" hideSettings>
-        <div className="surface-card p-8 text-center text-sm text-muted-foreground">Chargement…</div>
+        <div className="surface-card p-8 text-center text-sm text-muted-foreground">
+          Chargement…
+        </div>
       </AppShell>
     );
   }
@@ -224,7 +246,8 @@ function CalendrierPage() {
       : startH
         ? `${HIJRI_MONTHS[startH.month - 1]} ${startH.year}`
         : "";
-  const titleAr = mode === "hijri" && startH ? `${HIJRI_MONTHS_AR[startH.month - 1]} ${startH.year}` : "";
+  const titleAr =
+    mode === "hijri" && startH ? `${HIJRI_MONTHS_AR[startH.month - 1]} ${startH.year}` : "";
   // Sous le titre : l'autre calendrier, pour le jour choisi (aujourd'hui par défaut).
   const subtitle = mode === "greg" ? hijriFr(selected) : gregDayLabel(selected);
 
@@ -242,7 +265,9 @@ function CalendrierPage() {
   };
   const main = sel.events[0];
   const tags: CalTag[] = Array.from(new Set<CalTag>(sel.events.flatMap((e) => e.tags)));
-  const hadiths = sel.events.flatMap((e) => e.hadiths).filter((h, i, all) => all.findIndex((x) => x.ar === h.ar) === i);
+  const hadiths = sel.events
+    .flatMap((e) => e.hadiths)
+    .filter((h, i, all) => all.findIndex((x) => x.ar === h.ar) === i);
 
   return (
     <AppShell title="Calendrier" titleAr="التقويم" hideSettings>
@@ -302,14 +327,28 @@ function CalendrierPage() {
                   aria-pressed={isSel}
                   className={cn(
                     "relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-xl transition",
-                    isSel ? "bg-primary text-primary-foreground" : c.background && BG_CLASS[c.background],
+                    isSel
+                      ? "bg-primary text-primary-foreground"
+                      : c.background && BG_CLASS[c.background],
                     isToday && !isSel && "ring-2 ring-inset ring-primary",
                   )}
                 >
-                  <span className={cn("text-base leading-5", isSel || isToday ? "font-bold" : "font-medium")}>
+                  <span
+                    className={cn(
+                      "text-base leading-5",
+                      isSel || isToday ? "font-bold" : "font-medium",
+                    )}
+                  >
                     {big}
                   </span>
-                  {ck && <CycleIcon kind={ck} simple onDark={isSel} className="absolute right-1 top-1 size-3" />}
+                  {ck && (
+                    <CycleIcon
+                      kind={ck}
+                      simple
+                      onDark={isSel}
+                      className="absolute right-1 top-1 size-3"
+                    />
+                  )}
                   <span
                     className={cn(
                       "whitespace-nowrap text-[10px] leading-3",
@@ -321,7 +360,11 @@ function CalendrierPage() {
                   <span
                     className={cn(
                       "size-1.5 rounded-full",
-                      c.dot ? (isSel ? "bg-primary-foreground" : DOT_CLASS[c.dot]) : "bg-transparent",
+                      c.dot
+                        ? isSel
+                          ? "bg-primary-foreground"
+                          : DOT_CLASS[c.dot]
+                        : "bg-transparent",
                     )}
                   />
                 </button>
@@ -331,7 +374,11 @@ function CalendrierPage() {
         </div>
 
         <div className="flex items-center justify-between gap-2">
-          <div className="flex rounded-full bg-muted p-1" role="group" aria-label="Calendrier affiché">
+          <div
+            className="flex rounded-full bg-muted p-1"
+            role="group"
+            aria-label="Calendrier affiché"
+          >
             {(
               [
                 ["greg", "Grégorien"],
@@ -384,7 +431,10 @@ function CalendrierPage() {
           </div>
           {cycle && (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <Link to="/cycle" className="font-semibold text-foreground underline-offset-2 hover:underline">
+              <Link
+                to="/cycle"
+                className="font-semibold text-foreground underline-offset-2 hover:underline"
+              >
                 Mon cycle :
               </Link>
               <span className="flex items-center gap-1">
@@ -413,9 +463,12 @@ function CalendrierPage() {
             <p className="flex items-center gap-2 rounded-xl bg-rose-500/10 px-3 py-2 text-sm">
               <CycleIcon kind={cycleOf(selected)!} simple className="size-4 shrink-0" />
               <span>
-                <span className="font-semibold">Mon cycle</span> · {describeCycleDay(dayNum(isoOf(selected)), cycle)}
+                <span className="font-semibold">Mon cycle</span> ·{" "}
+                {describeCycleDay(dayNum(isoOf(selected)), cycle)}
                 {cycleOf(selected) !== "period" && (
-                  <span className="block text-[11px] text-muted-foreground">Estimation, pas une mesure.</span>
+                  <span className="block text-[11px] text-muted-foreground">
+                    Estimation, pas une mesure.
+                  </span>
                 )}
               </span>
             </p>
@@ -424,7 +477,10 @@ function CalendrierPage() {
             <>
               <div className="flex flex-wrap gap-1.5">
                 {tags.map((t) => (
-                  <span key={t} className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", TAG_CLASS[t])}>
+                  <span
+                    key={t}
+                    className={cn("rounded-full px-2.5 py-1 text-xs font-semibold", TAG_CLASS[t])}
+                  >
                     {CAL_TAG_LABELS[t]}
                   </span>
                 ))}
@@ -442,14 +498,20 @@ function CalendrierPage() {
               ))}
               {hadiths.map((h) => (
                 <figure key={h.ar} className="space-y-2 rounded-xl bg-muted/60 p-4">
-                  <p lang="ar" dir="rtl" className="font-arabic text-xl leading-[2.1] text-foreground">
+                  <p
+                    lang="ar"
+                    dir="rtl"
+                    className="font-arabic text-xl leading-[2.1] text-foreground"
+                  >
                     {h.ar}
                   </p>
                   <p className="text-sm leading-relaxed text-foreground/90">« {h.fr} »</p>
                   <figcaption className="text-xs font-semibold text-primary">
                     {h.source}
                     {h.translationStatus === "draft" && (
-                      <span className="ml-1.5 font-normal text-muted-foreground">· traduction brouillon</span>
+                      <span className="ml-1.5 font-normal text-muted-foreground">
+                        · traduction brouillon
+                      </span>
                     )}
                   </figcaption>
                 </figure>
@@ -479,11 +541,15 @@ function CalendrierPage() {
                     <span className="block text-sm font-bold text-primary">{shortGreg(date)}</span>
                     <span className="block text-[11px] text-muted-foreground">{hijriFr(date)}</span>
                   </span>
-                  <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">{event.title}</span>
+                  <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">
+                    {event.title}
+                  </span>
                   <span
                     className={cn(
                       "shrink-0",
-                      event.background ? cn("h-3 w-4 rounded", BG_CLASS[event.background]) : "size-2 rounded-full",
+                      event.background
+                        ? cn("h-3 w-4 rounded", BG_CLASS[event.background])
+                        : "size-2 rounded-full",
                       !event.background && event.dot && DOT_CLASS[event.dot],
                     )}
                   />
@@ -505,7 +571,9 @@ function CalendrierPage() {
                 onClick={() => setOffset(v)}
                 className={cn(
                   "h-10 flex-1 rounded-xl border text-sm font-semibold transition",
-                  offset === v ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground",
+                  offset === v
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "border-border text-muted-foreground",
                 )}
               >
                 {v === 0 ? "Calcul" : v > 0 ? "+1 jour" : "−1 jour"}
@@ -513,8 +581,8 @@ function CalendrierPage() {
             ))}
           </div>
           <p className="text-xs leading-snug text-muted-foreground">
-            Dates calculées (calendrier Umm al-Qurā), prévisionnelles. Si votre mosquée annonce le début du mois un
-            jour plus tôt ou plus tard, décalez ici : tout le calendrier suit.
+            Dates calculées (calendrier Umm al-Qurā), prévisionnelles. Si votre mosquée annonce le
+            début du mois un jour plus tôt ou plus tard, décalez ici : tout le calendrier suit.
           </p>
         </section>
       </div>

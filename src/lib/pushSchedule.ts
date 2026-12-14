@@ -16,7 +16,12 @@ import {
   resolveReminderTimeOn,
   type ReminderConfig,
 } from "@/lib/reminders";
-import { DEFAULT_SMART_PREFS, inQuietHours, wirdModeOf, type SmartReminderPrefs } from "@/lib/smartReminders";
+import {
+  DEFAULT_SMART_PREFS,
+  inQuietHours,
+  wirdModeOf,
+  type SmartReminderPrefs,
+} from "@/lib/smartReminders";
 import { getWirdResumeTarget, type WirdState } from "@/lib/khatma";
 import { adhkarStatus, pagesLeft } from "@/lib/todayState";
 
@@ -57,7 +62,10 @@ function prayerInstants(date: Date, t: PrayerTimings | null): number[] {
 
 export async function buildPushSchedule(now = new Date()): Promise<PushItem[]> {
   const reminders = readJSON<ReminderConfig[]>("adhkar:reminders", DEFAULT_REMINDERS);
-  const smart: SmartReminderPrefs = { ...DEFAULT_SMART_PREFS, ...readJSON<Partial<SmartReminderPrefs>>("adhkar:smart-reminders", {}) };
+  const smart: SmartReminderPrefs = {
+    ...DEFAULT_SMART_PREFS,
+    ...readJSON<Partial<SmartReminderPrefs>>("adhkar:smart-reminders", {}),
+  };
   const settings = getPrayerSettings();
   const wird = readJSON<WirdState | null>("adhkar:wird", null);
   const lastPage = readJSON<number | null>("quran-last-page", null);
@@ -68,7 +76,9 @@ export async function buildPushSchedule(now = new Date()): Promise<PushItem[]> {
   const evening = adhkarStatus(eveningAdhkar, counts);
 
   const active = smart.enabled
-    ? reminders.filter((r) => !["matin", "soir", "wird"].includes(r.id) && (smart.prayers || !r.prayerKey))
+    ? reminders.filter(
+        (r) => !["matin", "soir", "wird"].includes(r.id) && (smart.prayers || !r.prayerKey),
+      )
     : reminders;
 
   const planned: Planned[] = [];
@@ -97,7 +107,14 @@ export async function buildPushSchedule(now = new Date()): Promise<PushItem[]> {
           : r.prayerKey && !r.fixed
             ? `C'est l'heure de ${r.label}`
             : "Toucher pour ouvrir";
-      planned.push({ at: atOn(date, hhmm), title: r.label, body, url: r.deepLink, tag: r.id, flex: false });
+      planned.push({
+        at: atOn(date, hhmm),
+        title: r.label,
+        body,
+        url: r.deepLink,
+        tag: r.id,
+        flex: false,
+      });
     }
 
     if (!smart.enabled) continue;
@@ -105,20 +122,39 @@ export async function buildPushSchedule(now = new Date()): Promise<PushItem[]> {
     // 2. Adhkār du matin / du soir (matin : Fajr+5 min, soir : ʿAsr+5 min, ou heure précise).
     if (smart.adhkar) {
       const specs = [
-        { cat: "morning" as const, fixed: smart.morningTime, base: timings?.Fajr, status: morning, path: "/matin" },
-        { cat: "evening" as const, fixed: smart.eveningTime, base: timings?.Asr, status: evening, path: "/soir" },
+        {
+          cat: "morning" as const,
+          fixed: smart.morningTime,
+          base: timings?.Fajr,
+          status: morning,
+          path: "/matin",
+        },
+        {
+          cat: "evening" as const,
+          fixed: smart.eveningTime,
+          base: timings?.Asr,
+          status: evening,
+          path: "/soir",
+        },
       ];
       for (const sp of specs) {
         if (day === 0 && sp.status.done) continue;
         const at = sp.fixed ? atOn(date, sp.fixed) : sp.base ? atOn(date, sp.base, 5) : null;
         if (at === null) continue;
-        if (!sp.fixed && sp.cat === "morning" && timings?.Dhuhr && at >= atOn(date, timings.Dhuhr)) continue;
+        if (!sp.fixed && sp.cat === "morning" && timings?.Dhuhr && at >= atOn(date, timings.Dhuhr))
+          continue;
         const id = `adhkar-${sp.cat}-${dayStr}`;
         planned.push({
           at,
           title: sp.cat === "morning" ? "Adhkār du matin" : "Adhkār du soir",
-          body: sp.cat === "morning" ? "Commencez votre journée par le rappel d'Allah." : "Vos Adhkār du soir vous attendent.",
-          url: day === 0 && sp.status.firstUndoneIndex !== null ? `${sp.path}?i=${sp.status.firstUndoneIndex}` : sp.path,
+          body:
+            sp.cat === "morning"
+              ? "Commencez votre journée par le rappel d'Allah."
+              : "Vos Adhkār du soir vous attendent.",
+          url:
+            day === 0 && sp.status.firstUndoneIndex !== null
+              ? `${sp.path}?i=${sp.status.firstUndoneIndex}`
+              : sp.path,
           tag: id,
           intent: id,
           cta: sp.cat === "morning" ? "Continuer mes Adhkār" : "Les réciter",
@@ -151,7 +187,10 @@ export async function buildPushSchedule(now = new Date()): Promise<PushItem[]> {
                   ? `Il vous reste ${pagesLeft(target)} pages aujourd'hui.`
                   : "Il vous reste une page aujourd'hui."
                 : "Votre lecture du jour vous attend.",
-            url: day === 0 ? `/quran/page/${target.resumePage}?end=${target.endPage}&shared=wird` : "/wird",
+            url:
+              day === 0
+                ? `/quran/page/${target.resumePage}?end=${target.endPage}&shared=wird`
+                : "/wird",
             tag: id,
             intent: id,
             cta: "Reprendre ma lecture",

@@ -89,7 +89,12 @@ export function useDhikrLog() {
   return useLocalState<DhikrLog>(LOG_KEY, {});
 }
 /** Garde les 60 derniers jours seulement. */
-export function addToLog(log: DhikrLog, dhikrId: string, delta: number, day = todayKey()): DhikrLog {
+export function addToLog(
+  log: DhikrLog,
+  dhikrId: string,
+  delta: number,
+  day = todayKey(),
+): DhikrLog {
   const next: DhikrLog = { ...log };
   const today = { ...(next[day] ?? {}) };
   today[dhikrId] = Math.max(0, (today[dhikrId] ?? 0) + delta);
@@ -162,7 +167,8 @@ export function useLocalChallenges() {
 }
 
 export function challengeUrl(id: string): string {
-  const origin = typeof window !== "undefined" ? window.location.origin : "https://adhkar-gamma.vercel.app";
+  const origin =
+    typeof window !== "undefined" ? window.location.origin : "https://adhkar-gamma.vercel.app";
   return `${origin}/challenge/${id}`;
 }
 
@@ -237,15 +243,19 @@ export function shareTextForChallenge(c: {
   target: number;
 }): string {
   const goalLine =
-    c.type === "collective" ? `Objectif collectif : ${c.target.toLocaleString("fr-FR")}` : `Objectif du défi : ${c.target.toLocaleString("fr-FR")}`;
+    c.type === "collective"
+      ? `Objectif collectif : ${c.target.toLocaleString("fr-FR")}`
+      : `Objectif du défi : ${c.target.toLocaleString("fr-FR")}`;
   return `السلام عليكم ورحمة الله وبركاته 🌿\n\n${c.title}\n\n${dhikrShortTitle(c.dhikrId)}\n${goalLine}\n\nParticiper :\n${challengeUrl(c.id)}`;
 }
 
 /** Formule affichée sur le compteur de la salāt sur le Prophète ﷺ (défi du vendredi) :
  * la formule habituelle, étendue à sa famille et à ses compagnons. */
 export const SALAT_FORMULA = {
-  arabic: "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ وَعَلَىٰ آلِهِ وَصَحْبِهِ أَجْمَعِينَ",
-  phonetic: "Allâhumma salli wa sallim wa bârik 'alâ nabiyyinâ Muhammad wa 'alâ âlihi wa sahbihi ajma'în.",
+  arabic:
+    "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَىٰ نَبِيِّنَا مُحَمَّدٍ وَعَلَىٰ آلِهِ وَصَحْبِهِ أَجْمَعِينَ",
+  phonetic:
+    "Allâhumma salli wa sallim wa bârik 'alâ nabiyyinâ Muhammad wa 'alâ âlihi wa sahbihi ajma'în.",
   french:
     "Ô Allah, prie sur notre Prophète Muhammad, accorde-lui la paix et bénis-le, ainsi que sa famille et tous ses compagnons.",
 };

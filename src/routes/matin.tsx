@@ -20,7 +20,7 @@ export const Route = createFileRoute("/matin")({
     ],
   }),
   validateSearch: (search: Record<string, unknown>): { i?: number } => ({
-    i: search['i'] !== undefined ? Number(search['i']) : undefined,
+    i: search["i"] !== undefined ? Number(search["i"]) : undefined,
   }),
   component: MatinPage,
 });

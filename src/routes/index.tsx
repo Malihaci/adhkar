@@ -57,7 +57,11 @@ function Index() {
     <AppShell title="Accueil" homeHeader>
       {hydrated && !prefs.onboarded && <OnboardingModal />}
       <div className="space-y-3">
-        <p lang="ar" dir="rtl" className="-mb-2 -mt-1 text-center font-arabic text-[0.85rem] leading-[2] text-muted-foreground">
+        <p
+          lang="ar"
+          dir="rtl"
+          className="-mb-2 -mt-1 text-center font-arabic text-[0.85rem] leading-[2] text-muted-foreground"
+        >
           بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
         </p>
         <HomeHero />
@@ -85,9 +89,7 @@ function Index() {
         <HomeAyah now={period.now} />
         <HomeDua now={period.now} />
         <HomeHadith now={period.now} />
-
       </div>
-
     </AppShell>
   );
 }

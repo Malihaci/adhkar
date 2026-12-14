@@ -56,8 +56,12 @@ export function ActionCard({
         {icon}
       </span>
       <span className="min-w-0 flex-1 text-center">
-        <span className="block text-[15px] font-semibold leading-tight text-foreground">{title}</span>
-        {sub && <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{sub}</span>}
+        <span className="block text-[15px] font-semibold leading-tight text-foreground">
+          {title}
+        </span>
+        {sub && (
+          <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{sub}</span>
+        )}
         {pct !== undefined && (
           <span className="mt-2 block h-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--c)_18%,transparent)]">
             <span

@@ -24,7 +24,12 @@ function loadState() {
   if (existsSync(OUT_FILE)) {
     return JSON.parse(readFileSync(OUT_FILE, "utf8"));
   }
-  return { generatedAt: null, source: "https://archive.altadabbur.com/interface.php", pages: {}, errors: {} };
+  return {
+    generatedAt: null,
+    source: "https://archive.altadabbur.com/interface.php",
+    pages: {},
+    errors: {},
+  };
 }
 
 function saveState(state) {
@@ -44,7 +49,10 @@ function decodeEntities(s) {
 }
 
 function stripTags(s) {
-  return decodeEntities(s.replace(/<[^>]+>/g, "")).replace(/\r\n/g, " ").replace(/\s+/g, " ").trim();
+  return decodeEntities(s.replace(/<[^>]+>/g, ""))
+    .replace(/\r\n/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 /** Normalisation grossière pour comparer un fragment cité au texte réel de l'ayah (retire tashkeel/tatweel/ponctuation coranique). */
@@ -93,7 +101,10 @@ function parseWaqafat(html) {
       const idx = raw.indexOf(":");
       if (idx > -1) {
         sourceAuthor = raw.slice(0, idx).trim();
-        sourceReference = raw.slice(idx + 1).trim().replace(/\.$/, "");
+        sourceReference = raw
+          .slice(idx + 1)
+          .trim()
+          .replace(/\.$/, "");
       } else {
         sourceAuthor = raw || null;
       }
@@ -101,7 +112,12 @@ function parseWaqafat(html) {
     const qMatch = body.match(/<span class="tadobr_qus"\s*>([\s\S]*?)<\/span>/);
     const reflectionQuestionAr = qMatch ? stripTags(qMatch[1]) : null;
     if (!textAr || !explanationAr) {
-      items.push({ verseKey: `${sura}:${aya}`, needsReview: true, reason: "champ manquant après parsing", rawBody: body.slice(0, 500) });
+      items.push({
+        verseKey: `${sura}:${aya}`,
+        needsReview: true,
+        reason: "champ manquant après parsing",
+        rawBody: body.slice(0, 500),
+      });
       continue;
     }
     // La citation peut s'étendre sur plusieurs ayat : des marqueurs
@@ -114,7 +130,10 @@ function parseWaqafat(html) {
       scope = { scopeType: "verse", verseKey: `${sura}:${aya}` };
     } else {
       const lastMarker = markers[markers.length - 1];
-      const afterLast = textAr.slice(textAr.lastIndexOf(`﴿${intToArabic(lastMarker)}﴾`)).replace(/﴿[٠-٩]+﴾/g, "").trim();
+      const afterLast = textAr
+        .slice(textAr.lastIndexOf(`﴿${intToArabic(lastMarker)}﴾`))
+        .replace(/﴿[٠-٩]+﴾/g, "")
+        .trim();
       const endAya = afterLast.length > 0 ? lastMarker + 1 : lastMarker;
       const startAya = Number(aya);
       scope =
@@ -122,7 +141,14 @@ function parseWaqafat(html) {
           ? { scopeType: "verse_range", verseRange: `${sura}:${startAya}-${sura}:${endAya}` }
           : { scopeType: "verse", verseKey: `${sura}:${aya}` };
     }
-    items.push({ ...scope, textAr, explanationAr, sourceAuthor, sourceReference, reflectionQuestionAr });
+    items.push({
+      ...scope,
+      textAr,
+      explanationAr,
+      sourceAuthor,
+      sourceReference,
+      reflectionQuestionAr,
+    });
   }
   return items;
 }
@@ -190,7 +216,10 @@ function resolveScope(item, pageVerses) {
     if (sameSurah) {
       const ayat = keys.map((k) => Number(k.split(":")[1])).sort((a, b) => a - b);
       if (ayat[ayat.length - 1] - ayat[0] === ayat.length - 1) {
-        return { scopeType: "verse_range", verseRange: `${s0}:${ayat[0]}-${s0}:${ayat[ayat.length - 1]}` };
+        return {
+          scopeType: "verse_range",
+          verseRange: `${s0}:${ayat[0]}-${s0}:${ayat[ayat.length - 1]}`,
+        };
       }
     }
     return { scopeType: "page" };
@@ -210,7 +239,10 @@ async function main() {
       const waqafat = parseWaqafat(html);
       const tawjihatRaw = parseNumberedBlock(html, "instructions");
       const amalRaw = parseNumberedBlock(html, "todo");
-      const tawjihat = tawjihatRaw.map((it) => ({ textAr: it.textAr, ...resolveScope(it, pageVerses) }));
+      const tawjihat = tawjihatRaw.map((it) => ({
+        textAr: it.textAr,
+        ...resolveScope(it, pageVerses),
+      }));
       const amal = amalRaw.map((it) => ({ textAr: it.textAr, ...resolveScope(it, pageVerses) }));
       state.pages[key] = { waqafat, amal, tawjihat };
       delete state.errors[key];
@@ -223,8 +255,12 @@ async function main() {
     await sleep(DELAY_MS);
   }
   saveState(state);
-  console.log(`Terminé : ${done} pages extraites, ${failed} erreurs sur cette plage (${START}-${END}).`);
-  console.log(`Total cumulé dans le fichier : ${Object.keys(state.pages).length} pages, ${Object.keys(state.errors).length} en erreur.`);
+  console.log(
+    `Terminé : ${done} pages extraites, ${failed} erreurs sur cette plage (${START}-${END}).`,
+  );
+  console.log(
+    `Total cumulé dans le fichier : ${Object.keys(state.pages).length} pages, ${Object.keys(state.errors).length} en erreur.`,
+  );
 }
 
 main();

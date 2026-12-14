@@ -43,7 +43,7 @@ const fiche: SourateFicheLivre = {
       items: [
         {
           ar: "ملة الكفر واحدة، ولو تعددت واختلفت مذاهبهم، وكلهم داخلون تحت هذا الخطاب ﴿قُلْ يَـٰٓأَيُّهَا ٱلْكَـٰفِرُونَ ﴿١﴾﴾.",
-          fr: "La mécréance est une seule religion, même si ses doctrines sont nombreuses et différentes ; tous sont concernés par cet appel : « Dis : \"Ô vous les infidèles » (109:1)",
+          fr: 'La mécréance est une seule religion, même si ses doctrines sont nombreuses et différentes ; tous sont concernés par cet appel : « Dis : "Ô vous les infidèles » (109:1)',
           ayat: "1",
         },
         {

@@ -136,7 +136,13 @@ export function AutoTranslate({
   }, [storeKey, text, from]);
 
   if (state === "done" && fr) {
-    return <p className={className ?? "whitespace-pre-line text-[1.05rem] leading-[1.95] text-foreground"}>{fr}</p>;
+    return (
+      <p
+        className={className ?? "whitespace-pre-line text-[1.05rem] leading-[1.95] text-foreground"}
+      >
+        {fr}
+      </p>
+    );
   }
   if (state === "error") {
     const google = `https://translate.google.com/?sl=${from}&tl=fr&text=${encodeURIComponent(text.slice(0, 1500))}&op=translate`;
@@ -144,7 +150,12 @@ export function AutoTranslate({
       return (
         <p className="text-[11px] text-muted-foreground">
           Traduction indisponible ·{" "}
-          <a href={google} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary">
+          <a
+            href={google}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-primary"
+          >
             Google Traduction ↗
           </a>
         </p>
@@ -165,7 +176,12 @@ export function AutoTranslate({
         </p>
         <p className="mt-1 text-[11px] text-muted-foreground">
           Traduction indisponible pour le moment (texte original ci-dessus).{" "}
-          <a href={google} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary">
+          <a
+            href={google}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-primary"
+          >
             Google Traduction ↗
           </a>
         </p>

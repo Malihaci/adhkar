@@ -41,13 +41,22 @@ const fiche: SourateFicheLivre = {
     {
       titleAr: "المحور الرئيسي للسورة",
       titleFr: "Axe central de la sourate",
-      items: [{ ar: "التحذير من الانخداع بالسلطة والقوة.", fr: "La mise en garde contre l'illusion du pouvoir et de la force." }],
+      items: [
+        {
+          ar: "التحذير من الانخداع بالسلطة والقوة.",
+          fr: "La mise en garde contre l'illusion du pouvoir et de la force.",
+        },
+      ],
     },
     {
       titleAr: "مواضيع السورة المباركة",
       titleFr: "Thèmes de la sourate bénie",
       items: [
-        { ar: "بيان إمهال الله تعالى للمكذبين ﴿١٠﴾.", fr: "Le délai qu'Allah accorde à ceux qui démentent.", ayat: "10" },
+        {
+          ar: "بيان إمهال الله تعالى للمكذبين ﴿١٠﴾.",
+          fr: "Le délai qu'Allah accorde à ceux qui démentent.",
+          ayat: "10",
+        },
         {
           ar: "لا يزال البلاء بالمكذبين، حتى يرجعوا، أو يأخذهم الله ﴿١٠: ١٦﴾.",
           fr: "L'épreuve ne quitte pas ceux qui démentent, jusqu'à ce qu'ils reviennent ou qu'Allah les saisisse.",
@@ -58,7 +67,10 @@ const fiche: SourateFicheLivre = {
           fr: "Pharaon le tyran, trompé par sa force et son pouvoir, jusqu'à ce qu'Allah le saisisse.",
           ayat: "17-31",
         },
-        { ar: "عرض مصير الكافرين، ومصير المؤمنين.", fr: "Le sort des mécréants et celui des croyants." },
+        {
+          ar: "عرض مصير الكافرين، ومصير المؤمنين.",
+          fr: "Le sort des mécréants et celui des croyants.",
+        },
       ],
     },
     {
@@ -70,21 +82,28 @@ const fiche: SourateFicheLivre = {
           fr: "Quand Abū Jahl prétendit être le plus invulnérable et le plus puissant des gens de la vallée (de La Mecque), Allah le fit tuer le jour de Badr et fit descendre à son sujet des āyāt, pour blâmer et avertir quiconque suivrait sa voie d'orgueil.",
           ayat: "47-49",
           refAr: "رواه ابن جرير وابن المنذر عن قتادة",
-          refFr: "Rapporté par Ibn Jarīr (al-Ṭabarī) et Ibn al-Mundhir d'après Qatāda (selon le livre)",
+          refFr:
+            "Rapporté par Ibn Jarīr (al-Ṭabarī) et Ibn al-Mundhir d'après Qatāda (selon le livre)",
         },
         {
           ar: "قال تعالى: ﴿فَمَا بَكَتْ عَلَيْهِمُ ٱلسَّمَآءُ وَٱلْأَرْضُ وَمَا كَانُوا۟ مُنظَرِينَ ﴿٢٩﴾﴾\nقال ابن عباس (رضي الله عنهما):\nليس أحد من الخلائق إلا له باب في السماء ينزل منه رزقه ويصعد عَمَلُه، فإذا مات المؤمن فأغلق بابه من السماء، فَقَدَه فبكى عليه، وإذا فَقَدَه مُصلاَّه من الأرض التي كان يصلي فيها ويذكر الله فيها، بكت عليه، وإن قوم فرعون لم يكن لهم في الأرض آثار صالحة، ولم يكن يصعد إلى الله منهم خير، فلم تَبْكِ عليهم السماء والأرض.",
           fr: "Allah dit : « Ni le ciel ni la terre ne les pleurèrent et ils n'eurent aucun délai » (44:29)\nIbn ʿAbbās (qu'Allah les agrée) a dit : « Chaque créature a dans le ciel une porte par laquelle descend sa subsistance et monte son œuvre. Quand le croyant meurt et que sa porte au ciel se ferme, celle-ci le perd et le pleure ; et quand le lieu de la terre où il priait et invoquait Allah le perd, il le pleure. Les gens de Pharaon n'avaient laissé sur terre aucune trace de bien, et aucun bien ne montait d'eux vers Allah : le ciel et la terre ne les ont donc pas pleurés. »",
           ayat: "29",
           refAr: "رواه البيهقي في شعب الإيمان",
-          refFr: "Parole d'Ibn ʿAbbās rapportée par al-Bayhaqī dans Shuʿab al-Īmān (selon le livre)",
+          refFr:
+            "Parole d'Ibn ʿAbbās rapportée par al-Bayhaqī dans Shuʿab al-Īmān (selon le livre)",
         },
-        { ar: "إن الله ليملي للظالم حتى إذا أخذه لم يُفْلِته ﴿١٦﴾.", fr: "Allah accorde un délai à l'injuste, mais quand Il le saisit, Il ne le lâche plus.", ayat: "16" },
+        {
+          ar: "إن الله ليملي للظالم حتى إذا أخذه لم يُفْلِته ﴿١٦﴾.",
+          fr: "Allah accorde un délai à l'injuste, mais quand Il le saisit, Il ne le lâche plus.",
+          ayat: "16",
+        },
         {
           ar: "الفرق بين نِعمة (بالكسر) وبين نَعمة (بالفتح)، على وجهين:\nالوجه الأول: (نعمة) بكسر النون؛ تكون في المُلْك.\nو(نَعمة) بفتح النون؛ تكون في البدن والدِّين. (النضر بن شميل)\nالوجه الثاني: (نِعمة) بكسر النون، مِنَ المِنَّة وهو الإِفْضال والإِحْسان والعَطِيَّة.\nو(نَعمة) بفتح النون؛ مِنَ التَّنْعيم وهو سَعَةُ العَيْشِ والرَّاحة. (ابن زياد)\nوالخلاصة:\n(نِعمة): هي الشيء الذي أنعم الله عليك به.\n(نَعمة): هي الحالة التي أصبحت عليها وصرت إليها بعد أن أنعم الله عليك.",
           fr: "La différence entre « niʿma » (avec kasra) et « naʿma » (avec fatḥa) (āyah 27), selon deux explications :\nPremière (an-Naḍr ibn Shumayl) : « niʿma » concerne les biens et le pouvoir ; « naʿma » concerne le corps et la religion.\nSeconde (Ibn Ziyād) : « niʿma » vient de la faveur : la grâce, le bienfait, le don ; « naʿma » vient de l'aisance : une vie large et le repos.\nEn résumé : « niʿma » est la chose dont Allah t'a gratifié ; « naʿma » est l'état dans lequel tu te retrouves après qu'Allah t'a gratifié.",
           ayat: "27",
-          refFr: "Explications d'an-Naḍr ibn Shumayl et d'Ibn Ziyād, rapportées par l'auteur du livre",
+          refFr:
+            "Explications d'an-Naḍr ibn Shumayl et d'Ibn Ziyād, rapportées par l'auteur du livre",
         },
       ],
     },

@@ -77,11 +77,16 @@ export function VoiceSearchButton({
               onClick={() => startIn(c.lang)}
               className={cn(
                 "flex h-11 w-full items-center gap-2 rounded-xl px-3 text-sm font-semibold transition",
-                c.lang === last ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-muted",
+                c.lang === last
+                  ? "bg-primary text-primary-foreground"
+                  : "text-foreground hover:bg-muted",
               )}
             >
               <Mic className="size-4 shrink-0" />
-              <span lang={c.lang === "ar-SA" ? "ar" : "fr"} className={c.lang === "ar-SA" ? "font-arabic text-base" : ""}>
+              <span
+                lang={c.lang === "ar-SA" ? "ar" : "fr"}
+                className={c.lang === "ar-SA" ? "font-arabic text-base" : ""}
+              >
                 {c.label}
               </span>
             </button>

@@ -57,7 +57,8 @@ export const SALAWAT: SalatFormula[] = [
     id: "salam",
     title: "Le salut sur le Prophète (tachahhud)",
     arabic: "السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
-    french: "Que la paix soit sur toi, ô Prophète, ainsi que la miséricorde d'Allah et Ses bénédictions.",
+    french:
+      "Que la paix soit sur toi, ô Prophète, ainsi que la miséricorde d'Allah et Ses bénédictions.",
     source: "Al-Bukhārī 831, Muslim 402 (Ibn Masʿūd)",
   },
   {

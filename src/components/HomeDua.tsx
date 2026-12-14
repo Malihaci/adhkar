@@ -15,14 +15,32 @@ import type { ReadSegment } from "@/lib/readAloud";
  */
 function duaSegments(item: DuaMoment): ReadSegment[] {
   const fr: ReadSegment = { text: item.french, lang: "fr" };
-  const d = item.id.startsWith("app-") ? ALL_ADHKAR.find((x) => "app-" + x.id === item.id) : undefined;
+  const d = item.id.startsWith("app-")
+    ? ALL_ADHKAR.find((x) => "app-" + x.id === item.id)
+    : undefined;
   if (d?.verseKeys?.length) {
-    return [...d.verseKeys.map((k) => ({ text: k, lang: "ar" as const, audioSrc: verseAudioUrl("ghamdi", k), audioOnly: true })), fr];
+    return [
+      ...d.verseKeys.map((k) => ({
+        text: k,
+        lang: "ar" as const,
+        audioSrc: verseAudioUrl("ghamdi", k),
+        audioOnly: true,
+      })),
+      fr,
+    ];
   }
   if (d) return [{ text: item.arabic, lang: "ar", audioSrc: `/audio/adhkar/${d.id}.mp3` }, fr];
   const verse = /^Coran (\d{1,3}):(\d{1,3})(?![\d\s]*[-–])/.exec(item.source);
   if (verse) {
-    return [{ text: item.arabic, lang: "ar", audioSrc: verseAudioUrl("ghamdi", `${verse[1]}:${verse[2]}`), audioOnly: true }, fr];
+    return [
+      {
+        text: item.arabic,
+        lang: "ar",
+        audioSrc: verseAudioUrl("ghamdi", `${verse[1]}:${verse[2]}`),
+        audioOnly: true,
+      },
+      fr,
+    ];
   }
   // Doua tirée du Coran sans āyah unique identifiable : pas de voix de synthèse sur l'arabe.
   if (/Coran/i.test(item.source)) return [{ text: item.arabic, lang: "ar", audioOnly: true }, fr];
@@ -51,7 +69,9 @@ export function HomeDua({ now }: { now: Date }) {
   // Nouveau choix à chaque affichage de l'accueil et à chaque retour dans l'application.
   useEffect(() => {
     const next = () => {
-      const ids = duaListFor(new Date()).filter((d) => d.kind === "dua").map((d) => d.id);
+      const ids = duaListFor(new Date())
+        .filter((d) => d.kind === "dua")
+        .map((d) => d.id);
       setOffset(0);
       setStartId(ids[pickNextEachTime("dua", ids)] ?? null);
     };
@@ -59,11 +79,17 @@ export function HomeDua({ now }: { now: Date }) {
     return onAppReturn(next);
   }, []);
   if (n === 0 || startId === null) return null;
-  const start = Math.max(0, list.findIndex((d) => d.id === startId));
+  const start = Math.max(
+    0,
+    list.findIndex((d) => d.id === startId),
+  );
   const item = list[(((start + offset) % n) + n) % n];
   const dhikr = isDhikr(item);
   return (
-    <section aria-label={dhikr ? "Dhikr du moment" : "Doua du moment"} className="rounded-2xl border border-border/60 bg-muted/40 px-4 py-3">
+    <section
+      aria-label={dhikr ? "Dhikr du moment" : "Doua du moment"}
+      className="rounded-2xl border border-border/60 bg-muted/40 px-4 py-3"
+    >
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -76,7 +102,11 @@ export function HomeDua({ now }: { now: Date }) {
 
       {open && (
         <div className="mt-2">
-          <p lang="ar" dir="rtl" className="py-2 text-center font-arabic text-[1.2rem] leading-[2.2] text-foreground">
+          <p
+            lang="ar"
+            dir="rtl"
+            className="py-2 text-center font-arabic text-[1.2rem] leading-[2.2] text-foreground"
+          >
             {item.arabic}
           </p>
           <p className="text-[13px] leading-snug text-foreground">{item.french}</p>
@@ -90,11 +120,16 @@ export function HomeDua({ now }: { now: Date }) {
           </p>
           {item.actions && item.actions.length > 0 && (
             <div className="mt-3 rounded-xl border border-primary/20 bg-primary/5 px-3 py-2.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">À mettre en pratique</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+                À mettre en pratique
+              </p>
               <ul className="mt-1.5 space-y-1 text-[13px] leading-snug text-foreground">
                 {item.actions.map((a) => (
                   <li key={a} className="flex gap-2">
-                    <span aria-hidden className="mt-[7px] size-1.5 shrink-0 rounded-full bg-primary" />
+                    <span
+                      aria-hidden
+                      className="mt-[7px] size-1.5 shrink-0 rounded-full bg-primary"
+                    />
                     <span>{a}</span>
                   </li>
                 ))}

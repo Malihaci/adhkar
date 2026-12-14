@@ -9,7 +9,10 @@ export const Route = createFileRoute("/qibla")({
   head: () => ({
     meta: [
       { title: "Qibla — direction de la Kaaba" },
-      { name: "description", content: "La direction de la Qibla depuis votre position, avec boussole." },
+      {
+        name: "description",
+        content: "La direction de la Qibla depuis votre position, avec boussole.",
+      },
     ],
   }),
   component: QiblaPage,
@@ -32,7 +35,8 @@ export function qiblaBearing(lat: number, lon: number): number {
 function distanceKm(lat: number, lon: number): number {
   const dp = rad(KAABA.lat - lat);
   const dl = rad(KAABA.lon - lon);
-  const a = Math.sin(dp / 2) ** 2 + Math.cos(rad(lat)) * Math.cos(rad(KAABA.lat)) * Math.sin(dl / 2) ** 2;
+  const a =
+    Math.sin(dp / 2) ** 2 + Math.cos(rad(lat)) * Math.cos(rad(KAABA.lat)) * Math.sin(dl / 2) ** 2;
   return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
@@ -81,7 +85,8 @@ function QiblaPage() {
       return;
     }
     const s = getPrayerSettings();
-    if (s.latitude != null && s.longitude != null) setPos({ lat: s.latitude, lon: s.longitude, label: s.city });
+    if (s.latitude != null && s.longitude != null)
+      setPos({ lat: s.latitude, lon: s.longitude, label: s.city });
   }, []);
 
   const locate = () => {
@@ -138,8 +143,11 @@ function QiblaPage() {
   }, [feed]);
 
   useEffect(() => {
-    const D = (window as unknown as { DeviceOrientationEvent?: { requestPermission?: () => Promise<string> } })
-      .DeviceOrientationEvent;
+    const D = (
+      window as unknown as {
+        DeviceOrientationEvent?: { requestPermission?: () => Promise<string> };
+      }
+    ).DeviceOrientationEvent;
     if (D && typeof D.requestPermission === "function") {
       setNeedPermission(true); // iPhone : l'autorisation doit venir d'un appui
       return;
@@ -148,8 +156,11 @@ function QiblaPage() {
   }, [listen]);
 
   const enableCompass = async () => {
-    const D = (window as unknown as { DeviceOrientationEvent?: { requestPermission?: () => Promise<string> } })
-      .DeviceOrientationEvent;
+    const D = (
+      window as unknown as {
+        DeviceOrientationEvent?: { requestPermission?: () => Promise<string> };
+      }
+    ).DeviceOrientationEvent;
     try {
       const r = await D?.requestPermission?.();
       if (r === "granted") {
@@ -182,10 +193,16 @@ function QiblaPage() {
 
   return (
     <div
-      className={cn("min-h-[100dvh] transition-colors duration-500", aligned ? "text-white" : "bg-background text-foreground")}
+      className={cn(
+        "min-h-[100dvh] transition-colors duration-500",
+        aligned ? "text-white" : "bg-background text-foreground",
+      )}
       style={
         aligned
-          ? { background: "radial-gradient(120% 80% at 50% 38%, #0f8a5f 0%, #065f46 55%, #022c22 100%)" }
+          ? {
+              background:
+                "radial-gradient(120% 80% at 50% 38%, #0f8a5f 0%, #065f46 55%, #022c22 100%)",
+            }
           : undefined
       }
     >
@@ -212,9 +229,12 @@ function QiblaPage() {
         {!pos ? (
           <section className="surface-card mt-4 px-5 py-8 text-center text-foreground">
             <Compass className="mx-auto size-8 text-primary" />
-            <p className="mt-3 font-display text-lg font-semibold">Trouver la direction de la Qibla</p>
+            <p className="mt-3 font-display text-lg font-semibold">
+              Trouver la direction de la Qibla
+            </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              Votre position sert uniquement à calculer la direction, elle reste sur votre téléphone.
+              Votre position sert uniquement à calculer la direction, elle reste sur votre
+              téléphone.
             </p>
             <button
               type="button"
@@ -240,7 +260,12 @@ function QiblaPage() {
             </p>
 
             <div className="relative mx-auto mt-2 aspect-square w-full max-w-[24rem]">
-              <svg viewBox="-135 -135 270 270" className="h-full w-full overflow-visible" role="img" aria-label="Boussole de la Qibla">
+              <svg
+                viewBox="-135 -135 270 270"
+                className="h-full w-full overflow-visible"
+                role="img"
+                aria-label="Boussole de la Qibla"
+              >
                 <defs>
                   <filter id="qglow" x="-50%" y="-50%" width="200%" height="200%">
                     <feGaussianBlur stdDeviation="6" />
@@ -250,7 +275,9 @@ function QiblaPage() {
                 <g style={{ transform: `rotate(${rotation}deg)`, transformOrigin: "0 0" }}>
                   <circle
                     r="108"
-                    className={aligned ? "fill-none stroke-emerald-200/70" : "fill-none stroke-border"}
+                    className={
+                      aligned ? "fill-none stroke-emerald-200/70" : "fill-none stroke-border"
+                    }
                     strokeWidth="9"
                   />
                   <circle r="104" className={aligned ? "fill-white" : "fill-card"} />
@@ -283,7 +310,11 @@ function QiblaPage() {
                       transform={`rotate(${a})`}
                       className={cn(
                         "text-[16px] font-extrabold",
-                        l === "N" ? "fill-red-500" : aligned ? "fill-emerald-900" : "fill-foreground",
+                        l === "N"
+                          ? "fill-red-500"
+                          : aligned
+                            ? "fill-emerald-900"
+                            : "fill-foreground",
                       )}
                     >
                       {l}
@@ -291,7 +322,9 @@ function QiblaPage() {
                   ))}
                   {/* La Kaaba sur le bord, à la direction de la Qibla */}
                   <g transform={`rotate(${bearing ?? 0})`}>
-                    {aligned && <circle cy="-112" r="24" fill="#fcd34d" opacity="0.8" filter="url(#qglow)" />}
+                    {aligned && (
+                      <circle cy="-112" r="24" fill="#fcd34d" opacity="0.8" filter="url(#qglow)" />
+                    )}
                     <g transform="translate(0 -112)">
                       <rect x="-17" y="-17" width="34" height="34" rx="6" fill="#fff" />
                       <rect x="-13" y="-13" width="26" height="26" rx="3" fill="#111" />
@@ -302,8 +335,14 @@ function QiblaPage() {
                 </g>
                 {/* Aiguille fixe : elle indique où pointe le haut du téléphone */}
                 <g>
-                  <polygon points="0,-46 -12,6 12,6" className={aligned ? "fill-emerald-700" : "fill-primary"} />
-                  <polygon points="-12,12 12,12 0,50" className={aligned ? "fill-emerald-100" : "fill-muted"} />
+                  <polygon
+                    points="0,-46 -12,6 12,6"
+                    className={aligned ? "fill-emerald-700" : "fill-primary"}
+                  />
+                  <polygon
+                    points="-12,12 12,12 0,50"
+                    className={aligned ? "fill-emerald-100" : "fill-muted"}
+                  />
                 </g>
               </svg>
             </div>
@@ -322,7 +361,8 @@ function QiblaPage() {
                   </button>
                 ) : (
                   <p className="mt-3 text-xs text-muted-foreground">
-                    Pas de boussole détectée : orientez-vous à {Math.round(bearing ?? 0)}° par rapport au nord.
+                    Pas de boussole détectée : orientez-vous à {Math.round(bearing ?? 0)}° par
+                    rapport au nord.
                   </p>
                 ))}
             </div>
@@ -336,15 +376,20 @@ function QiblaPage() {
                 aligned ? "border-white/50" : "border-border",
               )}
             >
-              <LocateFixed className="size-4" /> {locating ? "Recherche…" : "Actualiser ma position"}
+              <LocateFixed className="size-4" />{" "}
+              {locating ? "Recherche…" : "Actualiser ma position"}
             </button>
             <p className={cn("mt-3 text-center text-[11px] leading-relaxed", soft)}>
-              Éloignez le téléphone des objets métalliques et aimants, et bougez-le en « 8 » pour étalonner la boussole.
+              Éloignez le téléphone des objets métalliques et aimants, et bougez-le en « 8 » pour
+              étalonner la boussole.
             </p>
           </>
         )}
         {error && (
-          <p role="alert" className="mt-3 rounded-xl bg-destructive/10 px-3 py-2 text-xs text-destructive">
+          <p
+            role="alert"
+            className="mt-3 rounded-xl bg-destructive/10 px-3 py-2 text-xs text-destructive"
+          >
             {error}
           </p>
         )}

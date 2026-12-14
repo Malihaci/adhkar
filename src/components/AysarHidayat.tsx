@@ -27,7 +27,11 @@ export function AysarHidayat({
         {items.map((h, i) => (
           <li key={i} className="rounded-2xl border border-border bg-background p-3">
             {show !== "fr" && (
-              <p lang="ar" dir="rtl" className="font-naskh text-right text-[1.1rem] leading-[2.1] text-foreground">
+              <p
+                lang="ar"
+                dir="rtl"
+                className="font-naskh text-right text-[1.1rem] leading-[2.1] text-foreground"
+              >
                 {h}
               </p>
             )}

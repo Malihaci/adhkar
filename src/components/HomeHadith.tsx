@@ -13,12 +13,23 @@ const DUA_BY_HADITH = new Map<string, HadithDua>();
 for (const d of DUA_POOL) {
   if (d.kind !== "hadith" || !d.dua) continue;
   const m = /Al-Bukhārī (\d+)/.exec(d.source);
-  if (m) DUA_BY_HADITH.set(`court-${m[1]}`, { arabic: d.dua.arabic, french: d.dua.french, source: d.dua.source });
+  if (m)
+    DUA_BY_HADITH.set(`court-${m[1]}`, {
+      arabic: d.dua.arabic,
+      french: d.dua.french,
+      source: d.dua.source,
+    });
 }
 
-const court: HadithShown[] = HADITH_COURT.map((h) => ({ ...h, id: `court-${h.n}`, label: `Al-Bukhārī ${h.n}` }));
+const court: HadithShown[] = HADITH_COURT.map((h) => ({
+  ...h,
+  id: `court-${h.n}`,
+  label: `Al-Bukhārī ${h.n}`,
+}));
 /** 40 d'an-Nawawī : seulement ceux rapportés par Al-Bukhārī et/ou Muslim (le n° 1 est déjà dans `court`). */
-const nawawi: HadithShown[] = NAWAWI_40.filter((h) => h.n !== 1 && /^(Al-Bukhārī|Muslim)/.test(h.source)).map((h) => ({
+const nawawi: HadithShown[] = NAWAWI_40.filter(
+  (h) => h.n !== 1 && /^(Al-Bukhārī|Muslim)/.test(h.source),
+).map((h) => ({
   id: `nawawi-${h.n}`,
   label: `${h.source} · 40 hadiths d'an-Nawawī, n° ${h.n}`,
   ar: h.ar,
@@ -54,8 +65,13 @@ export function HomeHadith(_props: { now: Date }) {
   if (start === null || n === 0) return null;
   const h = POOL[(((start + step) % n) + n) % n];
   return (
-    <section aria-label="Un hadith à retenir" className="rounded-2xl border border-border/60 bg-muted/40 px-4 py-3">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Un hadith à retenir</p>
+    <section
+      aria-label="Un hadith à retenir"
+      className="rounded-2xl border border-border/60 bg-muted/40 px-4 py-3"
+    >
+      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+        Un hadith à retenir
+      </p>
       <div className="mt-2">
         <HadithCard h={h} dua={DUA_BY_HADITH.get(h.id)} />
       </div>

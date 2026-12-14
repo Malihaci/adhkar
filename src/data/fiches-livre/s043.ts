@@ -28,7 +28,7 @@ const fiche: SourateFicheLivre = {
       items: [
         {
           ar: "بدأت السورة بتقرير أن الله خالق السموات والأرض\n﴿وَلَئِن سَأَلْتَهُم مَّنْ خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ لَيَقُولُنَّ خَلَقَهُنَّ ٱلْعَزِيزُ ٱلْعَلِيمُ ﴿٩﴾﴾.",
-          fr: "Elle commence en établissant qu'Allah est le Créateur des cieux et de la terre : « Et si tu leur demandes : \"Qui a créé les cieux et la terre ?\" Ils diront très certainement : \"Le Puissant, l'Omniscient les a créés » (43:9).",
+          fr: 'Elle commence en établissant qu\'Allah est le Créateur des cieux et de la terre : « Et si tu leur demandes : "Qui a créé les cieux et la terre ?" Ils diront très certainement : "Le Puissant, l\'Omniscient les a créés » (43:9).',
           ayat: "9",
         },
         {
@@ -41,7 +41,12 @@ const fiche: SourateFicheLivre = {
     {
       titleAr: "المحور الرئيسي للسورة",
       titleFr: "Axe central de la sourate",
-      items: [{ ar: "التحذير من فتنة الدنيا وزينتها.", fr: "La mise en garde contre la tentation de ce monde et de ses parures." }],
+      items: [
+        {
+          ar: "التحذير من فتنة الدنيا وزينتها.",
+          fr: "La mise en garde contre la tentation de ce monde et de ses parures.",
+        },
+      ],
     },
     {
       titleAr: "مواضيع السورة المباركة",

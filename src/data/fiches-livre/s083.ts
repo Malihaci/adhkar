@@ -77,7 +77,8 @@ const fiche: SourateFicheLivre = {
           fr: "Quand le Prophète ﷺ arriva à Médine, ses habitants étaient parmi les pires pour la pesée. Allah révéla ces āyāt, et ils devinrent parmi les meilleurs pour la pesée. C'est une preuve de la valeur du bon caractère et du bon comportement dans les échanges en islam.",
           ayat: "1-6",
           refAr: "التعليقات الحسان على صحيح ابن حبان للألباني",
-          refFr: "Rapporté dans Ṣaḥīḥ Ibn Ḥibbān ; al-Albānī, at-Taʿlīqāt al-Ḥisān (selon le livre)",
+          refFr:
+            "Rapporté dans Ṣaḥīḥ Ibn Ḥibbān ; al-Albānī, at-Taʿlīqāt al-Ḥisān (selon le livre)",
         },
         {
           ar: "قال بعض السلف عند قوله تعالى ﴿وَمِزَاجُهُۥ مِن تَسْنِيمٍ ﴿٢٧﴾﴾، هي عين في الجنة، يشرب منها المقربون صِرفاً، وتُمْزج لأصحاب اليمين. (تفسير السمعاني)",

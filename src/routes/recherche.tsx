@@ -11,8 +11,7 @@ export const Route = createFileRoute("/recherche")({
       { title: "Recherche — NurMaLiHa" },
       {
         name: "description",
-        content:
-          "Recherchez par mot arabe, français, phonétique ou référence de hadith.",
+        content: "Recherchez par mot arabe, français, phonétique ou référence de hadith.",
       },
       { property: "og:title", content: "NurMaLiHa — Recherche" },
       {
@@ -71,13 +70,10 @@ function RecherchePage() {
 
       {!q.trim() ? (
         <p className="text-center text-sm text-muted-foreground">
-          Commencez à taper pour rechercher parmi {adhkar.length} adhkâr
-          authentiques.
+          Commencez à taper pour rechercher parmi {adhkar.length} adhkâr authentiques.
         </p>
       ) : results.length === 0 ? (
-        <p className="text-center text-sm text-muted-foreground">
-          Aucun résultat pour « {q} ».
-        </p>
+        <p className="text-center text-sm text-muted-foreground">Aucun résultat pour « {q} ».</p>
       ) : (
         <div className="space-y-5">
           {results.map((d, i) => (

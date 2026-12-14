@@ -29,7 +29,17 @@ const loose = (w: string) =>
 const wordRe = (words: string[]) =>
   new RegExp(`(?:^|[\\s،,.:"(])(?:${words.map(loose).join("|")})(?=[\\s،,.:"]|$)`, "gu");
 
-const CHAIN = wordRe(["حدثنا", "حدثني", "اخبرنا", "اخبرني", "انبانا", "عن", "سمعت", "سمع", "ان رسول"]);
+const CHAIN = wordRe([
+  "حدثنا",
+  "حدثني",
+  "اخبرنا",
+  "اخبرني",
+  "انبانا",
+  "عن",
+  "سمعت",
+  "سمع",
+  "ان رسول",
+]);
 const QALA = wordRe(["قال", "قالت", "يقول", "انه", "انها", "ان"]);
 const PROPHET = new RegExp(`${loose("النبي")}|${loose("رسول")}${DIAC}\\s*${loose("الله")}`, "u");
 
@@ -96,7 +106,15 @@ function splitFrench(text: string): ReactNode[] {
   return out;
 }
 
-export function HadithText({ text, lang, whole }: { text: string; lang: "ar" | "fr"; whole?: boolean }) {
+export function HadithText({
+  text,
+  lang,
+  whole,
+}: {
+  text: string;
+  lang: "ar" | "fr";
+  whole?: boolean;
+}) {
   if (whole) {
     const hasQuote = lang === "ar" ? text.includes('"') : text.includes("«");
     if (!hasQuote) return strong("w", text);

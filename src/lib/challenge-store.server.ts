@@ -108,7 +108,10 @@ function redisStore(cfg: { url: string; token: string }): Store {
 
 function memoryStore(): Store {
   const g = globalThis as unknown as {
-    __dhikrMem?: { ch: Map<string, ChallengeRecord>; p: Map<string, Map<string, ParticipantRecord>> };
+    __dhikrMem?: {
+      ch: Map<string, ChallengeRecord>;
+      p: Map<string, Map<string, ParticipantRecord>>;
+    };
   };
   g.__dhikrMem ??= { ch: new Map(), p: new Map() };
   const mem = g.__dhikrMem;
@@ -212,7 +215,8 @@ export async function handleGet(request: Request, rawId: string): Promise<Respon
     const parts = await store.allParticipants(id);
     const total = parts.reduce((n, p) => n + p.c, 0);
     const token = new URL(request.url).searchParams.get("token");
-    const mine = token && tokenSchema.safeParse(token).success ? await store.getParticipant(id, token) : null;
+    const mine =
+      token && tokenSchema.safeParse(token).success ? await store.getParticipant(id, token) : null;
     const leaderboard = c.leaderboardEnabled
       ? [...parts]
           .sort((a, b) => b.c - a.c)
@@ -246,7 +250,8 @@ export async function handleJoin(request: Request, rawId: string): Promise<Respo
     const store = getStore();
     const c = await store.getChallenge(id);
     if (!c) return json({ error: "Défi introuvable." }, 404);
-    if (Date.now() > new Date(c.endsAt).getTime()) return json({ error: "Ce défi est terminé." }, 409);
+    if (Date.now() > new Date(c.endsAt).getTime())
+      return json({ error: "Ce défi est terminé." }, 409);
     const existing = await store.getParticipant(id, token);
     if (!existing && (await store.allParticipants(id)).length >= MAX_PARTICIPANTS) {
       return json({ error: "Ce défi est complet." }, 409);
@@ -278,13 +283,15 @@ export async function handleProgress(request: Request, rawId: string): Promise<R
     const store = getStore();
     const c = await store.getChallenge(id);
     if (!c) return json({ error: "Défi introuvable." }, 404);
-    if (Date.now() > new Date(c.endsAt).getTime()) return json({ error: "Ce défi est terminé." }, 409);
+    if (Date.now() > new Date(c.endsAt).getTime())
+      return json({ error: "Ce défi est terminé." }, 409);
     const p = await store.getParticipant(id, token);
     if (!p) return json({ error: "Participation introuvable." }, 404);
     const elapsedSec = Math.max(0, (Date.now() - p.u) / 1000);
     const maxCount = p.c + Math.floor(30 + 10 * elapsedSec);
     const next = Math.min(count, maxCount);
-    if (next !== p.c) await store.setParticipant(id, token, { ...p, c: next, u: Date.now() }, ttlFor(c.endsAt));
+    if (next !== p.c)
+      await store.setParticipant(id, token, { ...p, c: next, u: Date.now() }, ttlFor(c.endsAt));
     return json({ count: next });
   } catch (e) {
     return fail(e);

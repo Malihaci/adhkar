@@ -2,7 +2,15 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { ReadAloudBar } from "@/components/ReadAloudBar";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, Bookmark, ChevronLeft, ChevronRight, Languages, Lightbulb, PencilLine } from "lucide-react";
+import {
+  BookOpen,
+  Bookmark,
+  ChevronLeft,
+  ChevronRight,
+  Languages,
+  Lightbulb,
+  PencilLine,
+} from "lucide-react";
 import { useLocalState } from "@/lib/storage";
 import { fetchChapters } from "@/lib/mushaf";
 import { getSurahIntro } from "@/data/surah-intro";
@@ -23,7 +31,8 @@ function ayahNumbers(text: string): number[] {
   for (const part of text.split(/[,،;]/)) {
     const range = /(\d+)\s*[-–]\s*(\d+)/.exec(part);
     if (range) {
-      for (let n = Number(range[1]); n <= Number(range[2]) && n - Number(range[1]) < 300; n++) out.push(n);
+      for (let n = Number(range[1]); n <= Number(range[2]) && n - Number(range[1]) < 300; n++)
+        out.push(n);
     } else {
       for (const m of part.matchAll(/\d+/g)) out.push(Number(m[0]));
     }
@@ -55,7 +64,15 @@ function RefText({ text, surah }: { text: string; surah: number }) {
 /** Āyāt citées (« Āyāt 5 », « 2,5,7 », « 33-37 »). Chaque élément est un bloc cliquable :
  * un numéro seul = une āyah ; un intervalle (« 33-37 ») = un seul bloc pour toutes ses āyāt.
  * Le lien ouvre le Mushaf à la page de la première āyah, et toutes les āyāt du bloc sont surlignées. */
-function AyahLinks({ surah, text, label = "Versets" }: { surah: number; text: string; label?: string }) {
+function AyahLinks({
+  surah,
+  text,
+  label = "Versets",
+}: {
+  surah: number;
+  text: string;
+  label?: string;
+}) {
   const parts = text
     .split(/[,،;]/)
     .map((p) => p.trim())
@@ -124,7 +141,9 @@ function SouratePage() {
   };
   /** Progression existante : la dernière page lue tombe dans cette sourate (hors toute première page). */
   const resumePage =
-    chapterMeta && lastPage > chapterMeta.pages[0] && lastPage <= chapterMeta.pages[1] ? lastPage : null;
+    chapterMeta && lastPage > chapterMeta.pages[0] && lastPage <= chapterMeta.pages[1]
+      ? lastPage
+      : null;
 
   return (
     <div className="flex h-[calc(100dvh-4.5rem-env(safe-area-inset-bottom))] flex-col bg-background">
@@ -187,7 +206,8 @@ function SouratePage() {
           const dx = t.clientX - s.x;
           const dy = t.clientY - s.y;
           // Glissement franc et surtout horizontal : gauche = suivante, droite = précédente.
-          if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) goSurah(surah + (dx < 0 ? 1 : -1));
+          if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy))
+            goSurah(surah + (dx < 0 ? 1 : -1));
         }}
       >
         <div className="mx-auto max-w-2xl space-y-4 px-4 pb-8 pt-4">
@@ -200,7 +220,10 @@ function SouratePage() {
               </p>
               <p className="font-display text-xl font-bold leading-tight">
                 {chapterMeta.id}. {chapterMeta.nameSimple}
-                <span className="font-sans text-sm font-normal opacity-80"> · {chapterMeta.nameFrench}</span>
+                <span className="font-sans text-sm font-normal opacity-80">
+                  {" "}
+                  · {chapterMeta.nameFrench}
+                </span>
               </p>
               <p className="mt-1 text-xs opacity-75">
                 {[
@@ -259,17 +282,21 @@ function SouratePage() {
 
           {!fiche && guide && <GuideView guide={guide} />}
 
-          {!fiche && !guide && intro?.facts.map((fact) => (
-            <Card key={fact.label}>
-              <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">{fact.label}</p>
-              <p className="text-[0.95rem] leading-[1.85] text-foreground/90">{fact.textFr}</p>
-              <p className="mt-3 border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
-                Source : {fact.sourceTitle}
-                {fact.sourceAuthor ? ` — ${fact.sourceAuthor}` : ""}
-                {fact.sourceStatus === "needs_review" ? " · à valider" : ""}
-              </p>
-            </Card>
-          ))}
+          {!fiche &&
+            !guide &&
+            intro?.facts.map((fact) => (
+              <Card key={fact.label}>
+                <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">
+                  {fact.label}
+                </p>
+                <p className="text-[0.95rem] leading-[1.85] text-foreground/90">{fact.textFr}</p>
+                <p className="mt-3 border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
+                  Source : {fact.sourceTitle}
+                  {fact.sourceAuthor ? ` — ${fact.sourceAuthor}` : ""}
+                  {fact.sourceStatus === "needs_review" ? " · à valider" : ""}
+                </p>
+              </Card>
+            ))}
         </div>
       </div>
     </div>
@@ -279,9 +306,15 @@ function SouratePage() {
 function ExcerptCard({ item, surah }: { item: GuideExcerpt; surah: number }) {
   return (
     <Card>
-      <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">{item.title}</p>
+      <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">
+        {item.title}
+      </p>
       <AyahLinks surah={surah} text={item.ayat} />
-      <p lang="ar" dir="rtl" className="py-2 text-center font-arabic text-[1.15rem] leading-[2.2] text-foreground">
+      <p
+        lang="ar"
+        dir="rtl"
+        className="py-2 text-center font-arabic text-[1.15rem] leading-[2.2] text-foreground"
+      >
         {item.ar}
       </p>
       <p className="mt-2 text-[0.95rem] leading-[1.85] text-foreground/90">{item.fr}</p>
@@ -292,7 +325,19 @@ function ExcerptCard({ item, surah }: { item: GuideExcerpt; surah: number }) {
   );
 }
 
-function BookItem({ ar, fr, ayat, source, surah }: { ar: string; fr: string; ayat: string; source: string; surah: number }) {
+function BookItem({
+  ar,
+  fr,
+  ayat,
+  source,
+  surah,
+}: {
+  ar: string;
+  fr: string;
+  ayat: string;
+  source: string;
+  surah: number;
+}) {
   return (
     <Card>
       <p lang="ar" dir="rtl" className="font-arabic text-[1.05rem] leading-[2.1] text-foreground">
@@ -313,7 +358,9 @@ function GuideView({ guide }: { guide: SourateGuide }) {
     <div ref={readRef} className="space-y-4">
       <ReadAloudBar target={readRef} resetKey={String(guide.surah)} />
       <Card>
-        <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">Thème central</p>
+        <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">
+          Thème central
+        </p>
         <p lang="ar" dir="rtl" className="font-arabic text-[1.05rem] leading-[2.1] text-foreground">
           {guide.theme}
         </p>
@@ -355,16 +402,33 @@ function GuideView({ guide }: { guide: SourateGuide }) {
           Leçons à retenir
         </h2>
         {guide.lessons.map((l) => (
-          <BookItem key={l.ar} ar={l.ar} fr={l.fr} ayat={l.ayat} source={l.source} surah={guide.surah} />
+          <BookItem
+            key={l.ar}
+            ar={l.ar}
+            fr={l.fr}
+            ayat={l.ayat}
+            source={l.source}
+            surah={guide.surah}
+          />
         ))}
       </section>
     </div>
   );
 }
 
-function FicheLivreView({ fiche, ar, surah }: { fiche: SourateFicheLivre; ar: boolean; surah: number }) {
+function FicheLivreView({
+  fiche,
+  ar,
+  surah,
+}: {
+  fiche: SourateFicheLivre;
+  ar: boolean;
+  surah: number;
+}) {
   /** Un seul nom = celui de la carte verte : section masquée (pas de doublon). */
-  const sections = fiche.sections.filter((sec) => !(sec.titleFr.startsWith("Nom de la sourate") && sec.items.length === 1));
+  const sections = fiche.sections.filter(
+    (sec) => !(sec.titleFr.startsWith("Nom de la sourate") && sec.items.length === 1),
+  );
   return (
     <div className="space-y-4" dir={ar ? "rtl" : "ltr"} lang={ar ? "ar" : "fr"}>
       {sections.map((section) => (
@@ -381,10 +445,7 @@ function FicheLivreView({ fiche, ar, surah }: { fiche: SourateFicheLivre; ar: bo
           <Card>
             <ol className="space-y-3">
               {section.items.map((item, i) => (
-                <li
-                  key={i}
-                  className={i > 0 ? "border-t border-border/40 pt-3" : undefined}
-                >
+                <li key={i} className={i > 0 ? "border-t border-border/40 pt-3" : undefined}>
                   <p
                     className={
                       ar
@@ -399,7 +460,9 @@ function FicheLivreView({ fiche, ar, surah }: { fiche: SourateFicheLivre; ar: bo
                     <p className="mt-1 text-[11px] text-muted-foreground">({item.refAr})</p>
                   )}
                   {!ar && item.ayat && <AyahLinks surah={surah} text={item.ayat} label="Āyāt" />}
-                  {!ar && item.refFr && <p className="mt-1 text-[11px] text-muted-foreground">{item.refFr}</p>}
+                  {!ar && item.refFr && (
+                    <p className="mt-1 text-[11px] text-muted-foreground">{item.refFr}</p>
+                  )}
                 </li>
               ))}
             </ol>

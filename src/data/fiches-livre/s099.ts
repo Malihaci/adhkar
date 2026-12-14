@@ -4,7 +4,8 @@ const fiche: SourateFicheLivre = {
   surah: 99,
   pages: "314-315",
   headerAr: "السورة (مكية) عدد آياتها (٨)",
-  headerFr: "Le livre indique « mecquoise » ; elle est médinoise selon une partie des savants. 8 āyāt.",
+  headerFr:
+    "Le livre indique « mecquoise » ; elle est médinoise selon une partie des savants. 8 āyāt.",
   sections: [
     {
       titleAr: "أسماء السورة المباركة",
@@ -61,7 +62,8 @@ const fiche: SourateFicheLivre = {
           fr: "D'après Anas (qu'Allah l'agrée) : Abū Bakr mangeait avec le Prophète ﷺ quand furent révélées ces āyāt : « Quiconque fait un bien fût-ce du poids d'un atome, le verra et quiconque fait un mal fût-ce du poids d'un atome, le verra » (99:7-8) Abū Bakr leva la main et dit : « Ô Messager d'Allah, serai-je rétribué pour le poids d'un atome de mal que j'ai fait ? » Il dit : « Ô Abū Bakr, ce que tu as vu dans ce monde de désagréable correspond aux poids d'atomes de mal, et Allah te garde en réserve les poids d'atomes de bien, jusqu'à ce que tu les reçoives en entier le Jour de la Résurrection. »",
           ayat: "7-8",
           refAr: "رواه ابن جرير وابن أبي حاتم",
-          refFr: "Rapporté par Ibn Jarīr (aṭ-Ṭabarī) et Ibn Abī Ḥātim (selon le livre ; chaîne non vérifiée)",
+          refFr:
+            "Rapporté par Ibn Jarīr (aṭ-Ṭabarī) et Ibn Abī Ḥātim (selon le livre ; chaîne non vérifiée)",
         },
         {
           ar: "قال رسول الله ﷺ: الجنة، أقرب إلى أحدكم، مِنْ شراك نَعْله، والنار، مثل ذلك. (البخاري)\nقال ابن حجر في الفتح: فينبغي للمرء، ألاَّ يَزْهد، في قليل، مِنَ الخير، يأتيه، ولا في قليل، مِنَ الشَّر، أن يجتنبه، فإنه، لا يعلم الحسنة، التي يَرْحَمه الله بها، ولا السيئة، التي يَسْخَط عليه بها.",

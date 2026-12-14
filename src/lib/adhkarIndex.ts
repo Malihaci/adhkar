@@ -5,7 +5,13 @@
  *  - « liste naturelle » d'un dhikr, pour enchaîner sur le suivant sans sortir.
  */
 import type { Dhikr } from "@/data/adhkar";
-import { ALL_ADHKAR, apresPriereAdhkar, coucherAdhkar, sortieAdhkar, voyageAdhkar } from "@/data/adhkar-occasions";
+import {
+  ALL_ADHKAR,
+  apresPriereAdhkar,
+  coucherAdhkar,
+  sortieAdhkar,
+  voyageAdhkar,
+} from "@/data/adhkar-occasions";
 import { LIVRE_THEMES } from "@/data/adhkar-livre-2";
 import { livreAll } from "@/data/livre-book";
 import { RUQYA_TYPES } from "@/data/adhkar-ruqya";
@@ -56,30 +62,89 @@ export const ADHKAR_GROUPS: AdhkarGroup[] = [
     ar: "الصلاة",
     list: dedupe([...themes("purification", "priere", "ibadat"), ...apresPriereAdhkar]),
   },
-  { id: "voyage", label: "Voyage", ar: "السفر", list: dedupe([...voyageAdhkar, ...themes("voyage", "hajj")]) },
-  { id: "dormir", label: "Avant de dormir", ar: "النوم", list: dedupe([...coucherAdhkar, ...themes("sommeil", "reves")]) },
+  {
+    id: "voyage",
+    label: "Voyage",
+    ar: "السفر",
+    list: dedupe([...voyageAdhkar, ...themes("voyage", "hajj")]),
+  },
+  {
+    id: "dormir",
+    label: "Avant de dormir",
+    ar: "النوم",
+    list: dedupe([...coucherAdhkar, ...themes("sommeil", "reves")]),
+  },
   { id: "repas", label: "Repas", ar: "الطعام", list: dedupe(themes("repas", "tamam")) },
-  { id: "sante", label: "Santé, épreuves", ar: "المرض والمصيبة", list: dedupe(themes("maladie", "epreuve", "janaza")) },
+  {
+    id: "sante",
+    label: "Santé, épreuves",
+    ar: "المرض والمصيبة",
+    list: dedupe(themes("maladie", "epreuve", "janaza")),
+  },
   {
     id: "social",
     label: "Vie sociale",
     ar: "آداب المعاشرة",
     list: dedupe(
-      themes("relations", "societe", "mara", "mariage", "haqqkhalq", "assemblee", "kalam", "akhlaq", "sifat", "interdits"),
+      themes(
+        "relations",
+        "societe",
+        "mara",
+        "mariage",
+        "haqqkhalq",
+        "assemblee",
+        "kalam",
+        "akhlaq",
+        "sifat",
+        "interdits",
+      ),
     ),
   },
   {
     id: "tasbih",
     label: "Tasbīḥ, istighfār",
     ar: "التسبيح والاستغفار",
-    list: dedupe(themes("dhikr", "generaux", "haqqallah", "merites", "liqa", "nature", "matinsoir")),
+    list: dedupe(
+      themes("dhikr", "generaux", "haqqallah", "merites", "liqa", "nature", "matinsoir"),
+    ),
   },
 ].filter((g) => g.list.length > 0);
 
 /** Thèmes du livre déjà absorbés dans une tuile (pas répétés dans la grille). */
-export const GROUPED_THEMES = new Set(
-  ["maison","libas","nadafa","purification","priere","ibadat","voyage","hajj","sommeil","reves","repas","tamam","maladie","epreuve","janaza","relations","societe","mara","mariage","haqqkhalq","assemblee","kalam","akhlaq","sifat","interdits","dhikr","generaux","haqqallah","merites","liqa","nature","matinsoir"],
-);
+export const GROUPED_THEMES = new Set([
+  "maison",
+  "libas",
+  "nadafa",
+  "purification",
+  "priere",
+  "ibadat",
+  "voyage",
+  "hajj",
+  "sommeil",
+  "reves",
+  "repas",
+  "tamam",
+  "maladie",
+  "epreuve",
+  "janaza",
+  "relations",
+  "societe",
+  "mara",
+  "mariage",
+  "haqqkhalq",
+  "assemblee",
+  "kalam",
+  "akhlaq",
+  "sifat",
+  "interdits",
+  "dhikr",
+  "generaux",
+  "haqqallah",
+  "merites",
+  "liqa",
+  "nature",
+  "matinsoir",
+]);
 
 export const groupById = (id: string | undefined) =>
   ADHKAR_GROUPS.find((g) => g.id === id) ?? RUQYA_TYPES.find((g) => g.id === id);
@@ -103,7 +168,22 @@ const SEARCHABLE: Dhikr[] = (() => {
  * servent qu'à chercher : ils ne sont jamais affichés comme texte du dhikr.
  */
 const CONTEXT_WORDS: Record<string, string[]> = {
-  sante: ["مرض", "مريض", "سقم", "شفاء", "عافية", "وجع", "ألم", "مصيبة", "malade", "maladie", "guérison", "douleur", "santé", "épreuve"],
+  sante: [
+    "مرض",
+    "مريض",
+    "سقم",
+    "شفاء",
+    "عافية",
+    "وجع",
+    "ألم",
+    "مصيبة",
+    "malade",
+    "maladie",
+    "guérison",
+    "douleur",
+    "santé",
+    "épreuve",
+  ],
   voyage: ["سفر", "مسافر", "ركوب", "voyage", "voyager", "trajet", "voiture"],
   dormir: ["نوم", "منام", "رؤيا", "dormir", "sommeil", "coucher", "rêve"],
   repas: ["طعام", "أكل", "شرب", "manger", "repas", "boire", "nourriture"],
@@ -138,7 +218,8 @@ const SYNONYMS: string[][] = [
   ["dette", "dettes", "دين"],
   ["pardon", "استغفار", "مغفره"],
 ];
-const hasWord = (h: string, w: string) => new RegExp(`(^|[^\\p{L}])(ال|ب|و|ف|ل)?${w}([^\\p{L}]|$)`, "u").test(h);
+const hasWord = (h: string, w: string) =>
+  new RegExp(`(^|[^\\p{L}])(ال|ب|و|ف|ل)?${w}([^\\p{L}]|$)`, "u").test(h);
 
 /** Texte propre du dhikr (titre, arabe, traduction…). */
 const haystack = new Map<string, string>(
@@ -166,7 +247,11 @@ export function searchAdhkar(query: string, limit = 60): Dhikr[] {
   // « الصوم » trouve aussi « صوم », « بصوم », « صومه »…
   const words = q.split(" ").map((w) => (/^ال[\u0621-\u064A]{3,}$/.test(w) ? w.slice(2) : w));
   // Un mot entier compte plus qu'un début de mot (« مرض » avant « مرضاة »).
-  const whole = (h: string, w: string) => new RegExp(`(^|[^\\p{L}])(ال|ب|و|ف|ل)?${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^\\p{L}]|$)`, "u").test(h);
+  const whole = (h: string, w: string) =>
+    new RegExp(
+      `(^|[^\\p{L}])(ال|ب|و|ف|ل)?${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^\\p{L}]|$)`,
+      "u",
+    ).test(h);
   const scored: { d: Dhikr; score: number }[] = [];
   const seenText = new Set<string>();
   for (const d of SEARCHABLE) {

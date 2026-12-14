@@ -598,7 +598,19 @@ export const reveilAdhkar: Dhikr[] = [
     authenticityGrader: "Al-Bukhari et Muslim",
     evidenceSummaryFr:
       "Pratique personnelle du Prophète ﷺ rapportée directement (type A) : essuyer le sommeil du visage avec la main, puis lire ces versets.",
-    verseKeys: ["3:190", "3:191", "3:192", "3:193", "3:194", "3:195", "3:196", "3:197", "3:198", "3:199", "3:200"],
+    verseKeys: [
+      "3:190",
+      "3:191",
+      "3:192",
+      "3:193",
+      "3:194",
+      "3:195",
+      "3:196",
+      "3:197",
+      "3:198",
+      "3:199",
+      "3:200",
+    ],
     validationStatus: "verified_source",
   },
   {
@@ -606,7 +618,8 @@ export const reveilAdhkar: Dhikr[] = [
     category: "reveil",
     title: "Se laver les mains trois fois",
     titleAr: "غسل اليدين ثلاثا بعد الاستيقاظ",
-    arabic: "إِذَا اسْتَيْقَظَ أَحَدُكُمْ مِنْ نَوْمِهِ فَلَا يَغْمِسْ يَدَهُ فِي الْإِنَاءِ حَتَّى يَغْسِلَهَا ثَلَاثًا",
+    arabic:
+      "إِذَا اسْتَيْقَظَ أَحَدُكُمْ مِنْ نَوْمِهِ فَلَا يَغْمِسْ يَدَهُ فِي الْإِنَاءِ حَتَّى يَغْسِلَهَا ثَلَاثًا",
     phonetic: "",
     translation:
       "« Lorsque l'un de vous se réveille de son sommeil, qu'il ne plonge pas sa main dans le récipient avant de l'avoir lavée trois fois. »",

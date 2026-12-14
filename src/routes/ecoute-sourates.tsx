@@ -15,7 +15,8 @@ export const Route = createFileRoute("/ecoute-sourates")({
       { title: "Écoute de sourates — NurMaLiHa" },
       {
         name: "description",
-        content: "Choisissez des sourates, le nombre d'écoutes de chacune et le nombre de tours de la sélection.",
+        content:
+          "Choisissez des sourates, le nombre d'écoutes de chacune et le nombre de tours de la sélection.",
       },
     ],
   }),
@@ -57,8 +58,15 @@ function firstAyah(surah: number) {
 
 function EcouteSouratesPage() {
   const { prefs } = usePreferences();
-  const { data: chapters } = useQuery({ queryKey: ["chapters-fr"], queryFn: fetchChapters, staleTime: Infinity });
-  const byId = useMemo(() => new Map<number, Chapter>((chapters ?? []).map((c) => [c.id, c])), [chapters]);
+  const { data: chapters } = useQuery({
+    queryKey: ["chapters-fr"],
+    queryFn: fetchChapters,
+    staleTime: Infinity,
+  });
+  const byId = useMemo(
+    () => new Map<number, Chapter>((chapters ?? []).map((c) => [c.id, c])),
+    [chapters],
+  );
 
   const [items, setItems] = useState<Item[]>([]);
   const [rounds, setRounds] = useState<number>(1);
@@ -94,10 +102,14 @@ function EcouteSouratesPage() {
     const item = items[p.idx];
     const count = item ? (byId.get(item.surah)?.versesCount ?? 0) : 0;
     if (item && p.ayah < count) return { ...p, ayah: p.ayah + 1 };
-    if (item && p.rep + 1 < item.times) return { ...p, rep: p.rep + 1, ayah: firstAyah(item.surah) };
-    if (p.idx + 1 < items.length) return { round: p.round, idx: p.idx + 1, rep: 0, ayah: firstAyah(items[p.idx + 1].surah) };
+    if (item && p.rep + 1 < item.times)
+      return { ...p, rep: p.rep + 1, ayah: firstAyah(item.surah) };
+    if (p.idx + 1 < items.length)
+      return { round: p.round, idx: p.idx + 1, rep: 0, ayah: firstAyah(items[p.idx + 1].surah) };
     if (rounds === 0 || p.round + 1 < rounds) {
-      return items.length ? { round: p.round + 1, idx: 0, rep: 0, ayah: firstAyah(items[0].surah) } : null;
+      return items.length
+        ? { round: p.round + 1, idx: 0, rep: 0, ayah: firstAyah(items[0].surah) }
+        : null;
     }
     return null;
   }, []);
@@ -155,7 +167,9 @@ function EcouteSouratesPage() {
     const onError = () => {
       fails += 1;
       if (fails >= 3) {
-        setError("Lecture arrêtée : plusieurs versets n'ont pas pu être lus. Vérifiez la connexion.");
+        setError(
+          "Lecture arrêtée : plusieurs versets n'ont pas pu être lus. Vérifiez la connexion.",
+        );
         void playAt(null);
         return;
       }
@@ -184,7 +198,10 @@ function EcouteSouratesPage() {
     if (!el) return;
     if (!pos) return start();
     if (el.paused) {
-      void el.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+      void el
+        .play()
+        .then(() => setPlaying(true))
+        .catch(() => setPlaying(false));
     } else {
       el.pause();
       setPlaying(false);
@@ -220,7 +237,11 @@ function EcouteSouratesPage() {
     setItems((l) => [...l, { surah, times: 1 }]);
   };
   const setTimes = (surah: number, times: number) =>
-    setItems((l) => l.map((i) => (i.surah === surah ? { ...i, times: Math.min(MAX_TIMES, Math.max(1, times)) } : i)));
+    setItems((l) =>
+      l.map((i) =>
+        i.surah === surah ? { ...i, times: Math.min(MAX_TIMES, Math.max(1, times)) } : i,
+      ),
+    );
   const remove = (surah: number) => {
     if (pos) stop();
     setItems((l) => l.filter((i) => i.surah !== surah));
@@ -235,9 +256,13 @@ function EcouteSouratesPage() {
     <AppShell title="Écoute de sourates" subtitle="الاستماع إلى السور">
       <div className="space-y-4">
         <section className="space-y-2 rounded-2xl border border-border/60 bg-card px-4 py-3">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Ma sélection</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+            Ma sélection
+          </p>
           {items.length === 0 && (
-            <p className="text-sm text-muted-foreground">Ajoutez une ou plusieurs sourates ci-dessous.</p>
+            <p className="text-sm text-muted-foreground">
+              Ajoutez une ou plusieurs sourates ci-dessous.
+            </p>
           )}
           {items.map((it) => {
             const c = byId.get(it.surah);
@@ -253,12 +278,19 @@ function EcouteSouratesPage() {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-foreground">{name(it.surah)}</p>
                   {c && (
-                    <p lang="ar" dir="rtl" className="text-left font-arabic text-sm leading-[2] text-muted-foreground">
+                    <p
+                      lang="ar"
+                      dir="rtl"
+                      className="text-left font-arabic text-sm leading-[2] text-muted-foreground"
+                    >
                       {c.nameArabic}
                     </p>
                   )}
                 </div>
-                <div className="flex items-center gap-1" aria-label={`Nombre d'écoutes de ${name(it.surah)}`}>
+                <div
+                  className="flex items-center gap-1"
+                  aria-label={`Nombre d'écoutes de ${name(it.surah)}`}
+                >
                   <button
                     type="button"
                     aria-label="Une écoute de moins"
@@ -267,7 +299,9 @@ function EcouteSouratesPage() {
                   >
                     <Minus className="size-4" />
                   </button>
-                  <span className="w-8 text-center text-sm font-semibold tabular-nums">×{it.times}</span>
+                  <span className="w-8 text-center text-sm font-semibold tabular-nums">
+                    ×{it.times}
+                  </span>
                   <button
                     type="button"
                     aria-label="Une écoute de plus"
@@ -330,7 +364,9 @@ function EcouteSouratesPage() {
                 aria-pressed={rounds === r}
                 className={cn(
                   "h-9 min-w-12 rounded-full px-3 text-sm font-semibold",
-                  rounds === r ? "bg-primary text-primary-foreground" : "border border-border bg-background text-foreground",
+                  rounds === r
+                    ? "bg-primary text-primary-foreground"
+                    : "border border-border bg-background text-foreground",
                 )}
               >
                 {r === 0 ? "∞" : `${r} fois`}
@@ -358,7 +394,8 @@ function EcouteSouratesPage() {
           {pos && current ? (
             <div className="text-sm text-foreground">
               <p className="font-semibold">
-                {current.nameSimple} · {pos.ayah === 0 ? "basmala" : `verset ${pos.ayah}/${current.versesCount}`}
+                {current.nameSimple} ·{" "}
+                {pos.ayah === 0 ? "basmala" : `verset ${pos.ayah}/${current.versesCount}`}
               </p>
               <p className="text-xs text-muted-foreground">
                 Écoute {pos.rep + 1}/{items[pos.idx].times} · tour {pos.round + 1}
@@ -414,8 +451,8 @@ function EcouteSouratesPage() {
         </section>
 
         <p className="text-[11px] leading-snug text-muted-foreground">
-          La lecture se fait verset par verset (il faut une connexion, sauf pour les versets déjà enregistrés hors
-          ligne). Votre sélection est gardée sur ce téléphone.
+          La lecture se fait verset par verset (il faut une connexion, sauf pour les versets déjà
+          enregistrés hors ligne). Votre sélection est gardée sur ce téléphone.
         </p>
       </div>
     </AppShell>

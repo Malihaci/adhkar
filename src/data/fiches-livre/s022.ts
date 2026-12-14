@@ -4,7 +4,8 @@ const fiche: SourateFicheLivre = {
   surah: 22,
   pages: "113-116",
   headerAr: "السورة (مكية) إلا (٥) آيات (١٩: ٢٣)، آياتها (٧٨)",
-  headerFr: "Sourate mecquoise selon le livre, sauf 5 āyāt (19-23) ; 78 āyāt. (Son classement est discuté : de nombreux savants la tiennent pour médinoise ou mixte.)",
+  headerFr:
+    "Sourate mecquoise selon le livre, sauf 5 āyāt (19-23) ; 78 āyāt. (Son classement est discuté : de nombreux savants la tiennent pour médinoise ou mixte.)",
   sections: [
     {
       titleAr: "اسم السورة المباركة",

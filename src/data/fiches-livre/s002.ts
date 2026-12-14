@@ -80,7 +80,8 @@ const fiche: SourateFicheLivre = {
           fr: "Le Messager d'Allah ﷺ a dit : « Celui qui récite les deux dernières āyāt de la sourate al-Baqara pendant une nuit, elles lui suffisent. »\nIbn Ḥajar a dit : elles lui suffisent contre le mal des humains et des djinns ; elles lui suffisent comme prière de nuit ; elles lui suffisent en récompense. (Fatḥ al-Bārī, selon le livre)",
           ayat: "285-286",
           refAr: "رواه البخاري، عن ابن مسعود",
-          refFr: "Hadith : Ṣaḥīḥ al-Bukhārī n° 5009, Muslim n° 808 ; le livre écrit « Ibn Masʿūd », le rapporteur est Abū Masʿūd al-Badrī",
+          refFr:
+            "Hadith : Ṣaḥīḥ al-Bukhārī n° 5009, Muslim n° 808 ; le livre écrit « Ibn Masʿūd », le rapporteur est Abū Masʿūd al-Badrī",
         },
       ],
     },

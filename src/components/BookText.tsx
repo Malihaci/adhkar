@@ -7,7 +7,15 @@ const arDigits = (n: string) => n.replace(/\d/g, (d) => DIGITS[Number(d)]);
  * Texte arabe « comme dans le livre » : récit en texte normal, formule en couleur
  * ({{…}}), renvois <n> en exposant et notes de bas de page numérotées.
  */
-export function BookText({ text, notes, className }: { text: string; notes?: string[]; className?: string }) {
+export function BookText({
+  text,
+  notes,
+  className,
+}: {
+  text: string;
+  notes?: string[];
+  className?: string;
+}) {
   const parts = text.split(/(\{\{[\s\S]*?\}\}|<\d+>)/g).filter(Boolean);
   return (
     <div lang="ar" dir="rtl" className="font-arabic text-foreground">
@@ -21,7 +29,12 @@ export function BookText({ text, notes, className }: { text: string; notes?: str
             );
           }
           const m = p.match(/^<(\d+)>$/);
-          if (m) return <sup key={i} className="mx-0.5 text-[0.6em] text-muted-foreground">({arDigits(m[1])})</sup>;
+          if (m)
+            return (
+              <sup key={i} className="mx-0.5 text-[0.6em] text-muted-foreground">
+                ({arDigits(m[1])})
+              </sup>
+            );
           return <span key={i}>{p}</span>;
         })}
       </p>

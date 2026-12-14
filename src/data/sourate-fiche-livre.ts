@@ -40,7 +40,8 @@ export interface SourateFicheLivre {
 }
 
 export const FICHE_LIVRE_SOURCE_AR = "أول مرة أتدبر القرآن — عادل محمد خليل";
-export const FICHE_LIVRE_SOURCE_FR = "« أول مرة أتدبر القرآن » (Première fois que je médite le Coran) — ʿĀdil Muḥammad Khalīl";
+export const FICHE_LIVRE_SOURCE_FR =
+  "« أول مرة أتدبر القرآن » (Première fois que je médite le Coran) — ʿĀdil Muḥammad Khalīl";
 
 const FICHES_35_42: Record<number, SourateFicheLivre> = {
   35: {
@@ -144,7 +145,8 @@ const FICHES_35_42: Record<number, SourateFicheLivre> = {
             fr: "Au sujet de la parole d'Allah : « Les jardins d'Eden où ils entreront, parés de bracelets en or ainsi que de perles ; et là, leurs vêtements sont de soie » (35:33), venue après la mention des trois catégories de la communauté (celui qui se fait tort à lui-même, le modéré, celui qui devance dans les bonnes œuvres), un savant a dit : ce « wāw » (le « ils » de « ils y entreront ») mériterait d'être écrit avec l'eau des yeux, car il fait entrer au Paradis les trois catégories de la communauté.\n(Ô Allah, ne nous prive pas de Ta grâce.)",
             ayat: "32-33",
             refAr: "أضواء البيان للشنقيطي",
-            refFr: "Parole rapportée par l'auteur du livre, qui renvoie à Aḍwāʾ al-Bayān d'ash-Shinqīṭī",
+            refFr:
+              "Parole rapportée par l'auteur du livre, qui renvoie à Aḍwāʾ al-Bayān d'ash-Shinqīṭī",
           },
           {
             ar: "ما من أمة من الأمم عبر التاريخ من لدن آدم عليه السلام إلى أمتنا على نبيها الصلاة والسلام إلا وأرسل الله تعالى فيهم رسل وأنبياء كما قال سبحانه ﴿وَإِن مِّنْ أُمَّةٍ إِلَّا خَلَا فِيهَا نَذِيرٌ ﴿٢٤﴾﴾ (فاطر ٢٤)\nلكن الله تعالى قص علينا منهم ما يشاء، ولم يقصص علينا البعض الآخر، كما قال في كتابه الكريم ﴿وَلَقَدْ أَرْسَلْنَا رُسُلًا مِّن قَبْلِكَ مِنْهُم مَّن قَصَصْنَا عَلَيْكَ وَمِنْهُم مَّن لَّمْ نَقْصُصْ عَلَيْكَ ۗ وَمَا كَانَ لِرَسُولٍ أَن يَأْتِىَ بِـَٔايَةٍ إِلَّا بِإِذْنِ ٱللَّهِ ۚ فَإِذَا جَآءَ أَمْرُ ٱللَّهِ قُضِىَ بِٱلْحَقِّ وَخَسِرَ هُنَالِكَ ٱلْمُبْطِلُونَ ﴿٧٨﴾﴾",
@@ -195,7 +197,12 @@ const FICHES_35_42: Record<number, SourateFicheLivre> = {
       {
         titleAr: "المحور الرئيسي للسورة",
         titleFr: "Axe central de la sourate",
-        items: [{ ar: "تقرير عقيدة البعث والنشور.", fr: "Affermir la croyance en la résurrection et au rassemblement." }],
+        items: [
+          {
+            ar: "تقرير عقيدة البعث والنشور.",
+            fr: "Affermir la croyance en la résurrection et au rassemblement.",
+          },
+        ],
       },
       {
         titleAr: "مواضيع السورة المباركة",
@@ -392,7 +399,8 @@ const FICHES_35_42: Record<number, SourateFicheLivre> = {
           {
             ar: "قال ﷺ: «أشد الناس بلاء الأنبياء ثم الأمثل فالأمثل» رواه الترمذي (الصحيحة: ١٤٣)\nوقد ابتلى اللهُ عبدَه إبراهيم عليه السلام بذبح وَلدِه بعد بلوغه وشدة حاجته له، وذلك ليرى أي الحُبين أعظم في قلبه (حب الله) أم (حب ولده).",
             fr: "Le Prophète ﷺ a dit : « Les gens les plus durement éprouvés sont les prophètes, puis les meilleurs, puis les meilleurs après eux. »\nAllah a éprouvé Son serviteur Ibrāhīm (paix sur lui) par l'ordre d'immoler son fils, alors que celui-ci avait grandi et qu'il avait grand besoin de lui, pour que paraisse lequel des deux amours était le plus grand dans son cœur : l'amour d'Allah ou l'amour de son fils.",
-            refFr: "Hadith rapporté par at-Tirmidhī ; le livre renvoie à as-Silsila aṣ-Ṣaḥīḥa d'al-Albānī, n° 143",
+            refFr:
+              "Hadith rapporté par at-Tirmidhī ; le livre renvoie à as-Silsila aṣ-Ṣaḥīḥa d'al-Albānī, n° 143",
           },
         ],
       },
@@ -524,7 +532,8 @@ const FICHES_35_42: Record<number, SourateFicheLivre> = {
             fr: "« …et lui donnâmes la sagesse et la faculté de bien juger (faṣl al-khiṭāb) » (38:20).\nFaṣl al-khiṭāb :\n- Abū Mūsā al-Ashʿarī (qu'Allah l'agrée) a dit : le premier à avoir dit « ammā baʿd » (quant à ce qui suit) est Dāwūd (paix sur lui), et c'est cela faṣl al-khiṭāb.\n- On a dit aussi : c'est la parole tranchée, claire, et le jugement tranché.",
             ayat: "20",
             refAr: "الطبري / ابن كثير",
-            refFr: "Paroles rapportées par l'auteur du livre, qui renvoie à al-Ṭabarī et Ibn Kathīr",
+            refFr:
+              "Paroles rapportées par l'auteur du livre, qui renvoie à al-Ṭabarī et Ibn Kathīr",
           },
         ],
       },
@@ -626,14 +635,16 @@ const FICHES_35_42: Record<number, SourateFicheLivre> = {
             fr: "Quand les musulmans devinrent nombreux après les conquêtes, il leur fut pénible de prier auprès de la Kaʿba en rangs derrière l'imam d'un seul côté. Allah guida alors l'un des gouverneurs omeyyades (Khālid al-Qasrī) à s'appuyer sur ce noble verset (« Et tu verras les Anges faisant cercle autour du Trône… ») : les gens prirent place tout autour de la Kaʿba, de tous les côtés, derrière un seul imam.",
             ayat: "75",
             refAr: "ابن كثير - البداية والنهاية",
-            refFr: "Récit rapporté par l'auteur du livre, qui renvoie à Ibn Kathīr, al-Bidāya wa-n-Nihāya",
+            refFr:
+              "Récit rapporté par l'auteur du livre, qui renvoie à Ibn Kathīr, al-Bidāya wa-n-Nihāya",
           },
           {
             ar: "أرجى آية في القرآن الكريم ﴿٥٣﴾.",
             fr: "L'āyah 53 (« Ô Mes serviteurs qui avez commis des excès à votre propre détriment… ») est l'āyah du Coran qui donne le plus d'espoir.",
             ayat: "53",
             refAr: "رواه ابن أبي حاتم عن علي ابن أبي طالب",
-            refFr: "Parole attribuée à ʿAlī ibn Abī Ṭālib, rapportée par Ibn Abī Ḥātim (selon le livre)",
+            refFr:
+              "Parole attribuée à ʿAlī ibn Abī Ṭālib, rapportée par Ibn Abī Ḥātim (selon le livre)",
           },
           {
             ar: "ما من عبادة إلا ولها ظاهر وباطن، فطوبى لمن أصلح باطنه ﴿٩﴾.\nونزلت هذه الآية في (عثمان بن عفان) رضي الله عنه، حيث كان يقيم الليل بالقرآن كاملاً، فظاهره (ساجداً أو قائماً)، وباطنه (يحذر الآخرة ويرجو رحمة ربه).",
@@ -676,7 +687,12 @@ const FICHES_35_42: Record<number, SourateFicheLivre> = {
       {
         titleAr: "أسماء السورة المباركة",
         titleFr: "Noms de la sourate bénie",
-        items: [{ ar: "غافر – حم المؤمن – الطَّول", fr: "Ghāfir (Celui qui pardonne) – Ḥā-Mīm al-Muʾmin – aṭ-Ṭawl." }],
+        items: [
+          {
+            ar: "غافر – حم المؤمن – الطَّول",
+            fr: "Ghāfir (Celui qui pardonne) – Ḥā-Mīm al-Muʾmin – aṭ-Ṭawl.",
+          },
+        ],
       },
       {
         titleAr: "مناسبة التسمية",
@@ -715,7 +731,12 @@ const FICHES_35_42: Record<number, SourateFicheLivre> = {
       {
         titleAr: "المحور الرئيسي للسورة",
         titleFr: "Axe central de la sourate",
-        items: [{ ar: "أهمية الدعوة إلى الله، وتنوع أساليبها.", fr: "L'importance de l'appel à Allah (daʿwa) et la diversité de ses méthodes." }],
+        items: [
+          {
+            ar: "أهمية الدعوة إلى الله، وتنوع أساليبها.",
+            fr: "L'importance de l'appel à Allah (daʿwa) et la diversité de ses méthodes.",
+          },
+        ],
       },
       {
         titleAr: "مواضيع السورة المباركة",
@@ -776,7 +797,12 @@ const FICHES_35_42: Record<number, SourateFicheLivre> = {
       {
         titleAr: "أسماء السورة المباركة",
         titleFr: "Noms de la sourate bénie",
-        items: [{ ar: "فُصِّلت – حم السجدة – المصابيح – الأقوات.", fr: "Fuṣṣilat (Détaillées) – Ḥā-Mīm as-Sajda – al-Maṣābīḥ (les Lampes) – al-Aqwāt (les Subsistances)." }],
+        items: [
+          {
+            ar: "فُصِّلت – حم السجدة – المصابيح – الأقوات.",
+            fr: "Fuṣṣilat (Détaillées) – Ḥā-Mīm as-Sajda – al-Maṣābīḥ (les Lampes) – al-Aqwāt (les Subsistances).",
+          },
+        ],
       },
       {
         titleAr: "مناسبة التسمية",
@@ -900,7 +926,9 @@ const FICHES_35_42: Record<number, SourateFicheLivre> = {
       {
         titleAr: "أسماء السورة المباركة",
         titleFr: "Noms de la sourate bénie",
-        items: [{ ar: "الشورى – حم عسق.", fr: "Ash-Shūrā (La Consultation) – Ḥā-Mīm ʿAyn-Sīn-Qāf." }],
+        items: [
+          { ar: "الشورى – حم عسق.", fr: "Ash-Shūrā (La Consultation) – Ḥā-Mīm ʿAyn-Sīn-Qāf." },
+        ],
       },
       {
         titleAr: "مناسبة التسمية",
@@ -935,17 +963,42 @@ const FICHES_35_42: Record<number, SourateFicheLivre> = {
       {
         titleAr: "المحور الرئيسي للسورة",
         titleFr: "Axe central de la sourate",
-        items: [{ ar: "وجوب وحدة الأمة، وفضل الشورى بينهم", fr: "L'obligation de l'unité de la communauté, et le mérite de la consultation entre ses membres." }],
+        items: [
+          {
+            ar: "وجوب وحدة الأمة، وفضل الشورى بينهم",
+            fr: "L'obligation de l'unité de la communauté, et le mérite de la consultation entre ses membres.",
+          },
+        ],
       },
       {
         titleAr: "مواضيع السورة المباركة",
         titleFr: "Thèmes de la sourate bénie",
         items: [
-          { ar: "بيان أن (مكة) هي مركز الأرض ﴿٧﴾.", fr: "La Mecque est le centre de la terre.", ayat: "7" },
-          { ar: "الحسد والظلم سبب الفرقة والهلاك ﴿١٤﴾.", fr: "La jalousie et l'injustice sont causes de division et de perte.", ayat: "14" },
-          { ar: "فضل النية الصالحة، وإرادة الدار الآخرة ﴿٢٠﴾.", fr: "Le mérite de la bonne intention et de la recherche de la Demeure dernière.", ayat: "20" },
-          { ar: "المعاصي سبب الشر والبلاء ﴿٣٠﴾.", fr: "Les péchés sont cause de mal et d'épreuves.", ayat: "30" },
-          { ar: "بيان أنواع الوحي الإلهي ﴿٥١﴾.", fr: "Les différents modes de la révélation divine.", ayat: "51" },
+          {
+            ar: "بيان أن (مكة) هي مركز الأرض ﴿٧﴾.",
+            fr: "La Mecque est le centre de la terre.",
+            ayat: "7",
+          },
+          {
+            ar: "الحسد والظلم سبب الفرقة والهلاك ﴿١٤﴾.",
+            fr: "La jalousie et l'injustice sont causes de division et de perte.",
+            ayat: "14",
+          },
+          {
+            ar: "فضل النية الصالحة، وإرادة الدار الآخرة ﴿٢٠﴾.",
+            fr: "Le mérite de la bonne intention et de la recherche de la Demeure dernière.",
+            ayat: "20",
+          },
+          {
+            ar: "المعاصي سبب الشر والبلاء ﴿٣٠﴾.",
+            fr: "Les péchés sont cause de mal et d'épreuves.",
+            ayat: "30",
+          },
+          {
+            ar: "بيان أنواع الوحي الإلهي ﴿٥١﴾.",
+            fr: "Les différents modes de la révélation divine.",
+            ayat: "51",
+          },
           {
             ar: "بيان صفات المؤمنين الذين يريدون إقامة دين الله تعالى:\n- صلاح العقيدة ﴿٣٦﴾.\n- اجتناب المعاصي ﴿٣٧﴾.\n- التحلي بالأخلاق الطيبة خاصة العفو ﴿٣٧﴾.\n- الاستجابة والاستقامة على أمر الله ﴿٣٨﴾.\n- العناية والحفاظ على إقامة الصلاة (حق الله)، و(إيتاء الزكاة) حق الناس ﴿٣٨﴾.\n- تحقيق الشورى بينهم ﴿٣٨﴾.",
             fr: "Les qualités des croyants qui veulent établir la religion d'Allah :\n- une croyance saine (āyah 36) ;\n- éviter les péchés (āyah 37) ;\n- se parer de bons caractères, en particulier le pardon (āyah 37) ;\n- répondre à l'ordre d'Allah et s'y tenir droit (āyah 38) ;\n- veiller à accomplir la prière (droit d'Allah) et à donner la zakāt (droit des gens) (āyah 38) ;\n- pratiquer la consultation entre eux (āyah 38).",
@@ -991,4 +1044,7 @@ const FICHES_35_42: Record<number, SourateFicheLivre> = {
 };
 
 /** Toutes les fiches du livre, par numéro de sourate. */
-export const SOURATE_FICHES_LIVRE: Record<number, SourateFicheLivre> = { ...FICHES_LIVRE, ...FICHES_35_42 };
+export const SOURATE_FICHES_LIVRE: Record<number, SourateFicheLivre> = {
+  ...FICHES_LIVRE,
+  ...FICHES_35_42,
+};

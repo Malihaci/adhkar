@@ -17,8 +17,10 @@ import { Route as CoucherRouteImport } from './routes/coucher'
 import { Route as CycleRouteImport } from './routes/cycle'
 import { Route as DuasCoranRouteImport } from './routes/duas-coran'
 import { Route as EcouteRouteImport } from './routes/ecoute'
+import { Route as EcouteSouratesRouteImport } from './routes/ecoute-sourates'
 import { Route as FavorisRouteImport } from './routes/favoris'
 import { Route as FavorisLectureRouteImport } from './routes/favoris-lecture'
+import { Route as HadithRouteImport } from './routes/hadith'
 import { Route as HorairesRouteImport } from './routes/horaires'
 import { Route as InstallRouteImport } from './routes/install'
 import { Route as KhatmaRouteImport } from './routes/khatma'
@@ -33,8 +35,6 @@ import { Route as SoirRouteImport } from './routes/soir'
 import { Route as SortieRouteImport } from './routes/sortie'
 import { Route as TadabburRouteImport } from './routes/tadabbur'
 import { Route as VoyageRouteImport } from './routes/voyage'
-import { Route as HadithRouteImport } from './routes/hadith'
-import { Route as EcouteSouratesRouteImport } from './routes/ecoute-sourates'
 import { Route as WirdRouteImport } from './routes/wird'
 import { Route as ApiChallengesRouteImport } from './routes/api.challenges'
 import { Route as ChallengeIdRouteImport } from './routes/challenge.$id'
@@ -92,6 +92,11 @@ const EcouteRoute = EcouteRouteImport.update({
   path: '/ecoute',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EcouteSouratesRoute = EcouteSouratesRouteImport.update({
+  id: '/ecoute-sourates',
+  path: '/ecoute-sourates',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FavorisRoute = FavorisRouteImport.update({
   id: '/favoris',
   path: '/favoris',
@@ -100,6 +105,11 @@ const FavorisRoute = FavorisRouteImport.update({
 const FavorisLectureRoute = FavorisLectureRouteImport.update({
   id: '/favoris-lecture',
   path: '/favoris-lecture',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HadithRoute = HadithRouteImport.update({
+  id: '/hadith',
+  path: '/hadith',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HorairesRoute = HorairesRouteImport.update({
@@ -165,16 +175,6 @@ const SortieRoute = SortieRouteImport.update({
 const TadabburRoute = TadabburRouteImport.update({
   id: '/tadabbur',
   path: '/tadabbur',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HadithRoute = HadithRouteImport.update({
-  id: '/hadith',
-  path: '/hadith',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EcouteSouratesRoute = EcouteSouratesRouteImport.update({
-  id: '/ecoute-sourates',
-  path: '/ecoute-sourates',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VoyageRoute = VoyageRouteImport.update({
@@ -272,8 +272,10 @@ export interface FileRoutesByFullPath {
   '/cycle': typeof CycleRoute
   '/duas-coran': typeof DuasCoranRoute
   '/ecoute': typeof EcouteRoute
+  '/ecoute-sourates': typeof EcouteSouratesRoute
   '/favoris': typeof FavorisRoute
   '/favoris-lecture': typeof FavorisLectureRoute
+  '/hadith': typeof HadithRoute
   '/horaires': typeof HorairesRoute
   '/install': typeof InstallRoute
   '/khatma': typeof KhatmaRoute
@@ -288,8 +290,6 @@ export interface FileRoutesByFullPath {
   '/sortie': typeof SortieRoute
   '/tadabbur': typeof TadabburRoute
   '/voyage': typeof VoyageRoute
-  '/hadith': typeof HadithRoute
-  '/ecoute-sourates': typeof EcouteSouratesRoute
   '/wird': typeof WirdRoute
   '/api/challenges': typeof ApiChallengesRouteWithChildren
   '/challenge/$id': typeof ChallengeIdRoute
@@ -316,8 +316,10 @@ export interface FileRoutesByTo {
   '/cycle': typeof CycleRoute
   '/duas-coran': typeof DuasCoranRoute
   '/ecoute': typeof EcouteRoute
+  '/ecoute-sourates': typeof EcouteSouratesRoute
   '/favoris': typeof FavorisRoute
   '/favoris-lecture': typeof FavorisLectureRoute
+  '/hadith': typeof HadithRoute
   '/horaires': typeof HorairesRoute
   '/install': typeof InstallRoute
   '/khatma': typeof KhatmaRoute
@@ -332,8 +334,6 @@ export interface FileRoutesByTo {
   '/sortie': typeof SortieRoute
   '/tadabbur': typeof TadabburRoute
   '/voyage': typeof VoyageRoute
-  '/hadith': typeof HadithRoute
-  '/ecoute-sourates': typeof EcouteSouratesRoute
   '/wird': typeof WirdRoute
   '/api/challenges': typeof ApiChallengesRouteWithChildren
   '/challenge/$id': typeof ChallengeIdRoute
@@ -361,8 +361,10 @@ export interface FileRoutesById {
   '/cycle': typeof CycleRoute
   '/duas-coran': typeof DuasCoranRoute
   '/ecoute': typeof EcouteRoute
+  '/ecoute-sourates': typeof EcouteSouratesRoute
   '/favoris': typeof FavorisRoute
   '/favoris-lecture': typeof FavorisLectureRoute
+  '/hadith': typeof HadithRoute
   '/horaires': typeof HorairesRoute
   '/install': typeof InstallRoute
   '/khatma': typeof KhatmaRoute
@@ -377,8 +379,6 @@ export interface FileRoutesById {
   '/sortie': typeof SortieRoute
   '/tadabbur': typeof TadabburRoute
   '/voyage': typeof VoyageRoute
-  '/hadith': typeof HadithRoute
-  '/ecoute-sourates': typeof EcouteSouratesRoute
   '/wird': typeof WirdRoute
   '/api/challenges': typeof ApiChallengesRouteWithChildren
   '/challenge/$id': typeof ChallengeIdRoute
@@ -407,8 +407,10 @@ export interface FileRouteTypes {
     | '/cycle'
     | '/duas-coran'
     | '/ecoute'
+    | '/ecoute-sourates'
     | '/favoris'
     | '/favoris-lecture'
+    | '/hadith'
     | '/horaires'
     | '/install'
     | '/khatma'
@@ -423,8 +425,6 @@ export interface FileRouteTypes {
     | '/sortie'
     | '/tadabbur'
     | '/voyage'
-    | '/hadith'
-    | '/ecoute-sourates'
     | '/wird'
     | '/api/challenges'
     | '/challenge/$id'
@@ -451,8 +451,10 @@ export interface FileRouteTypes {
     | '/cycle'
     | '/duas-coran'
     | '/ecoute'
+    | '/ecoute-sourates'
     | '/favoris'
     | '/favoris-lecture'
+    | '/hadith'
     | '/horaires'
     | '/install'
     | '/khatma'
@@ -467,8 +469,6 @@ export interface FileRouteTypes {
     | '/sortie'
     | '/tadabbur'
     | '/voyage'
-    | '/hadith'
-    | '/ecoute-sourates'
     | '/wird'
     | '/api/challenges'
     | '/challenge/$id'
@@ -495,8 +495,10 @@ export interface FileRouteTypes {
     | '/cycle'
     | '/duas-coran'
     | '/ecoute'
+    | '/ecoute-sourates'
     | '/favoris'
     | '/favoris-lecture'
+    | '/hadith'
     | '/horaires'
     | '/install'
     | '/khatma'
@@ -511,8 +513,6 @@ export interface FileRouteTypes {
     | '/sortie'
     | '/tadabbur'
     | '/voyage'
-    | '/hadith'
-    | '/ecoute-sourates'
     | '/wird'
     | '/api/challenges'
     | '/challenge/$id'
@@ -540,8 +540,10 @@ export interface RootRouteChildren {
   CycleRoute: typeof CycleRoute
   DuasCoranRoute: typeof DuasCoranRoute
   EcouteRoute: typeof EcouteRoute
+  EcouteSouratesRoute: typeof EcouteSouratesRoute
   FavorisRoute: typeof FavorisRoute
   FavorisLectureRoute: typeof FavorisLectureRoute
+  HadithRoute: typeof HadithRoute
   HorairesRoute: typeof HorairesRoute
   InstallRoute: typeof InstallRoute
   KhatmaRoute: typeof KhatmaRoute
@@ -556,8 +558,6 @@ export interface RootRouteChildren {
   SortieRoute: typeof SortieRoute
   TadabburRoute: typeof TadabburRoute
   VoyageRoute: typeof VoyageRoute
-  HadithRoute: typeof HadithRoute
-  EcouteSouratesRoute: typeof EcouteSouratesRoute
   WirdRoute: typeof WirdRoute
   ApiChallengesRoute: typeof ApiChallengesRouteWithChildren
   ChallengeIdRoute: typeof ChallengeIdRoute
@@ -630,6 +630,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EcouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ecoute-sourates': {
+      id: '/ecoute-sourates'
+      path: '/ecoute-sourates'
+      fullPath: '/ecoute-sourates'
+      preLoaderRoute: typeof EcouteSouratesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/favoris': {
       id: '/favoris'
       path: '/favoris'
@@ -642,6 +649,13 @@ declare module '@tanstack/react-router' {
       path: '/favoris-lecture'
       fullPath: '/favoris-lecture'
       preLoaderRoute: typeof FavorisLectureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hadith': {
+      id: '/hadith'
+      path: '/hadith'
+      fullPath: '/hadith'
+      preLoaderRoute: typeof HadithRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/horaires': {
@@ -740,20 +754,6 @@ declare module '@tanstack/react-router' {
       path: '/voyage'
       fullPath: '/voyage'
       preLoaderRoute: typeof VoyageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hadith': {
-      id: '/hadith'
-      path: '/hadith'
-      fullPath: '/hadith'
-      preLoaderRoute: typeof HadithRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ecoute-sourates': {
-      id: '/ecoute-sourates'
-      path: '/ecoute-sourates'
-      fullPath: '/ecoute-sourates'
-      preLoaderRoute: typeof EcouteSouratesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/wird': {
@@ -918,8 +918,10 @@ const rootRouteChildren: RootRouteChildren = {
   CycleRoute: CycleRoute,
   DuasCoranRoute: DuasCoranRoute,
   EcouteRoute: EcouteRoute,
+  EcouteSouratesRoute: EcouteSouratesRoute,
   FavorisRoute: FavorisRoute,
   FavorisLectureRoute: FavorisLectureRoute,
+  HadithRoute: HadithRoute,
   HorairesRoute: HorairesRoute,
   InstallRoute: InstallRoute,
   KhatmaRoute: KhatmaRoute,
@@ -934,8 +936,6 @@ const rootRouteChildren: RootRouteChildren = {
   SortieRoute: SortieRoute,
   TadabburRoute: TadabburRoute,
   VoyageRoute: VoyageRoute,
-  HadithRoute: HadithRoute,
-  EcouteSouratesRoute: EcouteSouratesRoute,
   WirdRoute: WirdRoute,
   ApiChallengesRoute: ApiChallengesRouteWithChildren,
   ChallengeIdRoute: ChallengeIdRoute,

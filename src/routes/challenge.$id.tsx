@@ -51,7 +51,9 @@ function ChallengePage() {
     retry: (n, e) => (e as { status?: number }).status == null && n < 2,
   });
   const challenge = data?.challenge;
-  usePageShare(challenge ? { title: challenge.title, text: shareTextForChallenge(challenge) } : null);
+  usePageShare(
+    challenge ? { title: challenge.title, text: shareTextForChallenge(challenge) } : null,
+  );
 
   // --- synchronisation optimiste -------------------------------------------
   const localRef = useRef(local);
@@ -216,7 +218,9 @@ function ShareBanner({ challenge, compact }: { challenge: ChallengeState; compac
   };
   return (
     <div className={compact ? "" : "surface-card space-y-3 p-5 text-center"}>
-      {!compact && <p className="font-display text-lg font-semibold text-foreground">Défi créé 🌿</p>}
+      {!compact && (
+        <p className="font-display text-lg font-semibold text-foreground">Défi créé 🌿</p>
+      )}
       <button
         onClick={share}
         className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-card px-4 text-sm font-semibold text-foreground transition hover:-translate-y-0.5"
@@ -227,7 +231,13 @@ function ShareBanner({ challenge, compact }: { challenge: ChallengeState; compac
   );
 }
 
-function JoinForm({ challenge, onJoined }: { challenge: ChallengeState; onJoined: (l: LocalChallenge) => void }) {
+function JoinForm({
+  challenge,
+  onJoined,
+}: {
+  challenge: ChallengeState;
+  onJoined: (l: LocalChallenge) => void;
+}) {
   const [nickname, setNickname] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -262,7 +272,9 @@ function JoinForm({ challenge, onJoined }: { challenge: ChallengeState; onJoined
 
   return (
     <div className="surface-card space-y-4 p-6">
-      <p className="font-display text-xl font-semibold text-foreground">Comment souhaitez-vous apparaître ?</p>
+      <p className="font-display text-xl font-semibold text-foreground">
+        Comment souhaitez-vous apparaître ?
+      </p>
       <p className="text-sm text-muted-foreground">
         {challenge.type === "collective"
           ? `Objectif collectif : ${challenge.target.toLocaleString("fr-FR")}`
@@ -319,13 +331,16 @@ function JoinedView({
   const dhikr = getCounterDhikr(challenge.dhikrId);
   const pct = Math.min(100, Math.round((total / challenge.target) * 100));
 
-  if (challenge.ended) return <Summary challenge={challenge} mine={local.myCount} nickname={local.nickname} />;
+  if (challenge.ended)
+    return <Summary challenge={challenge} mine={local.myCount} nickname={local.nickname} />;
 
   return (
     <div className="space-y-5">
       {collective && (
         <div className="surface-card space-y-3 p-5 text-center">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Ensemble</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Ensemble
+          </p>
           <p className="text-4xl font-bold tabular-nums text-foreground">
             {total.toLocaleString("fr-FR")}
             <span className="text-xl font-semibold text-muted-foreground">
@@ -334,16 +349,24 @@ function JoinedView({
             </span>
           </p>
           <div className="h-3 overflow-hidden rounded-full bg-muted">
-            <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${pct}%` }} />
+            <div
+              className="h-full rounded-full bg-primary transition-all"
+              style={{ width: `${pct}%` }}
+            />
           </div>
           <p className="text-sm text-muted-foreground">
-            {challenge.participants} participant{challenge.participants > 1 ? "s" : ""} · Vous : {local.myCount}
+            {challenge.participants} participant{challenge.participants > 1 ? "s" : ""} · Vous :{" "}
+            {local.myCount}
           </p>
         </div>
       )}
 
       {dhikr && (
-        <p lang="ar" dir="rtl" className="px-2 text-center font-arabic text-2xl leading-loose text-foreground">
+        <p
+          lang="ar"
+          dir="rtl"
+          className="px-2 text-center font-arabic text-2xl leading-loose text-foreground"
+        >
           {dhikr.arabic}
         </p>
       )}
@@ -359,36 +382,53 @@ function JoinedView({
 
       {syncFailed && (
         <p className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
-          <CloudOff className="size-3.5" /> Hors ligne — vos taps seront synchronisés au retour du réseau.
+          <CloudOff className="size-3.5" /> Hors ligne — vos taps seront synchronisés au retour du
+          réseau.
         </p>
       )}
 
-      {!collective && <Trophies challenge={challenge} mine={local.myCount} nickname={local.nickname} />}
+      {!collective && (
+        <Trophies challenge={challenge} mine={local.myCount} nickname={local.nickname} />
+      )}
       {collective && local.myCount > 0 && (
         <p className="text-center text-sm font-medium text-primary">✨ Contribution collective</p>
       )}
-      {challenge.leaderboardEnabled && challenge.leaderboard && <Leaderboard rows={challenge.leaderboard} me={local.nickname} />}
+      {challenge.leaderboardEnabled && challenge.leaderboard && (
+        <Leaderboard rows={challenge.leaderboard} me={local.nickname} />
+      )}
 
       {reported && (
         <p className="text-center text-xs text-muted-foreground">
-          Nombre rapporté pour ce dhikr : {reported.count} — {reported.reference}. L'objectif du défi est un choix
-          personnel, pas un nombre prescrit.
+          Nombre rapporté pour ce dhikr : {reported.count} — {reported.reference}. L'objectif du
+          défi est un choix personnel, pas un nombre prescrit.
         </p>
       )}
     </div>
   );
 }
 
-function Trophies({ challenge, mine, nickname }: { challenge: ChallengeState; mine: number; nickname: string }) {
+function Trophies({
+  challenge,
+  mine,
+  nickname,
+}: {
+  challenge: ChallengeState;
+  mine: number;
+  nickname: string;
+}) {
   const badges: string[] = [];
   if (mine >= challenge.target) badges.push("🌿 Objectif atteint");
   const top = challenge.leaderboard?.[0];
-  if (challenge.ended && top && top.nickname === nickname && top.count === mine && mine > 0) badges.push("🏆 Première place");
+  if (challenge.ended && top && top.nickname === nickname && top.count === mine && mine > 0)
+    badges.push("🏆 Première place");
   if (!badges.length) return null;
   return (
     <div className="flex flex-wrap justify-center gap-2">
       {badges.map((b) => (
-        <span key={b} className="rounded-full bg-primary/12 px-3 py-1 text-sm font-semibold text-primary">
+        <span
+          key={b}
+          className="rounded-full bg-primary/12 px-3 py-1 text-sm font-semibold text-primary"
+        >
           {b}
         </span>
       ))}
@@ -407,7 +447,9 @@ function Leaderboard({ rows, me }: { rows: { nickname: string; count: number }[]
           </span>
           <span className="min-w-0 flex-1 truncate font-medium text-foreground">
             {r.nickname}
-            {r.nickname === me && <span className="ml-1 text-xs text-muted-foreground">(vous)</span>}
+            {r.nickname === me && (
+              <span className="ml-1 text-xs text-muted-foreground">(vous)</span>
+            )}
           </span>
           <span className="font-semibold tabular-nums text-foreground">{r.count}</span>
         </div>
@@ -431,7 +473,8 @@ function Summary({
         <p className="font-display text-xl font-semibold text-foreground">Défi terminé</p>
         <p className="text-sm text-muted-foreground">Ensemble</p>
         <p className="text-4xl font-bold tabular-nums text-foreground">
-          {challenge.total.toLocaleString("fr-FR")} <span className="text-base font-medium">récitations</span>
+          {challenge.total.toLocaleString("fr-FR")}{" "}
+          <span className="text-base font-medium">récitations</span>
         </p>
         {mine != null && <p className="text-sm text-foreground">Votre contribution : {mine}</p>}
         <p className="text-sm text-muted-foreground">Participants : {challenge.participants}</p>

@@ -82,7 +82,8 @@ const fiche: SourateFicheLivre = {
           ar: "قال ﷺ: شيبتني هود وأخواتها (الواقعة والمرسلات وعم يتساءلون وإذا الشمس كورت)",
           fr: "Le Prophète ﷺ a dit : « Hūd et ses sœurs (al-Wāqiʿa, al-Mursalāt, ʿAmma yatasāʾalūn et Idhā ash-shamsu kuwwirat) m'ont fait blanchir les cheveux. »",
           refAr: "رواه الترمذي وصححه الألباني في السلسلة الصحيحة: ٩٥٥",
-          refFr: "Rapporté par at-Tirmidhī ; authentifié par al-Albānī, as-Silsila aṣ-Ṣaḥīḥa n° 955 (selon le livre)",
+          refFr:
+            "Rapporté par at-Tirmidhī ; authentifié par al-Albānī, as-Silsila aṣ-Ṣaḥīḥa n° 955 (selon le livre)",
         },
         {
           ar: "احرص أيها الكريم، على صُحْبة صالحة، تَنْفَعُك يوم القيامة، إمَّا تُذكِّرُك بالله، أو تَشْفَع لك عند الله، وإيَّاك وصُحْبة السوء، فهي خسارة، في الدنيا، والآخرة، قال تعالى ﴿وَإِذَا ٱلنُّفُوسُ زُوِّجَتْ ﴿٧﴾﴾.\nقال عمر بن الخطاب (رضي الله عنه): يُعْرَفُ الفاجرُ مع الفاجرِ، ويُقْرَنُ الصالحُ مع الصالح. (القرطبي)",

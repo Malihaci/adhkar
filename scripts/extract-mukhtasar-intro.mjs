@@ -67,11 +67,16 @@ for (const file of files) {
 
     // Reason for naming: first ~2 sentences of "Exégèse" mentioning
     // "porte le nom" / "nommée" / "s'appelle", kept short and verbatim.
-    const exegeseMatch = block.match(/Exégèse\s*:\s*([\s\S]*?)(?:\n\s*\d+\s*Cette formule|\n\s*Sourate\s+\d+\s*:|$)/i);
+    const exegeseMatch = block.match(
+      /Exégèse\s*:\s*([\s\S]*?)(?:\n\s*\d+\s*Cette formule|\n\s*Sourate\s+\d+\s*:|$)/i,
+    );
     let raisonNom = null;
     if (exegeseMatch) {
       const exegese = exegeseMatch[1].replace(/\s+/g, " ").trim();
-      const sentences = exegese.split(/(?<=[.!?])\s+/).slice(0, 2).join(" ");
+      const sentences = exegese
+        .split(/(?<=[.!?])\s+/)
+        .slice(0, 2)
+        .join(" ");
       if (/nom|nomm|appel/i.test(sentences)) raisonNom = sentences;
     }
 

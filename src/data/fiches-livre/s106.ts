@@ -61,14 +61,16 @@ const fiche: SourateFicheLivre = {
           fr: "Parmi les mérites de Quraysh, selon le hadith (jugé authentique par le livre) :\n– ils ont adoré Allah dix ans pendant lesquels personne d'autre ne L'adorait ;\n– Il les a secourus le jour de l'éléphant alors qu'ils étaient associateurs ;\n– une sourate du Coran a été révélée à leur sujet, où personne d'autre n'est mentionné ;\n– la prophétie est parmi eux ;\n– le califat est parmi eux ;\n– ainsi que la garde de la Kaʿba et l'abreuvement des pèlerins.",
           ayat: "1-4",
           refAr: "رواه البيهقي (الصحيحة)",
-          refFr: "Rapporté par al-Bayhaqī ; référé à as-Silsila aṣ-Ṣaḥīḥa (selon le livre ; numéro peu lisible dans le scan)",
+          refFr:
+            "Rapporté par al-Bayhaqī ; référé à as-Silsila aṣ-Ṣaḥīḥa (selon le livre ; numéro peu lisible dans le scan)",
         },
         {
           ar: "حَمَى اللهُ قريشاً وهُمْ كُفَّار، لِتَعْظِيمهم لِبَيْتِهِ العتيق، وفي الحديث الصحيح (لزوال الدنيا أهون عند الله من قتل مؤمن بغير حق)، فَهَل مِنْ مُعْتَبِر؟!",
           fr: "Allah a protégé Quraysh alors qu'ils étaient mécréants, parce qu'ils respectaient Son antique Maison. Et le hadith authentique dit : « La disparition de ce monde est plus légère auprès d'Allah que le meurtre injuste d'un croyant. » Y a-t-il quelqu'un pour en tirer la leçon ?!",
           ayat: "3-4",
           refAr: "الحديث الصحيح",
-          refFr: "Hadith : le livre le dit authentique sans citer de recueil (il est rapporté par Ibn Mājah)",
+          refFr:
+            "Hadith : le livre le dit authentique sans citer de recueil (il est rapporté par Ibn Mājah)",
         },
         {
           ar: "سأل أبو الأنبياء، إبراهيم ﷺ رَبَّه ﴿رَبِّ ٱجْعَلْ هَـٰذَا بَلَدًا ءَامِنًا وَٱرْزُقْ أَهْلَهُۥ مِنَ ٱلثَّمَرَٰتِ﴾، فَأَجاب الله سؤاله ﴿ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍ وَءَامَنَهُم مِّنْ خَوْفٍۭ ﴿٤﴾﴾",

@@ -15,7 +15,10 @@ let passageStart = 1;
 const norm = (s) => s.replace(/\s+/g, " ").trim();
 
 for (let j = 1; j <= 30; j++) {
-  const lines = fs.readFileSync(path.join(dir, `j${j}.txt`), "utf8").replace(/\r/g, "").split("\n");
+  const lines = fs
+    .readFileSync(path.join(dir, `j${j}.txt`), "utf8")
+    .replace(/\r/g, "")
+    .split("\n");
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const sm = line.match(/^\s*Sourate\s+(\d+)\s*:/i);
@@ -47,7 +50,13 @@ for (let j = 1; j <= 30; j++) {
       if (/^\s*(CC)?Principale visée/.test(l)) break;
       // nouveau passage sans intro : commence par le numéro de verset attendu
       const nm = l.match(/^\s*(\d{1,3})\s+[A-ZÀ-ÖØ-Ý«“"`(]/);
-      if (nm && Number(nm[1]) > lastVerse && Number(nm[1]) <= lastVerse + 3 && /(?:[.!?»”)]|:)\s*$/.test(text.trim())) break;
+      if (
+        nm &&
+        Number(nm[1]) > lastVerse &&
+        Number(nm[1]) <= lastVerse + 3 &&
+        /(?:[.!?»”)]|:)\s*$/.test(text.trim())
+      )
+        break;
       text += " " + l.trim();
     }
     i = k - 1;
@@ -63,4 +72,9 @@ for (let j = 1; j <= 30; j++) {
   }
 }
 fs.writeFileSync(out, JSON.stringify(result));
-console.log(result.length, "passages;", result.reduce((a, r) => a + r.lessons.length, 0), "leçons");
+console.log(
+  result.length,
+  "passages;",
+  result.reduce((a, r) => a + r.lessons.length, 0),
+  "leçons",
+);

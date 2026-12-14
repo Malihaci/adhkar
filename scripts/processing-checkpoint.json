@@ -66,7 +66,10 @@
     "rawDataFile": "scripts/mukhtasar-intro-raw.json",
     "outputFile": "src/data/surah-intro.generated.ts",
     "lastCoverage": "89/114",
-    "missingSurahs": [7, 12, 18, 28, 30, 35, 51, 52, 54, 57, 69, 70, 76, 79, 83, 87, 92, 93, 94, 96, 98, 102, 105, 108, 111],
+    "missingSurahs": [
+      7, 12, 18, 28, 30, 35, 51, 52, 54, 57, 69, 70, 76, 79, 83, 87, 92, 93, 94, 96, 98, 102, 105,
+      108, 111
+    ],
     "note": "Coverage improved from 70/114 to 89/114 by fixing the header regex to tolerate en-dash separators and the 'Observation: translate@mokhtasr.com' watermark splitting the naming parenthetical across lines. Remaining 25 surahs likely need further format-specific fixes (not chased further this session)."
   },
   "lastUpdated": "2026-09-23"

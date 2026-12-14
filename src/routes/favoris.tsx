@@ -92,11 +92,7 @@ function FavorisPage() {
               dhikrList.map((d) => (
                 <li key={d.id} className="surface-card list-none overflow-hidden">
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
-                    <Link
-                      to="/favoris-lecture"
-                      search={{ id: d.id }}
-                      className="min-w-0 px-4 py-4"
-                    >
+                    <Link to="/favoris-lecture" search={{ id: d.id }} className="min-w-0 px-4 py-4">
                       <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                         {CATEGORY_LABEL[d.category]} ·{" "}
                         <span className="text-primary">{d.repetitions} fois</span>

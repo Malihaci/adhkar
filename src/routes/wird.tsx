@@ -192,7 +192,8 @@ function CreateWird({ onCreate }: { onCreate: (w: WirdState) => void }) {
           className="h-11 w-full rounded-xl border border-border bg-background px-4 text-sm"
         />
         <p className="text-[11px] text-muted-foreground">
-          La lecture démarre aujourd'hui à la page {startPage} et va jusqu'à la page {TOTAL_MUSHAF_PAGES} ({pagesLeft} pages).
+          La lecture démarre aujourd'hui à la page {startPage} et va jusqu'à la page{" "}
+          {TOTAL_MUSHAF_PAGES} ({pagesLeft} pages).
         </p>
       </div>
 

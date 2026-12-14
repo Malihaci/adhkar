@@ -32,7 +32,10 @@ export function InstallBanner() {
   if (platform !== "ios" && !canInstall && !attempted) return null;
 
   return (
-    <section aria-label="Installer l'application" className="relative rounded-2xl border border-primary/30 bg-primary/10 px-4 py-3">
+    <section
+      aria-label="Installer l'application"
+      className="relative rounded-2xl border border-primary/30 bg-primary/10 px-4 py-3"
+    >
       <button
         type="button"
         onClick={dismiss}
@@ -41,7 +44,9 @@ export function InstallBanner() {
       >
         <X className="size-4" />
       </button>
-      <p className="pr-7 text-sm font-semibold text-foreground">Installez NurMaLiHa sur votre téléphone</p>
+      <p className="pr-7 text-sm font-semibold text-foreground">
+        Installez NurMaLiHa sur votre téléphone
+      </p>
       <p className="mt-0.5 text-xs text-muted-foreground">
         Un seul geste : l'application s'ouvre comme les autres et fonctionne sans Internet.
       </p>
@@ -73,8 +78,8 @@ export function InstallBanner() {
         </ol>
       ) : (
         <p className="mt-2 text-xs leading-snug text-foreground">
-          L'installation n'a pas démarré depuis ce bouton. Rechargez la page puis réessayez. Sinon, ouvrez le menu ⋮ de
-          Chrome et touchez « Installer l'application ».
+          L'installation n'a pas démarré depuis ce bouton. Rechargez la page puis réessayez. Sinon,
+          ouvrez le menu ⋮ de Chrome et touchez « Installer l'application ».
         </p>
       )}
     </section>

@@ -86,7 +86,8 @@ export function computeCycle(data: CycleData, todayIso: string): CycleStats {
   for (let i = 1; i < periods.length; i++) gaps.push(periods[i].start - periods[i - 1].start);
   const valid = gaps.slice(-6).filter((g) => g >= MIN_CYCLE && g <= MAX_CYCLE);
   const cycleLength =
-    data.manual ?? (valid.length ? Math.round(valid.reduce((a, b) => a + b, 0) / valid.length) : DEFAULT_CYCLE);
+    data.manual ??
+    (valid.length ? Math.round(valid.reduce((a, b) => a + b, 0) / valid.length) : DEFAULT_CYCLE);
   // Durée des règles : périodes terminées seulement (pas celle en cours).
   const openStart = data.open ? dayNum(data.open) : null;
   const done = periods.filter((p) => p.start !== openStart).slice(-6);
@@ -129,7 +130,8 @@ export function fertileWindows(next: number[]): FertWindow[] {
 export function fertilityMap(windows: FertWindow[]): Map<number, FertLevel> {
   const m = new Map<number, FertLevel>();
   for (const w of windows) {
-    for (let n = w.start; n <= w.end; n++) m.set(n, n >= w.peakStart && n <= w.peakEnd ? "peak" : "high");
+    for (let n = w.start; n <= w.end; n++)
+      m.set(n, n >= w.peakStart && n <= w.peakEnd ? "peak" : "high");
   }
   return m;
 }
@@ -143,7 +145,11 @@ export interface CycleView {
   ovulations: Set<number>;
 }
 
-export function cycleView(data: CycleData, todayIso: string, stats = computeCycle(data, todayIso)): CycleView {
+export function cycleView(
+  data: CycleData,
+  todayIso: string,
+  stats = computeCycle(data, todayIso),
+): CycleView {
   const marked = markedDays(data, todayIso);
   const predicted = new Set<number>();
   stats.next.forEach((n) => {
