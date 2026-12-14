@@ -1025,6 +1025,8 @@ function MushafPage() {
   const belowPanelOn = belowSource !== "none" && (prefs.quran.belowMode ?? "panel") === "panel";
   const playingKey = current && current !== BASMALA_BRIDGE_KEY ? current : undefined;
   const startKey = resumeKey && verses?.some((v) => v.key === resumeKey) ? resumeKey : verses?.[0]?.key;
+  /** Āyāt surlignées (liste « s:a,s:b » venue d'un lien). */
+  const markKeys = new Set((search.mark ?? "").split(",").filter(Boolean));
   const focusKey = playing ? (playingKey ?? selected[0] ?? startKey) : (selected[0] ?? playingKey ?? startKey);
   const [belowH, setBelowH] = useState(0);
   const belowVisible = belowPanelOn && !!focusKey;
@@ -1950,7 +1952,7 @@ function MushafPage() {
                   >
                     {line.words.map((w, wi) => {
                       const isSel = selected.includes(w.key);
-                      const isMark = search.mark === w.key;
+                      const isMark = markKeys.has(w.key);
                       const isPlayingAyah = current === w.key;
                       // Mot récité (vert) ; tant qu'on ne le connaît pas, l'ayah entière.
                       const isPlayingWord = isPlayingAyah && curWord != null && w.pos === curWord;

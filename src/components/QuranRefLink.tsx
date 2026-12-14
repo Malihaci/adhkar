@@ -8,7 +8,7 @@ export function QuranRefLink({
   className,
   children,
 }: {
-  /** « sourate:āyah », ex. « 3:190 » */
+  /** « sourate:āyah », ex. « 3:190 » ; plusieurs āyāt séparées par des virgules (toutes surlignées). */
   verseKey: string;
   className?: string;
   children: ReactNode;
@@ -19,7 +19,7 @@ export function QuranRefLink({
     if (busy) return;
     setBusy(true);
     try {
-      const page = await fetchVersePage(verseKey);
+      const page = await fetchVersePage(verseKey.split(",")[0]);
       navigate({ to: "/quran/page/$page", params: { page: String(page) }, search: { mark: verseKey } });
     } catch {
       setBusy(false);

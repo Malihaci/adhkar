@@ -38,6 +38,8 @@ export function PlusSheet({
     { to: "/favoris" as const, label: "Favoris", icon: Heart },
     { to: "/hadith" as const, label: "Hadiths (Al-Bukhārī, Muslim)", icon: BookOpen },
     { to: "/ecoute-sourates" as const, label: "Écoute de sourates", icon: Headphones },
+    // Fiche de la sourate (livre « أول مرة أتدبر القرآن ») : commence par la Fatiha.
+    { to: "/sourate/$surah" as const, params: { surah: "1" }, label: "Contexte de la sourate", icon: BookOpen },
     { to: "/tadabbur" as const, label: "Comprendre — Tadabbur", icon: Sparkles },
     { to: "/quiz" as const, label: "Quiz islamique", icon: Trophy },
     { to: "/horaires" as const, label: "Horaires de prière", icon: Clock },
@@ -87,10 +89,11 @@ export function PlusSheet({
               <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">{label}</span>
             </button>
           ))}
-          {items.map(({ to, label, icon: Icon }) => (
+          {items.map(({ to, params, label, icon: Icon }) => (
             <Link
               key={to}
               to={to}
+              {...(params ? { params } : {})}
               onClick={onClose}
               className="flex items-center gap-3 rounded-xl px-3 py-3 text-left transition hover:bg-muted"
             >

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { ReadAloudBar } from "@/components/ReadAloudBar";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -31,20 +31,48 @@ function ayahNumbers(text: string): number[] {
   return [...new Set(out)];
 }
 
-/** Āyāt citées : chaque numéro ouvre le Mushaf à la page de cette āyah, surlignée. */
-function AyahLinks({ surah, text }: { surah: number; text: string }) {
-  const nums = ayahNumbers(text);
-  if (!nums.length) return null;
+/** Références « (40:5) », « (40:5-7) » dans un texte : tout le bloc entre parenthèses est cliquable. */
+function RefText({ text, surah }: { text: string; surah: number }) {
+  const re = /\((\d{1,3}):(\d{1,3}(?:\s*[-–,]\s*\d{1,3})*)\)/g;
+  const out: ReactNode[] = [];
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    out.push(text.slice(last, m.index));
+    const s = Number(m[1]);
+    const keys = ayahNumbers(m[2]).map((n) => `${s}:${n}`);
+    out.push(
+      <QuranRefLink key={m.index} verseKey={keys.join(",")}>
+        {m[0]}
+      </QuranRefLink>,
+    );
+    last = re.lastIndex;
+  }
+  out.push(text.slice(last));
+  return <>{out}</>;
+}
+
+/** Āyāt citées (« Āyāt 5 », « 2,5,7 », « 33-37 »). Chaque élément est un bloc cliquable :
+ * un numéro seul = une āyah ; un intervalle (« 33-37 ») = un seul bloc pour toutes ses āyāt.
+ * Le lien ouvre le Mushaf à la page de la première āyah, et toutes les āyāt du bloc sont surlignées. */
+function AyahLinks({ surah, text, label = "Versets" }: { surah: number; text: string; label?: string }) {
+  const parts = text
+    .split(/[,،;]/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  const blocks = parts
+    .map((part) => ({ part, keys: ayahNumbers(part).map((n) => `${surah}:${n}`) }))
+    .filter((b) => b.keys.length);
+  if (!blocks.length) return null;
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-2">
-      <span className="text-xs text-muted-foreground">Versets</span>
-      {nums.map((n) => (
+    <div className="mt-2 flex flex-wrap gap-2">
+      {blocks.map((b) => (
         <QuranRefLink
-          key={n}
-          verseKey={`${surah}:${n}`}
-          className="rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-base font-bold tabular-nums text-primary"
+          key={b.part}
+          verseKey={b.keys.join(",")}
+          className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-sm font-bold tabular-nums text-primary"
         >
-          {n}
+          {label} {b.part}
         </QuranRefLink>
       ))}
     </div>
@@ -227,7 +255,7 @@ function SouratePage() {
             </div>
           )}
 
-          {fiche && <FicheLivreView fiche={fiche} ar={ficheAr} />}
+          {fiche && <FicheLivreView fiche={fiche} ar={ficheAr} surah={surah} />}
 
           {!fiche && guide && <GuideView guide={guide} />}
 
@@ -334,7 +362,7 @@ function GuideView({ guide }: { guide: SourateGuide }) {
   );
 }
 
-function FicheLivreView({ fiche, ar }: { fiche: SourateFicheLivre; ar: boolean }) {
+function FicheLivreView({ fiche, ar, surah }: { fiche: SourateFicheLivre; ar: boolean; surah: number }) {
   /** Un seul nom = celui de la carte verte : section masquée (pas de doublon). */
   const sections = fiche.sections.filter((sec) => !(sec.titleFr.startsWith("Nom de la sourate") && sec.items.length === 1));
   return (
@@ -365,13 +393,13 @@ function FicheLivreView({ fiche, ar }: { fiche: SourateFicheLivre; ar: boolean }
                     }
                   >
                     {numberOf(section.items, i)}
-                    {ar ? item.ar : item.fr}
+                    {ar ? item.ar : <RefText text={item.fr} surah={surah} />}
                   </p>
-                  {(item.refAr || (!ar && item.ayat)) && (
-                    <p className="mt-1 text-[11px] text-muted-foreground">
-                      {ar ? `(${item.refAr})` : [item.ayat && `Āyāt ${item.ayat}`, item.refFr].filter(Boolean).join(" · ")}
-                    </p>
+                  {ar && item.refAr && (
+                    <p className="mt-1 text-[11px] text-muted-foreground">({item.refAr})</p>
                   )}
+                  {!ar && item.ayat && <AyahLinks surah={surah} text={item.ayat} label="Āyāt" />}
+                  {!ar && item.refFr && <p className="mt-1 text-[11px] text-muted-foreground">{item.refFr}</p>}
                 </li>
               ))}
             </ol>
