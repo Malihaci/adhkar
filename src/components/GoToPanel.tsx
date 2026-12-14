@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ChevronDown, X } from "lucide-react";
 import { ChoiceSelect } from "@/components/ChoiceSelect";
@@ -135,8 +135,14 @@ function BoundRow({
   go: (page: number, mark?: string) => void;
   children?: ReactNode;
 }) {
+  // Le juz / hizb en cours est amené au centre dès l'ouverture de la liste.
+  const rowRef = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    if (current) rowRef.current?.scrollIntoView({ block: "center" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
-    <li className="rounded-2xl border border-border bg-background">
+    <li ref={current ? rowRef : undefined} className="rounded-2xl border border-border bg-background">
       <button
         onClick={onToggle}
         aria-expanded={isOpen}
@@ -307,8 +313,11 @@ export function GoToPanel({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-sm">
-      <div className="max-h-[80dvh] w-full overflow-y-auto rounded-t-3xl border-t border-border bg-card p-4">
+    <div className="fixed inset-0 z-50 flex items-end" onClick={onClose}>
+      <div
+        className="max-h-[80dvh] w-full overflow-y-auto rounded-t-3xl border-t border-border bg-card p-4"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="mb-3 flex items-center justify-between">
           <h2 className="font-display text-lg font-semibold">Aller à…</h2>
           <button
@@ -463,6 +472,13 @@ export function SurahList<C extends SurahListChapter>({
   onPick: (c: C) => void;
 }) {
   const [q, setQ] = useState("");
+  // La sourate en cours est amenée au centre dès l'ouverture (sans cela, la
+  // liste reste en haut et il faut la chercher).
+  const currentRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    currentRef.current?.scrollIntoView({ block: "center" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const list = chapters.filter((c) =>
     q
       ? c.nameFrench.toLowerCase().includes(q.toLowerCase()) ||
@@ -482,6 +498,7 @@ export function SurahList<C extends SurahListChapter>({
         {list.map((c) => (
           <li key={c.id}>
             <button
+              ref={c.id === currentId ? currentRef : undefined}
               onClick={() => onPick(c)}
               className={cn(
                 "flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition hover:bg-muted",
@@ -528,7 +545,7 @@ export function SurahPickerSheet<C extends SurahListChapter>({
   onClose: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end" onClick={onClose}>
       <div
         className="max-h-[80dvh] w-full overflow-y-auto rounded-t-3xl border-t border-border bg-card p-4"
         onClick={(e) => e.stopPropagation()}

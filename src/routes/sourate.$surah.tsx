@@ -1,14 +1,49 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { ReadAloudBar } from "@/components/ReadAloudBar";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, Bookmark, ChevronLeft, PencilLine, Search } from "lucide-react";
+import { BookOpen, Bookmark, ChevronLeft, ChevronRight, PencilLine, Search } from "lucide-react";
 import { useLocalState } from "@/lib/storage";
 import { fetchChapters } from "@/lib/mushaf";
 import { getSurahIntro } from "@/data/surah-intro";
 import { SOURATE_GUIDES, type GuideExcerpt, type SourateGuide } from "@/data/sourate-guide";
 import { SOURATE_GUIDES_EXTRA } from "@/data/sourate-guide-extra";
 import { Card, Loading } from "@/routes/tadabbur";
+import { QuranRefLink } from "@/components/QuranRefLink";
+
+/** Numéros d'āyāt d'une référence (« 9, 12, 13 », « 33-37 », « Āyāt 24 »), sans doublon. */
+function ayahNumbers(text: string): number[] {
+  const out: number[] = [];
+  for (const part of text.split(/[,،;]/)) {
+    const range = /(\d+)\s*[-–]\s*(\d+)/.exec(part);
+    if (range) {
+      for (let n = Number(range[1]); n <= Number(range[2]) && n - Number(range[1]) < 300; n++) out.push(n);
+    } else {
+      for (const m of part.matchAll(/\d+/g)) out.push(Number(m[0]));
+    }
+  }
+  return [...new Set(out)];
+}
+
+/** Āyāt citées : chaque numéro ouvre le Mushaf à la page de cette āyah, surlignée. */
+function AyahLinks({ surah, text }: { surah: number; text: string }) {
+  const nums = ayahNumbers(text);
+  if (!nums.length) return null;
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-2">
+      <span className="text-xs text-muted-foreground">Versets</span>
+      {nums.map((n) => (
+        <QuranRefLink
+          key={n}
+          verseKey={`${surah}:${n}`}
+          className="rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-base font-bold tabular-nums text-primary"
+        >
+          {n}
+        </QuranRefLink>
+      ))}
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/sourate/$surah")({
   head: ({ params }) => ({
@@ -34,6 +69,17 @@ function SouratePage() {
   /** Guide détaillé (nuzūl, axes, leçons), quand il existe : remplace la traduction des versets. */
   const guide = SOURATE_GUIDES[surah] ?? SOURATE_GUIDES_EXTRA[surah];
 
+  /** Sourate précédente / suivante (flèches ou glissement horizontal). */
+  const goSurah = (n: number) => {
+    if (n < 1 || n > 114) return;
+    navigate({ to: "/sourate/$surah", params: { surah: String(n) } });
+  };
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0 });
+  }, [surah]);
+
   const goToMushaf = (page?: number) => {
     if (!chapterMeta) return;
     navigate({ to: "/quran/page/$page", params: { page: String(page ?? chapterMeta.pages[0]) } });
@@ -56,10 +102,45 @@ function SouratePage() {
           <p className="min-w-0 flex-1 truncate font-display text-lg font-bold text-foreground">
             Découvrir une sourate
           </p>
+          <button
+            type="button"
+            onClick={() => goSurah(surah - 1)}
+            disabled={surah <= 1}
+            aria-label="Sourate précédente"
+            className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-primary disabled:opacity-30"
+          >
+            <ChevronLeft className="size-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => goSurah(surah + 1)}
+            disabled={surah >= 114}
+            aria-label="Sourate suivante"
+            className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-primary disabled:opacity-30"
+          >
+            <ChevronRight className="size-5" />
+          </button>
         </div>
       </header>
 
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div
+        ref={scrollRef}
+        className="min-h-0 flex-1 overflow-y-auto"
+        onTouchStart={(e) => {
+          const t = e.touches[0];
+          swipeStart.current = { x: t.clientX, y: t.clientY };
+        }}
+        onTouchEnd={(e) => {
+          const s = swipeStart.current;
+          swipeStart.current = null;
+          if (!s) return;
+          const t = e.changedTouches[0];
+          const dx = t.clientX - s.x;
+          const dy = t.clientY - s.y;
+          // Glissement franc et surtout horizontal : gauche = suivante, droite = précédente.
+          if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) goSurah(surah + (dx < 0 ? 1 : -1));
+        }}
+      >
         <div className="mx-auto max-w-2xl space-y-4 px-4 pb-8 pt-4">
           {isPending && <Loading />}
 
@@ -141,11 +222,11 @@ function SouratePage() {
   );
 }
 
-function ExcerptCard({ item }: { item: GuideExcerpt }) {
+function ExcerptCard({ item, surah }: { item: GuideExcerpt; surah: number }) {
   return (
     <Card>
       <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">{item.title}</p>
-      <p className="mb-2 text-[11px] text-muted-foreground">Versets {item.ayat}</p>
+      <AyahLinks surah={surah} text={item.ayat} />
       <p lang="ar" dir="rtl" className="py-2 text-center font-arabic text-[1.15rem] leading-[2.2] text-foreground">
         {item.ar}
       </p>
@@ -157,15 +238,16 @@ function ExcerptCard({ item }: { item: GuideExcerpt }) {
   );
 }
 
-function BookItem({ ar, fr, ayat, source }: { ar: string; fr: string; ayat: string; source: string }) {
+function BookItem({ ar, fr, ayat, source, surah }: { ar: string; fr: string; ayat: string; source: string; surah: number }) {
   return (
     <Card>
       <p lang="ar" dir="rtl" className="font-arabic text-[1.05rem] leading-[2.1] text-foreground">
         {ar}
       </p>
       <p className="mt-2 text-[0.95rem] leading-[1.85] text-foreground/90">{fr}</p>
+      <AyahLinks surah={surah} text={ayat} />
       <p className="mt-3 border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
-        {ayat ? `Versets ${ayat} · ` : ""}Source : {source} · brouillon à relire
+        Source : {source} · brouillon à relire
       </p>
     </Card>
   );
@@ -192,7 +274,7 @@ function GuideView({ guide }: { guide: SourateGuide }) {
           Contexte de révélation (asbāb al-nuzūl)
         </h2>
         {guide.nuzul.map((item) => (
-          <ExcerptCard key={item.title} item={item} />
+          <ExcerptCard key={item.title} item={item} surah={guide.surah} />
         ))}
       </section>
 
@@ -201,7 +283,7 @@ function GuideView({ guide }: { guide: SourateGuide }) {
           Grands axes de la sourate
         </h2>
         {guide.bookAxes.map((item) => (
-          <BookItem key={item.ar} {...item} />
+          <BookItem key={item.ar} {...item} surah={guide.surah} />
         ))}
       </section>
 
@@ -210,7 +292,7 @@ function GuideView({ guide }: { guide: SourateGuide }) {
           Éclairages des tafsīrs
         </h2>
         {guide.axes.map((item) => (
-          <ExcerptCard key={item.title + item.ayat} item={item} />
+          <ExcerptCard key={item.title + item.ayat} item={item} surah={guide.surah} />
         ))}
       </section>
 
@@ -219,7 +301,7 @@ function GuideView({ guide }: { guide: SourateGuide }) {
           Leçons à retenir
         </h2>
         {guide.lessons.map((l) => (
-          <BookItem key={l.ar} ar={l.ar} fr={l.fr} ayat={l.ayat} source={l.source} />
+          <BookItem key={l.ar} ar={l.ar} fr={l.fr} ayat={l.ayat} source={l.source} surah={guide.surah} />
         ))}
       </section>
     </div>
