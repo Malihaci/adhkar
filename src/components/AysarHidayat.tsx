@@ -36,6 +36,7 @@ export function AysarHidayat({
                 <AutoTranslate
                   cacheKey={`${cachePrefix}:${i}`}
                   text={h}
+                  sourceShown={show === "both"}
                   className={
                     show === "both"
                       ? "text-sm leading-relaxed text-muted-foreground"
