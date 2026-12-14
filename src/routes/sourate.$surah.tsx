@@ -2,12 +2,18 @@ import { useRef } from "react";
 import { ReadAloudBar } from "@/components/ReadAloudBar";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, Bookmark, ChevronLeft, PencilLine, Search } from "lucide-react";
+import { BookOpen, Bookmark, ChevronLeft, Languages, PencilLine, Search } from "lucide-react";
 import { useLocalState } from "@/lib/storage";
 import { fetchChapters } from "@/lib/mushaf";
 import { getSurahIntro } from "@/data/surah-intro";
 import { SOURATE_GUIDES, type GuideExcerpt, type SourateGuide } from "@/data/sourate-guide";
 import { SOURATE_GUIDES_EXTRA } from "@/data/sourate-guide-extra";
+import {
+  FICHE_LIVRE_SOURCE_AR,
+  FICHE_LIVRE_SOURCE_FR,
+  SOURATE_FICHES_LIVRE,
+  type SourateFicheLivre,
+} from "@/data/sourate-fiche-livre";
 import { Card, Loading } from "@/routes/tadabbur";
 
 export const Route = createFileRoute("/sourate/$surah")({
@@ -33,6 +39,8 @@ function SouratePage() {
   const intro = getSurahIntro(surah);
   /** Guide détaillé (nuzūl, axes, leçons), quand il existe : remplace la traduction des versets. */
   const guide = SOURATE_GUIDES[surah] ?? SOURATE_GUIDES_EXTRA[surah];
+  /** Fiche du livre « أول مرة أتدبر القرآن » (arabe d'abord, bouton AR/FR). */
+  const fiche = SOURATE_FICHES_LIVRE[surah];
 
   const goToMushaf = (page?: number) => {
     if (!chapterMeta) return;
@@ -115,16 +123,18 @@ function SouratePage() {
             </div>
           )}
 
-          {!intro && chapterMeta && (
+          {!intro && !fiche && chapterMeta && (
             <div className="flex items-center gap-3 rounded-2xl bg-gold/15 px-4 py-3 text-sm font-semibold text-foreground">
               <PencilLine className="size-5 shrink-0 text-gold" />
               Fiche détaillée en préparation
             </div>
           )}
 
-          {guide && <GuideView guide={guide} />}
+          {fiche && <FicheLivreView fiche={fiche} />}
 
-          {!guide && intro?.facts.map((fact) => (
+          {!fiche && guide && <GuideView guide={guide} />}
+
+          {!fiche && !guide && intro?.facts.map((fact) => (
             <Card key={fact.label}>
               <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">{fact.label}</p>
               <p className="text-[0.95rem] leading-[1.85] text-foreground/90">{fact.textFr}</p>
@@ -224,4 +234,81 @@ function GuideView({ guide }: { guide: SourateGuide }) {
       </section>
     </div>
   );
+}
+
+function FicheLivreView({ fiche }: { fiche: SourateFicheLivre }) {
+  const [lang, setLang] = useLocalState<"ar" | "fr">("sourate:lang", "ar");
+  const ar = lang === "ar";
+  return (
+    <div className="space-y-4" dir={ar ? "rtl" : "ltr"} lang={ar ? "ar" : "fr"}>
+      <div className="flex items-center gap-2">
+        <p className={ar ? "min-w-0 flex-1 font-arabic text-[1.05rem] leading-[2] text-foreground" : "min-w-0 flex-1 text-sm font-semibold text-foreground"}>
+          {ar ? fiche.headerAr : fiche.headerFr}
+        </p>
+        <button
+          type="button"
+          onClick={() => setLang(ar ? "fr" : "ar")}
+          aria-label={ar ? "Afficher en français" : "Afficher en arabe"}
+          className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-sm font-bold transition active:scale-95"
+          dir="ltr"
+        >
+          <Languages className="size-4 text-primary" />
+          {ar ? "FR" : "AR"}
+        </button>
+      </div>
+
+      {fiche.sections.map((section) => (
+        <section key={section.titleAr} className="space-y-2">
+          <h2
+            className={
+              ar
+                ? "px-1 font-arabic text-[1.05rem] font-bold leading-[2] text-primary"
+                : "px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground"
+            }
+          >
+            {ar ? section.titleAr : section.titleFr}
+          </h2>
+          <Card>
+            <ol className="space-y-3">
+              {section.items.map((item, i) => (
+                <li
+                  key={i}
+                  className={i > 0 ? "border-t border-border/40 pt-3" : undefined}
+                >
+                  <p
+                    className={
+                      ar
+                        ? "whitespace-pre-line font-arabic text-[1.1rem] leading-[2.2] text-foreground"
+                        : "whitespace-pre-line text-[0.95rem] leading-[1.85] text-foreground/90"
+                    }
+                  >
+                    {numberOf(section.items, i)}
+                    {ar ? item.ar : item.fr}
+                  </p>
+                  {(item.refAr || (!ar && item.ayat)) && (
+                    <p className="mt-1 text-[11px] text-muted-foreground">
+                      {ar ? `(${item.refAr})` : [item.ayat && `Āyāt ${item.ayat}`, item.refFr].filter(Boolean).join(" · ")}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </Card>
+        </section>
+      ))}
+
+      <p className="px-1 text-[11px] leading-relaxed text-muted-foreground">
+        {ar
+          ? `المصدر: ${FICHE_LIVRE_SOURCE_AR}، ص. ${fiche.pages}`
+          : `Source : ${FICHE_LIVRE_SOURCE_FR}, p. ${fiche.pages}. Traduction française : brouillon à relire ; āyāt en français : traduction Hamidullah.`}
+      </p>
+    </div>
+  );
+}
+
+/** Numéro « n. » d'un élément, comme dans le livre (les paragraphes d'introduction ne comptent pas). */
+function numberOf(items: { plain?: boolean }[], i: number): string {
+  const numbered = items.filter((it) => !it.plain);
+  if (items[i].plain || numbered.length < 2) return "";
+  return `${numbered.indexOf(items[i]) + 1}. `;
 }
