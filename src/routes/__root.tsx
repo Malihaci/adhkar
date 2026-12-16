@@ -152,6 +152,13 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="fr">
       <head>
         <HeadContent />
+        {/* Vercel Web Analytics : visites anonymes (pays, pages, appareils), sans cookie. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};",
+          }}
+        />
+        <script defer src="/_vercel/insights/script.js" />
       </head>
       <body>
         {children}
