@@ -13,66 +13,53 @@ function slotIndex(now: Date): { idx: number; afternoon: boolean } {
   return { idx: day * 2 + (afternoon ? 1 : 0), afternoon };
 }
 
-/** Un point (méditation, action, conseil) : français d'abord, arabe de la source sur demande. */
-function Point({ p }: { p: AyahPoint }) {
-  const [ar, setAr] = useState(false);
+/** Āyāt courtes seulement : l'accueil doit se lire en quelques secondes. */
+const MAX_AR = 330;
+const MAX_FR = 330;
+const MAX_POINT = 200;
+function isShort(a: AyahDuJour): boolean {
   return (
-    <div>
-      <p className="text-[13px] leading-snug text-foreground">{p.fr}</p>
-      {p.questionFr && <p className="mt-1 text-[13px] italic leading-snug text-muted-foreground">{p.questionFr}</p>}
-      <button type="button" onClick={() => setAr((v) => !v)} className="mt-1 text-[11px] font-medium text-blue-600 underline-offset-2 hover:underline dark:text-blue-400">
-        {ar ? "Masquer la source en arabe" : "Source en arabe"}
-      </button>
-      {ar && (
-        <p lang="ar" dir="rtl" className="mt-1 font-arabic text-[1rem] leading-[2.1] text-foreground">
-          {p.ar}
-          {p.questionAr && <span className="mt-1 block text-muted-foreground">{p.questionAr}</span>}
-        </p>
-      )}
-    </div>
+    a.ar.length <= MAX_AR &&
+    a.fr.length <= MAX_FR &&
+    a.amal.length > 0 &&
+    a.tawjihat.length > 0 &&
+    a.amal[0].fr.length <= MAX_POINT &&
+    a.tawjihat[0].fr.length <= MAX_POINT
   );
 }
 
-function Section({ title, ar, points, tone }: { title: string; ar: string; points: AyahPoint[]; tone?: "primary" }) {
-  if (points.length === 0) return null;
+function Section({ title, ar, p, tone }: { title: string; ar: string; p: AyahPoint; tone?: "primary" }) {
   return (
     <div className={cn("rounded-xl px-3 py-2.5", tone === "primary" ? "border border-primary/20 bg-primary/5" : "bg-background/70")}>
       <p className={cn("text-[11px] font-semibold uppercase tracking-[0.12em]", tone === "primary" ? "text-primary" : "text-muted-foreground")}>
         {title} <span lang="ar" className="font-arabic normal-case tracking-normal">· {ar}</span>
       </p>
-      <div className="mt-1.5 space-y-2.5">
-        {points.map((p) => (
-          <Point key={p.ar.slice(0, 40)} p={p} />
-        ))}
-      </div>
+      <p className="mt-1.5 text-[13px] leading-snug text-foreground">{p.fr}</p>
     </div>
   );
 }
 
 /**
- * Āyah du matin / de l'après-midi : une āyah qui a, dans « القرآن تدبر وعمل »,
- * une méditation, une action et un conseil. Une le matin, une autre
+ * Āyah du matin / de l'après-midi : une āyah courte qui a, dans « القرآن تدبر وعمل »,
+ * une action et un conseil (arabe, français, Agir, Conseils). Une le matin, une autre
  * l'après-midi ; les āyāt se suivent de jour en jour. Données chargées à la
  * demande (fichier volumineux), mais présentes dans l'application (hors ligne).
  */
 export function HomeAyah({ now }: { now: Date }) {
   const [list, setList] = useState<AyahDuJour[] | null>(null);
   const [open, setOpen] = useState(true);
-  const [more, setMore] = useState(false);
   useEffect(() => {
     let alive = true;
-    import("@/data/ayah-du-jour").then((m) => alive && setList(m.AYAT_DU_JOUR));
+    import("@/data/ayah-du-jour").then((m) => alive && setList(m.AYAT_DU_JOUR.filter(isShort)));
     return () => {
       alive = false;
     };
   }, []);
   const { idx, afternoon } = slotIndex(now);
-  useEffect(() => setMore(false), [idx]);
   if (!list || list.length === 0) return null;
   const a = list[idx % list.length];
   const [surah, ayah] = a.key.split(":");
   const title = afternoon ? "Āyah de l'après-midi" : "Āyah du matin";
-  const tadabbur = more ? a.tadabbur : a.tadabbur.slice(0, 1);
 
   return (
     <section aria-label={title} className="rounded-2xl border border-border/60 bg-muted/40 px-4 py-3">
@@ -98,18 +85,10 @@ export function HomeAyah({ now }: { now: Date }) {
             </p>
           </div>
 
-          <Section title="Méditation" ar="تدبر" points={tadabbur} />
-          {a.tadabbur.length > 1 && (
-            <button type="button" onClick={() => setMore((m) => !m)} className="-mt-1 text-[12px] font-medium text-primary">
-              {more ? "Moins de méditations" : `Autres méditations (${a.tadabbur.length - 1})`}
-            </button>
-          )}
-          <Section title="Agir" ar="العمل بالآيات" points={a.amal} tone="primary" />
-          <Section title="Conseils" ar="التوجيهات" points={a.tawjihat} />
-
+          <Section title="Agir" ar="العمل بالآيات" p={a.amal[0]} tone="primary" />
+          <Section title="Conseils" ar="التوجيهات" p={a.tawjihat[0]} />
           <p className="text-[11px] leading-snug text-muted-foreground">
-            Source : « القرآن تدبر وعمل » (مركز المنهاج), page {a.page} ; auteur cité entre crochets. Traductions
-            françaises : brouillon de l'application, à relire.
+            Source : « القرآن تدبر وعمل », page {a.page} · traductions : brouillon à relire.
           </p>
           <div className="flex flex-wrap gap-2 border-t border-border/60 pt-2">
             <Link

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { duaListFor, type DuaMoment } from "@/data/dua-du-moment";
+import { dhikrListFor, slotOf, type DuaMoment } from "@/data/dua-du-moment";
 import { onAppReturn, pickNextEachTime } from "@/lib/rotation";
 import { ListenButton } from "@/components/ListenButton";
 import { ALL_ADHKAR } from "@/data/adhkar-occasions";
@@ -29,31 +29,33 @@ function duaSegments(item: DuaMoment): ReadSegment[] {
   return [{ text: item.arabic, lang: "ar" }, fr];
 }
 
-/** Formules de dhikr (louange, remémoration) qui ne sont pas des douas. */
-const DHIKR_IDS = new Set(["hawqala", "hasbunallah"]);
+const TITLES: Record<string, string> = {
+  morning: "Dhikr du matin",
+  reveil: "Au réveil",
+  evening: "Dhikr du soir",
+  coucher: "Avant de dormir",
+  apres_priere: "Après la prière",
+};
 
-/** Un adhkār de l'application (matin, soir, réveil…) est un dhikr, sauf les invocations tirées du Coran. */
-function isDhikr(d: DuaMoment): boolean {
-  return DHIKR_IDS.has(d.id) || (!!d.category && d.category !== "dua_coran");
-}
-
-/** Doua / dhikr du moment : change à chaque affichage de l'accueil, en
- * montrant d'abord ce qui a sa place maintenant et pas encore vu (vendredi :
- * prière sur le Prophète ﷺ). Tout le bloc se replie et se déploie avec la
- * flèche du titre ; les flèches précédente et suivante sont en bas du bloc. */
+/** Dhikr du moment : adhkār du matin le matin, du soir le soir (voir
+ * `dhikrListFor`), un nouveau à chaque affichage de l'accueil, sans répéter
+ * tant que tous ceux du moment n'ont pas été vus. Le bloc se replie avec la
+ * flèche du titre ; précédent / suivant sont en bas. */
 export function HomeDua({ now }: { now: Date }) {
   const [open, setOpen] = useState(true);
   const [offset, setOffset] = useState(0);
   const [startId, setStartId] = useState<string | null>(null);
-  const list = duaListFor(now).filter((d) => d.kind === "dua");
+  const list = dhikrListFor(now);
   const n = list.length;
   // Choix fait une fois au montage (lecture du stockage local, côté client).
   // Nouveau choix à chaque affichage de l'accueil et à chaque retour dans l'application.
   useEffect(() => {
     const next = () => {
-      const ids = duaListFor(new Date()).filter((d) => d.kind === "dua").map((d) => d.id);
+      const t = new Date();
+      const ids = dhikrListFor(t).map((d) => d.id);
       setOffset(0);
-      setStartId(ids[pickNextEachTime("dua", ids)] ?? null);
+      // Une mémoire des déjà vus par moment (matin, soir…), pour ne pas répéter.
+      setStartId(ids[pickNextEachTime("dhikr-" + slotOf(t), ids)] ?? null);
     };
     next();
     return onAppReturn(next);
@@ -61,16 +63,15 @@ export function HomeDua({ now }: { now: Date }) {
   if (n === 0 || startId === null) return null;
   const start = Math.max(0, list.findIndex((d) => d.id === startId));
   const item = list[(((start + offset) % n) + n) % n];
-  const dhikr = isDhikr(item);
   return (
-    <section aria-label={dhikr ? "Dhikr du moment" : "Doua du moment"} className="rounded-2xl border border-border/60 bg-muted/40 px-4 py-3">
+    <section aria-label="Dhikr du moment" className="rounded-2xl border border-border/60 bg-muted/40 px-4 py-3">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className="flex w-full items-center justify-between gap-2 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground"
       >
-        <span>{dhikr ? "Dhikr du moment" : "Doua du moment"}</span>
+        <span>{TITLES[item.category ?? ""] ?? "Dhikr du moment"}</span>
         <ChevronDown className={cn("size-4 shrink-0 transition-transform", open && "rotate-180")} />
       </button>
 

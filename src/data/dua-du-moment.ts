@@ -574,7 +574,7 @@ const FROM_APP: DuaMoment[] = ALL_ADHKAR.filter(
     french: d.translation,
     source: d.reference,
     narrator: d.narrator || undefined,
-    note: [d.context || d.explanation, d.merits].filter(Boolean).join(" "),
+    note: [d.context || d.explanation, d.merits].filter(Boolean).map((t) => (/[.!?»)]$/.test(t.trim()) ? t.trim() : t.trim() + ".")).join(" "),
     category: d.category,
     actions: [c.action, ...(d.repetitions > 1 ? [`À répéter ${d.repetitions} fois.`] : [])],
   };
@@ -683,4 +683,28 @@ export function pickDuaOfTheMoment(now: Date, _isDay?: boolean, offset = 0): Dua
   const list = duaListFor(now);
   const n = list.length;
   return list[((offset % n) + n) % n];
+}
+
+/**
+ * Dhikr de l'accueil : adhkār de l'application (Coran, Al-Bukhārī, Muslim) qui
+ * ont leur place maintenant. Matin et après-midi : adhkār du matin / du réveil ;
+ * soir : adhkār du soir ; nuit : adhkār du soir et d'avant le coucher ; entre
+ * les deux : après la prière. Ordre mélangé chaque jour pour varier.
+ */
+export function dhikrListFor(now: Date): DuaMoment[] {
+  const slot = slotOf(now);
+  const wanted: Record<Slot, string[]> = {
+    aube: ["morning", "reveil"],
+    matin: ["morning", "reveil"],
+    "apres-midi": ["apres_priere", "morning"],
+    soir: ["evening", "apres_priere"],
+    nuit: ["evening", "coucher"],
+    tard: ["coucher"],
+  };
+  const cats = wanted[slot];
+  const startOfYear = new Date(now.getFullYear(), 0, 0);
+  const day = Math.floor((now.getTime() - startOfYear.getTime()) / 86400000);
+  const list = DUA_POOL.filter((d) => d.category && cats.includes(d.category) && d.arabic.length <= 220);
+  const base = list.length > 0 ? list : DUA_POOL.filter((d) => d.category && d.category !== "livre");
+  return [...base].sort((a, b) => hash(day + a.id) - hash(day + b.id));
 }
