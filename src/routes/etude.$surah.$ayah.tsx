@@ -761,7 +761,24 @@ function TaList({
                   <AutoTranslate cacheKey={`ta517q:${it.id}`} text={it.question} />
                 </div>
               )}
-              <AutoTranslate cacheKey={`ta517:${it.id}`} text={it.originalText} />
+              <AutoTranslate
+                cacheKey={`ta517:${it.id}`}
+                text={it.originalText}
+                info={
+                  <SourceInfo
+                    title="À propos de ce texte"
+                    notes={<p>Traduction automatique, non officielle.</p>}
+                    action={{
+                      label: arOpen.has(it.id) ? "Masquer la source en arabe" : "Source en arabe",
+                      onClick: () => toggleAr(it.id),
+                    }}
+                    sourceTitle={it.sourceTitle}
+                    editorialSource="مركز المنهاج"
+                    sourceReference={`QUL ressource ${it.sourceResourceId} · ${it.sourceProvider}`}
+                    nature="Texte source non relu manuellement (validationStatus : source_text)."
+                  />
+                }
+              />
             </>
           ) : (
             <>
@@ -803,29 +820,17 @@ function TaList({
               </p>
             </div>
           )}
-          <div className="mt-2 flex items-center gap-1 border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
-            {fr ? (
-              <>
-                Traduction automatique, non officielle ·{" "}
-                <button
-                  type="button"
-                  onClick={() => toggleAr(it.id)}
-                  aria-expanded={arOpen.has(it.id)}
-                  className="font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
-                >
-                  {arOpen.has(it.id) ? "masquer l'arabe" : "source arabe"}
-                </button>
-              </>
-            ) : (
-              "Texte arabe de la source"
-            )}
-            <SourceInfo
-              sourceTitle={it.sourceTitle}
-              editorialSource="مركز المنهاج"
-              sourceReference={`QUL ressource ${it.sourceResourceId} · ${it.sourceProvider}`}
-              nature="Texte source non relu manuellement (validationStatus : source_text)."
-            />
-          </div>
+          {!fr && (
+            <p className="mt-2 flex items-center gap-1 text-[11px] text-muted-foreground">
+              Texte arabe de la source
+              <SourceInfo
+                sourceTitle={it.sourceTitle}
+                editorialSource="مركز المنهاج"
+                sourceReference={`QUL ressource ${it.sourceResourceId} · ${it.sourceProvider}`}
+                nature="Texte source non relu manuellement (validationStatus : source_text)."
+              />
+            </p>
+          )}
         </Card>
       ))}
     </div>
@@ -908,7 +913,7 @@ const TAFSIR_META: Record<
 };
 
 /** Texte arabe avec les notes d'édition [[…]] atténuées (jamais supprimées). */
-function ArabicBody({ text }: { text: string }) {
+function ArabicBody({ text, info }: { text: string; info?: ReactNode }) {
   const parts = text.split(/(\[\[[^\]]*\]\])/g);
   return (
     <p
@@ -925,12 +930,18 @@ function ArabicBody({ text }: { text: string }) {
           p
         ),
       )}
+      {info && <span dir="ltr"> {info}</span>}
     </p>
   );
 }
 
-function FrenchBody({ text }: { text: string }) {
-  return <p className="text-[1.05rem] leading-[1.95] text-foreground">{text}</p>;
+function FrenchBody({ text, info }: { text: string; info?: ReactNode }) {
+  return (
+    <p className="text-[1.05rem] leading-[1.95] text-foreground">
+      {text}
+      {info && <> {info}</>}
+    </p>
+  );
 }
 
 function Block({ children, label }: { children: ReactNode; label?: string }) {
@@ -1032,6 +1043,19 @@ function TafsirReader({
     selRef.current?.scrollIntoView({ block: "start" });
   }, [blocks.length]);
 
+  // « i » unique, collé à la fin du dernier texte affiché (jamais seul sur sa ligne).
+  const infoNode = (
+    <SourceInfo
+      sourceTitle={meta.title}
+      notes={noFrench ? <p>Traduction automatique, non officielle.</p> : undefined}
+      nature={
+        meta.hasFrench
+          ? "Texte arabe et traduction française publiés, réutilisés tels quels."
+          : "Texte arabe source, aucune traduction française publiée identifiée."
+      }
+    />
+  );
+
   return (
     <div className="space-y-3">
       {groupNote && <p className="text-[11px] font-semibold text-primary">{groupNote}</p>}
@@ -1041,7 +1065,7 @@ function TafsirReader({
         (frPending ? (
           <Loading />
         ) : frText ? (
-          <FrenchBody text={frText} />
+          <FrenchBody text={frText} info={infoNode} />
         ) : (
           <Empty text="Pas de contenu pour cette āyah." />
         ))}
@@ -1051,7 +1075,7 @@ function TafsirReader({
           <Loading />
         ) : blocks.length ? (
           <div className="space-y-2.5">
-            {blocks.map((blk) => (
+            {blocks.map((blk, bi) => (
               <div
                 key={blk.key}
                 ref={blk.selected ? selRef : undefined}
@@ -1065,9 +1089,10 @@ function TafsirReader({
                   <AutoTranslate
                     cacheKey={`${arSlug}:${surah}:${ayah}:${blk.key}`}
                     text={blk.text.replace(/\[\[[^\]]*\]\]/g, "")}
+                    info={bi === blocks.length - 1 ? infoNode : undefined}
                   />
                 ) : (
-                  <ArabicBody text={blk.text} />
+                  <ArabicBody text={blk.text} info={bi === blocks.length - 1 && !(wantFr && meta.hasFrench) ? infoNode : undefined} />
                 )}
               </div>
             ))}
@@ -1076,17 +1101,6 @@ function TafsirReader({
           <Empty text="Pas de contenu pour cette āyah." />
         ))}
 
-      <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
-        {noFrench ? "Traduction automatique, non officielle" : ""}
-        <SourceInfo
-          sourceTitle={meta.title}
-          nature={
-            meta.hasFrench
-              ? "Texte arabe et traduction française publiés, réutilisés tels quels."
-              : "Texte arabe source, aucune traduction française publiée identifiée."
-          }
-        />
-      </p>
     </div>
   );
 }
@@ -1106,18 +1120,8 @@ function ContentCard({ item, lang }: { item: EtudeContent; lang?: "fr" | "ar" })
   const [showArabic, setShowArabic] = useState(lang === "ar");
   useEffect(() => setShowArabic(lang === "ar"), [lang]);
   const scope = formatVerseScope(item);
-  return (
-    <Card>
-      {scope && <p className="mb-1.5 text-[11px] font-semibold text-primary">{scope}</p>}
-      {item.translationFr && (
-        <p className="text-[0.95rem] leading-[1.85] text-foreground/90">{item.translationFr}</p>
-      )}
-      {item.reflectionQuestionFr && (
-        <p className="mt-2.5 text-sm italic text-muted-foreground">{item.reflectionQuestionFr}</p>
-      )}
-      <div className="mt-3 flex items-center gap-1 border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
-        {item.sourceAuthor ?? item.editorialSource ?? item.sourceTitle}
-        <SourceInfo
+  const infoNode = (
+    <SourceInfo
           sourceTitle={item.sourceTitle}
           sourceAuthor={item.sourceAuthor}
           editorialSource={item.editorialSource}
@@ -1129,7 +1133,22 @@ function ContentCard({ item, lang }: { item: EtudeContent; lang?: "fr" | "ar" })
               ? "Synthèse pédagogique construite à partir des sources listées."
               : "Traduction de travail réalisée pour l'application, non officielle."
           }
-        />
+    />
+  );
+  return (
+    <Card>
+      {scope && <p className="mb-1.5 text-[11px] font-semibold text-primary">{scope}</p>}
+      {item.translationFr && (
+        <p className="text-[0.95rem] leading-[1.85] text-foreground/90">
+          {item.translationFr} {infoNode}
+        </p>
+      )}
+      {item.reflectionQuestionFr && (
+        <p className="mt-2.5 text-sm italic text-muted-foreground">{item.reflectionQuestionFr}</p>
+      )}
+      <div className="mt-3 flex items-center gap-1 border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
+        {item.sourceAuthor ?? item.editorialSource ?? item.sourceTitle}
+        {!item.translationFr && infoNode}
       </div>
       {item.textAr && (
         <div className="mt-1.5">

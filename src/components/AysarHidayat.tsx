@@ -6,6 +6,17 @@ import { SourceInfo } from "@/components/SourceInfo";
  * arabe tel quel ; en français, traduction automatique non officielle.
  * `show` : « fr » (traduction seule), « ar » (arabe seul) ou « both ».
  */
+const AYSAR_INFO = (
+  <SourceInfo
+    title="À propos de ce texte"
+    notes={<p>Traduction automatique, non officielle.</p>}
+    sourceTitle="أيسر التفاسير لكلام العلي الكبير — هداية الآيات"
+    sourceAuthor="Abū Bakr Jābir al-Jazāʾirī"
+    editorialSource="QUL (Tarteel), ressource 507"
+    nature="Texte arabe tel quel ; la traduction française est automatique et non relue."
+  />
+);
+
 export function AysarHidayat({
   items,
   cachePrefix,
@@ -37,6 +48,7 @@ export function AysarHidayat({
                   cacheKey={`${cachePrefix}:${i}`}
                   text={h}
                   sourceShown={show === "both"}
+                  info={i === items.length - 1 ? AYSAR_INFO : undefined}
                   className={
                     show === "both"
                       ? "text-sm leading-relaxed text-muted-foreground"
@@ -48,15 +60,12 @@ export function AysarHidayat({
           </li>
         ))}
       </ol>
-      <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
-        {show !== "ar" ? "Français : traduction automatique, non officielle" : "Aysar at-Tafāsīr"}
-        <SourceInfo
-          sourceTitle="أيسر التفاسير لكلام العلي الكبير — هداية الآيات"
-          sourceAuthor="Abū Bakr Jābir al-Jazāʾirī"
-          editorialSource="QUL (Tarteel), ressource 507"
-          nature="Texte arabe tel quel ; la traduction française est automatique et non relue."
-        />
-      </p>
+      {show === "ar" && (
+        <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
+          Aysar at-Tafāsīr
+          {AYSAR_INFO}
+        </p>
+      )}
     </div>
   );
 }

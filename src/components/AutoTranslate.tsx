@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 /** Découpe un texte en morceaux d'au plus `max` caractères, à la fin d'une phrase si possible. */
 function chunkText(text: string, max = 1200): string[] {
@@ -89,12 +89,15 @@ export function AutoTranslate({
   from = "ar",
   className,
   sourceShown = false,
+  info,
 }: {
   cacheKey: string;
   text: string;
   from?: "ar" | "en";
   /** Le texte source est déjà affiché juste au-dessus : en cas d'échec, ne pas le répéter. */
   sourceShown?: boolean;
+  /** « i » placé inline, à la toute fin du texte traduit. */
+  info?: ReactNode;
   /** Remplace le style du texte traduit (par défaut : corps de lecture). */
   className?: string;
 }) {
@@ -136,7 +139,12 @@ export function AutoTranslate({
   }, [storeKey, text, from]);
 
   if (state === "done" && fr) {
-    return <p className={className ?? "whitespace-pre-line text-[1.05rem] leading-[1.95] text-foreground"}>{fr}</p>;
+    return (
+      <p className={className ?? "whitespace-pre-line text-[1.05rem] leading-[1.95] text-foreground"}>
+        {fr}
+        {info && <> {info}</>}
+      </p>
+    );
   }
   if (state === "error") {
     const google = `https://translate.google.com/?sl=${from}&tl=fr&text=${encodeURIComponent(text.slice(0, 1500))}&op=translate`;

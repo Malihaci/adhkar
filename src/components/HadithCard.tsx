@@ -7,6 +7,8 @@ export interface HadithShown {
   ar: string;
   fr: string;
   lesson?: string;
+  /** Compagnon qui rapporte le hadith (affiché dans le « i »). */
+  narrator?: string;
   quand?: string;
   action?: string;
 }

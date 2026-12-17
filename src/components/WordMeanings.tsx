@@ -6,6 +6,16 @@ import { SourceInfo } from "@/components/SourceInfo";
  * en arabe, tels quels, puis une traduction française automatique (non
  * officielle) du sens. Utilisé dans « Méditer cette page » et dans Tadabbur.
  */
+const WORDS_INFO = (
+  <SourceInfo
+    title="À propos de ce texte"
+    notes={<p>Traduction automatique, non officielle.</p>}
+    sourceTitle="القرآن تدبر وعمل — معاني الكلمات"
+    editorialSource="مركز المنهاج"
+    nature="Sens des mots en arabe, tels quels ; la traduction française est automatique et non relue."
+  />
+);
+
 export function WordMeanings({
   items,
   cachePrefix,
@@ -21,7 +31,7 @@ export function WordMeanings({
   return (
     <div className="space-y-2">
       <ul className="space-y-2">
-        {items.map((m) => (
+        {items.map((m, i) => (
           <li key={m.word} className="rounded-2xl border border-border bg-background p-3">
             <p lang="ar" dir="rtl" className="font-arabic text-lg font-bold leading-[2] text-gold">
               {m.word}
@@ -34,6 +44,7 @@ export function WordMeanings({
                 <AutoTranslate
                   cacheKey={`${cachePrefix}:${m.word}`}
                   text={`${m.word} : ${m.meaning}`}
+                  info={i === items.length - 1 ? WORDS_INFO : undefined}
                   className="text-sm leading-relaxed text-muted-foreground"
                 />
               </div>
@@ -41,14 +52,12 @@ export function WordMeanings({
           </li>
         ))}
       </ul>
-      <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
-        {showFr ? "Français : traduction automatique, non officielle" : "Sens des mots — texte arabe de la source"}
-        <SourceInfo
-          sourceTitle="القرآن تدبر وعمل — معاني الكلمات"
-          editorialSource="مركز المنهاج"
-          nature="Sens des mots en arabe, tels quels ; la traduction française est automatique et non relue."
-        />
-      </p>
+      {!showFr && (
+        <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
+          Sens des mots — texte arabe de la source
+          {WORDS_INFO}
+        </p>
+      )}
     </div>
   );
 }

@@ -8,6 +8,7 @@ import { HADITHS_AUTRES } from "@/data/hadiths-autres";
 import { SearchElsewhere } from "@/components/SearchElsewhere";
 import { VoiceSearchButton } from "@/components/VoiceSearchButton";
 import { ListenButton } from "@/components/ListenButton";
+import { SourceInfo } from "@/components/SourceInfo";
 import { withoutQuran } from "@/lib/readAloud";
 import { normalizeText } from "@/lib/normalize";
 
@@ -176,14 +177,21 @@ function HadithPage() {
             {h.action && (
               <div className="rounded-xl border border-primary/20 bg-primary/5 px-3 py-2.5">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">À mettre en pratique</p>
-                <p className="mt-1 text-[13px] leading-snug text-foreground">{h.action}</p>
+                <p className="mt-1 text-[13px] leading-snug text-foreground">
+                  {h.action}
+                  {h.lesson && (
+                    <>
+                      {" "}
+                      <SourceInfo title="À propos de ce texte" notes={<p>Explication et action : brouillon à relire.</p>} />
+                    </>
+                  )}
+                </p>
               </div>
             )}
             {h.source && (
               <p className="text-[11px] text-muted-foreground">
                 Source : {h.source}
                 {h.grade ? ` · ${h.grade}` : ""}
-                {h.lesson ? " · explication et action : brouillon à relire" : ""}
               </p>
             )}
           </article>

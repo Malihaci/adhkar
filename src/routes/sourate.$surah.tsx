@@ -16,6 +16,7 @@ import {
 } from "@/data/sourate-fiche-livre";
 import { Card, Loading } from "@/routes/tadabbur";
 import { QuranRefLink } from "@/components/QuranRefLink";
+import { SourceInfo } from "@/components/SourceInfo";
 
 /** Numéros d'āyāt d'une référence (« 9, 12, 13 », « 33-37 », « Āyāt 24 »), sans doublon. */
 function ayahNumbers(text: string): number[] {
@@ -284,12 +285,16 @@ function ExcerptCard({ item, surah }: { item: GuideExcerpt; surah: number }) {
       <p lang="ar" dir="rtl" className="py-2 text-center font-arabic text-[1.15rem] leading-[2.2] text-foreground">
         {item.ar}
       </p>
-      <p className="mt-2 text-[0.95rem] leading-[1.85] text-foreground/90">{item.fr}</p>
-      <p className="mt-3 border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
-        Source : {item.source} · brouillon à relire
+      <p className="mt-2 text-[0.95rem] leading-[1.85] text-foreground/90">
+        {item.fr} <DraftInfo source={item.source} />
       </p>
     </Card>
   );
+}
+
+/** « i » : source du texte et mention « brouillon à relire », collé à la fin de la traduction. */
+function DraftInfo({ source }: { source: string }) {
+  return <SourceInfo title="Source du texte" notes={<p>Source : {source}. Traduction française : brouillon à relire.</p>} />;
 }
 
 function BookItem({ ar, fr, ayat, source, surah }: { ar: string; fr: string; ayat: string; source: string; surah: number }) {
@@ -298,11 +303,10 @@ function BookItem({ ar, fr, ayat, source, surah }: { ar: string; fr: string; aya
       <p lang="ar" dir="rtl" className="font-arabic text-[1.05rem] leading-[2.1] text-foreground">
         {ar}
       </p>
-      <p className="mt-2 text-[0.95rem] leading-[1.85] text-foreground/90">{fr}</p>
-      <AyahLinks surah={surah} text={ayat} />
-      <p className="mt-3 border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
-        Source : {source} · brouillon à relire
+      <p className="mt-2 text-[0.95rem] leading-[1.85] text-foreground/90">
+        {fr} <DraftInfo source={source} />
       </p>
+      <AyahLinks surah={surah} text={ayat} />
     </Card>
   );
 }
@@ -317,9 +321,8 @@ function GuideView({ guide }: { guide: SourateGuide }) {
         <p lang="ar" dir="rtl" className="font-arabic text-[1.05rem] leading-[2.1] text-foreground">
           {guide.theme}
         </p>
-        <p className="mt-2 text-[0.95rem] leading-[1.85] text-foreground/90">{guide.themeFr}</p>
-        <p className="mt-3 border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
-          Source : أول مرة أتدبر القرآن (عادل محمد خليل) · brouillon à relire
+        <p className="mt-2 text-[0.95rem] leading-[1.85] text-foreground/90">
+          {guide.themeFr} <DraftInfo source="أول مرة أتدبر القرآن (عادل محمد خليل)" />
         </p>
       </Card>
 

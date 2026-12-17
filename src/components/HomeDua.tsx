@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Repeat } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { dhikrListFor, slotOf, type DuaMoment } from "@/data/dua-du-moment";
 import { onAppReturn, pickNextEachTime } from "@/lib/rotation";
 import { ListenButton } from "@/components/ListenButton";
+import { SourceInfo } from "@/components/SourceInfo";
+import { fmtSource } from "@/lib/sourceFmt";
 import { ALL_ADHKAR } from "@/data/adhkar-occasions";
 import { verseAudioUrl } from "@/lib/mushaf";
 import type { ReadSegment } from "@/lib/readAloud";
@@ -63,6 +65,8 @@ export function HomeDua({ now }: { now: Date }) {
   if (n === 0 || startId === null) return null;
   const start = Math.max(0, list.findIndex((d) => d.id === startId));
   const item = list[(((start + offset) % n) + n) % n];
+  // Le moment (« à faire le soir »…) est déjà dans le titre : on ne garde que le nombre de répétitions.
+  const repeat = item.actions?.find((x) => /^À répéter/.test(x));
   return (
     <section aria-label="Dhikr du moment" className="rounded-2xl border border-border/60 bg-muted/40 px-4 py-3">
       <button
@@ -80,27 +84,24 @@ export function HomeDua({ now }: { now: Date }) {
           <p lang="ar" dir="rtl" className="py-2 text-center font-arabic text-[1.2rem] leading-[2.2] text-foreground">
             {item.arabic}
           </p>
-          <p className="text-[13px] leading-snug text-foreground">{item.french}</p>
-          <p className="mt-2 text-[11px] text-muted-foreground">{item.source}</p>
-          {item.narrator && (
-            <p className="mt-1 text-xs text-muted-foreground">Rapporté par {item.narrator}</p>
-          )}
-          <p className="mt-2 text-xs leading-snug text-muted-foreground">
-            <span className="font-semibold text-foreground">Quand la dire et contexte : </span>
-            {item.note}
+          <p className="text-[13px] leading-snug text-foreground">
+            {item.french}{" "}
+            <SourceInfo
+              title="Source et contexte"
+              notes={
+                <>
+                  <p>{fmtSource(item.source)}</p>
+                  {item.narrator && <p>Rapporté par {item.narrator}.</p>}
+                  {item.note && <p>{item.note}</p>}
+                </>
+              }
+            />
           </p>
-          {item.actions && item.actions.length > 0 && (
-            <div className="mt-3 rounded-xl border border-primary/20 bg-primary/5 px-3 py-2.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">À mettre en pratique</p>
-              <ul className="mt-1.5 space-y-1 text-[13px] leading-snug text-foreground">
-                {item.actions.map((a) => (
-                  <li key={a} className="flex gap-2">
-                    <span aria-hidden className="mt-[7px] size-1.5 shrink-0 rounded-full bg-primary" />
-                    <span>{a}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {repeat && (
+            <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-[12px] font-medium text-primary">
+              <Repeat className="size-3.5" aria-hidden />
+              {repeat}
+            </p>
           )}
         </div>
       )}

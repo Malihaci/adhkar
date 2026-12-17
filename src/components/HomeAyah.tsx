@@ -1,10 +1,19 @@
-import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SourceInfo } from "@/components/SourceInfo";
 import type { AyahDuJour, AyahPoint } from "@/data/ayah-du-jour";
 
 /** Moitié de journée : avant midi = āyah du matin, après = āyah de l'après-midi. */
+/** Titre selon l'heure : le soir, la même āyah que l'après-midi s'appelle « du soir ». */
+function titleFor(h: number): string {
+  if (h < 4) return "Āyah du jour";
+  if (h < 12) return "Āyah du matin";
+  if (h < 17) return "Āyah de l'après-midi";
+  return "Āyah du soir";
+}
+
 function slotIndex(now: Date): { idx: number; afternoon: boolean } {
   const day = Math.floor(
     (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 0, 1)) / 86_400_000,
@@ -28,13 +37,15 @@ function isShort(a: AyahDuJour): boolean {
   );
 }
 
-function Section({ title, ar, p, tone }: { title: string; ar: string; p: AyahPoint; tone?: "primary" }) {
+function Section({ title, ar, p, tone, info }: { title: string; ar: string; p: AyahPoint; tone?: "primary"; info?: ReactNode }) {
   return (
     <div className={cn("rounded-xl px-3 py-2.5", tone === "primary" ? "border border-primary/20 bg-primary/5" : "bg-background/70")}>
       <p className={cn("text-[11px] font-semibold uppercase tracking-[0.12em]", tone === "primary" ? "text-primary" : "text-muted-foreground")}>
         {title} <span lang="ar" className="font-arabic normal-case tracking-normal">· {ar}</span>
       </p>
-      <p className="mt-1.5 text-[13px] leading-snug text-foreground">{p.fr}</p>
+      <p className="mt-1.5 text-[13px] leading-snug text-foreground">
+        {p.fr} {info}
+      </p>
     </div>
   );
 }
@@ -55,11 +66,22 @@ export function HomeAyah({ now }: { now: Date }) {
       alive = false;
     };
   }, []);
-  const { idx, afternoon } = slotIndex(now);
+  const { idx } = slotIndex(now);
+  const navigate = useNavigate();
   if (!list || list.length === 0) return null;
   const a = list[idx % list.length];
   const [surah, ayah] = a.key.split(":");
-  const title = afternoon ? "Āyah de l'après-midi" : "Āyah du matin";
+  const title = titleFor(now.getHours());
+  const sourceInfo = (
+    <SourceInfo
+      title="Source du texte"
+      notes={
+        <p>
+          « القرآن تدبر وعمل » (مركز المنهاج), page {a.page}. Traduction française : brouillon de l'application, à relire.
+        </p>
+      }
+    />
+  );
 
   return (
     <section aria-label={title} className="rounded-2xl border border-border/60 bg-muted/40 px-4 py-3">
@@ -78,18 +100,19 @@ export function HomeAyah({ now }: { now: Date }) {
           <p lang="ar" dir="rtl" className="py-2 text-center font-arabic text-[1.25rem] leading-[2.3] text-foreground">
             {a.ar}
           </p>
-          <div>
-            <p className="text-[13px] leading-snug text-foreground">{a.fr}</p>
-            <p className="mt-1.5 text-[11px] text-muted-foreground">
-              Coran {a.key} (al-Baqara) · traduction de Muhammad Hamidullah
-            </p>
-          </div>
-
-          <Section title="Agir" ar="العمل بالآيات" p={a.amal[0]} tone="primary" />
-          <Section title="Conseils" ar="التوجيهات" p={a.tawjihat[0]} />
-          <p className="text-[11px] leading-snug text-muted-foreground">
-            Source : « القرآن تدبر وعمل », page {a.page} · traductions : brouillon à relire.
+          <p className="text-[13px] leading-snug text-foreground">
+            {a.fr}{" "}
+            <SourceInfo
+              title="À propos de cette āyah"
+              notes={<p>Coran {a.key} (al-Baqara) · traduction de Muhammad Hamidullah.</p>}
+              action={{
+                label: `Voir la page ${a.page} du Mushaf`,
+                onClick: () => navigate({ to: "/quran/page/$page", params: { page: String(a.page) } }),
+              }}
+            />
           </p>
+          <Section title="Agir" ar="العمل بالآيات" p={a.amal[0]} tone="primary" info={sourceInfo} />
+          <Section title="Conseils" ar="التوجيهات" p={a.tawjihat[0]} info={sourceInfo} />
           <div className="flex flex-wrap gap-2 border-t border-border/60 pt-2">
             <Link
               to="/etude/$surah/$ayah"
@@ -97,13 +120,6 @@ export function HomeAyah({ now }: { now: Date }) {
               className="rounded-full border border-primary/30 bg-primary/5 px-3 py-1.5 text-[12px] font-medium text-primary"
             >
               Étudier cette āyah
-            </Link>
-            <Link
-              to="/quran/page/$page"
-              params={{ page: String(a.page) }}
-              className="rounded-full border border-border bg-background/60 px-3 py-1.5 text-[12px] font-medium text-foreground"
-            >
-              Page {a.page} du Mushaf
             </Link>
           </div>
         </div>

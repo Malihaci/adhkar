@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Copy, Sparkles, X } from "lucide-react";
 import { ChoiceSelect } from "@/components/ChoiceSelect";
+import { SourceInfo } from "@/components/SourceInfo";
 import { BELOW_SOURCES, fetchBelowText, belowSourceInfo } from "@/lib/belowContent";
 import { fetchSurahText, type AyahText } from "@/lib/quran";
 import { getEtudeContent, getPageContent, LOCAL_TA517_PAGES, type EtudeContent } from "@/lib/etude-content";
@@ -66,6 +67,7 @@ export function BelowText({
         )}
       >
         {shown}
+        {info && !long && <> {info}</>}
       </p>
       {long && (
         <button
@@ -86,11 +88,14 @@ function ClampP({
   limit = 500,
   isArabic,
   className,
+  info,
 }: {
   text: string;
   limit?: number;
   isArabic: boolean;
   className?: string;
+  /** « i » collé à la fin du texte. */
+  info?: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const long = text.length > limit;
@@ -103,6 +108,7 @@ function ClampP({
         className={cn("whitespace-pre-line", className)}
       >
         {shown}
+        {info && !long && <> {info}</>}
       </p>
       {long && (
         <button
@@ -241,6 +247,7 @@ function StudyCard({ it, showScope }: { it: StudyItem; showScope?: boolean }) {
           "mt-1.5 text-[0.95rem] leading-[1.8] text-foreground",
           it.isArabic && "font-arabic leading-[2]",
         )}
+        info={it.status ? <SourceInfo title="À propos de ce texte" notes={<p>{it.status}.</p>} /> : undefined}
       />
       {it.question && (
         <p
@@ -251,7 +258,6 @@ function StudyCard({ it, showScope }: { it: StudyItem; showScope?: boolean }) {
           {it.question}
         </p>
       )}
-      {it.status && <p className="mt-1 text-xs text-muted-foreground">{it.status}</p>}
       {it.arabic && (
         <>
           <button

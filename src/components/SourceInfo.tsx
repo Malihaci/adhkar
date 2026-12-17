@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Info } from "lucide-react";
 
 interface SourceInfoProps {
   /** Titre de la source (ouvrage, recueil de hadith, projet éditorial…). */
-  sourceTitle: string;
+  sourceTitle?: string;
   sourceAuthor?: string;
   editorialSource?: string;
   sourceReference?: string;
@@ -13,6 +13,12 @@ interface SourceInfoProps {
   authenticity?: string;
   /** Précise si le texte affiché est une citation, une traduction ou une synthèse. */
   nature?: string;
+  /** Petits messages (« traduction automatique, non officielle », « brouillon à relire »…) : ils vivent ici, pas sous le texte. */
+  notes?: ReactNode;
+  /** Lien d'action dans la fenêtre (ex. « Voir la source en arabe »). La fenêtre se ferme au clic. */
+  action?: { label: string; onClick: () => void };
+  /** Fenêtre titrée autrement que « Provenance ». */
+  title?: string;
 }
 
 /**
@@ -28,6 +34,9 @@ export function SourceInfo({
   scope,
   authenticity,
   nature,
+  notes,
+  action,
+  title,
 }: SourceInfoProps) {
   const [open, setOpen] = useState(false);
   return (
@@ -35,7 +44,7 @@ export function SourceInfo({
       <button
         onClick={() => setOpen(true)}
         aria-label="Voir la provenance"
-        className="inline-grid size-4 shrink-0 place-items-center rounded-full text-muted-foreground/70 transition hover:text-primary"
+        className="inline-grid size-5 shrink-0 translate-y-[3px] place-items-center rounded-full align-baseline text-muted-foreground/70 transition hover:text-primary"
       >
         <Info className="size-3.5" />
       </button>
@@ -45,10 +54,23 @@ export function SourceInfo({
             className="absolute inset-x-0 bottom-0 rounded-t-3xl border-t border-border bg-card p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[var(--shadow-elevated)]"
             onClick={(e) => e.stopPropagation()}
           >
-            <p className="mb-3 text-sm font-bold text-foreground">Provenance</p>
+            <p className="mb-3 text-sm font-bold text-foreground">{title ?? "Provenance"}</p>
+            {notes && <div className="mb-3 space-y-1.5 text-sm leading-snug text-foreground/90">{notes}</div>}
+            {action && (
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  action.onClick();
+                }}
+                className="mb-3 text-sm font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
+              >
+                {action.label}
+              </button>
+            )}
             <dl className="space-y-2 text-sm">
               {sourceAuthor && <Row label="Auteur / mufassir" value={sourceAuthor} />}
-              <Row label="Source" value={sourceTitle} />
+              {sourceTitle && <Row label="Source" value={sourceTitle} />}
               {editorialSource && editorialSource !== sourceTitle && (
                 <Row label="Compilation éditoriale" value={editorialSource} />
               )}

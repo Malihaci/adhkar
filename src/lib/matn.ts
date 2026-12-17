@@ -29,6 +29,7 @@ export function matnAr(ar: string): string {
   t = t.replace(rada, "");
   // 2. Formules d'introduction (plusieurs passes : elles s'enchaînent).
   const intro = [
+    new RegExp("^" + loose("حفظت من رسول الله") + "\\s*" + SALAWAT + "\\s*"),
     new RegExp("^" + loose("خادم رسول الله") + "\\s*" + SALAWAT + "\\s*"),
     new RegExp("^" + loose("حدثنا رسول الله") + "\\s*" + SALAWAT + "\\s*(?:-[^-]{1,40}-)?\\s*"),
     new RegExp("^" + loose("عن") + "\\s+(?:" + loose("النبي") + "|" + loose("رسول الله") + ")\\s*" + SALAWAT + "\\s*"),
@@ -61,6 +62,7 @@ export function matnFr(fr: string): string {
   }
   // Rapporteur : jusqu'au premier « : ».
   t = t.replace(/^(?:Selon|Il est|Toujours|D’après|D'après|Rapporté par)[^:]{0,220}?:\s*/, "");
+  t = t.replace(/^J’ai retenu du Messager d’Allah \(ﷺ\)\s*:\s*/, "");
   // « J'ai entendu le Messager d'Allah dire : », « Le Prophète a dit : ».
   for (let i = 0; i < 2; i++) t = t.replace(/^[^«:.]{0,140}?(?:dit|dire|répondu|raconté)\s*:\s*/i, "");
   const m = /^«\s*([^«»]+?)\s*»$/.exec(t);
