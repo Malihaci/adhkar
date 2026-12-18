@@ -32,7 +32,7 @@ export function HomeHero() {
       <Link
         to="/calendrier"
         aria-label="Ouvrir le calendrier"
-        className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-card text-primary transition active:scale-95"
+        className="grid size-12 shrink-0 place-items-center rounded-full border border-border bg-card text-primary transition active:scale-95"
       >
         <CalendarDays className="size-5" />
       </Link>

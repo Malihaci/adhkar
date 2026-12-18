@@ -280,6 +280,17 @@ function MushafPage() {
     }
   }, [page]);
 
+  // Sourate de la page lue (pour « Continuer · Al-Baqara · page 49 » sur l'accueil).
+  useEffect(() => {
+    const surah = verses?.[0]?.surah;
+    if (!surah) return;
+    try {
+      localStorage.setItem("quran-last-surah", JSON.stringify({ page, surah }));
+    } catch {
+      /* quota */
+    }
+  }, [page, verses]);
+
   // Défi du vendredi (Al-Kahf) : chaque page de la sourate lue est comptée ;
   // la dernière page la termine et fait disparaître la pastille d'accueil.
   // Wird : arriver à la dernière page de la portion du jour la marque lue

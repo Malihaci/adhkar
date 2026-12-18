@@ -8,8 +8,7 @@ import { HomeHadith } from "@/components/HomeHadith";
 import { HomeFasting } from "@/components/HomeFasting";
 import { HomeIftar } from "@/components/HomeIftar";
 import { InstallBanner } from "@/components/InstallBanner";
-import { HomeToday } from "@/components/HomeToday";
-import { ResumeReadingCard } from "@/components/ResumeReadingCard";
+import { HomeNow } from "@/components/HomeNow";
 import { useDayPeriod } from "@/lib/dayPeriod";
 import { HomeAyah } from "@/components/HomeAyah";
 import { DhikrChallengeCard } from "@/components/DhikrChallengeCard";
@@ -64,21 +63,12 @@ function Index() {
         <InstallBanner />
         <HomeFasting now={period.now} />
         <HomeIftar />
-        {/* À faire aujourd'hui : défis, dhikr du moment, Lecture du jour, reprise
-            du Coran. La section disparaît s'il n'y a rien à faire ; l'état calme
-            prend alors sa place. */}
-        <div className="group/todo space-y-3">
-          <section aria-label="À faire aujourd'hui" className="hidden has-[a]:block">
-            <h2 className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-              À faire aujourd'hui
-            </h2>
-            <div className="space-y-2">
-              <KahfChallengeCard />
-              <HomeToday counts={progress.counts} moment={period.adhkar} />
-              <DhikrChallengeCard />
-              <ResumeReadingCard />
-            </div>
-          </section>
+        {/* Accueil v2 : une action prioritaire + « Continuer ». Les défis
+            (Kahf du vendredi, dhikr) restent dessous quand ils existent. */}
+        <HomeNow counts={progress.counts} moment={period.adhkar} />
+        <div className="space-y-2 empty:hidden">
+          <KahfChallengeCard />
+          <DhikrChallengeCard />
         </div>
 
         {/* Āyah du matin / de l'après-midi, puis doua et hadith du moment. */}
