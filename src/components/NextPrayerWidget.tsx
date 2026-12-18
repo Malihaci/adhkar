@@ -3,10 +3,10 @@ import { Link } from "@tanstack/react-router";
 import { formatCountdown, getNextPrayer, PRAYER_LABELS, usePrayerTimings } from "@/lib/prayerTimes";
 
 /**
- * Masqué temporairement : l'horaire affiché n'est pas encore correct.
- * Remettre à `true` une fois la source vérifiée.
+ * Affiché uniquement quand un calendrier de mosquée (publié par la mosquée,
+ * voir `mosque-calendars-preset.ts`) couvre le jour : jamais d'horaire calculé
+ * présenté sur l'accueil tant que l'exactitude n'est pas garantie.
  */
-const NEXT_PRAYER_WIDGET_ENABLED = false;
 
 /**
  * Zone "Prochaine prière" de l'accueil — réutilise EXACTEMENT la même
@@ -14,16 +14,16 @@ const NEXT_PRAYER_WIDGET_ENABLED = false;
  * src/lib/prayerTimes.ts) : jamais un second calcul indépendant.
  */
 export function NextPrayerWidget() {
-  const { timings } = usePrayerTimings();
+  const { timings, settings, mosqueActive } = usePrayerTimings();
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
-    if (!NEXT_PRAYER_WIDGET_ENABLED) return;
+    if (!mosqueActive) return;
     const id = window.setInterval(() => setNow(new Date()), 15_000);
     return () => window.clearInterval(id);
-  }, []);
+  }, [mosqueActive]);
 
-  if (!NEXT_PRAYER_WIDGET_ENABLED) return null;
+  if (!mosqueActive) return null;
   if (!timings) return null;
   const next = getNextPrayer(timings, now);
   if (!next) return null;
@@ -46,6 +46,9 @@ export function NextPrayerWidget() {
         <span className="text-[15px] font-medium text-muted-foreground">
           dans {formatCountdown(next.time.getTime() - now.getTime())}
         </span>
+      </span>
+      <span className="text-[11px] text-muted-foreground">
+        Horaires : {settings.mosqueName} (via Mawaqit)
       </span>
     </Link>
   );

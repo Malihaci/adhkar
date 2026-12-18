@@ -154,6 +154,20 @@ function HadithPage() {
                     ? `Muslim ${h.ref.split(".")[0]}`
                     : "Muslim · introduction"
                   : `${current.label} ${h.n}`)}
+              {h.source && (
+                <>
+                  {" "}
+                  <SourceInfo
+                    title="Source du hadith"
+                    notes={
+                      <p>
+                        {h.source}
+                        {h.grade ? ` · ${h.grade}` : ""}
+                      </p>
+                    }
+                  />
+                </>
+              )}
             </p>
               <ListenButton
                 segments={() => [
@@ -187,12 +201,6 @@ function HadithPage() {
                   )}
                 </p>
               </div>
-            )}
-            {h.source && (
-              <p className="text-[11px] text-muted-foreground">
-                Source : {h.source}
-                {h.grade ? ` · ${h.grade}` : ""}
-              </p>
             )}
           </article>
         ))}
