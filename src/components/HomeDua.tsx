@@ -43,7 +43,7 @@ const TITLES: Record<string, string> = {
  * `dhikrListFor`), un nouveau à chaque affichage de l'accueil, sans répéter
  * tant que tous ceux du moment n'ont pas été vus. Le bloc se replie avec la
  * flèche du titre ; précédent / suivant sont en bas. */
-export function HomeDua({ now }: { now: Date }) {
+export function HomeDua({ now, embedded = false }: { now: Date; embedded?: boolean }) {
   const [open, setOpen] = useState(true);
   const [offset, setOffset] = useState(0);
   const [startId, setStartId] = useState<string | null>(null);
@@ -68,19 +68,24 @@ export function HomeDua({ now }: { now: Date }) {
   // Le moment (« à faire le soir »…) est déjà dans le titre : on ne garde que le nombre de répétitions.
   const repeat = item.actions?.find((x) => /^À répéter/.test(x));
   return (
-    <section aria-label="Dhikr du moment" className="rounded-2xl border border-border/60 bg-muted/40 px-4 py-3">
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className="flex w-full items-center justify-between gap-2 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground"
-      >
-        <span>{TITLES[item.category ?? ""] ?? "Dhikr du moment"}</span>
-        <ChevronDown className={cn("size-4 shrink-0 transition-transform", open && "rotate-180")} />
-      </button>
+    <section
+      aria-label="Dhikr du moment"
+      className={embedded ? undefined : "rounded-[28px] border border-primary/15 bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))] px-5 py-4"}
+    >
+      {!embedded && (
+        <button
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+          className="flex w-full items-center justify-between gap-2 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground"
+        >
+          <span>{TITLES[item.category ?? ""] ?? "Dhikr du moment"}</span>
+          <ChevronDown className={cn("size-4 shrink-0 transition-transform", open && "rotate-180")} />
+        </button>
+      )}
 
-      {open && (
-        <div className="mt-2">
+      {(open || embedded) && (
+        <div className={embedded ? undefined : "mt-2"}>
           <p lang="ar" dir="rtl" className="py-2 text-center font-arabic text-[1.2rem] leading-[2.2] text-foreground">
             {item.arabic}
           </p>
@@ -112,7 +117,7 @@ export function HomeDua({ now }: { now: Date }) {
           type="button"
           aria-label="Précédent"
           onClick={() => setOffset((o) => o - 1)}
-          className="grid size-9 place-items-center rounded-full border border-border bg-background/60 text-primary active:scale-95"
+          className="grid size-11 place-items-center rounded-full border border-primary/25 bg-[color-mix(in_srgb,var(--primary)_24%,var(--card))] text-foreground active:scale-95"
         >
           <ChevronLeft className="size-5" />
         </button>
@@ -120,7 +125,7 @@ export function HomeDua({ now }: { now: Date }) {
           type="button"
           aria-label="Suivant"
           onClick={() => setOffset((o) => o + 1)}
-          className="grid size-9 place-items-center rounded-full border border-border bg-background/60 text-primary active:scale-95"
+          className="grid size-11 place-items-center rounded-full border border-primary/25 bg-[color-mix(in_srgb,var(--primary)_24%,var(--card))] text-foreground active:scale-95"
         >
           <ChevronRight className="size-5" />
         </button>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { HADITH_COURT } from "@/data/hadith-court";
 import { HADITHS_ACCUEIL } from "@/data/hadith-accueil";
+import { HADITHS_AUTRES } from "@/data/hadiths-autres";
 import { ACTIONS_ACCUEIL } from "@/data/hadith-accueil-actions";
 import { NAWAWI_40 } from "@/data/nawawi-40";
 import { matnAr, matnFr } from "@/lib/matn";
@@ -19,6 +20,13 @@ for (const d of DUA_POOL) {
   const m = /Al-Bukhārī (\d+)/.exec(d.source);
   if (m) DUA_BY_HADITH.set(`court-${m[1]}`, { arabic: d.dua.arabic, french: d.dua.french, source: d.dua.source });
 }
+
+/** Doua liée à un hadith d'un autre recueil : invocation sous la pluie, rapportée par Al-Bukhārī (n° 1032). */
+DUA_BY_HADITH.set("autres-2540", {
+  arabic: "اللَّهُمَّ صَيِّباً نَافِعاً",
+  french: "Ô Allah ! Fais que ce soit une pluie bénéfique.",
+  source: "Al-Bukhārī 1032 · à dire en voyant la pluie tomber (phonétique : Allāhumma ṣayyiban nāfiʿan)",
+});
 
 /** Au-delà de cette longueur (français), le hadith est replié derrière « Lire le hadith en entier ». */
 const FOLD_OVER = 650;
@@ -42,6 +50,15 @@ const extra: HadithShown[] = HADITHS_ACCUEIL.filter((h) => ACTIONS_ACCUEIL[h.id]
   narrator: narratorOf(h.fr) ?? undefined,
   action: ACTIONS_ACCUEIL[h.id],
 }));
+/** Hadiths d'autres recueils (onglet « Autres » de la page Hadiths), avec leur degré dans le « i ». */
+const autres: HadithShown[] = HADITHS_AUTRES.filter((h) => ACTIONS_ACCUEIL[`autres-${h.n}`]).map((h) => ({
+  id: `autres-${h.n}`,
+  label: `${h.label ?? ""}${h.grade ? ` (${h.grade})` : ""}`,
+  ar: matnAr(h.ar),
+  fr: matnFr(h.fr),
+  narrator: narratorOf(h.fr) ?? undefined,
+  action: ACTIONS_ACCUEIL[`autres-${h.n}`],
+}));
 /** Les 40 hadiths d'an-Nawawī : recueil et degré indiqués. */
 const nawawi: HadithShown[] = NAWAWI_40.map((h) => ({
   id: `nawawi-${h.n}`,
@@ -53,8 +70,8 @@ const nawawi: HadithShown[] = NAWAWI_40.map((h) => ({
 }));
 
 const POOL: HadithShown[] = [];
-for (let i = 0; i < Math.max(court.length, extra.length, nawawi.length); i++) {
-  for (const list of [court, extra]) if (list[i] && list[i].fr.length <= MAX_SHORT) POOL.push(list[i]);
+for (let i = 0; i < Math.max(court.length, extra.length, nawawi.length, autres.length); i++) {
+  for (const list of [court, extra, autres]) if (list[i] && list[i].fr.length <= MAX_SHORT) POOL.push(list[i]);
   if (nawawi[i]) POOL.push(nawawi[i]);
 }
 const IDS = POOL.map((h) => h.id);
@@ -66,7 +83,7 @@ const DUAS = DUA_POOL.filter((d) => d.kind === "dua" && /Bukh|Muslim/.test(d.sou
  * à chaque affichage de l'accueil et à chaque retour dans l'application, sans
  * répéter tant que tous n'ont pas été vus. Les flèches passent au précédent
  * ou au suivant. */
-export function HomeHadith(_props: { now: Date }) {
+export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean }) {
   const [step, setStep] = useState(0);
   const [start, setStart] = useState<number | null>(null);
   const [fullId, setFullId] = useState<string | null>(null);
@@ -102,15 +119,18 @@ export function HomeHadith(_props: { now: Date }) {
   const body = h.fr.includes("«") ? h.fr : `« ${h.fr} »`;
 
   return (
-    <section aria-label="Un hadith à retenir" className="rounded-2xl border border-border/60 bg-muted/40 px-4 py-3">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Un hadith à retenir</p>
-      <article className="mt-2 space-y-2.5">
+    <section
+      aria-label="Un hadith à retenir"
+      className={embedded ? undefined : "rounded-[28px] border border-primary/15 bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))] px-5 py-4"}
+    >
+      {!embedded && <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Un hadith à retenir</p>}
+      <article className={embedded ? "space-y-2.5" : "mt-2 space-y-2.5"}>
         {collapsed ? (
           <p>
             <button
               type="button"
               onClick={() => setFullId(h.id)}
-              className="rounded-xl border border-border bg-background/60 px-3 py-2 text-[13px] font-medium text-primary"
+              className="min-h-11 rounded-full border border-primary/25 bg-[color-mix(in_srgb,var(--primary)_24%,var(--card))] px-4 text-[14px] font-semibold text-foreground"
             >
               Lire le hadith en entier
             </button>{" "}
@@ -166,7 +186,7 @@ export function HomeHadith(_props: { now: Date }) {
           type="button"
           aria-label="Hadith précédent"
           onClick={() => setStep((s) => s - 1)}
-          className="grid size-9 place-items-center rounded-full border border-border bg-background/60 text-primary active:scale-95"
+          className="grid size-11 place-items-center rounded-full border border-primary/25 bg-[color-mix(in_srgb,var(--primary)_24%,var(--card))] text-foreground active:scale-95"
         >
           <ChevronLeft className="size-5" />
         </button>
@@ -174,7 +194,7 @@ export function HomeHadith(_props: { now: Date }) {
           type="button"
           aria-label="Hadith suivant"
           onClick={() => setStep((s) => s + 1)}
-          className="grid size-9 place-items-center rounded-full border border-border bg-background/60 text-primary active:scale-95"
+          className="grid size-11 place-items-center rounded-full border border-primary/25 bg-[color-mix(in_srgb,var(--primary)_24%,var(--card))] text-foreground active:scale-95"
         >
           <ChevronRight className="size-5" />
         </button>
