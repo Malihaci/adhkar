@@ -9,6 +9,8 @@ import { ALL_ADHKAR, apresPriereAdhkar, coucherAdhkar, sortieAdhkar, voyageAdhka
 import { LIVRE_THEMES } from "@/data/adhkar-livre-2";
 import { livreAll } from "@/data/livre-book";
 import { RUQYA_TYPES } from "@/data/adhkar-ruqya";
+import { ajoutsAdhkar } from "@/data/adhkar-ajouts";
+import { listeOfAjout } from "@/data/adhkar-liste";
 
 import { normalizeText } from "@/lib/normalize";
 
@@ -89,7 +91,7 @@ export { RUQYA_TYPES };
 /** Tout ce qui est cherchable, sans doublon d'id. */
 const SEARCHABLE: Dhikr[] = (() => {
   const seen = new Set<string>();
-  return [...ALL_ADHKAR, ...livreAll].filter((d) => {
+  return [...ALL_ADHKAR, ...livreAll, ...ajoutsAdhkar].filter((d) => {
     if (seen.has(d.id)) return false;
     seen.add(d.id);
     return true;
@@ -196,6 +198,10 @@ export function findDhikr(id: string | undefined): Dhikr | undefined {
 
 /** Liste dans laquelle on continue après ce dhikr (suivant / précédent). */
 export function naturalList(d: Dhikr): { list: Dhikr[]; label: string } {
+  if (d.id.startsWith("ajout-")) {
+    const e = listeOfAjout(d.id);
+    return { list: e?.list ?? [d], label: e?.title ?? "Adhkār" };
+  }
   if (d.id.startsWith("livre-") && d.theme) {
     const g = ADHKAR_GROUPS.find((x) => x.list.some((y) => y.id === d.id));
     if (g) return { list: g.list, label: g.label };

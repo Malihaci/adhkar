@@ -1,0 +1,108 @@
+/**
+ * Liste « Tous les adhkār » : une tuile par situation, dans l'ordre de la
+ * journée (réveil → habillement → toilettes/ablution → maison → mosquée →
+ * prière → matin/soir → sommeil → épreuves). Chaque tuile ouvre la lecture
+ * des textes de la situation (chapitres du livre, occasions ou ajouts sourcés).
+ *
+ * Ne figurent QUE des textes déjà présents dans l'app ou ajoutés avec source
+ * et degré (voir adhkar-ajouts.ts). Situations de la liste de référence
+ * volontairement NON ajoutées faute de source vérifiable ici : voir
+ * LISTE_NON_AJOUTES.
+ */
+import type { Dhikr } from "@/data/adhkar";
+import { ajoutsAdhkar } from "@/data/adhkar-ajouts";
+import { LIVRE_CHAPTERS } from "@/data/adhkar-livre-2";
+import { livreAll } from "@/data/livre-book";
+
+export type ListeIcon =
+  | "reveil" | "habit" | "habit-neuf" | "voeu" | "toilettes" | "sortie-toilettes" | "ablution" | "ablution-fin"
+  | "maison-sortie" | "maison-entree" | "marche" | "mosquee-entree" | "mosquee-sortie" | "adhan" | "ouverture"
+  | "rukou" | "relever" | "sujud" | "assis" | "sujud-coran" | "tashahhud" | "salawat" | "salam-avant" | "salam-apres"
+  | "istikhara" | "matin" | "soir" | "dormir" | "frayeur" | "reve" | "qunut" | "witr" | "angoisse" | "affliction"
+  | "ennemi" | "groupe" | "doute" | "dette" | "satan" | "peche" | "defaut";
+
+export interface ListeEntry {
+  id: string;
+  title: string;
+  ar: string;
+  icon: ListeIcon;
+  /** Textes lus (ouverts dans le lecteur) — absent si `to` est donné. */
+  list?: Dhikr[];
+  /** Page dédiée (matin, soir, réveil, coucher, sortie) : garde son compteur propre. */
+  to?: "/matin" | "/soir" | "/reveil" | "/coucher" | "/sortie";
+}
+
+/** Numéro de chapitre d'un id « livre-<n><lettre> » (2 ou 3 chiffres, ou « A0 »). */
+export const chapterKey = (id: string) => id.slice(6).replace(/[a-z]+$/, "");
+
+const ch = (...nums: string[]) => livreAll.filter((d) => nums.includes(chapterKey(d.id)));
+const one = (id: string) => livreAll.filter((d) => d.id === id);
+const aj = (...slugs: string[]) => slugs.map((s) => ajoutsAdhkar.find((d) => d.id === `ajout-${s}`)!).filter(Boolean);
+const T = (n: string) => LIVRE_CHAPTERS[n]?.ar ?? "";
+
+export const LISTE: ListeEntry[] = [
+  { id: "reveil", title: "Des invocations à réciter lorsqu'on se réveille", ar: "الاستيقاظ", icon: "reveil", to: "/reveil" },
+  { id: "habiller", title: "L'invocation à réciter quand on s'habille", ar: "لُبْسُ الثَّوْبِ", icon: "habit", list: aj("habiller") },
+  { id: "habit-neuf", title: "L'invocation à dire lorsqu'on porte des habits neufs", ar: T("45"), icon: "habit-neuf", list: ch("45") },
+  { id: "habit-neuf-voeu", title: "Des invocations qu'on récite à quelqu'un qui a porté des habits neufs", ar: "لِمَنْ لَبِسَ ثَوْباً جَدِيداً", icon: "voeu", list: aj("habits-neufs-voeu") },
+  { id: "toilettes-entree", title: "Avant d'entrer dans les toilettes", ar: T("04"), icon: "toilettes", list: ch("04") },
+  { id: "toilettes-sortie", title: "Lorsqu'on sort des toilettes", ar: T("05"), icon: "sortie-toilettes", list: ch("05") },
+  { id: "ablution-debut", title: "Quand on commence l'ablution", ar: "بَدْءُ الْوُضُوءِ", icon: "ablution", list: aj("ablution-debut") },
+  { id: "ablution-fin", title: "Des invocations à réciter après l'ablution", ar: T("06"), icon: "ablution-fin", list: ch("06") },
+  { id: "maison-sortie", title: "Quand on sort de la maison", ar: T("A0"), icon: "maison-sortie", to: "/sortie" },
+  { id: "maison-entree", title: "L'invocation à réciter lorsqu'on rentre chez soi", ar: T("44"), icon: "maison-entree", list: ch("44") },
+  { id: "aller-mosquee", title: "L'invocation à réciter en allant à la mosquée", ar: "الْمَشْيُ إِلَى الْمَسْجِدِ", icon: "marche", list: [...aj("aller-mosquee"), ...ch("79")] },
+  { id: "mosquee-entree", title: "En entrant dans la mosquée", ar: "دُخُولُ الْمَسْجِدِ", icon: "mosquee-entree", list: one("livre-08a") },
+  { id: "mosquee-sortie", title: "En sortant de la mosquée", ar: "الْخُرُوجُ مِنَ الْمَسْجِدِ", icon: "mosquee-sortie", list: one("livre-08b") },
+  { id: "adhan", title: "Des invocations à réciter pendant l'appel du muezzin", ar: T("07"), icon: "adhan", list: ch("07") },
+  { id: "ouverture", title: "Invocations d'ouverture de la prière", ar: T("09"), icon: "ouverture", list: ch("09") },
+  { id: "rukou", title: "Des invocations appropriées au Roukou (l'inclinaison)", ar: T("11"), icon: "rukou", list: ch("11") },
+  { id: "relever", title: "Invocations en se relevant du Roukou", ar: T("12"), icon: "relever", list: ch("12") },
+  { id: "sujud", title: "Des invocations à réciter pendant la prosternation (sujoud)", ar: T("13"), icon: "sujud", list: ch("13") },
+  { id: "entre-sujud", title: "Invocations assises entre prosternations", ar: "بَيْنَ السَّجْدَتَيْنِ", icon: "assis", list: aj("entre-sujud", "entre-sujud-long") },
+  { id: "sujud-coran", title: "Quand on se prosterne pour la récitation du Coran", ar: "سُجُودُ التِّلَاوَةِ", icon: "sujud-coran", list: aj("sujud-tilawa") },
+  { id: "tashahhud", title: "Pendant le Tashahhud", ar: T("14"), icon: "tashahhud", list: one("livre-14a") },
+  { id: "salawat", title: "Formule de la prière sur le Prophète", ar: "الصَّلَاةُ عَلَى النَّبِيِّ ﷺ", icon: "salawat", list: one("livre-14b") },
+  { id: "avant-salam", title: "Des invocations après le Tashahhud et avant le salaam", ar: T("15"), icon: "salam-avant", list: ch("15") },
+  { id: "apres-salam", title: "Des invocations à réciter après le salaam (salut final)", ar: T("16"), icon: "salam-apres", list: ch("16") },
+  { id: "istikhara", title: "L'invocation de la consultation (Al-Istikhara)", ar: T("19"), icon: "istikhara", list: ch("19") },
+  { id: "matin", title: "Des invocations à réciter le matin", ar: "أَذْكَارُ الصَّبَاحِ", icon: "matin", to: "/matin" },
+  { id: "soir", title: "Des invocations à réciter le soir", ar: "أَذْكَارُ الْمَسَاءِ", icon: "soir", to: "/soir" },
+  { id: "dormir", title: "Des invocations à réciter avant de dormir", ar: T("52"), icon: "dormir", to: "/coucher" },
+  { id: "frayeur", title: "Angoisse et frayeur au coucher", ar: "إِذَا فَزِعَ فِي النَّوْمِ", icon: "frayeur", list: aj("frayeur-sommeil") },
+  { id: "reve", title: "Ce qu'il faut faire en cas de rêve ou de vision", ar: "الرُّؤْيَا وَالْحُلُمُ", icon: "reve", list: ch("54", "55") },
+  { id: "qunut", title: "Invocation du Qunout dans la prière de Witr", ar: T("17"), icon: "qunut", list: ch("17") },
+  { id: "witr", title: "Invocations après la prière du Witr", ar: T("18"), icon: "witr", list: ch("18") },
+  { id: "angoisse", title: "Des invocations à réciter en cas d'angoisse et de tristesse", ar: "الْهَمُّ وَالْحَزَنُ", icon: "angoisse", list: aj("angoisse-tristesse") },
+  { id: "affliction", title: "Des invocations à réciter en cas d'affliction", ar: T("27"), icon: "affliction", list: ch("27") },
+  { id: "ennemi", title: "Invocation contre un ennemi", ar: T("30"), icon: "ennemi", list: ch("30") },
+  { id: "groupe", title: "Ce que l'on dit quand on craint un groupe de personnes", ar: T("29"), icon: "groupe", list: ch("29") },
+  { id: "doutes", title: "Invocation pour celui qui est atteint de doutes dans sa foi", ar: "وَسْوَسَةُ الْإِيمَانِ", icon: "doute", list: aj("doutes-foi") },
+  { id: "dettes", title: "Des invocations à réciter pour l'acquittement des dettes", ar: "قَضَاءُ الدَّيْنِ", icon: "dette", list: aj("dettes") },
+  { id: "satan-priere", title: "Distractions de Satan en prière", ar: T("10"), icon: "satan", list: ch("10") },
+  { id: "peche", title: "Des invocations à réciter après avoir commis un péché", ar: "بَعْدَ الذَّنْبِ", icon: "peche", list: one("livre-61c") },
+];
+
+/** Chapitres du livre dont TOUS les textes figurent déjà dans la liste ordonnée (pas répétés dans « Autres chapitres »). */
+export const LISTE_CHAPTERS_USED = (() => {
+  const used = new Set(LISTE.flatMap((e) => (e.list ?? []).map((d) => d.id)));
+  const byCh = new Map<string, Dhikr[]>();
+  for (const d of livreAll) byCh.set(chapterKey(d.id), [...(byCh.get(chapterKey(d.id)) ?? []), d]);
+  return new Set([...byCh.entries()].filter(([, l]) => l.every((d) => used.has(d.id))).map(([k]) => k));
+})();
+
+/** Texte d'une tuile de la liste, par id de dhikr ajouté (pour continuer dans la bonne liste). */
+export const listeOfAjout = (dhikrId: string): ListeEntry | undefined =>
+  LISTE.find((e) => e.list?.some((d) => d.id === dhikrId));
+
+/**
+ * Situations de la liste de référence NON ajoutées (pas de source vérifiable
+ * depuis le conteneur, ou texte déjà couvert par une autre tuile).
+ */
+export const LISTE_NON_AJOUTES = [
+  "Avant de se déshabiller (at-Tirmidhī 606 parle de l'entrée aux toilettes, déjà couverte)",
+  "Quand on se retourne pendant la nuit (an-Nasāʾī, ʿAmal al-yawm — hors base consultable)",
+  "Rencontre avec l'ennemi ou une autorité (même texte que « craint un groupe » : Abū Dāwūd 1537)",
+  "Craindre l'injustice d'un dirigeant (al-Adab al-mufrad — hors base consultable)",
+  "Devant une difficulté (Ibn Ḥibbān — hors base consultable)",
+];

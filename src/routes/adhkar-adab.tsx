@@ -9,6 +9,8 @@ import {
   EyeOff,
   Hourglass,
   // @@ICONIMPORT
+  ArrowDownToLine, ArrowDownUp, BookOpenCheck, CheckCheck, ChevronsDown, ChevronsUp, CircleHelp, CloudMoon, CloudRain, Compass, DoorOpen,
+  Droplet, Ghost, Hand, HeartCrack, LogIn, LogOut, Megaphone, RotateCcw, ShieldCheck, Sun, Sunset, Swords, Toilet, Wallet,
   ArrowLeft, BedDouble, Brush, CupSoda, Shirt, Footprints, Handshake, Star, BookOpen, Droplets, HandHeart, Heart, HeartPulse, Home, Landmark, Luggage, MessageCircle,
   Moon, Plane, Repeat2, Search, Sparkles, Sunrise, UtensilsCrossed, Wind, Users, type LucideIcon,
 } from "lucide-react";
@@ -16,12 +18,14 @@ import { HUB_COLORS, HubCardBody, HubGrid, hubCardClass } from "@/components/Hub
 import type { Dhikr } from "@/data/adhkar";
 import { DhikrViewer } from "@/components/DhikrViewer";
 import { LIVRE_SOURCE_NOTE, LIVRE_TITLE } from "@/data/adhkar-livre";
-import { LIVRE_CHAPTERS, LIVRE_THEMES } from "@/data/adhkar-livre-2";
+import { LIVRE_CHAPTERS } from "@/data/adhkar-livre-2";
 import { livreAll } from "@/data/livre-book";
+import { LISTE, LISTE_CHAPTERS_USED, chapterKey, type ListeIcon } from "@/data/adhkar-liste";
+import { useLocalState } from "@/lib/storage";
 import { useSmartBack } from "@/lib/nav";
 import { SearchElsewhere } from "@/components/SearchElsewhere";
 import { VoiceSearchButton } from "@/components/VoiceSearchButton";
-import { ADHKAR_GROUPS, GROUPED_THEMES, RUQYA_TYPES, findDhikr, groupById, naturalList, normalizeText, searchAdhkar } from "@/lib/adhkarIndex";
+import { RUQYA_TYPES, findDhikr, groupById, naturalList, normalizeText, searchAdhkar } from "@/lib/adhkarIndex";
 
 export const Route = createFileRoute("/adhkar-adab")({
   head: () => ({
@@ -34,8 +38,9 @@ export const Route = createFileRoute("/adhkar-adab")({
       },
     ],
   }),
-  validateSearch: (search: Record<string, unknown>): { c?: string; t?: string; i?: number; g?: string; d?: string; q?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { c?: string; t?: string; i?: number; g?: string; d?: string; q?: string; e?: string } => ({
     q: typeof search["q"] === "string" ? (search["q"] as string) : undefined,
+    e: typeof search["e"] === "string" ? (search["e"] as string) : undefined,
     g: typeof search["g"] === "string" ? (search["g"] as string) : undefined,
     d: typeof search["d"] === "string" ? (search["d"] as string) : undefined,
     c: typeof search["c"] === "string" ? (search["c"] as string) : undefined,
@@ -46,7 +51,7 @@ export const Route = createFileRoute("/adhkar-adab")({
 });
 
 /** Chapitre du livre = numéro dans l'id (« livre-06b » → « 06 »). */
-const chapterOf = (d: Dhikr) => d.id.slice(6, 8);
+const chapterOf = (d: Dhikr) => chapterKey(d.id);
 
 const THEME_ICONS: Record<string, LucideIcon> = {
   merites: Sparkles,
@@ -85,8 +90,31 @@ const THEME_ICONS: Record<string, LucideIcon> = {
 };
 
 
+/** Icône de chaque tuile de la liste « Tous les adhkār ». */
+const LISTE_ICONS: Record<ListeIcon, LucideIcon> = {
+  reveil: Sunrise, habit: Shirt, "habit-neuf": Sparkles, voeu: HandHeart, toilettes: Toilet, "sortie-toilettes": LogOut,
+  ablution: Droplets, "ablution-fin": Droplet, "maison-sortie": DoorOpen, "maison-entree": Home, marche: Footprints,
+  "mosquee-entree": LogIn, "mosquee-sortie": LogOut, adhan: Megaphone, ouverture: BookOpen, rukou: ChevronsDown,
+  relever: ChevronsUp, sujud: ArrowDownToLine, assis: ArrowDownUp, "sujud-coran": BookOpenCheck, tashahhud: Hand,
+  salawat: Heart, "salam-avant": ShieldCheck, "salam-apres": CheckCheck, istikhara: Compass, matin: Sun, soir: Sunset,
+  dormir: BedDouble, frayeur: Ghost, reve: CloudMoon, qunut: Moon, witr: Star, angoisse: CloudRain, affliction: HeartCrack,
+  ennemi: Swords, groupe: Users, doute: CircleHelp, dette: Wallet, satan: ShieldAlert, peche: RotateCcw, defaut: BookOpen,
+};
+
+/** Une tuile de la liste : icône, titre, étoile de favori. */
+interface Tile {
+  key: string;
+  title: string;
+  ar: string;
+  Icon: LucideIcon;
+  to: "/adhkar-adab" | "/matin" | "/soir" | "/reveil" | "/coucher" | "/sortie";
+  search?: { e?: string; c?: string };
+}
+
 function AdhkarAdabPage() {
-  const { c, t, i, g, d, q: initialQuery } = Route.useSearch();
+  const { c, t, i, g, d, e, q: initialQuery } = Route.useSearch();
+  const [starred, setStarred] = useLocalState<string[]>("adhkar:liste-favs", []);
+  const [onlyFavs, setOnlyFavs] = useState(false);
   const goBack = useSmartBack("/");
   const [query, setQuery] = useState(initialQuery ?? "");
   const [showNote, setShowNote] = useState(false);
@@ -102,6 +130,33 @@ function AdhkarAdabPage() {
     }
     return [...by.entries()];
   }, [theme]);
+
+  const tiles = useMemo<Tile[]>(() => {
+    const ordered: Tile[] = LISTE.map((x) => ({
+      key: `e:${x.id}`,
+      title: x.title,
+      ar: x.ar,
+      Icon: LISTE_ICONS[x.icon],
+      to: x.to ?? "/adhkar-adab",
+      search: x.to ? undefined : { e: x.id },
+    }));
+    // Chapitres du livre pas encore dans la liste : ils restent accessibles à la suite.
+    const rest: Tile[] = Object.keys(LIVRE_CHAPTERS)
+      .filter((k) => !LISTE_CHAPTERS_USED.has(k) && livreAll.some((x) => chapterOf(x) === k))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+      .map((k) => {
+        const theme = livreAll.find((x) => chapterOf(x) === k)?.theme ?? "";
+        return {
+          key: `c:${k}`,
+          title: LIVRE_CHAPTERS[k].title,
+          ar: LIVRE_CHAPTERS[k].ar,
+          Icon: THEME_ICONS[theme] ?? BookOpen,
+          to: "/adhkar-adab" as const,
+          search: { c: k },
+        };
+      });
+    return [...ordered, ...rest];
+  }, []);
 
   const startAt = i !== undefined && Number.isFinite(i) ? i : 0;
 
@@ -179,6 +234,21 @@ function AdhkarAdabPage() {
     );
   }
 
+  // Tuile de la liste « Tous les adhkār » : on lit les textes de la situation.
+  const entry = e ? LISTE.find((x) => x.id === e) : undefined;
+  if (entry?.list?.length) {
+    return (
+      <DhikrViewer
+        list={entry.list}
+        accent="gold"
+        label={entry.title}
+        backTo="/adhkar-adab"
+        initialIndex={startAt}
+        persist={false}
+      />
+    );
+  }
+
   // Chapitre : la liste est celle du THÈME entier, positionnée sur le chapitre —
   // on passe au chapitre suivant en balayant, sans revenir à la liste.
   const chapterFirst = c ? livreAll.find((x) => chapterOf(x) === c) : undefined;
@@ -246,28 +316,58 @@ function AdhkarAdabPage() {
       </div>
 
       {t === undefined && !q && (
-        <HubGrid>
-          {ADHKAR_GROUPS.map((gr, n) => (
-            <Link key={gr.id} to="/adhkar-adab" search={{ g: gr.id }} className={hubCardClass}>
-              <HubCardBody
-                label={gr.label}
-                arabic={gr.ar}
-                color={HUB_COLORS[(n + 2) % HUB_COLORS.length]}
-                icon={gr.id === "maison" ? <Home /> : <Landmark />}
-                note={gr.list.length}
-              />
-            </Link>
-          ))}
-          {LIVRE_THEMES.filter((th) => !GROUPED_THEMES.has(th.theme) && livreAll.some((d) => d.theme === th.theme)).map((th, n) => {
-            const Icon = THEME_ICONS[th.theme] ?? BookOpen;
-            const count = new Set(livreAll.filter((d) => d.theme === th.theme).map(chapterOf)).size;
-            return (
-              <Link key={th.theme} to="/adhkar-adab" search={{ t: th.theme }} className={hubCardClass}>
-                <HubCardBody label={th.label} arabic={th.ar} color={HUB_COLORS[n % HUB_COLORS.length]} icon={<Icon />} note={count} />
-              </Link>
-            );
-          })}
-        </HubGrid>
+        <>
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="font-display text-base font-semibold">Tous les adhkār</h2>
+            <button
+              type="button"
+              onClick={() => setOnlyFavs((v) => !v)}
+              aria-pressed={onlyFavs}
+              className={
+                onlyFavs
+                  ? "flex items-center gap-1 rounded-full bg-gold/15 px-3 py-1 text-xs font-medium text-gold"
+                  : "flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
+              }
+            >
+              <Star className={onlyFavs ? "size-3.5 fill-gold text-gold" : "size-3.5"} />
+              Favoris
+            </button>
+          </div>
+          <HubGrid>
+            {tiles
+              .filter((tile) => !onlyFavs || starred.includes(tile.key))
+              .map((tile, n) => {
+                const fav = starred.includes(tile.key);
+                const Icon = tile.Icon;
+                return (
+                  <div key={tile.key} className="relative">
+                    <Link to={tile.to as "/adhkar-adab"} search={tile.search} className={hubCardClass + " h-full w-full"}>
+                      <HubCardBody
+                        label={tile.title}
+                        arabic={tile.ar}
+                        color={HUB_COLORS[n % HUB_COLORS.length]}
+                        icon={<Icon />}
+                      />
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label={fav ? "Retirer des favoris" : "Ajouter aux favoris"}
+                      aria-pressed={fav}
+                      onClick={() => setStarred(fav ? starred.filter((x) => x !== tile.key) : [...starred, tile.key])}
+                      className="absolute right-0.5 top-0.5 grid size-8 place-items-center rounded-full"
+                    >
+                      <Star className={fav ? "size-4 fill-gold text-gold" : "size-4 text-muted-foreground/60"} />
+                    </button>
+                  </div>
+                );
+              })}
+          </HubGrid>
+          {onlyFavs && starred.length === 0 && (
+            <p className="mt-6 text-center text-sm text-muted-foreground">
+              Appuie sur l'étoile d'une tuile pour la retrouver ici.
+            </p>
+          )}
+        </>
       )}
 
       {q ? (
