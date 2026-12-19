@@ -3,8 +3,7 @@ import { AppShell } from "@/components/AppShell";
 import { morningAdhkar, eveningAdhkar } from "@/data/adhkar";
 import { useDailyProgress } from "@/lib/storage";
 import { HomeHero } from "@/components/HomeHero";
-import { HomeDua } from "@/components/HomeDua";
-import { HomeHadith } from "@/components/HomeHadith";
+import { HomeInspiration } from "@/components/HomeInspiration";
 import { HomeFasting } from "@/components/HomeFasting";
 import { HomeIftar } from "@/components/HomeIftar";
 import { InstallBanner } from "@/components/InstallBanner";
@@ -71,10 +70,9 @@ function Index() {
           <DhikrChallengeCard />
         </div>
 
-        {/* Āyah du matin / de l'après-midi, puis doua et hadith du moment. */}
+        {/* Āyah du moment, puis « Inspiration » (hadith ou dhikr). */}
         <HomeAyah now={period.now} />
-        <HomeDua now={period.now} />
-        <HomeHadith now={period.now} />
+        <HomeInspiration now={period.now} />
 
       </div>
 

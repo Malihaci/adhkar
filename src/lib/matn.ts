@@ -16,7 +16,7 @@ function loose(s: string): string {
 }
 
 /** « صلى الله عليه وسلم » dans ses graphies ("و سلم", "وسلم"). */
-const SALAWAT = "صلى الله عليه\\s*(?:و\\s*)?سلم";
+const SALAWAT = loose("صلى الله عليه") + "\\s*(?:" + loose("و") + "\\s*)?" + loose("سلم");
 const QUOTE = "[\"“”«»]?";
 
 /** Texte arabe d'un hadith : de la première parole rapportée à la fin du matn. */

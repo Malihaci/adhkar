@@ -19,6 +19,8 @@ interface SourceInfoProps {
   action?: { label: string; onClick: () => void };
   /** Fenêtre titrée autrement que « Provenance ». */
   title?: string;
+  /** Texte cliquable (ex. « Al-Baqara 2:238 ») à la place de l'icône ⓘ. */
+  label?: string;
 }
 
 /**
@@ -37,17 +39,29 @@ export function SourceInfo({
   notes,
   action,
   title,
+  label,
 }: SourceInfoProps) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button
-        onClick={() => setOpen(true)}
-        aria-label="Voir la provenance"
-        className="inline-grid size-5 shrink-0 translate-y-[3px] place-items-center rounded-full align-baseline text-muted-foreground/70 transition hover:text-primary"
-      >
-        <Info className="size-3.5" />
-      </button>
+      {label ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label={`${label} : voir la provenance`}
+          className="inline-flex min-h-11 items-center rounded-full px-1 text-[13px] font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition active:opacity-70"
+        >
+          {label}
+        </button>
+      ) : (
+        <button
+          onClick={() => setOpen(true)}
+          aria-label="Voir la provenance"
+          className="inline-grid size-5 shrink-0 translate-y-[3px] place-items-center rounded-full align-baseline text-muted-foreground/70 transition hover:text-primary"
+        >
+          <Info className="size-3.5" />
+        </button>
+      )}
       {open && (
         <div className="fixed inset-0 z-[60]" onClick={() => setOpen(false)}>
           <div

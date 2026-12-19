@@ -27,5 +27,6 @@ export const ACTIONS_ACCUEIL: Record<string, string> = {
   "muslim-6601": "Choisir la douceur dans une demande ou une discussion.",
   "muslim-6586": "Prendre des nouvelles d'un proche qui traverse une épreuve.",
   "muslim-4223": "Commencer une œuvre qui continue : partager un savoir utile ou prier pour ses parents.",
+  "autres-2540": "Au prochain appel à la prière, ou sous la pluie, faire une invocation pour soi et pour ses proches.",
   "muslim-6690": "Sourire en saluant la prochaine personne rencontrée.",
 };
