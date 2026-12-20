@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { Home, BookOpen, Sparkles, ScrollText, MoreHorizontal } from "lucide-react";
 import { FloatingNav, type NavItem } from "@/components/FloatingNav";
@@ -32,6 +32,35 @@ export function BottomNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const navigate = useNavigate();
   const [sheet, setSheet] = useState<Sheet>(null);
+  const sheetRef = useRef<Sheet>(null);
+  sheetRef.current = sheet;
+
+  /**
+   * Touche retour du téléphone : une feuille ouverte compte comme un « écran ».
+   * Retour = ferme la feuille (on reste sur la page). Les entrées d'historique
+   * laissées par une feuille fermée en cliquant un lien sont sautées en silence.
+   */
+  useEffect(() => {
+    if (sheet === null) return;
+    const here = window.location.pathname + window.location.search;
+    window.history.pushState({ ...window.history.state, __sheet: 1 }, "");
+    return () => {
+      // Fermeture par la croix / le fond : on retire l'entrée ajoutée (sauf si on a changé de page).
+      setTimeout(() => {
+        const same = window.location.pathname + window.location.search === here;
+        if (same && window.history.state?.__sheet) window.history.back();
+      }, 60);
+    };
+  }, [sheet]);
+  useEffect(() => {
+    const onPop = () => {
+      if (sheetRef.current !== null) setSheet(null);
+      else if (window.history.state?.__sheet) window.history.back();
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
   const [adhkarPct, setAdhkarPct] = useState({ morning: 0, evening: 0 });
 
   const openAdhkar = () => {

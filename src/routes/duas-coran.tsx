@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
 import { quranRefLabel } from "@/data/surah-names";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, Search } from "lucide-react";
+import { ArrowLeft, BookOpen, Search, Star } from "lucide-react";
 import { CORAN_THEME_ICONS } from "@/data/dua-icons";
+import { useSmartBack } from "@/lib/nav";
+import { useFavorites } from "@/lib/storage";
 import { FavStar } from "@/components/FavStar";
 import { LangToggle, useAdhkarLang } from "@/components/LangToggle";
 import { HUB_COLORS, HubCardBody, HubGrid, hubCardClass } from "@/components/HubCard";
@@ -40,6 +42,8 @@ function DuasCoranPage() {
   const ar = lang === "ar";
   const { t, i } = Route.useSearch();
   const [query, setQuery] = useState("");
+  const goBack = useSmartBack("/");
+  const { isFavorite, toggle: toggleFav } = useFavorites();
 
   const theme = t && t !== "all" ? t : null;
   const list = useMemo(
@@ -72,13 +76,14 @@ function DuasCoranPage() {
   return (
     <div className="mx-auto min-h-[100dvh] max-w-2xl bg-background px-4 pb-28 pt-4">
       <header className="mb-4 flex items-center gap-3">
-        <Link
-          to={t !== undefined ? "/duas-coran" : "/"}
-          aria-label={t !== undefined ? "Thèmes" : "Accueil"}
+        <button
+          type="button"
+          onClick={goBack}
+          aria-label="Retour"
           className="grid size-10 shrink-0 place-items-center rounded-full border border-border"
         >
           <ArrowLeft className="size-5" />
-        </Link>
+        </button>
         <div className="min-w-0 flex-1">
           {ar ? (
             <h1 lang="ar" dir="rtl" className="font-arabic text-2xl font-semibold leading-[2]">أدعية القرآن</h1>
@@ -131,11 +136,11 @@ function DuasCoranPage() {
       {(t !== undefined || q) && (
       <ul className="space-y-2">
         {shown.map(({ d, index }) => (
-          <li key={d.id}>
+          <li key={d.id} className="relative">
             <Link
               to="/duas-coran"
               search={{ t: theme ?? "all", i: index }}
-              className="surface-card block rounded-2xl px-4 py-3 transition hover:border-primary/40"
+              className="surface-card block rounded-2xl py-3 pe-12 ps-4 transition hover:border-primary/40"
             >
               <p className="font-medium text-foreground">{d.title}</p>
               <p className="mt-0.5 text-xs text-muted-foreground">
@@ -145,6 +150,15 @@ function DuasCoranPage() {
                 {quranRefLabel(d.reference) ?? d.reference}
               </p>
             </Link>
+            <button
+              type="button"
+              onClick={() => toggleFav("dhikr", d.id)}
+              aria-label={isFavorite("dhikr", d.id) ? "Retirer des favoris" : "Ajouter aux favoris"}
+              aria-pressed={isFavorite("dhikr", d.id)}
+              className="absolute end-1 top-1 grid size-10 place-items-center rounded-full"
+            >
+              <Star className={isFavorite("dhikr", d.id) ? "size-5 fill-gold text-gold" : "size-5 text-muted-foreground/60"} />
+            </button>
           </li>
         ))}
         {shown.length === 0 && (

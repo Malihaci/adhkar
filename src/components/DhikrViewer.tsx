@@ -9,6 +9,7 @@ import {
   Home,
   Check,
   Info,
+  Star,
   List,
   Hash,
   MoreHorizontal,
@@ -352,6 +353,14 @@ export function DhikrViewer({
             )}
           </div>
           <div className="flex shrink-0 items-center gap-1">
+            <button
+              onClick={() => toggle("dhikr", dhikr.id)}
+              aria-label={fav ? "Retirer des favoris" : "Ajouter aux favoris"}
+              aria-pressed={fav}
+              className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-muted"
+            >
+              <Star className={cn("size-5", fav && "fill-gold text-gold")} />
+            </button>
             <button
               onClick={() => setLiveOpen(true)}
               aria-label="Informations : source et explication"
