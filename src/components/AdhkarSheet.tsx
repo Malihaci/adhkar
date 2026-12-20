@@ -80,13 +80,15 @@ export function AdhkarSheet({
   onClose: () => void;
 }) {
   const [favs, setFavs] = useLocalState<string[]>("adhkar:fav-tiles", []);
+  const [lang, setLang] = useLocalState<"ar" | "fr">("adhkar:viewer-lang", "fr");
+  const ar = lang === "ar";
   const [query, setQuery] = useState("");
   const found = useMemo(() => (query.trim() ? searchAdhkar(query, 30) : []), [query]);
   const favTiles = favs.map((id) => ALL_TILES.find((t) => t.id === id)).filter((t): t is Tile => !!t);
 
   const toggle = (id: string) => setFavs(favs.includes(id) ? favs.filter((x) => x !== id) : [...favs, id]);
   const renderTile = (t: Tile) => (
-    <TileCard key={t.id} tile={t} fav={favs.includes(t.id)} onToggle={() => toggle(t.id)} onClose={onClose} />
+    <TileCard key={t.id} lang={lang} tile={t} fav={favs.includes(t.id)} onToggle={() => toggle(t.id)} onClose={onClose} />
   );
 
   return (
@@ -96,8 +98,21 @@ export function AdhkarSheet({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="font-display text-lg font-semibold">Adhkār</h2>
+          <h2 lang={ar ? "ar" : undefined} dir={ar ? "rtl" : undefined} className={ar ? "font-arabic text-xl font-semibold leading-[2]" : "font-display text-lg font-semibold"}>{ar ? "الأذكار" : "Adhkār"}</h2>
           <div className="flex shrink-0 items-center gap-1">
+            <div role="group" aria-label="Langue d'affichage" className="mr-1 flex overflow-hidden rounded-full border border-border text-sm font-semibold">
+              {(["ar", "fr"] as const).map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => setLang(l)}
+                  aria-pressed={lang === l}
+                  className={`h-9 min-w-11 px-3 ${lang === l ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+                >
+                  {l === "ar" ? "AR" : "FR"}
+                </button>
+              ))}
+            </div>
             <Link
               to="/parametres"
               search={{ section: "adhkar" }}
@@ -162,6 +177,7 @@ export function AdhkarSheet({
           <>
             <div className="mb-4 space-y-1.5">
               <MomentRow
+                lang={lang}
                 to="/matin"
                 listen="morning"
                 onClose={onClose}
@@ -172,6 +188,7 @@ export function AdhkarSheet({
                 pct={morningPct}
               />
               <MomentRow
+                lang={lang}
                 to="/soir"
                 listen="evening"
                 onClose={onClose}
@@ -184,28 +201,25 @@ export function AdhkarSheet({
             </div>
 
             {favTiles.length > 0 && (
-              <Section title="Favoris">
+              <Section title={ar ? "المفضلة" : "Favoris"} ar={ar}>
                 <Grid>{favTiles.map(renderTile)}</Grid>
               </Section>
             )}
             <Link
               to="/adhkar-adab"
               onClick={onClose}
-              className="surface-card mb-4 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 transition active:scale-[0.99]"
+              className="surface-card mb-4 flex min-h-14 items-center justify-between gap-3 rounded-2xl px-4 py-3 transition active:scale-[0.99]"
             >
-              <span className="min-w-0">
-                <span className="block font-display text-[0.95rem] font-bold text-foreground">Tous les adhkār</span>
-                <span className="block text-xs text-muted-foreground">Par situation, dans l'ordre de la journée</span>
-              </span>
-              <span lang="ar" dir="rtl" className="shrink-0 font-arabic text-lg text-primary">كل الأذكار</span>
+              {ar ? (
+                <span lang="ar" dir="rtl" className="font-arabic text-xl font-bold leading-[2] text-primary">الأذكار</span>
+              ) : (
+                <span className="font-display text-[1rem] font-bold text-foreground">Adhkār</span>
+              )}
             </Link>
-            <Section title="Occasions">
-              <Grid>{OCCASIONS.map(renderTile)}</Grid>
-            </Section>
-            <Section title="Invocations">
+            <Section title={ar ? "الأدعية" : "Invocations"} ar={ar}>
               <Grid>{INVOCATIONS.map(renderTile)}</Grid>
             </Section>
-            <Section title="Outils">
+            <Section title={ar ? "أدوات" : "Outils"} ar={ar}>
               <Grid>{OUTILS.map(renderTile)}</Grid>
             </Section>
             <p className="mt-1 text-center text-[11px] text-muted-foreground">
@@ -218,10 +232,16 @@ export function AdhkarSheet({
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, ar, children }: { title: string; ar?: boolean; children: ReactNode }) {
   return (
     <section className="mb-4">
-      <h3 className="mb-2 px-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{title}</h3>
+      <h3
+        lang={ar ? "ar" : undefined}
+        dir={ar ? "rtl" : undefined}
+        className={ar ? "mb-2 px-0.5 font-arabic text-base font-semibold leading-[2] text-muted-foreground" : "mb-2 px-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"}
+      >
+        {title}
+      </h3>
       {children}
     </section>
   );
@@ -234,16 +254,18 @@ function Grid({ children }: { children: ReactNode }) {
 /** Tuile : un tap ouvre directement la lecture ; l'étoile (à part) l'épingle en favori. */
 function TileCard({
   tile,
+  lang,
   fav,
   onToggle,
   onClose,
 }: {
   tile: Tile;
+  lang: "ar" | "fr";
   fav: boolean;
   onToggle: () => void;
   onClose: () => void;
 }) {
-  const body = <HubCardBody label={tile.label} arabic={tile.arabic} color={tile.color} icon={tile.icon} />;
+  const body = <HubCardBody label={tile.label} arabic={tile.arabic} color={tile.color} icon={tile.icon} lang={lang} />;
   return (
     <div className="relative">
       {tile.s ? (
@@ -274,6 +296,7 @@ function TileCard({
 
 /** Matin / Soir : une ligne fine, livre (lire) et casque (écouter) en icônes, avancement en filet. */
 function MomentRow({
+  lang,
   to,
   listen,
   onClose,
@@ -283,6 +306,7 @@ function MomentRow({
   icon,
   pct,
 }: {
+  lang: "ar" | "fr";
   to: "/matin" | "/soir";
   listen: "morning" | "evening";
   onClose: () => void;
@@ -306,12 +330,15 @@ function MomentRow({
             {icon}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block font-display text-[0.92rem] font-bold leading-tight text-foreground">
-              {label} <span className="text-[11px] font-medium text-muted-foreground">{pct}%</span>
-            </span>
-            <span lang="ar" dir="rtl" className="block text-left font-arabic text-[0.8rem] leading-tight text-[var(--c)]">
-              {arabic}
-            </span>
+            {lang === "ar" ? (
+              <span lang="ar" dir="rtl" className="block text-right font-arabic text-[1.05rem] font-bold leading-[2] text-[var(--c)]">
+                {arabic} <span dir="ltr" className="text-[11px] font-medium text-muted-foreground">{pct}%</span>
+              </span>
+            ) : (
+              <span className="block font-display text-[0.92rem] font-bold leading-tight text-foreground">
+                {label} <span className="text-[11px] font-medium text-muted-foreground">{pct}%</span>
+              </span>
+            )}
           </span>
           <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
             <BookOpen className="size-4" />

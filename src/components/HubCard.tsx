@@ -20,12 +20,15 @@ export function HubCardBody({
   color,
   icon,
   note,
+  lang,
 }: {
   label: string;
   arabic?: string;
   color: string;
   icon: ReactNode;
   note?: string | number;
+  /** Une seule langue : « ar » n'affiche que l'arabe, « fr » que le français. Absent : les deux. */
+  lang?: "ar" | "fr";
 }) {
   return (
     <span style={{ "--c": color } as CSSProperties} className="contents">
@@ -35,11 +38,20 @@ export function HubCardBody({
       <span className="grid size-8 place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--c)_16%,transparent)] text-[var(--c)] [&_svg]:size-[17px]">
         {icon}
       </span>
-      <span className="flex min-h-[1.9rem] items-center font-display text-[0.8rem] font-bold leading-[1.1] text-foreground">
-        {label}
-      </span>
-      {arabic && (
-        <span lang="ar" dir="rtl" className="font-arabic text-[0.8rem] leading-tight text-[var(--c)]">
+      {lang !== "ar" && (
+        <span className="flex min-h-[1.9rem] items-center font-display text-[0.8rem] font-bold leading-[1.1] text-foreground">
+          {label}
+        </span>
+      )}
+      {arabic && lang !== "fr" && (
+        <span
+          lang="ar"
+          dir="rtl"
+          className={cn(
+            "font-arabic leading-[2] text-[var(--c)]",
+            lang === "ar" ? "flex min-h-[1.9rem] items-center text-[1.05rem] font-bold" : "text-[0.8rem]",
+          )}
+        >
           {arabic}
         </span>
       )}
