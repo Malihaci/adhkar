@@ -27,6 +27,10 @@ import {
 import { HUB_COLORS, HubCardBody, hubCardClass } from "@/components/HubCard";
 import { useLocalState } from "@/lib/storage";
 import { searchAdhkar } from "@/lib/adhkarIndex";
+import { DUA_THEMES } from "@/data/duas-coran";
+import { PROCHES } from "@/data/duas-proches";
+import { RUQYA_TYPES } from "@/data/adhkar-ruqya";
+import { CORAN_THEME_ICONS, PROCHES_ICONS } from "@/data/dua-icons";
 import { SearchElsewhere } from "@/components/SearchElsewhere";
 import { LangToggle, useAdhkarLang } from "@/components/LangToggle";
 import { VoiceSearchButton } from "@/components/VoiceSearchButton";
@@ -46,6 +50,8 @@ interface Tile {
   icon: ReactNode;
   to: TileTo;
   g?: string;
+  /** Paramètres de recherche de la route (ex. catégorie de duʿāʾ). */
+  search?: Record<string, string | number>;
   /** Section(s) de la liste « Tous les adhkār » (petites cartes) à ouvrir. */
   s?: string;
 }
@@ -78,7 +84,22 @@ const OUTILS: Tile[] = [
   { id: "compteur", label: "Compteur", arabic: "العداد", color: HUB_COLORS[3], icon: <Hash />, to: "/compteur" },
   { id: "defis", label: "Mes défis", arabic: "التحديات", color: HUB_COLORS[4], icon: <Swords />, to: "/defis" },
 ];
-const ALL_TILES = [...OCCASIONS, ...ADHKAR_TILES, ...INVOCATIONS, ...OUTILS];
+/** Cartes de duʿāʾ (Coran, proches, Ruqya) que l'on peut mettre en favori depuis leurs pages. */
+const DYNAMIC_TILES: Tile[] = [
+  { id: "coran:all", label: "Duʿāʾ du Coran : toutes", arabic: "أدعية القرآن", color: HUB_COLORS[0], icon: <BookOpen />, to: "/duas-coran", search: { t: "all", i: 0 } },
+  ...DUA_THEMES.map((th, n): Tile => {
+    const Icon = CORAN_THEME_ICONS[th.key] ?? BookOpen;
+    return { id: `coran:${th.key}`, label: th.label, arabic: th.ar, color: HUB_COLORS[(n + 1) % HUB_COLORS.length], icon: <Icon />, to: "/duas-coran", search: { t: th.key, i: 0 } };
+  }),
+  ...PROCHES.map((p, n): Tile => {
+    const Icon = PROCHES_ICONS[p.id] ?? HandHeart;
+    return { id: `proches:${p.id}`, label: p.label, arabic: p.ar, color: HUB_COLORS[n % HUB_COLORS.length], icon: <Icon />, to: "/duas-proches", search: { c: p.id } };
+  }),
+  ...RUQYA_TYPES.map((rt, n): Tile => ({
+    id: `ruqya:${rt.id}`, label: rt.label, arabic: rt.ar, color: HUB_COLORS[(n + 1) % HUB_COLORS.length], icon: <ShieldPlus />, to: "/adhkar-adab", search: { g: rt.id },
+  })),
+];
+const ALL_TILES = [...OCCASIONS, ...ADHKAR_TILES, ...INVOCATIONS, ...OUTILS, ...DYNAMIC_TILES];
 
 export function AdhkarSheet({
   morningPct,
@@ -282,7 +303,11 @@ function TileCard({
   const body = <HubCardBody label={tile.label} arabic={tile.arabic} color={tile.color} icon={tile.icon} lang={lang} />;
   return (
     <div className="relative">
-      {tile.s ? (
+      {tile.search ? (
+        <Link to={tile.to as "/duas-coran"} search={tile.search as never} onClick={onClose} className={`${hubCardClass} h-full min-h-[6.25rem] justify-center`}>
+          {body}
+        </Link>
+      ) : tile.s ? (
         <Link to="/adhkar-adab" search={{ s: tile.s }} onClick={onClose} className={`${hubCardClass} h-full min-h-[6.25rem] justify-center`}>
           {body}
         </Link>

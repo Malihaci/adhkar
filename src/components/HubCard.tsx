@@ -32,9 +32,6 @@ export function HubCardBody({
 }) {
   return (
     <span style={{ "--c": color } as CSSProperties} className="contents">
-      {note !== undefined && (
-        <span className="absolute right-2 top-1.5 text-[10px] font-medium text-muted-foreground">{note}</span>
-      )}
       <span className="grid size-8 place-items-center rounded-[10px] bg-[color-mix(in_srgb,var(--c)_16%,transparent)] text-[var(--c)] [&_svg]:size-[17px]">
         {icon}
       </span>
@@ -60,6 +57,7 @@ export function HubCardBody({
           {arabic}
         </span>
       )}
+      {note !== undefined && <span className="text-xs font-medium leading-none text-muted-foreground">{note}</span>}
     </span>
   );
 }

@@ -11,10 +11,12 @@ import {
   // @@ICONIMPORT
   ArrowDownToLine, ArrowDownUp, BookOpenCheck, CheckCheck, ChevronsDown, ChevronsUp, CircleHelp, CloudMoon, CloudRain, Compass, DoorOpen,
   Droplet, Ghost, Hand, HeartCrack, LogIn, LogOut, Megaphone, RotateCcw, ShieldCheck, Sun, Sunset, Swords, Store, MoonStar, Toilet, Wallet,
-  ArrowLeft, BedDouble, Brush, CupSoda, Shirt, Footprints, Handshake, Star, BookOpen, Droplets, HandHeart, Heart, HeartPulse, Home, Landmark, Luggage, MessageCircle,
+  ShieldPlus, ArrowLeft, BedDouble, Brush, CupSoda, Shirt, Footprints, Handshake, Star, BookOpen, Droplets, HandHeart, Heart, HeartPulse, Home, Landmark, Luggage, MessageCircle,
   Moon, Plane, Repeat2, Search, Sparkles, Sunrise, UtensilsCrossed, Wind, Users, type LucideIcon,
 } from "lucide-react";
 import { LangToggle, useAdhkarLang } from "@/components/LangToggle";
+import { FavStar } from "@/components/FavStar";
+import { cn } from "@/lib/utils";
 import { HUB_COLORS, HubCardBody, HubGrid, hubCardClass } from "@/components/HubCard";
 import type { Dhikr } from "@/data/adhkar";
 import { DhikrViewer } from "@/components/DhikrViewer";
@@ -171,45 +173,55 @@ function AdhkarAdabPage() {
 
   const startAt = i !== undefined && Number.isFinite(i) ? i : 0;
 
-  // Ruqya : choix entre les 3 types (complète, Coran, duʿāʾ).
+  // Ruqya : choix entre les 3 types (complète, Coran, duʿāʾ), en cartes comme les autres pages.
   if (g === "ruqya" && i === undefined) {
+    const RUQYA_ICONS = [ShieldPlus, BookOpen, HandHeart];
     return (
       <div className="mx-auto min-h-[100dvh] max-w-2xl bg-background px-4 pb-28 pt-4">
-        <header className="mb-4 flex items-center gap-3">
+        <header dir={ar ? "rtl" : "ltr"} className="mb-4 flex items-center gap-3">
           <button
             type="button"
             onClick={goBack}
             aria-label="Retour"
             className="grid size-10 shrink-0 place-items-center rounded-full border border-border"
           >
-            <ArrowLeft className="size-5" />
+            <ArrowLeft className={cn("size-5", ar && "rotate-180")} />
           </button>
-          <div className="min-w-0">
-            <h1 className="font-display text-xl font-semibold">Ruqya</h1>
-            <p lang="ar" dir="rtl" className="font-arabic text-sm leading-[2] text-muted-foreground">
-              الرقية الشرعية
-            </p>
+          <div className="min-w-0 flex-1">
+            {ar ? (
+              <h1 lang="ar" className="font-arabic text-2xl font-semibold leading-[2]">الرقية الشرعية</h1>
+            ) : (
+              <h1 className="font-display text-xl font-semibold">Ruqya</h1>
+            )}
           </div>
+          <LangToggle lang={lang} onChange={setLang} />
         </header>
-        <ul className="space-y-3">
-          {RUQYA_TYPES.map((rt) => (
-            <li key={rt.id}>
-              <Link
-                to="/adhkar-adab"
-                search={{ g: rt.id }}
-                className="surface-card block rounded-2xl px-4 py-4 transition hover:border-primary/40"
-              >
-                <span lang="ar" dir="rtl" className="block font-arabic text-xl leading-[2] text-primary">
-                  {rt.ar}
-                </span>
-                <span className="mt-1 flex items-center justify-between gap-3 text-sm">
-                  <span className="font-medium text-foreground">{rt.label}</span>
-                  <span className="shrink-0 text-xs text-muted-foreground">{rt.list.length} textes</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div dir={ar ? "rtl" : "ltr"}>
+          <HubGrid>
+            {RUQYA_TYPES.map((rt, n) => {
+              const Icon = RUQYA_ICONS[n % RUQYA_ICONS.length];
+              return (
+                <div key={rt.id} className="relative">
+                  <Link
+                    to="/adhkar-adab"
+                    search={{ g: rt.id }}
+                    className={`${hubCardClass} h-full min-h-[6.5rem] w-full justify-center`}
+                  >
+                    <HubCardBody
+                      label={rt.label}
+                      arabic={rt.ar}
+                      color={HUB_COLORS[(n + 1) % HUB_COLORS.length]}
+                      icon={<Icon />}
+                      note={rt.list.length}
+                      lang={lang}
+                    />
+                  </Link>
+                  <FavStar id={`ruqya:${rt.id}`} label={rt.label} />
+                </div>
+              );
+            })}
+          </HubGrid>
+        </div>
       </div>
     );
   }

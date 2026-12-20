@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, Baby, Flower2, HandHeart, Heart, HeartPulse, Users, UserRound, type LucideIcon } from "lucide-react";
+import { ArrowLeft, Heart, UserRound } from "lucide-react";
+import { PROCHES_ICONS } from "@/data/dua-icons";
+import { FavStar } from "@/components/FavStar";
 import { DhikrViewer } from "@/components/DhikrViewer";
 import { LangToggle, useAdhkarLang } from "@/components/LangToggle";
 import { HUB_COLORS, HubCardBody, HubGrid, hubCardClass } from "@/components/HubCard";
@@ -22,14 +24,7 @@ export const Route = createFileRoute("/duas-proches")({
   component: DuasProchesPage,
 });
 
-const ICONS: Record<string, LucideIcon> = {
-  parents: Users,
-  enfants: Baby,
-  epoux: Heart,
-  freres: HandHeart,
-  malades: HeartPulse,
-  defunts: Flower2,
-};
+const ICONS = PROCHES_ICONS;
 
 function DuasProchesPage() {
   const [lang, setLang] = useAdhkarLang();
@@ -97,7 +92,8 @@ function DuasProchesPage() {
         {PROCHES.map((p, n) => {
           const Icon = ICONS[p.id] ?? Heart;
           return (
-            <Link key={p.id} to="/duas-proches" search={{ c: p.id }} className={hubCardClass + " min-h-[6.5rem] justify-center"}>
+            <div key={p.id} className="relative">
+            <Link to="/duas-proches" search={{ c: p.id }} className={hubCardClass + " h-full min-h-[6.5rem] justify-center"}>
               <HubCardBody
                 label={p.label}
                 arabic={p.ar}
@@ -107,6 +103,8 @@ function DuasProchesPage() {
                 lang={lang}
               />
             </Link>
+            <FavStar id={`proches:${p.id}`} label={p.label} />
+            </div>
           );
         })}
       </HubGrid>

@@ -1,7 +1,9 @@
 import { useMemo, useState } from "react";
 import { quranRefLabel } from "@/data/surah-names";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, BookOpen, Compass, Heart, HeartCrack, Home, Lamp, Leaf, Search, ShieldCheck, Sprout, Star, Users, type LucideIcon } from "lucide-react";
+import { ArrowLeft, BookOpen, Search } from "lucide-react";
+import { CORAN_THEME_ICONS } from "@/data/dua-icons";
+import { FavStar } from "@/components/FavStar";
 import { LangToggle, useAdhkarLang } from "@/components/LangToggle";
 import { HUB_COLORS, HubCardBody, HubGrid, hubCardClass } from "@/components/HubCard";
 import { DhikrViewer } from "@/components/DhikrViewer";
@@ -25,18 +27,7 @@ export const Route = createFileRoute("/duas-coran")({
   component: DuasCoranPage,
 });
 
-const THEME_ICONS: Record<string, LucideIcon> = {
-  guidance: Compass,
-  pardon: Leaf,
-  dunya: Star,
-  famille: Users,
-  epreuve: HeartCrack,
-  science: Lamp,
-  refuge: ShieldCheck,
-  rizq: Sprout,
-  detresse: Heart,
-  foi: Home,
-};
+const THEME_ICONS = CORAN_THEME_ICONS;
 
 const normalize = (s: string) =>
   s
@@ -110,22 +101,28 @@ function DuasCoranPage() {
 
       {t === undefined && !q && (
         <HubGrid>
-          <Link to="/duas-coran" search={{ t: "all", i: 0 }} className={hubCardClass + " min-h-[6.5rem] justify-center"}>
-            <HubCardBody label="Toutes" arabic="الكل" color={HUB_COLORS[0]} icon={<BookOpen />} note={duasCoran.length} lang={lang} />
-          </Link>
+          <div className="relative">
+            <Link to="/duas-coran" search={{ t: "all", i: 0 }} className={hubCardClass + " h-full min-h-[6.5rem] justify-center"}>
+              <HubCardBody label="Toutes" arabic="الكل" color={HUB_COLORS[0]} icon={<BookOpen />} note={duasCoran.length} lang={lang} />
+            </Link>
+            <FavStar id="coran:all" label="Toutes" />
+          </div>
           {DUA_THEMES.map((th, n) => {
             const Icon = THEME_ICONS[th.key] ?? BookOpen;
             return (
-              <Link key={th.key} to="/duas-coran" search={{ t: th.key, i: 0 }} className={hubCardClass + " min-h-[6.5rem] justify-center"}>
-                <HubCardBody
-                  label={th.label}
-                  arabic={th.ar}
-                  color={HUB_COLORS[(n + 1) % HUB_COLORS.length]}
-                  icon={<Icon />}
-                  note={duasCoran.filter((d) => d.theme === th.key).length}
-                  lang={lang}
-                />
-              </Link>
+              <div key={th.key} className="relative">
+                <Link to="/duas-coran" search={{ t: th.key, i: 0 }} className={hubCardClass + " h-full min-h-[6.5rem] justify-center"}>
+                  <HubCardBody
+                    label={th.label}
+                    arabic={th.ar}
+                    color={HUB_COLORS[(n + 1) % HUB_COLORS.length]}
+                    icon={<Icon />}
+                    note={duasCoran.filter((d) => d.theme === th.key).length}
+                    lang={lang}
+                  />
+                </Link>
+                <FavStar id={`coran:${th.key}`} label={th.label} />
+              </div>
             );
           })}
         </HubGrid>

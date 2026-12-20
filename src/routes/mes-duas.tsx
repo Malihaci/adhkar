@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, Pencil, Plus, Trash2 } from "lucide-react";
+import { ArrowLeft, Pencil, PenLine, Plus, Trash2 } from "lucide-react";
+import { LangToggle, useAdhkarLang } from "@/components/LangToggle";
+import { HUB_COLORS, HubCardBody, HubGrid, hubCardClass } from "@/components/HubCard";
 import { useSmartBack } from "@/lib/nav";
 import { useLocalState } from "@/lib/storage";
 
@@ -27,6 +29,8 @@ const hasArabic = (s: string) => /[\u0600-\u06FF]/.test(s);
 
 function MesDuasPage() {
   const goBack = useSmartBack("/");
+  const [lang, setLang] = useAdhkarLang();
+  const arUi = lang === "ar";
   const [items, setItems] = useLocalState<MyDua[]>("adhkar:mes-duas", []);
   /** null = liste ; "new" = ajout ; sinon id du duʿāʾ en modification. */
   const [editing, setEditing] = useState<string | "new" | null>(null);
@@ -59,19 +63,23 @@ function MesDuasPage() {
 
   return (
     <div className="mx-auto min-h-[100dvh] max-w-2xl bg-background px-4 pb-28 pt-4">
-      <header className="mb-4 flex items-center gap-3">
+      <header dir={arUi ? "rtl" : "ltr"} className="mb-4 flex items-center gap-3">
         <button
           type="button"
-          onClick={editing ? () => setEditing(null) : goBack}
+          onClick={editing ? () => setEditing(null) : openId ? () => setOpenId(null) : goBack}
           aria-label="Retour"
           className="grid size-11 shrink-0 place-items-center rounded-full border border-border"
         >
-          <ArrowLeft className="size-5" />
+          <ArrowLeft className={`size-5 ${arUi ? "rotate-180" : ""}`} />
         </button>
         <div className="min-w-0 flex-1">
-          <h1 className="font-display text-xl font-semibold">Mes duʿāʾ</h1>
-          <p lang="ar" dir="rtl" className="font-arabic text-sm leading-[2] text-muted-foreground">أدعيتي</p>
+          {arUi ? (
+            <h1 lang="ar" className="font-arabic text-2xl font-semibold leading-[2]">أدعيتي</h1>
+          ) : (
+            <h1 className="font-display text-xl font-semibold">Mes duʿāʾ</h1>
+          )}
         </div>
+        <LangToggle lang={lang} onChange={setLang} />
       </header>
 
       {editing ? (
@@ -109,72 +117,86 @@ function MesDuasPage() {
         </section>
       ) : (
         <>
-          <button
+          {!openId && <button
             type="button"
             onClick={() => startEdit(null)}
             className="mb-4 flex h-12 w-full items-center justify-center gap-2 rounded-2xl border border-primary/25 bg-primary/10 text-base font-bold text-primary"
           >
             <Plus className="size-5" /> Ajouter un duʿāʾ
-          </button>
-          {items.length === 0 ? (
-            <p className="px-2 text-center text-sm leading-relaxed text-muted-foreground">
-              Aucun duʿāʾ pour l'instant. Ce que tu enregistres reste sur ce téléphone.
-            </p>
-          ) : (
-            <ul className="space-y-2">
-              {items.map((d) => {
-                const open = openId === d.id;
-                const ar = hasArabic(d.text);
-                return (
-                  <li key={d.id} className="surface-card rounded-2xl">
+          </button>}
+          {(() => {
+            const d = items.find((x) => x.id === openId);
+            if (d) {
+              const ar = hasArabic(d.text);
+              return (
+                <div className="surface-card space-y-3 rounded-2xl px-4 py-4">
+                  <h2 className="text-[1.0625rem] font-semibold text-foreground">{d.title}</h2>
+                  <p
+                    dir="auto"
+                    lang={ar ? "ar" : undefined}
+                    className={`whitespace-pre-wrap text-foreground ${ar ? "font-arabic text-2xl leading-[2.3]" : "text-base leading-relaxed"}`}
+                  >
+                    {d.text}
+                  </p>
+                  {d.translation && (
+                    <p className="whitespace-pre-wrap border-t border-border pt-3 text-base leading-relaxed text-foreground">
+                      {d.translation}
+                    </p>
+                  )}
+                  <div className="flex gap-2">
                     <button
                       type="button"
-                      onClick={() => setOpenId(open ? null : d.id)}
-                      aria-expanded={open}
-                      className="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left"
+                      onClick={() => startEdit(d)}
+                      className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-border text-sm font-semibold"
                     >
-                      <span className="min-w-0 flex-1 text-[1.0625rem] font-semibold text-foreground">{d.title}</span>
-                      <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
-                        Ajouté par toi
-                      </span>
+                      <Pencil className="size-4" /> Modifier
                     </button>
-                    {open && (
-                      <div className="space-y-3 border-t border-border px-4 pb-4 pt-3">
-                        <p
-                          dir="auto"
-                          lang={ar ? "ar" : undefined}
-                          className={`whitespace-pre-wrap text-foreground ${ar ? "font-arabic text-2xl leading-[2.3]" : "text-base leading-relaxed"}`}
-                        >
-                          {d.text}
-                        </p>
-                        {d.translation && (
-                          <p className="whitespace-pre-wrap border-t border-border pt-3 text-base leading-relaxed text-foreground">
-                            {d.translation}
-                          </p>
-                        )}
-                        <div className="flex gap-2">
-                          <button
-                            type="button"
-                            onClick={() => startEdit(d)}
-                            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-border text-sm font-semibold"
-                          >
-                            <Pencil className="size-4" /> Modifier
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => remove(d.id)}
-                            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-border text-sm font-semibold text-destructive"
-                          >
-                            <Trash2 className="size-4" /> Supprimer
-                          </button>
-                        </div>
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        remove(d.id);
+                        setOpenId(null);
+                      }}
+                      className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-border text-sm font-semibold text-destructive"
+                    >
+                      <Trash2 className="size-4" /> Supprimer
+                    </button>
+                  </div>
+                </div>
+              );
+            }
+            if (items.length === 0)
+              return (
+                <p className="px-2 text-center text-sm leading-relaxed text-muted-foreground">
+                  Aucun duʿāʾ pour l'instant. Ce que tu enregistres reste sur ce téléphone.
+                </p>
+              );
+            return (
+              <div dir={arUi ? "rtl" : "ltr"}>
+                <HubGrid>
+                  {items.map((it, n) => {
+                    const itAr = hasArabic(it.title);
+                    return (
+                      <button
+                        key={it.id}
+                        type="button"
+                        onClick={() => setOpenId(it.id)}
+                        className={`${hubCardClass} h-full min-h-[6.5rem] justify-center`}
+                      >
+                        <HubCardBody
+                          label={it.title}
+                          arabic={itAr ? it.title : undefined}
+                          color={HUB_COLORS[n % HUB_COLORS.length]}
+                          icon={<PenLine />}
+                          lang={arUi && !itAr ? undefined : lang}
+                        />
+                      </button>
+                    );
+                  })}
+                </HubGrid>
+              </div>
+            );
+          })()}
         </>
       )}
     </div>
