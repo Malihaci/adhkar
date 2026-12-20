@@ -20,7 +20,8 @@ export type ListeIcon =
   | "maison-sortie" | "maison-entree" | "marche" | "mosquee-entree" | "mosquee-sortie" | "adhan" | "ouverture"
   | "rukou" | "relever" | "sujud" | "assis" | "sujud-coran" | "tashahhud" | "salawat" | "salam-avant" | "salam-apres"
   | "istikhara" | "matin" | "soir" | "dormir" | "frayeur" | "reve" | "qunut" | "witr" | "angoisse" | "affliction"
-  | "iftar" | "souk" | "afflige" | "hilal" | "qadr" | "ennemi" | "groupe" | "doute" | "dette" | "satan" | "peche" | "defaut";
+  | "iftar" | "souk" | "afflige" | "hilal" | "qadr" | "ennemi" | "groupe" | "doute" | "dette" | "satan" | "peche" | "defaut"
+  | "malade" | "pluie" | "pluie-stop" | "pret" | "coeur" | "arafa" | "fajr" | "joie";
 
 export interface ListeEntry {
   id: string;
@@ -87,6 +88,14 @@ export const LISTE: ListeEntry[] = [
   { id: "iftar", title: "À la rupture du jeûne", ar: "عِنْدَ الْإِفْطَارِ", icon: "iftar", list: aj("iftar") },
   { id: "qadr", title: "Durant la nuit du Destin", ar: "لَيْلَةُ الْقَدْرِ", icon: "qadr", list: aj("laylat-qadr") },
   { id: "peche", title: "Des invocations à réciter après avoir commis un péché", ar: "بَعْدَ الذَّنْبِ", icon: "peche", list: one("livre-61c") },
+  { id: "visite-malade", title: "En rendant visite à un malade", ar: "عِيَادَةُ الْمَرِيضِ", icon: "malade", list: aj("visite-malade") },
+  { id: "istisqa", title: "Demander la pluie", ar: "الِاسْتِسْقَاءُ", icon: "pluie", list: aj("istisqa", "arreter-pluie") },
+  { id: "apres-pluie", title: "Après la pluie", ar: "بَعْدَ نُزُولِ الْمَطَرِ", icon: "pluie-stop", list: aj("apres-pluie") },
+  { id: "pret-rembourse", title: "Quand on te rembourse un prêt", ar: "عِنْدَ قَضَاءِ الدَّيْنِ", icon: "pret", list: aj("pret-rembourse") },
+  { id: "coeur-ferme", title: "Demander un cœur ferme", ar: "ثَبَاتُ الْقَلْبِ", icon: "coeur", list: aj("coeur-ferme") },
+  { id: "arafa", title: "Le jour de ʿArafa", ar: "يَوْمَ عَرَفَةَ", icon: "arafa", list: aj("arafa") },
+  { id: "apres-fajr", title: "Après la prière du Fajr", ar: "بَعْدَ سَلَامِ الْفَجْرِ", icon: "fajr", list: aj("apres-fajr") },
+  { id: "joie-deplaisir", title: "Devant ce que l'on aime ou n'aime pas", ar: "مَا يُحِبُّ وَمَا يَكْرَهُ", icon: "joie", list: aj("joie", "deplaisir") },
 ];
 
 /** Chapitres du livre dont TOUS les textes figurent déjà dans la liste ordonnée (pas répétés dans « Autres chapitres »). */
@@ -111,6 +120,8 @@ export const LISTE_NON_AJOUTES = [
   "Rencontre avec l'ennemi ou une autorité (même texte que « craint un groupe » : Abū Dāwūd 1537)",
   "Craindre l'injustice d'un dirigeant (al-Adab al-mufrad — hors base consultable)",
   "Devant une difficulté (Ibn Ḥibbān — hors base consultable)",
+  "Mauvais œil : Ibn Mājah 3509 ordonne d'invoquer la bénédiction mais ne donne pas de formule fixe (formule « Allāhumma bārik ʿalayh » : autre rapport, à vérifier)",
+  "Fermer les yeux du défunt (Muslim 920), craindre le shirk (Aḥmad), devant un miroir (Aḥmad) — non vérifiés ici",
 ];
 
 /** Sections de la liste : chaque tuile est une petite carte rangée dans une section, dans l'ordre de la journée. */
@@ -155,7 +166,9 @@ export const ENTRY_SECTION: Record<string, string> = {
   dormir: "sommeil", frayeur: "sommeil", reve: "sommeil",
   angoisse: "epreuves", affliction: "epreuves", ennemi: "epreuves", groupe: "epreuves", doutes: "epreuves", dettes: "epreuves", peche: "epreuves",
   marche: "occasions", hilal: "occasions", iftar: "occasions", qadr: "occasions",
-  afflige: "sante",
+  afflige: "sante", "visite-malade": "sante",
+  istisqa: "nature", "apres-pluie": "nature",
+  "pret-rembourse": "social", "coeur-ferme": "dhikr", arafa: "voyage", "apres-fajr": "apres", "joie-deplaisir": "occasions",
 };
 
 /** Section d'un chapitre du livre selon son thème. */

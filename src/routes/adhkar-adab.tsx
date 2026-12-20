@@ -102,6 +102,7 @@ const LISTE_ICONS: Record<ListeIcon, LucideIcon> = {
   salawat: Heart, "salam-avant": ShieldCheck, "salam-apres": CheckCheck, istikhara: Compass, matin: Sun, soir: Sunset,
   dormir: BedDouble, frayeur: Ghost, reve: CloudMoon, qunut: Moon, witr: Star, angoisse: CloudRain, affliction: HeartCrack,
   iftar: UtensilsCrossed, souk: Store, afflige: HandHeart, hilal: MoonStar, qadr: Sparkles, ennemi: Swords, groupe: Users, doute: CircleHelp, dette: Wallet, satan: ShieldAlert, peche: RotateCcw, defaut: BookOpen,
+  malade: HeartPulse, pluie: CloudRain, "pluie-stop": Sun, pret: Wallet, coeur: Heart, arafa: Star, fajr: Sunrise, joie: Sparkles,
 };
 
 /** Une tuile de la liste : icône, titre, étoile de favori. */
