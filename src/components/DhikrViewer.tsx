@@ -381,8 +381,13 @@ export function DhikrViewer({
             {banner && <p className="mt-0.5 text-xs font-semibold text-primary">{banner}</p>}
             {showFrancais && quandFr && (
               <p className="mt-1 text-xs leading-snug text-gold">
-                <span className="mr-1.5 inline-block rounded-full bg-gold px-2 py-0.5 text-[11px] font-bold text-white">
-                  Quand
+                <span
+                  className={cn(
+                    "mr-1.5 inline-block rounded-full px-2 py-0.5 text-[11px] font-bold text-white",
+                    dhikr.category === "dua_coran" ? "bg-muted-foreground/70" : "bg-gold",
+                  )}
+                >
+                  {dhikr.category === "dua_coran" ? "Contexte" : "Quand"}
                 </span>
                 {quandFr}
               </p>
@@ -410,11 +415,10 @@ export function DhikrViewer({
         >
           <div style={{ ["--ar-k" as string]: arabicScale(dhikr.arabic) } as React.CSSProperties}>
             {dhikr.book ? (
-              <BookText text={dhikr.book} notes={dhikr.bookNotes} className={ARABIC_SIZE[fontSize]} />
+              <BookText text={dhikr.book} notes={dhikr.bookNotes} className={ARABIC_SIZE[fontSize]} suffix={<InfoDot inline onClick={() => setLiveOpen(true)} />} />
             ) : (
-              <QuranDhikrText dhikr={dhikr} className={ARABIC_SIZE[fontSize]} />
+              <QuranDhikrText dhikr={dhikr} className={ARABIC_SIZE[fontSize]} suffix={<InfoDot inline onClick={() => setLiveOpen(true)} />} />
             )}
-            <InfoDot ar onClick={() => setLiveOpen(true)} />
           </div>
 
           {showPhonetic && dhikr.phonetic && (
@@ -630,11 +634,6 @@ export function DhikrViewer({
                 </button>
               </div>
               <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 pb-5 text-sm leading-relaxed text-foreground">
-                {!dhikr.bookFr && dhikr.context && (
-                  <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-                    {dhikr.context}
-                  </p>
-                )}
                 {/* Le récit du livre est déjà dans le texte : on ne le répète pas. */}
                 {!dhikr.bookFr && <p>{dhikr.explanation}</p>}
                 {(dhikr.translationStatus === "draft" || dhikr.bookFr) && (

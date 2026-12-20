@@ -10,15 +10,17 @@ import type { Dhikr } from "@/data/adhkar";
 export function QuranDhikrText({
   dhikr,
   className,
+  suffix,
 }: {
   dhikr: Dhikr;
   className?: string;
+  suffix?: React.ReactNode;
 }) {
   const view = quranDhikrView(dhikr);
-  if (!view) return <AyahText text={dhikr.arabic} className={className} />;
+  if (!view) return <AyahText text={dhikr.arabic} className={className}>{suffix}</AyahText>;
   return (
     <div className="space-y-2">
-      <AyahText text={view.arabic} className={className} />
+      <AyahText text={view.arabic} className={className}>{suffix}</AyahText>
       <p className="text-center text-xs font-semibold text-gold">
         <QuranRefLink verseKey={dhikr.verseKeys![0]}>{view.ref}</QuranRefLink>
       </p>
