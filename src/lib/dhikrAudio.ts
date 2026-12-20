@@ -18,6 +18,7 @@
  * SYNTHÈSE (Microsoft Edge TTS, ar-SA-HamedNeural, fichiers générés une fois
  * dans public/audio/adhkar/{id}.mp3) — ce n'est pas un récitateur humain.
  */
+import { ADHKAR_AUDIO_IDS } from "@/lib/adhkarAudioIds";
 import { resolveAudioSrc } from "@/lib/offline";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -32,7 +33,7 @@ const DHIKR_RECITER = "ghamdi";
 /** Voix de synthèse (fichiers générés, public/audio/adhkar) pour les adhkār qui ne sont pas des āyāt. */
 const FILE_PREFIX = "file:";
 export const dhikrFileSrc = (d: { id: string; verseKeys?: string[] }) =>
-  d.verseKeys?.length ? undefined : `/audio/adhkar/${d.id}.mp3`;
+  d.verseKeys?.length || !ADHKAR_AUDIO_IDS.has(d.id) ? undefined : `/audio/adhkar/${d.id}.mp3`;
 
 function resolveUrl(key: string): string {
   if (key.startsWith(FILE_PREFIX)) return key.slice(FILE_PREFIX.length);
