@@ -8,6 +8,7 @@ import {
   Headphones,
   HeartPulse,
   Landmark,
+  PenLine,
   Luggage,
   Moon,
   Repeat2,
@@ -36,7 +37,7 @@ import { VoiceSearchButton } from "@/components/VoiceSearchButton";
  * tuile ouvre directement la lecture des adhkār, sans liste intermédiaire.
  */
 
-type TileTo = "/reveil" | "/duas-proches" | "/adhkar-adab" | "/duas-coran" | "/compteur" | "/defis";
+type TileTo = "/mes-duas" | "/reveil" | "/duas-proches" | "/adhkar-adab" | "/duas-coran" | "/compteur" | "/defis";
 interface Tile {
   id: string;
   label: string;
@@ -63,6 +64,7 @@ const OCCASIONS: Tile[] = [
 const INVOCATIONS: Tile[] = [
   { id: "coran", label: "Duʿāʾ du Coran", arabic: "أدعية القرآن", color: HUB_COLORS[2], icon: <BookOpen />, to: "/duas-coran" },
   { id: "proches", label: "Duʿāʾ pour les proches", arabic: "أدعية الأحبة", color: HUB_COLORS[4], icon: <HandHeart />, to: "/duas-proches" },
+  { id: "mes-duas", label: "Mes duʿāʾ", arabic: "أدعيتي", color: HUB_COLORS[5], icon: <PenLine />, to: "/mes-duas" },
   { id: "ruqya", label: "Ruqya", arabic: "الرقية الشرعية", color: HUB_COLORS[1], icon: <ShieldPlus />, to: "/adhkar-adab", g: "ruqya" },
   { id: "tasbih", label: "Tasbīḥ, istighfār", arabic: "التسبيح", color: HUB_COLORS[0], icon: <Repeat2 />, to: "/adhkar-adab", g: "tasbih" },
 ];

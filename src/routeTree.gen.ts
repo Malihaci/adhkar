@@ -26,6 +26,7 @@ import { Route as HorairesRouteImport } from './routes/horaires'
 import { Route as InstallRouteImport } from './routes/install'
 import { Route as KhatmaRouteImport } from './routes/khatma'
 import { Route as MatinRouteImport } from './routes/matin'
+import { Route as MesDuasRouteImport } from './routes/mes-duas'
 import { Route as ParametresRouteImport } from './routes/parametres'
 import { Route as QiblaRouteImport } from './routes/qibla'
 import { Route as QuizRouteImport } from './routes/quiz'
@@ -136,6 +137,11 @@ const KhatmaRoute = KhatmaRouteImport.update({
 const MatinRoute = MatinRouteImport.update({
   id: '/matin',
   path: '/matin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MesDuasRoute = MesDuasRouteImport.update({
+  id: '/mes-duas',
+  path: '/mes-duas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ParametresRoute = ParametresRouteImport.update({
@@ -287,6 +293,7 @@ export interface FileRoutesByFullPath {
   '/install': typeof InstallRoute
   '/khatma': typeof KhatmaRoute
   '/matin': typeof MatinRoute
+  '/mes-duas': typeof MesDuasRoute
   '/parametres': typeof ParametresRouteWithChildren
   '/qibla': typeof QiblaRoute
   '/quiz': typeof QuizRoute
@@ -332,6 +339,7 @@ export interface FileRoutesByTo {
   '/install': typeof InstallRoute
   '/khatma': typeof KhatmaRoute
   '/matin': typeof MatinRoute
+  '/mes-duas': typeof MesDuasRoute
   '/parametres': typeof ParametresRouteWithChildren
   '/qibla': typeof QiblaRoute
   '/quiz': typeof QuizRoute
@@ -378,6 +386,7 @@ export interface FileRoutesById {
   '/install': typeof InstallRoute
   '/khatma': typeof KhatmaRoute
   '/matin': typeof MatinRoute
+  '/mes-duas': typeof MesDuasRoute
   '/parametres': typeof ParametresRouteWithChildren
   '/qibla': typeof QiblaRoute
   '/quiz': typeof QuizRoute
@@ -425,6 +434,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/khatma'
     | '/matin'
+    | '/mes-duas'
     | '/parametres'
     | '/qibla'
     | '/quiz'
@@ -470,6 +480,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/khatma'
     | '/matin'
+    | '/mes-duas'
     | '/parametres'
     | '/qibla'
     | '/quiz'
@@ -515,6 +526,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/khatma'
     | '/matin'
+    | '/mes-duas'
     | '/parametres'
     | '/qibla'
     | '/quiz'
@@ -561,6 +573,7 @@ export interface RootRouteChildren {
   InstallRoute: typeof InstallRoute
   KhatmaRoute: typeof KhatmaRoute
   MatinRoute: typeof MatinRoute
+  MesDuasRoute: typeof MesDuasRoute
   ParametresRoute: typeof ParametresRouteWithChildren
   QiblaRoute: typeof QiblaRoute
   QuizRoute: typeof QuizRoute
@@ -704,6 +717,13 @@ declare module '@tanstack/react-router' {
       path: '/matin'
       fullPath: '/matin'
       preLoaderRoute: typeof MatinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mes-duas': {
+      id: '/mes-duas'
+      path: '/mes-duas'
+      fullPath: '/mes-duas'
+      preLoaderRoute: typeof MesDuasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/parametres': {
@@ -947,6 +967,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstallRoute: InstallRoute,
   KhatmaRoute: KhatmaRoute,
   MatinRoute: MatinRoute,
+  MesDuasRoute: MesDuasRoute,
   ParametresRoute: ParametresRouteWithChildren,
   QiblaRoute: QiblaRoute,
   QuizRoute: QuizRoute,

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { LangToggle, useAdhkarLang } from "@/components/LangToggle";
 import { HUB_COLORS, HubCardBody, HubGrid, hubCardClass } from "@/components/HubCard";
+import { cn } from "@/lib/utils";
 import type { Dhikr } from "@/data/adhkar";
 import { DhikrViewer } from "@/components/DhikrViewer";
 import { LIVRE_SOURCE_NOTE, LIVRE_TITLE } from "@/data/adhkar-livre";
@@ -354,34 +355,42 @@ function AdhkarAdabPage() {
           {(() => {
             const inScope = tiles.filter((tile) => sections.some((x) => x.id === tile.sec));
             const favs = inScope.filter((tile) => starred.includes(tile.key));
+            /** Une ligne par adhkār : icône, titre dans la langue choisie, étoile. */
             const renderTile = (tile: (typeof tiles)[number], n: number) => {
               const fav = starred.includes(tile.key);
               const Icon = tile.Icon;
+              const color = HUB_COLORS[n % HUB_COLORS.length];
               return (
-                <div key={tile.key} className="relative">
+                <li key={tile.key} className="surface-card flex min-h-[3.75rem] items-center rounded-2xl">
                   <Link
                     to={tile.to as "/adhkar-adab"}
                     search={tile.search}
-                    className={hubCardClass + " h-full min-h-[6.5rem] w-full justify-center"}
+                    className={cn("flex min-w-0 flex-1 items-center gap-3 py-2 pl-3", ar && "flex-row-reverse")}
                   >
-                    <HubCardBody
-                      label={tile.title}
-                      arabic={tile.ar}
-                      color={HUB_COLORS[n % HUB_COLORS.length]}
-                      icon={<Icon />}
-                      lang={lang}
-                    />
+                    <span
+                      style={{ "--c": color } as React.CSSProperties}
+                      className="grid size-10 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--c)_16%,transparent)] text-[var(--c)] [&_svg]:size-5"
+                    >
+                      <Icon />
+                    </span>
+                    {ar ? (
+                      <span lang="ar" dir="rtl" className="min-w-0 flex-1 font-arabic text-[1.0625rem] font-bold leading-[1.9] text-foreground">
+                        {tile.ar}
+                      </span>
+                    ) : (
+                      <span className="min-w-0 flex-1 text-[0.9375rem] font-bold leading-snug text-foreground">{tile.title}</span>
+                    )}
                   </Link>
                   <button
                     type="button"
                     aria-label={fav ? "Retirer des favoris" : "Ajouter aux favoris"}
                     aria-pressed={fav}
                     onClick={() => setStarred(fav ? starred.filter((x) => x !== tile.key) : [...starred, tile.key])}
-                    className="absolute right-0.5 top-0.5 grid size-9 place-items-center rounded-full"
+                    className="grid size-12 shrink-0 place-items-center"
                   >
-                    <Star className={fav ? "size-4 fill-gold text-gold" : "size-4 text-muted-foreground/60"} />
+                    <Star className={fav ? "size-5 fill-gold text-gold" : "size-5 text-muted-foreground/60"} />
                   </button>
-                </div>
+                </li>
               );
             };
             const heading = (fr: string, arabic: string) => (
@@ -398,7 +407,7 @@ function AdhkarAdabPage() {
                 {favs.length > 0 && (
                   <section className="mb-5">
                     {heading("Favoris", "المفضلة")}
-                    <HubGrid>{favs.map(renderTile)}</HubGrid>
+                    <ul className="space-y-2">{favs.map(renderTile)}</ul>
                   </section>
                 )}
                 {!onlyFavs &&
@@ -409,7 +418,7 @@ function AdhkarAdabPage() {
                     return (
                       <section key={sec.id} className="mb-5">
                         {heading(sec.label, sec.ar)}
-                        <HubGrid>{list.map(renderTile)}</HubGrid>
+                        <ul className="space-y-2">{list.map(renderTile)}</ul>
                       </section>
                     );
                   })}
