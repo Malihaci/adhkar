@@ -68,6 +68,7 @@ const OUTILS: Tile[] = [
   { id: "compteur", label: "Compteur", arabic: "العداد", color: HUB_COLORS[3], icon: <Hash />, to: "/compteur" },
   { id: "defis", label: "Mes défis", arabic: "التحديات", color: HUB_COLORS[4], icon: <Swords />, to: "/defis" },
 ];
+/** Invocations et Outils : désormais sur l'accueil (HomeHubs) ; gardés ici pour les favoris déjà épinglés. */
 const ALL_TILES = [...OCCASIONS, ...INVOCATIONS, ...OUTILS];
 
 export function AdhkarSheet({
@@ -201,12 +202,6 @@ export function AdhkarSheet({
             </Link>
             <Section title="Occasions">
               <Grid>{OCCASIONS.map(renderTile)}</Grid>
-            </Section>
-            <Section title="Invocations">
-              <Grid>{INVOCATIONS.map(renderTile)}</Grid>
-            </Section>
-            <Section title="Outils">
-              <Grid>{OUTILS.map(renderTile)}</Grid>
             </Section>
             <p className="mt-1 text-center text-[11px] text-muted-foreground">
               Touchez l’étoile d’une tuile pour l’ajouter à vos favoris.
