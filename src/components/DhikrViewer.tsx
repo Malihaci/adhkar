@@ -35,6 +35,7 @@ import { cn } from "@/lib/utils";
 import { useSmartBack } from "@/lib/nav";
 import { useLocalState } from "@/lib/storage";
 import { LIVRE_CHAPTERS } from "@/data/adhkar-livre-2";
+import { LIVRE_NOTES_FR } from "@/data/livre-notes-fr";
 
 const ARABIC_SIZE: Record<ReadingSize, string> = {
   normal: "text-[calc(1.5rem*var(--ar-k))] leading-[2] sm:text-[calc(1.9rem*var(--ar-k))] sm:leading-[2]",
@@ -67,6 +68,8 @@ interface Props {
   label?: string;
   /** Cible du bouton retour */
   backTo?: "/" | "/favoris" | "/duas-coran" | "/adhkar-adab";
+  /** Petite ligne sous le titre (ex. « Invoque en pensant à … »). */
+  banner?: string;
   /** Mémoriser la position de lecture (désactivé pour le parcours Favoris) */
   persist?: boolean;
 }
@@ -78,6 +81,7 @@ export function DhikrViewer({
   label,
   backTo = "/",
   persist = true,
+  banner,
 }: Props) {
   useImmersive();
   const [plusOpen, setPlusOpen] = useState(false);
@@ -341,6 +345,7 @@ export function DhikrViewer({
                 {dhikr.title}
               </h1>
             )}
+            {banner && <p className="mt-0.5 text-xs font-semibold text-primary">{banner}</p>}
             {lang === "fr" && quandFr && (
               <p className="mt-0.5 text-xs leading-snug text-gold">
                 <span className="font-semibold">Quand : </span>
@@ -418,6 +423,17 @@ export function DhikrViewer({
                   </>
                 )}
               </p>
+              {dhikr.bookNotes && dhikr.bookNotes.length > 0 && (
+                <ol className="space-y-1 border-t border-border pt-3 text-[13px] leading-relaxed text-muted-foreground">
+                  {dhikr.bookNotes.map((n, i) => (
+                    <li key={i}>
+                      <span className="mr-1 font-semibold tabular-nums">({i + 1})</span>
+                      {LIVRE_NOTES_FR[n] ?? ""}
+                    </li>
+                  ))}
+                  <li className="list-none text-[11px] italic opacity-70">Notes traduites : brouillon, à relire.</li>
+                </ol>
+              )}
             </>
           )}
         </div>

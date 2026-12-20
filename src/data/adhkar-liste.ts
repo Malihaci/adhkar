@@ -112,3 +112,64 @@ export const LISTE_NON_AJOUTES = [
   "Craindre l'injustice d'un dirigeant (al-Adab al-mufrad — hors base consultable)",
   "Devant une difficulté (Ibn Ḥibbān — hors base consultable)",
 ];
+
+/** Sections de la liste : chaque tuile est une petite carte rangée dans une section, dans l'ordre de la journée. */
+export interface ListeSection {
+  id: string;
+  label: string;
+  ar: string;
+}
+export const SECTIONS: ListeSection[] = [
+  { id: "reveil", label: "Réveil", ar: "الاستيقاظ" },
+  { id: "habillement", label: "Habillement", ar: "اللباس" },
+  { id: "purif", label: "Toilettes et ablution", ar: "الخلاء والوضوء" },
+  { id: "maison", label: "Maison", ar: "البيت" },
+  { id: "mosquee", label: "Mosquée et appel à la prière", ar: "المسجد والأذان" },
+  { id: "priere", label: "Dans la prière", ar: "في الصلاة" },
+  { id: "apres", label: "Après la prière", ar: "بعد الصلاة" },
+  { id: "matinsoir", label: "Matin et soir", ar: "الصباح والمساء" },
+  { id: "sommeil", label: "Sommeil et rêves", ar: "النوم والرؤيا" },
+  { id: "epreuves", label: "Angoisse, peur et épreuves", ar: "الكرب والخوف" },
+  { id: "occasions", label: "Occasions de l'année", ar: "مناسبات" },
+  { id: "voyage", label: "Voyage et ḥajj", ar: "السفر والحج" },
+  { id: "repas", label: "Repas et boisson", ar: "الطعام والشراب" },
+  { id: "sante", label: "Maladie, deuil et épreuve d'autrui", ar: "المرض والجنازة" },
+  { id: "social", label: "Vie sociale, mariage et caractère", ar: "المعاشرة والأخلاق" },
+  { id: "nature", label: "Pluie, vent, animaux", ar: "الريح والمطر" },
+  { id: "dhikr", label: "Tasbīḥ, istighfār et rappels", ar: "التسبيح والاستغفار" },
+  { id: "savoir", label: "Mérites, adorations et droits d'Allah", ar: "الفضائل والعبادات" },
+];
+
+/** Section de chaque tuile de la liste ordonnée. */
+export const ENTRY_SECTION: Record<string, string> = {
+  reveil: "reveil",
+  habiller: "habillement", "habit-neuf": "habillement", "habit-neuf-voeu": "habillement",
+  "toilettes-entree": "purif", "toilettes-sortie": "purif", "ablution-debut": "purif", "ablution-fin": "purif",
+  "maison-sortie": "maison", "maison-entree": "maison",
+  "aller-mosquee": "mosquee", "mosquee-entree": "mosquee", "mosquee-sortie": "mosquee", adhan: "mosquee",
+  ouverture: "priere", rukou: "priere", relever: "priere", sujud: "priere", "entre-sujud": "priere", "sujud-coran": "priere",
+  tashahhud: "priere", salawat: "priere", "avant-salam": "priere", istikhara: "priere", qunut: "priere", witr: "priere",
+  "satan-priere": "priere",
+  "apres-salam": "apres",
+  matin: "matinsoir", soir: "matinsoir",
+  dormir: "sommeil", frayeur: "sommeil", reve: "sommeil",
+  angoisse: "epreuves", affliction: "epreuves", ennemi: "epreuves", groupe: "epreuves", doutes: "epreuves", dettes: "epreuves", peche: "epreuves",
+  marche: "occasions", hilal: "occasions", iftar: "occasions", qadr: "occasions",
+  afflige: "sante",
+};
+
+/** Section d'un chapitre du livre selon son thème. */
+export const THEME_SECTION: Record<string, string> = {
+  merites: "savoir", haqqallah: "savoir", ibadat: "savoir", liqa: "savoir",
+  purification: "purif", nadafa: "purif", priere: "priere", maladie: "sante", janaza: "sante", epreuve: "epreuves",
+  voyage: "voyage", hajj: "voyage", maison: "maison", libas: "habillement", repas: "repas", tamam: "repas",
+  mariage: "social", relations: "social", societe: "social", mara: "social", haqqkhalq: "social", assemblee: "social",
+  kalam: "social", akhlaq: "social", sifat: "social", interdits: "social",
+  sommeil: "sommeil", reves: "sommeil", matinsoir: "matinsoir", dhikr: "dhikr", generaux: "dhikr", nature: "nature",
+};
+
+/** Regroupements ouverts depuis la feuille Adhkār (un seul clic = plusieurs sections). */
+export const SECTION_GROUPS: Record<string, string[]> = {
+  priere: ["mosquee", "priere", "apres"],
+  sante: ["sante", "epreuves"],
+};

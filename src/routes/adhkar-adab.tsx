@@ -20,7 +20,7 @@ import { DhikrViewer } from "@/components/DhikrViewer";
 import { LIVRE_SOURCE_NOTE, LIVRE_TITLE } from "@/data/adhkar-livre";
 import { LIVRE_CHAPTERS } from "@/data/adhkar-livre-2";
 import { livreAll } from "@/data/livre-book";
-import { LISTE, LISTE_CHAPTERS_USED, chapterKey, type ListeIcon } from "@/data/adhkar-liste";
+import { ENTRY_SECTION, LISTE, LISTE_CHAPTERS_USED, SECTIONS, SECTION_GROUPS, THEME_SECTION, chapterKey, type ListeIcon } from "@/data/adhkar-liste";
 import { useLocalState } from "@/lib/storage";
 import { useSmartBack } from "@/lib/nav";
 import { SearchElsewhere } from "@/components/SearchElsewhere";
@@ -38,9 +38,10 @@ export const Route = createFileRoute("/adhkar-adab")({
       },
     ],
   }),
-  validateSearch: (search: Record<string, unknown>): { c?: string; t?: string; i?: number; g?: string; d?: string; q?: string; e?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { c?: string; t?: string; i?: number; g?: string; d?: string; q?: string; e?: string; s?: string } => ({
     q: typeof search["q"] === "string" ? (search["q"] as string) : undefined,
     e: typeof search["e"] === "string" ? (search["e"] as string) : undefined,
+    s: typeof search["s"] === "string" ? (search["s"] as string) : undefined,
     g: typeof search["g"] === "string" ? (search["g"] as string) : undefined,
     d: typeof search["d"] === "string" ? (search["d"] as string) : undefined,
     c: typeof search["c"] === "string" ? (search["c"] as string) : undefined,
@@ -107,12 +108,13 @@ interface Tile {
   title: string;
   ar: string;
   Icon: LucideIcon;
+  sec: string;
   to: "/adhkar-adab" | "/matin" | "/soir" | "/reveil" | "/coucher" | "/sortie";
   search?: { e?: string; c?: string };
 }
 
 function AdhkarAdabPage() {
-  const { c, t, i, g, d, e, q: initialQuery } = Route.useSearch();
+  const { c, t, i, g, d, e, s: sectionParam, q: initialQuery } = Route.useSearch();
   const [starred, setStarred] = useLocalState<string[]>("adhkar:liste-favs", []);
   const [onlyFavs, setOnlyFavs] = useState(false);
   const goBack = useSmartBack("/");
@@ -134,6 +136,7 @@ function AdhkarAdabPage() {
   const tiles = useMemo<Tile[]>(() => {
     const ordered: Tile[] = LISTE.map((x) => ({
       key: `e:${x.id}`,
+      sec: ENTRY_SECTION[x.id] ?? "savoir",
       title: x.title,
       ar: x.ar,
       Icon: LISTE_ICONS[x.icon],
@@ -148,6 +151,7 @@ function AdhkarAdabPage() {
         const theme = livreAll.find((x) => chapterOf(x) === k)?.theme ?? "";
         return {
           key: `c:${k}`,
+          sec: THEME_SECTION[theme] ?? "savoir",
           title: LIVRE_CHAPTERS[k].title,
           ar: LIVRE_CHAPTERS[k].ar,
           Icon: THEME_ICONS[theme] ?? BookOpen,
@@ -157,6 +161,9 @@ function AdhkarAdabPage() {
       });
     return [...ordered, ...rest];
   }, []);
+
+  const wanted = sectionParam ? sectionParam.split(",").flatMap((x) => SECTION_GROUPS[x] ?? [x]) : null;
+  const sections = wanted ? SECTIONS.filter((x) => wanted.includes(x.id)) : SECTIONS;
 
   const startAt = i !== undefined && Number.isFinite(i) ? i : 0;
 
@@ -333,35 +340,50 @@ function AdhkarAdabPage() {
               Favoris
             </button>
           </div>
-          <HubGrid>
-            {tiles
-              .filter((tile) => !onlyFavs || starred.includes(tile.key))
-              .map((tile, n) => {
-                const fav = starred.includes(tile.key);
-                const Icon = tile.Icon;
-                return (
-                  <div key={tile.key} className="relative">
-                    <Link to={tile.to as "/adhkar-adab"} search={tile.search} className={hubCardClass + " h-full w-full"}>
-                      <HubCardBody
-                        label={tile.title}
-                        arabic={tile.ar}
-                        color={HUB_COLORS[n % HUB_COLORS.length]}
-                        icon={<Icon />}
-                      />
-                    </Link>
-                    <button
-                      type="button"
-                      aria-label={fav ? "Retirer des favoris" : "Ajouter aux favoris"}
-                      aria-pressed={fav}
-                      onClick={() => setStarred(fav ? starred.filter((x) => x !== tile.key) : [...starred, tile.key])}
-                      className="absolute right-0.5 top-0.5 grid size-8 place-items-center rounded-full"
-                    >
-                      <Star className={fav ? "size-4 fill-gold text-gold" : "size-4 text-muted-foreground/60"} />
-                    </button>
-                  </div>
-                );
-              })}
-          </HubGrid>
+          {wanted && (
+            <Link to="/adhkar-adab" className="mb-3 inline-block rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">
+              ← Voir tous les adhkār
+            </Link>
+          )}
+          {sections.map((sec) => {
+            const list = tiles.filter((tile) => tile.sec === sec.id && (!onlyFavs || starred.includes(tile.key)));
+            if (list.length === 0) return null;
+            return (
+              <section key={sec.id} className="mb-5">
+                <h3 className="mb-2 flex items-baseline justify-between px-0.5">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{sec.label}</span>
+                  <span lang="ar" dir="rtl" className="font-arabic text-sm text-primary">{sec.ar}</span>
+                </h3>
+                <HubGrid>
+                  {list.map((tile, n) => {
+                    const fav = starred.includes(tile.key);
+                    const Icon = tile.Icon;
+                    return (
+                      <div key={tile.key} className="relative">
+                        <Link to={tile.to as "/adhkar-adab"} search={tile.search} className={hubCardClass + " h-full w-full"}>
+                          <HubCardBody
+                            label={tile.title}
+                            arabic={tile.ar}
+                            color={HUB_COLORS[n % HUB_COLORS.length]}
+                            icon={<Icon />}
+                          />
+                        </Link>
+                        <button
+                          type="button"
+                          aria-label={fav ? "Retirer des favoris" : "Ajouter aux favoris"}
+                          aria-pressed={fav}
+                          onClick={() => setStarred(fav ? starred.filter((x) => x !== tile.key) : [...starred, tile.key])}
+                          className="absolute right-0.5 top-0.5 grid size-8 place-items-center rounded-full"
+                        >
+                          <Star className={fav ? "size-4 fill-gold text-gold" : "size-4 text-muted-foreground/60"} />
+                        </button>
+                      </div>
+                    );
+                  })}
+                </HubGrid>
+              </section>
+            );
+          })}
           {onlyFavs && starred.length === 0 && (
             <p className="mt-6 text-center text-sm text-muted-foreground">
               Appuie sur l'étoile d'une tuile pour la retrouver ici.

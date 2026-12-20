@@ -4,6 +4,7 @@ import {
   BookOpen,
   DoorOpen,
   Hash,
+  HandHeart,
   Headphones,
   HeartPulse,
   Luggage,
@@ -14,6 +15,7 @@ import {
   ShieldPlus,
   Sparkles,
   Star,
+  Shirt,
   Sunrise,
   Swords,
   UtensilsCrossed,
@@ -32,7 +34,7 @@ import { VoiceSearchButton } from "@/components/VoiceSearchButton";
  * tuile ouvre directement la lecture des adhkār, sans liste intermédiaire.
  */
 
-type TileTo = "/reveil" | "/adhkar-adab" | "/duas-coran" | "/compteur" | "/defis";
+type TileTo = "/reveil" | "/duas-proches" | "/adhkar-adab" | "/duas-coran" | "/compteur" | "/defis";
 interface Tile {
   id: string;
   label: string;
@@ -41,20 +43,24 @@ interface Tile {
   icon: ReactNode;
   to: TileTo;
   g?: string;
+  /** Section(s) de la liste « Tous les adhkār » (petites cartes) à ouvrir. */
+  s?: string;
 }
 
 const OCCASIONS: Tile[] = [
   { id: "reveil", label: "Réveil", arabic: "الاستيقاظ", color: HUB_COLORS[0], icon: <Sunrise />, to: "/reveil" },
-  { id: "dormir", label: "Avant de dormir", arabic: "النوم", color: HUB_COLORS[7], icon: <Moon />, to: "/adhkar-adab", g: "dormir" },
-  { id: "priere", label: "Prière", arabic: "الصلاة", color: HUB_COLORS[5], icon: <Sparkles />, to: "/adhkar-adab", g: "priere" },
-  { id: "maison", label: "Maison", arabic: "البيت", color: HUB_COLORS[3], icon: <DoorOpen />, to: "/adhkar-adab", g: "maison" },
-  { id: "voyage", label: "Voyage", arabic: "السفر", color: HUB_COLORS[1], icon: <Luggage />, to: "/adhkar-adab", g: "voyage" },
-  { id: "repas", label: "Repas", arabic: "الطعام", color: HUB_COLORS[6], icon: <UtensilsCrossed />, to: "/adhkar-adab", g: "repas" },
-  { id: "sante", label: "Santé, épreuves", arabic: "المرض", color: HUB_COLORS[4], icon: <HeartPulse />, to: "/adhkar-adab", g: "sante" },
-  { id: "social", label: "Vie sociale", arabic: "المعاشرة", color: HUB_COLORS[2], icon: <Users />, to: "/adhkar-adab", g: "social" },
+  { id: "dormir", label: "Avant de dormir", arabic: "النوم", color: HUB_COLORS[7], icon: <Moon />, to: "/adhkar-adab", s: "sommeil" },
+  { id: "priere", label: "Prière", arabic: "الصلاة", color: HUB_COLORS[5], icon: <Sparkles />, to: "/adhkar-adab", s: "priere" },
+  { id: "maison", label: "Maison", arabic: "البيت", color: HUB_COLORS[3], icon: <DoorOpen />, to: "/adhkar-adab", s: "maison" },
+  { id: "habillement", label: "Habillement", arabic: "اللباس", color: HUB_COLORS[5], icon: <Shirt />, to: "/adhkar-adab", s: "habillement" },
+  { id: "voyage", label: "Voyage", arabic: "السفر", color: HUB_COLORS[1], icon: <Luggage />, to: "/adhkar-adab", s: "voyage" },
+  { id: "repas", label: "Repas", arabic: "الطعام", color: HUB_COLORS[6], icon: <UtensilsCrossed />, to: "/adhkar-adab", s: "repas" },
+  { id: "sante", label: "Santé, épreuves", arabic: "المرض", color: HUB_COLORS[4], icon: <HeartPulse />, to: "/adhkar-adab", s: "sante" },
+  { id: "social", label: "Vie sociale", arabic: "المعاشرة", color: HUB_COLORS[2], icon: <Users />, to: "/adhkar-adab", s: "social" },
 ];
 const INVOCATIONS: Tile[] = [
   { id: "coran", label: "Duʿāʾ du Coran", arabic: "أدعية القرآن", color: HUB_COLORS[2], icon: <BookOpen />, to: "/duas-coran" },
+  { id: "proches", label: "Duʿāʾ pour les proches", arabic: "أدعية الأحبة", color: HUB_COLORS[4], icon: <HandHeart />, to: "/duas-proches" },
   { id: "ruqya", label: "Ruqya", arabic: "الرقية الشرعية", color: HUB_COLORS[1], icon: <ShieldPlus />, to: "/adhkar-adab", g: "ruqya" },
   { id: "tasbih", label: "Tasbīḥ, istighfār", arabic: "التسبيح", color: HUB_COLORS[0], icon: <Repeat2 />, to: "/adhkar-adab", g: "tasbih" },
 ];
@@ -240,7 +246,11 @@ function TileCard({
   const body = <HubCardBody label={tile.label} arabic={tile.arabic} color={tile.color} icon={tile.icon} />;
   return (
     <div className="relative">
-      {tile.g ? (
+      {tile.s ? (
+        <Link to="/adhkar-adab" search={{ s: tile.s }} onClick={onClose} className={`${hubCardClass} h-full`}>
+          {body}
+        </Link>
+      ) : tile.g ? (
         <Link to="/adhkar-adab" search={{ g: tile.g }} onClick={onClose} className={`${hubCardClass} h-full`}>
           {body}
         </Link>
