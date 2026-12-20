@@ -22,6 +22,7 @@ import { BookText } from "@/components/BookText";
 import { QuranRefLink } from "@/components/QuranRefLink";
 import { QuranDhikrText } from "@/components/QuranDhikrText";
 import { SourceInfo } from "@/components/SourceInfo";
+import { DhikrInfoPanel } from "@/components/DhikrInfoPanel";
 
 import type { Dhikr } from "@/data/adhkar";
 import { useDailyProgress, useFavorites, getLastReadIndex } from "@/lib/storage";
@@ -153,7 +154,7 @@ export function DhikrViewer({
    * > Adhkār (chantier "Paramètres centralisés") — cet écran ne les
    * reconfigure plus lui-même, voir §11 mission ("le menu ⋯ contient
    * uniquement les actions propres au dhikr"). */
-  const [liveOpen, setLiveOpen] = useState(false);
+  const [infoOpen, setInfoOpen] = useState<"ar" | "fr" | null>(null);
   /** Dhikr sauté avant la fin : bandeau discret « Revenir », jamais une modale. */
   const [skipped, setSkipped] = useState<{ idx: number; count: number; total: number } | null>(null);
   const skipTimer = useRef<number | undefined>(undefined);
@@ -249,7 +250,7 @@ export function DhikrViewer({
 
   const go = (d: number) => {
     setIdx((i) => Math.min(list.length - 1, Math.max(0, i + d)));
-    setLiveOpen(false);
+    setInfoOpen(null);
   };
 
   /** Section « Adhkār et ādāb » : lecture seule (pas de compteur). */
@@ -415,11 +416,12 @@ export function DhikrViewer({
         >
           <div style={{ ["--ar-k" as string]: arabicScale(dhikr.arabic) } as React.CSSProperties}>
             {dhikr.book ? (
-              <BookText text={dhikr.book} notes={dhikr.bookNotes} className={ARABIC_SIZE[fontSize]} suffix={<InfoDot inline onClick={() => setLiveOpen(true)} />} />
+              <BookText text={dhikr.book} notes={dhikr.bookNotes} className={ARABIC_SIZE[fontSize]} suffix={<InfoDot inline onClick={() => setInfoOpen((v) => (v === "ar" ? null : "ar"))} />} />
             ) : (
-              <QuranDhikrText dhikr={dhikr} className={ARABIC_SIZE[fontSize]} suffix={<InfoDot inline onClick={() => setLiveOpen(true)} />} />
+              <QuranDhikrText dhikr={dhikr} className={ARABIC_SIZE[fontSize]} suffix={<InfoDot inline onClick={() => setInfoOpen((v) => (v === "ar" ? null : "ar"))} />} />
             )}
           </div>
+          {infoOpen === "ar" && <DhikrInfoPanel dhikr={dhikr} lang="ar" onClose={() => setInfoOpen(null)} />}
 
           {showPhonetic && dhikr.phonetic && (
             <p className={cn("border-t border-border pt-3 italic leading-relaxed text-foreground", TEXT_SIZE[fontSize])}>
@@ -432,8 +434,9 @@ export function DhikrViewer({
               <p className={cn("border-t border-border pt-3 leading-relaxed text-foreground", TEXT_SIZE[fontSize])}>
                 {dhikr.bookFr ? <FrBook text={dhikr.bookFr} /> : dhikr.translation}
                 {" "}
-                <InfoDot inline onClick={() => setLiveOpen(true)} />
+                <InfoDot inline onClick={() => setInfoOpen((v) => (v === "fr" ? null : "fr"))} />
               </p>
+              {infoOpen === "fr" && <DhikrInfoPanel dhikr={dhikr} lang="fr" onClose={() => setInfoOpen(null)} />}
               {dhikr.bookNotes && dhikr.bookNotes.length > 0 && (
                 <ol className="space-y-1 border-t border-border pt-3 text-[13px] leading-relaxed text-muted-foreground">
                   {dhikr.bookNotes.map((n, i) => (
@@ -612,66 +615,6 @@ export function DhikrViewer({
             visuel que "Vivre cette page" côté Coran : une vraie icône
             vectorielle (Leaf), jamais d'emoji comme asset final, ouvrant une
             feuille compacte plutôt qu'un gros bandeau permanent. */}
-        {liveOpen && (
-          <div
-            className="fixed inset-0 z-50 flex items-end"
-            onClick={() => setLiveOpen(false)}
-          >
-            <div
-              className="flex max-h-[75dvh] w-full flex-col rounded-t-3xl border-t border-border bg-card"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between gap-3 px-5 pb-3 pt-4">
-                <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
-                  <Info className="size-5 text-primary" /> À propos de ce dhikr
-                </h2>
-                <button
-                  onClick={() => setLiveOpen(false)}
-                  aria-label="Fermer"
-                  className="grid size-9 shrink-0 place-items-center rounded-full border border-border"
-                >
-                  <X className="size-4" />
-                </button>
-              </div>
-              <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 pb-5 text-sm leading-relaxed text-foreground">
-                {/* Le récit du livre est déjà dans le texte : on ne le répète pas. */}
-                {!dhikr.bookFr && <p>{dhikr.explanation}</p>}
-                {(dhikr.translationStatus === "draft" || dhikr.bookFr) && (
-                  <p className="text-xs italic text-muted-foreground">Traduction française : brouillon, à relire.</p>
-                )}
-                {dhikr.merits && <p>{dhikr.merits}</p>}
-                {dhikr.verseKeys?.[0] && (() => {
-                  const [sura, ayah] = dhikr.verseKeys[0].split(":");
-                  return (
-                    <Link
-                      to="/etude/$surah/$ayah"
-                      params={{ surah: sura, ayah }}
-                      className="flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/8 px-3 py-2.5 text-sm font-semibold text-primary"
-                    >
-                      <BookOpen className="size-4" /> Étudier l'āyah {sura}:{ayah} dans le Mushaf
-                    </Link>
-                  );
-                })()}
-                <div className="flex items-center gap-1 border-t border-border pt-3 text-xs text-muted-foreground">
-                  <span>{dhikr.reference}</span>
-                  {dhikr.collection && (
-                    <SourceInfo
-                      sourceTitle={dhikr.collection}
-                      sourceReference={dhikr.hadithNumber}
-                      sourceAuthor={dhikr.narrator}
-                      authenticity={
-                        dhikr.authenticityGrade
-                          ? `${dhikr.authenticityGrade}${dhikr.authenticityGrader ? " — " + dhikr.authenticityGrader : ""}`
-                          : undefined
-                      }
-                      nature={dhikr.evidenceSummaryFr}
-                    />
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* ⋯ — uniquement les actions propres au dhikr (§11 mission) :
             Favori, Partager, Source. Taille/Français/Phonétique/Audio ne
