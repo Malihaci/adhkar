@@ -143,7 +143,7 @@ function AdhkarAdabPage() {
     const ordered: Tile[] = LISTE.map((x) => ({
       key: `e:${x.id}`,
       sec: ENTRY_SECTION[x.id] ?? "savoir",
-      title: x.title,
+      title: x.short ?? x.title,
       ar: x.ar,
       Icon: LISTE_ICONS[x.icon],
       to: x.to ?? "/adhkar-adab",

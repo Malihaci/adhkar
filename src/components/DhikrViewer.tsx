@@ -337,6 +337,11 @@ export function DhikrViewer({
             <h1 className="line-clamp-2 font-display text-base font-semibold leading-snug text-foreground sm:text-lg">
               {dhikr.title}
             </h1>
+            {dhikr.titleAr && (
+              <p lang="ar" dir="rtl" className="mt-0.5 text-start font-arabic text-lg leading-[2] text-gold">
+                {dhikr.titleAr}
+              </p>
+            )}
             {banner && <p className="mt-0.5 text-xs font-semibold text-primary">{banner}</p>}
             {showFrancais && quandFr && (
               <p className="mt-0.5 text-xs leading-snug text-gold">

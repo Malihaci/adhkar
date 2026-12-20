@@ -39,7 +39,7 @@ export function HubCardBody({
         <span
           className={cn(
             "flex min-h-[1.9rem] items-center font-display leading-[1.15] text-foreground",
-            lang === "fr" ? "text-[1.0625rem] font-normal" : "text-[0.9375rem] font-bold",
+            lang === "fr" ? "text-[1.125rem] font-bold" : "text-[0.9375rem] font-bold",
           )}
         >
           {label}

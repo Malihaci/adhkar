@@ -80,6 +80,13 @@ const ADHKAR_TILES: Tile[] = [
   { id: "mosquee", label: "Mosquée", arabic: "المسجد", color: HUB_COLORS[2], icon: <Landmark />, to: "/adhkar-adab", s: "mosquee" },
   { id: "malade", label: "Malade", arabic: "المرض", color: HUB_COLORS[4], icon: <HeartPulse />, to: "/adhkar-adab", s: "sante" },
 ];
+/** Réserve des raccourcis « Adhkār » : on affiche toujours 3 cartes, les favoris cèdent leur place aux suivants. */
+const ADHKAR_POOL: Tile[] = [
+  ...ADHKAR_TILES,
+  ...["priere", "reveil", "dormir", "voyage", "repas", "habillement", "sante", "social"]
+    .map((id) => OCCASIONS.find((t) => t.id === id))
+    .filter((t): t is Tile => !!t),
+];
 const OUTILS: Tile[] = [
   { id: "compteur", label: "Compteur", arabic: "العداد", color: HUB_COLORS[3], icon: <Hash />, to: "/compteur" },
   { id: "defis", label: "Mes défis", arabic: "التحديات", color: HUB_COLORS[4], icon: <Swords />, to: "/defis" },
@@ -227,7 +234,7 @@ export function AdhkarSheet({
             <Section
               title={ar ? "الأذكار" : "Adhkār"}
               ar={ar}
-              tiles={ADHKAR_TILES.filter(notFav)}
+              tiles={ADHKAR_POOL.filter(notFav).slice(0, 3)}
               render={renderTile}
               action={
                 <Link
@@ -370,11 +377,11 @@ function MomentRow({
           </span>
           <span className="min-w-0 flex-1">
             {lang === "ar" ? (
-              <span lang="ar" dir="rtl" className="block text-right font-arabic text-[1.05rem] font-bold leading-[2] text-[var(--c)]">
+              <span lang="ar" dir="rtl" className="block text-right font-arabic text-[1.4rem] font-bold leading-[2] text-[var(--c)]">
                 {arabic} <span dir="ltr" className="text-[11px] font-medium text-muted-foreground">{pct}%</span>
               </span>
             ) : (
-              <span className="block font-display text-[0.92rem] font-bold leading-tight text-foreground">
+              <span className="block font-display text-[1.35rem] font-bold leading-tight text-foreground">
                 {label} <span className="text-[11px] font-medium text-muted-foreground">{pct}%</span>
               </span>
             )}
