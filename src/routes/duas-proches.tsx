@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, Baby, Flower2, HandHeart, Heart, HeartPulse, Users, UserRound, type LucideIcon } from "lucide-react";
 import { DhikrViewer } from "@/components/DhikrViewer";
+import { LangToggle, useAdhkarLang } from "@/components/LangToggle";
 import { HUB_COLORS, HubCardBody, HubGrid, hubCardClass } from "@/components/HubCard";
 import { PROCHES, prochesList } from "@/data/duas-proches";
 import { useSmartBack } from "@/lib/nav";
@@ -31,6 +32,8 @@ const ICONS: Record<string, LucideIcon> = {
 };
 
 function DuasProchesPage() {
+  const [lang, setLang] = useAdhkarLang();
+  const ar = lang === "ar";
   const { c, i } = Route.useSearch();
   const goBack = useSmartBack("/");
   const [name, setName] = useLocalState<string>("adhkar:proche-nom", "");
@@ -63,10 +66,14 @@ function DuasProchesPage() {
         >
           <ArrowLeft className="size-5" />
         </button>
-        <div className="min-w-0">
-          <h1 className="font-display text-xl font-semibold">Duʿāʾ pour les proches</h1>
-          <p lang="ar" dir="rtl" className="font-arabic text-sm text-muted-foreground">أدعية الأحبة</p>
+        <div className="min-w-0 flex-1">
+          {ar ? (
+            <h1 lang="ar" dir="rtl" className="font-arabic text-2xl font-semibold leading-[2]">أدعية الأحبة</h1>
+          ) : (
+            <h1 className="font-display text-xl font-semibold">Duʿāʾ pour les proches</h1>
+          )}
         </div>
+        <LangToggle lang={lang} onChange={setLang} />
       </header>
 
       <section className="surface-card mb-5 rounded-2xl px-4 py-4">
@@ -90,13 +97,14 @@ function DuasProchesPage() {
         {PROCHES.map((p, n) => {
           const Icon = ICONS[p.id] ?? Heart;
           return (
-            <Link key={p.id} to="/duas-proches" search={{ c: p.id }} className={hubCardClass}>
+            <Link key={p.id} to="/duas-proches" search={{ c: p.id }} className={hubCardClass + " min-h-[6.5rem] justify-center"}>
               <HubCardBody
                 label={p.label}
                 arabic={p.ar}
                 color={HUB_COLORS[n % HUB_COLORS.length]}
                 icon={<Icon />}
                 note={prochesList(p).length}
+                lang={lang}
               />
             </Link>
           );

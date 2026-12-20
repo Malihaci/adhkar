@@ -501,7 +501,7 @@ export function SurahList<C extends SurahListChapter>({
               ref={c.id === currentId ? currentRef : undefined}
               onClick={() => onPick(c)}
               className={cn(
-                "flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition hover:bg-muted",
+                "flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-base transition hover:bg-muted",
                 c.id === currentId && "bg-gold/10",
               )}
             >
@@ -511,7 +511,7 @@ export function SurahList<C extends SurahListChapter>({
                   {c.nameFrench}
                 </span>
                 {c.revelationPlace && (
-                  <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                  <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                     {c.revelationPlace === "makkah" ? (
                       <KaabaIcon className="size-3.5 text-foreground" />
                     ) : (
@@ -521,7 +521,7 @@ export function SurahList<C extends SurahListChapter>({
                   </span>
                 )}
               </span>
-              <span lang="ar" className="font-arabic text-gold">
+              <span lang="ar" dir="rtl" className="font-arabic text-[1.75rem] leading-[1.9] text-foreground">
                 {c.nameArabic}
               </span>
             </button>

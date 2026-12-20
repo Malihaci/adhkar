@@ -1867,12 +1867,12 @@ function MushafPage() {
                   openNav("surah");
                 }}
                 aria-label="Changer de sourate"
-                className="inline-flex min-w-[5rem] items-center justify-center gap-1 rounded-md border border-gold/60 px-3 py-0.5 font-arabic text-[14.5px] font-bold leading-[1.7] text-[#140d05] dark:text-[#fbf5e6]"
+                className="inline-flex min-w-[6rem] items-center justify-center gap-1.5 rounded-md border border-gold/60 px-3 py-0.5 font-arabic text-[20px] font-bold leading-[1.7] text-[#140d05] dark:text-[#fbf5e6]"
               >
                 <span style={{ transform: `translateY(${surahChipInk}em)` }}>
                   {surahMeta?.nameArabic ?? ""}
                 </span>
-                <ChevronDown className="size-3.5 text-gold" />
+                <ChevronDown className="size-4 text-gold" />
               </button>
               <div lang="fr" dir="ltr" className="font-sans leading-none tabular-nums">
                 <PageNumberInput page={page} onGo={goToPageDirect} onEditing={setPageEditing} />
@@ -1885,12 +1885,12 @@ function MushafPage() {
                   openNav("juz");
                 }}
                 aria-label="Changer de juz"
-                className="inline-flex min-w-[5rem] items-center justify-center gap-1 rounded-md border border-gold/60 px-3 py-0.5 font-arabic text-[14.5px] font-bold leading-[1.7] text-[#140d05] dark:text-[#fbf5e6]"
+                className="inline-flex min-w-[6rem] items-center justify-center gap-1.5 rounded-md border border-gold/60 px-3 py-0.5 font-arabic text-[20px] font-bold leading-[1.7] text-[#140d05] dark:text-[#fbf5e6]"
               >
                 <span dir="rtl" style={{ transform: `translateY(${juzChipInk}em)` }}>
                   {juzChipText}
                 </span>
-                <ChevronDown className="size-3.5 text-gold" />
+                <ChevronDown className="size-4 text-gold" />
               </button>
             </div>
           )}

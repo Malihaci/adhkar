@@ -105,8 +105,7 @@ export function DhikrViewer({
   const [idx, setIdx] = useState(initialIndex ?? 0);
   const { prefs, updateAdhkar } = usePreferences();
   const showPhonetic = prefs.adhkar.phonetique;
-  /** Langue de lecture : « ar » = tout en arabe, « fr » = tout en français (translittération + traduction), jamais mélangé. */
-  const [lang, setLang] = useLocalState<"ar" | "fr">("adhkar:viewer-lang", "fr");
+  const showFrancais = prefs.adhkar.francais;
   const fontSize = prefs.adhkar.textSize;
   /** Préférences d'affichage/taille/audio : centralisées dans ⚙️ Paramètres
    * > Adhkār (chantier "Paramètres centralisés") — cet écran ne les
@@ -319,14 +318,12 @@ export function DhikrViewer({
           </button>
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-              {lang === "ar"
-                ? null
-                : (label ??
-                  (category === "morning"
-                    ? "Adhkâr du matin"
-                    : category === "evening"
-                      ? "Adhkâr du soir"
-                      : "Adhkâr"))}
+              {label ??
+                (category === "morning"
+                  ? "Adhkâr du matin"
+                  : category === "evening"
+                    ? "Adhkâr du soir"
+                    : "Adhkâr")}
               <span
                 className={cn(
                   "ml-2 font-bold tabular-nums",
@@ -336,17 +333,11 @@ export function DhikrViewer({
                 {idx + 1} / {list.length}
               </span>
             </p>
-            {lang === "ar" ? (
-              <h1 lang="ar" dir="rtl" className="font-arabic text-lg font-semibold leading-[2] text-foreground">
-                {dhikr.titleAr ?? chapterAr ?? dhikr.title}
-              </h1>
-            ) : (
-              <h1 className="line-clamp-2 font-display text-base font-semibold leading-snug text-foreground sm:text-lg">
-                {dhikr.title}
-              </h1>
-            )}
+            <h1 className="line-clamp-2 font-display text-base font-semibold leading-snug text-foreground sm:text-lg">
+              {dhikr.title}
+            </h1>
             {banner && <p className="mt-0.5 text-xs font-semibold text-primary">{banner}</p>}
-            {lang === "fr" && quandFr && (
+            {showFrancais && quandFr && (
               <p className="mt-0.5 text-xs leading-snug text-gold">
                 <span className="font-semibold">Quand : </span>
                 {quandFr}
@@ -361,19 +352,6 @@ export function DhikrViewer({
             )}
           </div>
           <div className="flex shrink-0 items-center gap-1">
-            <div role="group" aria-label="Langue" className="flex overflow-hidden rounded-full border border-border text-xs font-semibold">
-              {(["ar", "fr"] as const).map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  onClick={() => setLang(l)}
-                  aria-pressed={lang === l}
-                  className={cn("px-2.5 py-1.5 transition", lang === l ? "bg-primary text-primary-foreground" : "text-muted-foreground")}
-                >
-                  {l === "ar" ? "عربي" : "FR"}
-                </button>
-              ))}
-            </div>
             <button
               onClick={() => setLiveOpen(true)}
               aria-label="Informations : source et explication"
@@ -395,26 +373,23 @@ export function DhikrViewer({
           onClick={onTapEdges}
           className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-3 py-3 sm:px-6"
         >
-          {lang === "ar" ? (
-            <div style={{ ["--ar-k" as string]: arabicScale(dhikr.arabic) } as React.CSSProperties}>
-              {dhikr.book ? (
-                <BookText text={dhikr.book} notes={dhikr.bookNotes} className={ARABIC_SIZE[fontSize]} />
-              ) : (
-                <QuranDhikrText dhikr={dhikr} className={ARABIC_SIZE[fontSize]} />
-              )}
-            </div>
-          ) : (
+          <div style={{ ["--ar-k" as string]: arabicScale(dhikr.arabic) } as React.CSSProperties}>
+            {dhikr.book ? (
+              <BookText text={dhikr.book} notes={dhikr.bookNotes} className={ARABIC_SIZE[fontSize]} />
+            ) : (
+              <QuranDhikrText dhikr={dhikr} className={ARABIC_SIZE[fontSize]} />
+            )}
+          </div>
+
+          {showPhonetic && dhikr.phonetic && (
+            <p className={cn("border-t border-border pt-3 italic leading-relaxed text-foreground", TEXT_SIZE[fontSize])}>
+              {dhikr.phonetic}
+            </p>
+          )}
+
+          {showFrancais && (
             <>
-              {dhikr.phonetic && showPhonetic && (
-                <p className={cn("italic leading-relaxed text-foreground", TEXT_SIZE[fontSize])}>{dhikr.phonetic}</p>
-              )}
-              <p
-                className={cn(
-                  "leading-relaxed text-foreground",
-                  dhikr.phonetic && showPhonetic && "border-t border-border pt-3",
-                  TEXT_SIZE[fontSize],
-                )}
-              >
+              <p className={cn("border-t border-border pt-3 leading-relaxed text-foreground", TEXT_SIZE[fontSize])}>
                 {dhikr.translation}
                 {dhikr.translationStatus === "draft" && (
                   <>

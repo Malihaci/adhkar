@@ -398,7 +398,7 @@ function AdhkarAdabPage() {
                 {favs.length > 0 && (
                   <section className="mb-5">
                     {heading("Favoris", "المفضلة")}
-                    <HubGrid cols={2}>{favs.map(renderTile)}</HubGrid>
+                    <HubGrid>{favs.map(renderTile)}</HubGrid>
                   </section>
                 )}
                 {!onlyFavs &&
@@ -409,7 +409,7 @@ function AdhkarAdabPage() {
                     return (
                       <section key={sec.id} className="mb-5">
                         {heading(sec.label, sec.ar)}
-                        <HubGrid cols={2}>{list.map(renderTile)}</HubGrid>
+                        <HubGrid>{list.map(renderTile)}</HubGrid>
                       </section>
                     );
                   })}

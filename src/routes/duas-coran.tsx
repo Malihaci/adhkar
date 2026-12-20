@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { quranRefLabel } from "@/data/surah-names";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, BookOpen, Compass, Heart, HeartCrack, Home, Lamp, Leaf, Search, ShieldCheck, Sprout, Star, Users, type LucideIcon } from "lucide-react";
+import { LangToggle, useAdhkarLang } from "@/components/LangToggle";
 import { HUB_COLORS, HubCardBody, HubGrid, hubCardClass } from "@/components/HubCard";
 import { DhikrViewer } from "@/components/DhikrViewer";
 import { DUA_THEMES, duasCoran } from "@/data/duas-coran";
@@ -44,6 +45,8 @@ const normalize = (s: string) =>
     .replace(/[̀-ͯ]/g, "");
 
 function DuasCoranPage() {
+  const [lang, setLang] = useAdhkarLang();
+  const ar = lang === "ar";
   const { t, i } = Route.useSearch();
   const [query, setQuery] = useState("");
 
@@ -85,12 +88,14 @@ function DuasCoranPage() {
         >
           <ArrowLeft className="size-5" />
         </Link>
-        <div className="min-w-0">
-          <h1 className="font-display text-xl font-semibold">Duʿāʾ du Coran</h1>
-          <p lang="ar" dir="rtl" className="font-arabic text-sm text-muted-foreground">
-            أدعية القرآن
-          </p>
+        <div className="min-w-0 flex-1">
+          {ar ? (
+            <h1 lang="ar" dir="rtl" className="font-arabic text-2xl font-semibold leading-[2]">أدعية القرآن</h1>
+          ) : (
+            <h1 className="font-display text-xl font-semibold">Duʿāʾ du Coran</h1>
+          )}
         </div>
+        <LangToggle lang={lang} onChange={setLang} />
       </header>
 
       <label className="relative mb-3 block">
@@ -105,19 +110,20 @@ function DuasCoranPage() {
 
       {t === undefined && !q && (
         <HubGrid>
-          <Link to="/duas-coran" search={{ t: "all", i: 0 }} className={hubCardClass}>
-            <HubCardBody label="Toutes" arabic="الكل" color={HUB_COLORS[0]} icon={<BookOpen />} note={duasCoran.length} />
+          <Link to="/duas-coran" search={{ t: "all", i: 0 }} className={hubCardClass + " min-h-[6.5rem] justify-center"}>
+            <HubCardBody label="Toutes" arabic="الكل" color={HUB_COLORS[0]} icon={<BookOpen />} note={duasCoran.length} lang={lang} />
           </Link>
           {DUA_THEMES.map((th, n) => {
             const Icon = THEME_ICONS[th.key] ?? BookOpen;
             return (
-              <Link key={th.key} to="/duas-coran" search={{ t: th.key, i: 0 }} className={hubCardClass}>
+              <Link key={th.key} to="/duas-coran" search={{ t: th.key, i: 0 }} className={hubCardClass + " min-h-[6.5rem] justify-center"}>
                 <HubCardBody
                   label={th.label}
                   arabic={th.ar}
                   color={HUB_COLORS[(n + 1) % HUB_COLORS.length]}
                   icon={<Icon />}
                   note={duasCoran.filter((d) => d.theme === th.key).length}
+                  lang={lang}
                 />
               </Link>
             );

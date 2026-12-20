@@ -1,10 +1,30 @@
-import { useLocalState } from "@/lib/storage";
+import { useSyncExternalStore } from "react";
+import { usePreferences } from "@/lib/preferences";
 
 export type Lang = "ar" | "fr";
 
-/** Langue d'affichage des adhkār (même clé que le lecteur de dhikr). */
-export function useAdhkarLang() {
-  return useLocalState<Lang>("adhkar:viewer-lang", "fr");
+/** Choix rapide de la session : jamais enregistré, il disparaît au prochain lancement. */
+let override: Lang | null = null;
+const listeners = new Set<() => void>();
+const subscribe = (cb: () => void) => {
+  listeners.add(cb);
+  return () => void listeners.delete(cb);
+};
+
+/**
+ * Langue d'affichage des cartes et des titres. Par défaut : Paramètres → Adhkār
+ * (français si activé, sinon arabe). Le bouton AR/FR change seulement la session.
+ * Le lecteur de dhikr ne l'utilise pas : il suit uniquement Paramètres.
+ */
+export function useAdhkarLang(): [Lang, (l: Lang) => void] {
+  const { prefs } = usePreferences();
+  const fallback: Lang = prefs.adhkar.francais || !prefs.adhkar.arabic ? "fr" : "ar";
+  const current = useSyncExternalStore(subscribe, () => override, () => null);
+  const set = (l: Lang) => {
+    override = l === fallback ? null : l;
+    listeners.forEach((cb) => cb());
+  };
+  return [current ?? fallback, set];
 }
 
 /** Un seul bouton : affiche « AR » en mode français, « FR » en mode arabe. */
