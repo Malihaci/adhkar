@@ -9,8 +9,8 @@ export const hubCardClass =
   "surface-card relative flex min-h-[5.25rem] flex-col items-center gap-1 rounded-2xl px-1 pb-2 pt-2 text-center transition duration-150 active:scale-[0.97]";
 
 /** Grille de cartes : 3 colonnes. */
-export function HubGrid({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("grid grid-cols-3 gap-2", className)}>{children}</div>;
+export function HubGrid({ children, className, cols = 3 }: { children: ReactNode; className?: string; cols?: 2 | 3 }) {
+  return <div className={cn("grid gap-2", cols === 2 ? "grid-cols-2" : "grid-cols-3", className)}>{children}</div>;
 }
 
 /** Contenu d'une carte : icône colorée, titre français, arabe en petit, compteur dans le coin. */
@@ -39,7 +39,7 @@ export function HubCardBody({
         {icon}
       </span>
       {lang !== "ar" && (
-        <span className="flex min-h-[1.9rem] items-center font-display text-[0.8rem] font-bold leading-[1.1] text-foreground">
+        <span className="flex min-h-[1.9rem] items-center font-display text-[1.05rem] font-bold leading-[1.15] text-foreground">
           {label}
         </span>
       )}
@@ -49,7 +49,7 @@ export function HubCardBody({
           dir="rtl"
           className={cn(
             "font-arabic leading-[2] text-[var(--c)]",
-            lang === "ar" ? "flex min-h-[1.9rem] items-center text-[1.05rem] font-bold" : "text-[0.8rem]",
+            lang === "ar" ? "flex min-h-[1.9rem] items-center text-[1.3rem] font-bold" : "text-[0.95rem]",
           )}
         >
           {arabic}

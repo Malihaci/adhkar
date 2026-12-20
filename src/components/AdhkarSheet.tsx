@@ -7,6 +7,7 @@ import {
   HandHeart,
   Headphones,
   HeartPulse,
+  Landmark,
   Luggage,
   Moon,
   Repeat2,
@@ -26,6 +27,7 @@ import { HUB_COLORS, HubCardBody, hubCardClass } from "@/components/HubCard";
 import { useLocalState } from "@/lib/storage";
 import { searchAdhkar } from "@/lib/adhkarIndex";
 import { SearchElsewhere } from "@/components/SearchElsewhere";
+import { LangToggle, useAdhkarLang } from "@/components/LangToggle";
 import { VoiceSearchButton } from "@/components/VoiceSearchButton";
 
 /**
@@ -64,11 +66,17 @@ const INVOCATIONS: Tile[] = [
   { id: "ruqya", label: "Ruqya", arabic: "الرقية الشرعية", color: HUB_COLORS[1], icon: <ShieldPlus />, to: "/adhkar-adab", g: "ruqya" },
   { id: "tasbih", label: "Tasbīḥ, istighfār", arabic: "التسبيح", color: HUB_COLORS[0], icon: <Repeat2 />, to: "/adhkar-adab", g: "tasbih" },
 ];
+/** Raccourcis de la section « Adhkār » : les 3 plus utiles, le reste est dans « Tous les adhkār ». */
+const ADHKAR_TILES: Tile[] = [
+  OCCASIONS.find((t) => t.id === "maison")!,
+  { id: "mosquee", label: "Mosquée", arabic: "المسجد", color: HUB_COLORS[2], icon: <Landmark />, to: "/adhkar-adab", s: "mosquee" },
+  { id: "malade", label: "Malade", arabic: "المرض", color: HUB_COLORS[4], icon: <HeartPulse />, to: "/adhkar-adab", s: "sante" },
+];
 const OUTILS: Tile[] = [
   { id: "compteur", label: "Compteur", arabic: "العداد", color: HUB_COLORS[3], icon: <Hash />, to: "/compteur" },
   { id: "defis", label: "Mes défis", arabic: "التحديات", color: HUB_COLORS[4], icon: <Swords />, to: "/defis" },
 ];
-const ALL_TILES = [...OCCASIONS, ...INVOCATIONS, ...OUTILS];
+const ALL_TILES = [...OCCASIONS, ...ADHKAR_TILES, ...INVOCATIONS, ...OUTILS];
 
 export function AdhkarSheet({
   morningPct,
@@ -80,13 +88,15 @@ export function AdhkarSheet({
   onClose: () => void;
 }) {
   const [favs, setFavs] = useLocalState<string[]>("adhkar:fav-tiles", []);
-  const [lang, setLang] = useLocalState<"ar" | "fr">("adhkar:viewer-lang", "fr");
+  const [lang, setLang] = useAdhkarLang();
   const ar = lang === "ar";
   const [query, setQuery] = useState("");
   const found = useMemo(() => (query.trim() ? searchAdhkar(query, 30) : []), [query]);
   const favTiles = favs.map((id) => ALL_TILES.find((t) => t.id === id)).filter((t): t is Tile => !!t);
 
   const toggle = (id: string) => setFavs(favs.includes(id) ? favs.filter((x) => x !== id) : [...favs, id]);
+  /** Une carte déjà dans Favoris n'est pas répétée plus bas. */
+  const notFav = (t: Tile) => !favs.includes(t.id);
   const renderTile = (t: Tile) => (
     <TileCard key={t.id} lang={lang} tile={t} fav={favs.includes(t.id)} onToggle={() => toggle(t.id)} onClose={onClose} />
   );
@@ -100,19 +110,7 @@ export function AdhkarSheet({
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 lang={ar ? "ar" : undefined} dir={ar ? "rtl" : undefined} className={ar ? "font-arabic text-xl font-semibold leading-[2]" : "font-display text-lg font-semibold"}>{ar ? "الأذكار" : "Adhkār"}</h2>
           <div className="flex shrink-0 items-center gap-1">
-            <div role="group" aria-label="Langue d'affichage" className="mr-1 flex overflow-hidden rounded-full border border-border text-sm font-semibold">
-              {(["ar", "fr"] as const).map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  onClick={() => setLang(l)}
-                  aria-pressed={lang === l}
-                  className={`h-9 min-w-11 px-3 ${lang === l ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
-                >
-                  {l === "ar" ? "AR" : "FR"}
-                </button>
-              ))}
-            </div>
+            <LangToggle lang={lang} onChange={setLang} />
             <Link
               to="/parametres"
               search={{ section: "adhkar" }}
@@ -201,27 +199,23 @@ export function AdhkarSheet({
             </div>
 
             {favTiles.length > 0 && (
-              <Section title={ar ? "المفضلة" : "Favoris"} ar={ar}>
-                <Grid>{favTiles.map(renderTile)}</Grid>
-              </Section>
+              <Section title={ar ? "المفضلة" : "Favoris"} ar={ar} tiles={favTiles} render={renderTile} />
             )}
-            <Link
-              to="/adhkar-adab"
-              onClick={onClose}
-              className="surface-card mb-4 flex min-h-14 items-center justify-between gap-3 rounded-2xl px-4 py-3 transition active:scale-[0.99]"
-            >
-              {ar ? (
-                <span lang="ar" dir="rtl" className="font-arabic text-xl font-bold leading-[2] text-primary">الأذكار</span>
-              ) : (
-                <span className="font-display text-[1rem] font-bold text-foreground">Adhkār</span>
-              )}
-            </Link>
-            <Section title={ar ? "الأدعية" : "Invocations"} ar={ar}>
-              <Grid>{INVOCATIONS.map(renderTile)}</Grid>
+            <Section title={ar ? "الأذكار" : "Adhkār"} ar={ar} tiles={ADHKAR_TILES.filter(notFav)} render={renderTile}>
+              <Link
+                to="/adhkar-adab"
+                onClick={onClose}
+                className="mt-2 flex min-h-12 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 px-4 py-2 font-semibold text-primary transition active:scale-[0.99]"
+              >
+                {ar ? (
+                  <span lang="ar" dir="rtl" className="font-arabic text-xl leading-[2]">كل الأذكار</span>
+                ) : (
+                  <span className="text-[1.05rem]">Tous les adhkār</span>
+                )}
+              </Link>
             </Section>
-            <Section title={ar ? "أدوات" : "Outils"} ar={ar}>
-              <Grid>{OUTILS.map(renderTile)}</Grid>
-            </Section>
+            <Section title={ar ? "الأدعية" : "Invocations"} ar={ar} tiles={INVOCATIONS.filter(notFav)} render={renderTile} />
+            <Section title={ar ? "أدوات" : "Outils"} ar={ar} tiles={OUTILS.filter(notFav)} render={renderTile} />
             <p className="mt-1 text-center text-[11px] text-muted-foreground">
               Touchez l’étoile d’une tuile pour l’ajouter à vos favoris.
             </p>
@@ -232,7 +226,20 @@ export function AdhkarSheet({
   );
 }
 
-function Section({ title, ar, children }: { title: string; ar?: boolean; children: ReactNode }) {
+function Section({
+  title,
+  ar,
+  tiles,
+  render,
+  children,
+}: {
+  title: string;
+  ar?: boolean;
+  tiles: Tile[];
+  render: (t: Tile) => ReactNode;
+  children?: ReactNode;
+}) {
+  if (tiles.length === 0 && !children) return null;
   return (
     <section className="mb-4">
       <h3
@@ -242,13 +249,14 @@ function Section({ title, ar, children }: { title: string; ar?: boolean; childre
       >
         {title}
       </h3>
+      {tiles.length > 0 && <Grid>{tiles.map(render)}</Grid>}
       {children}
     </section>
   );
 }
 
 function Grid({ children }: { children: ReactNode }) {
-  return <div className="grid grid-cols-3 gap-2">{children}</div>;
+  return <div className="grid grid-cols-2 gap-2">{children}</div>;
 }
 
 /** Tuile : un tap ouvre directement la lecture ; l'étoile (à part) l'épingle en favori. */
@@ -269,15 +277,15 @@ function TileCard({
   return (
     <div className="relative">
       {tile.s ? (
-        <Link to="/adhkar-adab" search={{ s: tile.s }} onClick={onClose} className={`${hubCardClass} h-full`}>
+        <Link to="/adhkar-adab" search={{ s: tile.s }} onClick={onClose} className={`${hubCardClass} h-full min-h-[6.5rem] justify-center`}>
           {body}
         </Link>
       ) : tile.g ? (
-        <Link to="/adhkar-adab" search={{ g: tile.g }} onClick={onClose} className={`${hubCardClass} h-full`}>
+        <Link to="/adhkar-adab" search={{ g: tile.g }} onClick={onClose} className={`${hubCardClass} h-full min-h-[6.5rem] justify-center`}>
           {body}
         </Link>
       ) : (
-        <Link to={tile.to as "/reveil"} onClick={onClose} className={`${hubCardClass} h-full`}>
+        <Link to={tile.to as "/reveil"} onClick={onClose} className={`${hubCardClass} h-full min-h-[6.5rem] justify-center`}>
           {body}
         </Link>
       )}
@@ -340,7 +348,7 @@ function MomentRow({
               </span>
             )}
           </span>
-          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+          <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
             <BookOpen className="size-4" />
           </span>
         </Link>
