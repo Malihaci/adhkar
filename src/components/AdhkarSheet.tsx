@@ -109,8 +109,8 @@ export function AdhkarSheet({
         className="max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border-t border-border bg-card p-5 pb-28"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 lang={ar ? "ar" : undefined} dir={ar ? "rtl" : undefined} className={ar ? "font-arabic text-xl font-semibold leading-[2]" : "font-display text-lg font-semibold"}>{ar ? "الأذكار" : "Adhkār"}</h2>
+        <div dir={ar ? "rtl" : "ltr"} className="mb-3 flex items-center justify-between gap-3">
+          <h2 lang={ar ? "ar" : undefined} className={ar ? "font-arabic text-2xl font-bold leading-[2]" : "font-display text-xl font-bold"}>{ar ? "الأذكار" : "Adhkār"}</h2>
           <div className="flex shrink-0 items-center gap-1">
             <LangToggle lang={lang} onChange={setLang} />
             <Link
@@ -174,7 +174,7 @@ export function AdhkarSheet({
             </li>
           </ul>
         ) : (
-          <>
+          <div dir={ar ? "rtl" : "ltr"}>
             <div className="mb-4 space-y-1.5">
               <MomentRow
                 lang={lang}
@@ -203,25 +203,28 @@ export function AdhkarSheet({
             {favTiles.length > 0 && (
               <Section title={ar ? "المفضلة" : "Favoris"} ar={ar} tiles={favTiles} render={renderTile} />
             )}
-            <Section title={ar ? "الأذكار" : "Adhkār"} ar={ar} tiles={ADHKAR_TILES.filter(notFav)} render={renderTile}>
-              <Link
-                to="/adhkar-adab"
-                onClick={onClose}
-                className="mt-2 flex min-h-12 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 px-4 py-2 font-semibold text-primary transition active:scale-[0.99]"
-              >
-                {ar ? (
-                  <span lang="ar" dir="rtl" className="font-arabic text-xl leading-[2]">كل الأذكار</span>
-                ) : (
-                  <span className="text-[1.05rem]">Tous les adhkār</span>
-                )}
-              </Link>
-            </Section>
-            <Section title={ar ? "الأدعية" : "Invocations"} ar={ar} tiles={INVOCATIONS.filter(notFav)} render={renderTile} />
+            <Section
+              title={ar ? "الأذكار" : "Adhkār"}
+              ar={ar}
+              tiles={ADHKAR_TILES.filter(notFav)}
+              render={renderTile}
+              action={
+                <Link
+                  to="/adhkar-adab"
+                  onClick={onClose}
+                  className="inline-flex h-9 items-center rounded-full border border-primary/25 bg-primary/10 px-3 text-xs font-bold text-primary transition active:scale-95"
+                >
+                  {ar ? (
+                    <span lang="ar" className="font-arabic text-[0.95rem] leading-[2]">كل الأذكار ‹</span>
+                  ) : (
+                    "Tous les adhkār ›"
+                  )}
+                </Link>
+              }
+            />
+            <Section title={ar ? "الأدعية" : "Duʿāʾ"} ar={ar} tiles={INVOCATIONS.filter(notFav)} render={renderTile} />
             <Section title={ar ? "أدوات" : "Outils"} ar={ar} tiles={OUTILS.filter(notFav)} render={renderTile} />
-            <p className="mt-1 text-center text-[11px] text-muted-foreground">
-              Touchez l’étoile d’une tuile pour l’ajouter à vos favoris.
-            </p>
-          </>
+          </div>
         )}
       </div>
     </div>
@@ -233,26 +236,27 @@ function Section({
   ar,
   tiles,
   render,
-  children,
+  action,
 }: {
   title: string;
   ar?: boolean;
   tiles: Tile[];
   render: (t: Tile) => ReactNode;
-  children?: ReactNode;
+  action?: ReactNode;
 }) {
-  if (tiles.length === 0 && !children) return null;
+  if (tiles.length === 0) return null;
   return (
-    <section className="mb-4">
-      <h3
-        lang={ar ? "ar" : undefined}
-        dir={ar ? "rtl" : undefined}
-        className={ar ? "mb-2 px-0.5 font-arabic text-base font-semibold leading-[2] text-muted-foreground" : "mb-2 px-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"}
-      >
-        {title}
-      </h3>
-      {tiles.length > 0 && <Grid>{tiles.map(render)}</Grid>}
-      {children}
+    <section className="mb-3 rounded-[22px] border border-border bg-background/60 p-3 shadow-sm">
+      <div className="mb-2 flex items-center justify-between gap-2 px-0.5">
+        <h3
+          lang={ar ? "ar" : undefined}
+          className={ar ? "font-arabic text-[23px] font-bold leading-[2] text-foreground" : "font-display text-[20px] font-bold leading-tight text-foreground"}
+        >
+          {title}
+        </h3>
+        {action}
+      </div>
+      <Grid>{tiles.map(render)}</Grid>
     </section>
   );
 }
@@ -279,15 +283,15 @@ function TileCard({
   return (
     <div className="relative">
       {tile.s ? (
-        <Link to="/adhkar-adab" search={{ s: tile.s }} onClick={onClose} className={`${hubCardClass} h-full min-h-[6.5rem] justify-center`}>
+        <Link to="/adhkar-adab" search={{ s: tile.s }} onClick={onClose} className={`${hubCardClass} h-full min-h-[6.25rem] justify-center`}>
           {body}
         </Link>
       ) : tile.g ? (
-        <Link to="/adhkar-adab" search={{ g: tile.g }} onClick={onClose} className={`${hubCardClass} h-full min-h-[6.5rem] justify-center`}>
+        <Link to="/adhkar-adab" search={{ g: tile.g }} onClick={onClose} className={`${hubCardClass} h-full min-h-[6.25rem] justify-center`}>
           {body}
         </Link>
       ) : (
-        <Link to={tile.to as "/reveil"} onClick={onClose} className={`${hubCardClass} h-full min-h-[6.5rem] justify-center`}>
+        <Link to={tile.to as "/reveil"} onClick={onClose} className={`${hubCardClass} h-full min-h-[6.25rem] justify-center`}>
           {body}
         </Link>
       )}
@@ -296,7 +300,7 @@ function TileCard({
         onClick={onToggle}
         aria-label={fav ? `Retirer ${tile.label} des favoris` : `Ajouter ${tile.label} aux favoris`}
         aria-pressed={fav}
-        className="absolute right-0.5 top-0.5 grid size-7 place-items-center rounded-full"
+        className="absolute end-0.5 top-0.5 grid size-8 place-items-center rounded-full"
       >
         <Star className={fav ? "size-3.5 fill-gold text-gold" : "size-3.5 text-muted-foreground/60"} />
       </button>

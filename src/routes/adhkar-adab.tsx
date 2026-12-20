@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import { LangToggle, useAdhkarLang } from "@/components/LangToggle";
 import { HUB_COLORS, HubCardBody, HubGrid, hubCardClass } from "@/components/HubCard";
-import { cn } from "@/lib/utils";
 import type { Dhikr } from "@/data/adhkar";
 import { DhikrViewer } from "@/components/DhikrViewer";
 import { LIVRE_SOURCE_NOTE, LIVRE_TITLE } from "@/data/adhkar-livre";
@@ -329,8 +328,8 @@ function AdhkarAdabPage() {
 
       {t === undefined && !q && (
         <>
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <h2 className={ar ? "font-arabic text-xl font-semibold leading-[2]" : "font-display text-lg font-semibold"} lang={ar ? "ar" : undefined} dir={ar ? "rtl" : undefined}>
+          <div dir={ar ? "rtl" : "ltr"} className="mb-3 flex items-center justify-between gap-2">
+            <h2 className={ar ? "font-arabic text-2xl font-bold leading-[2]" : "font-display text-xl font-bold"} lang={ar ? "ar" : undefined}>
               {ar ? "كل الأذكار" : "Tous les adhkār"}
             </h2>
             <LangToggle lang={lang} onChange={setLang} />
@@ -356,74 +355,58 @@ function AdhkarAdabPage() {
           {(() => {
             const inScope = tiles.filter((tile) => sections.some((x) => x.id === tile.sec));
             const favs = inScope.filter((tile) => starred.includes(tile.key));
-            /** Une ligne par adhkār : icône, titre dans la langue choisie, étoile. */
+            /** Une carte par adhkār (3 colonnes), étoile au coin. */
             const renderTile = (tile: (typeof tiles)[number], n: number) => {
               const fav = starred.includes(tile.key);
               const Icon = tile.Icon;
               const color = HUB_COLORS[n % HUB_COLORS.length];
               return (
-                <li key={tile.key} className="surface-card flex min-h-[3.75rem] items-center rounded-2xl">
+                <div key={tile.key} className="relative">
                   <Link
                     to={tile.to as "/adhkar-adab"}
                     search={tile.search}
-                    className={cn("flex min-w-0 flex-1 items-center gap-3 py-2 pl-3", ar && "flex-row-reverse")}
+                    className={`${hubCardClass} h-full min-h-[6.25rem] w-full justify-center`}
                   >
-                    <span
-                      style={{ "--c": color } as React.CSSProperties}
-                      className="grid size-10 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--c)_16%,transparent)] text-[var(--c)] [&_svg]:size-5"
-                    >
-                      <Icon />
-                    </span>
-                    {ar ? (
-                      <span lang="ar" dir="rtl" className="min-w-0 flex-1 font-arabic text-[1.0625rem] font-bold leading-[1.9] text-foreground">
-                        {tile.ar}
-                      </span>
-                    ) : (
-                      <span className="min-w-0 flex-1 text-[0.9375rem] font-bold leading-snug text-foreground">{tile.title}</span>
-                    )}
+                    <HubCardBody color={color} icon={<Icon />} label={tile.title} arabic={tile.ar} lang={lang} />
                   </Link>
                   <button
                     type="button"
                     aria-label={fav ? "Retirer des favoris" : "Ajouter aux favoris"}
                     aria-pressed={fav}
                     onClick={() => setStarred(fav ? starred.filter((x) => x !== tile.key) : [...starred, tile.key])}
-                    className="grid size-12 shrink-0 place-items-center"
+                    className="absolute end-0.5 top-0.5 grid size-8 place-items-center rounded-full"
                   >
-                    <Star className={fav ? "size-5 fill-gold text-gold" : "size-5 text-muted-foreground/60"} />
+                    <Star className={fav ? "size-4 fill-gold text-gold" : "size-4 text-muted-foreground/60"} />
                   </button>
-                </li>
+                </div>
               );
             };
-            const heading = (fr: string, arabic: string) => (
-              <h3 className="mb-2 flex items-baseline justify-between px-0.5">
-                {ar ? (
-                  <span lang="ar" dir="rtl" className="font-arabic text-lg font-semibold leading-[2] text-primary">{arabic}</span>
-                ) : (
-                  <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{fr}</span>
-                )}
-              </h3>
+            const framed = (key: string, fr: string, arabic: string, list: typeof tiles) => (
+              <section key={key} className="mb-3 rounded-[22px] border border-border bg-background/60 p-3 shadow-sm">
+                <h3
+                  lang={ar ? "ar" : undefined}
+                  className={
+                    ar
+                      ? "mb-2 px-0.5 font-arabic text-[23px] font-bold leading-[2] text-foreground"
+                      : "mb-2 px-0.5 font-display text-[20px] font-bold leading-tight text-foreground"
+                  }
+                >
+                  {ar ? arabic : fr}
+                </h3>
+                <HubGrid>{list.map(renderTile)}</HubGrid>
+              </section>
             );
             return (
-              <>
-                {favs.length > 0 && (
-                  <section className="mb-5">
-                    {heading("Favoris", "المفضلة")}
-                    <ul className="space-y-2">{favs.map(renderTile)}</ul>
-                  </section>
-                )}
+              <div dir={ar ? "rtl" : "ltr"}>
+                {favs.length > 0 && framed("favs", "Favoris", "المفضلة", favs)}
                 {!onlyFavs &&
                   sections.map((sec) => {
                     // Une carte déjà dans Favoris n'est pas répétée dans sa section.
                     const list = inScope.filter((tile) => tile.sec === sec.id && !starred.includes(tile.key));
                     if (list.length === 0) return null;
-                    return (
-                      <section key={sec.id} className="mb-5">
-                        {heading(sec.label, sec.ar)}
-                        <ul className="space-y-2">{list.map(renderTile)}</ul>
-                      </section>
-                    );
+                    return framed(sec.id, sec.label, sec.ar, list);
                   })}
-              </>
+              </div>
             );
           })()}
           {onlyFavs && starred.length === 0 && (

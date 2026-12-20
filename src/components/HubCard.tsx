@@ -39,7 +39,12 @@ export function HubCardBody({
         {icon}
       </span>
       {lang !== "ar" && (
-        <span className="flex min-h-[1.9rem] items-center font-display text-[0.9375rem] font-bold leading-[1.15] text-foreground">
+        <span
+          className={cn(
+            "flex min-h-[1.9rem] items-center font-display leading-[1.15] text-foreground",
+            lang === "fr" ? "text-[1.0625rem] font-normal" : "text-[0.9375rem] font-bold",
+          )}
+        >
           {label}
         </span>
       )}
@@ -49,7 +54,7 @@ export function HubCardBody({
           dir="rtl"
           className={cn(
             "font-arabic leading-[2] text-[var(--c)]",
-            lang === "ar" ? "flex min-h-[1.9rem] items-center text-[1.0625rem] font-bold" : "text-[1.0625rem]",
+            lang === "ar" ? "flex min-h-[1.9rem] items-center text-[1.1875rem] font-normal" : "text-[1.0625rem]",
           )}
         >
           {arabic}
