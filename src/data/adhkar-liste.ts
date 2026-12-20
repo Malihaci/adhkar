@@ -92,11 +92,13 @@ export const LISTE: ListeEntry[] = [
   { id: "peche", short: "Après un péché", title: "Des invocations à réciter après avoir commis un péché", ar: "بَعْدَ الذَّنْبِ", icon: "peche", list: one("livre-61c") },
   { id: "visite-malade", short: "Visiter un malade", title: "En rendant visite à un malade", ar: "عِيَادَةُ الْمَرِيضِ", icon: "malade", list: aj("visite-malade") },
   { id: "istisqa", short: "Demander la pluie", title: "Demander la pluie", ar: "الِاسْتِسْقَاءُ", icon: "pluie", list: aj("istisqa", "arreter-pluie") },
-  { id: "apres-pluie", short: "Après la pluie", title: "Après la pluie", ar: "بَعْدَ نُزُولِ الْمَطَرِ", icon: "pluie-stop", list: aj("apres-pluie") },
+  { id: "apres-pluie", short: "Quand il pleut", title: "Quand il pleut et après la pluie", ar: "عِنْدَ نُزُولِ الْمَطَرِ", icon: "pluie-stop", list: ch("70") },
   { id: "pret-rembourse", short: "Prêt remboursé", title: "Quand on te rembourse un prêt", ar: "عِنْدَ قَضَاءِ الدَّيْنِ", icon: "pret", list: aj("pret-rembourse") },
   { id: "coeur-ferme", short: "Cœur ferme", title: "Demander un cœur ferme", ar: "ثَبَاتُ الْقَلْبِ", icon: "coeur", list: aj("coeur-ferme") },
   { id: "arafa", short: "Jour de ʿArafa", title: "Le jour de ʿArafa", ar: "يَوْمَ عَرَفَةَ", icon: "arafa", list: aj("arafa") },
   { id: "apres-fajr", short: "Après le Fajr", title: "Après la prière du Fajr", ar: "بَعْدَ سَلَامِ الْفَجْرِ", icon: "fajr", list: aj("apres-fajr") },
+  { id: "coucher-suite", short: "Autres au coucher", title: "Autres adhkār du coucher", ar: "أَذْكَارُ النَّوْمِ (تَتِمَّةٌ)", icon: "dormir", list: one("livre-52b").concat(one("livre-52c"), one("livre-52d"), one("livre-52g"), one("livre-52h"), one("livre-52i"), one("livre-52j")) },
+  { id: "matinsoir-suite", short: "Autres matin et soir", title: "Autres adhkār du matin et du soir", ar: "أَذْكَارُ الصَّبَاحِ وَالْمَسَاءِ (تَتِمَّةٌ)", icon: "matin", list: one("livre-56a").concat(one("livre-56c"), one("livre-56e")) },
   { id: "joie-deplaisir", short: "Joie, déplaisir", title: "Devant ce que l'on aime ou n'aime pas", ar: "مَا يُحِبُّ وَمَا يَكْرَهُ", icon: "joie", list: aj("joie", "deplaisir") },
 ];
 
@@ -105,7 +107,7 @@ export const LISTE_CHAPTERS_USED = (() => {
   const used = new Set(LISTE.flatMap((e) => (e.list ?? []).map((d) => d.id)));
   const byCh = new Map<string, Dhikr[]>();
   for (const d of livreAll) byCh.set(chapterKey(d.id), [...(byCh.get(chapterKey(d.id)) ?? []), d]);
-  return new Set([...byCh.entries()].filter(([, l]) => l.every((d) => used.has(d.id))).map(([k]) => k).concat(["16", "A0"]));
+  return new Set([...byCh.entries()].filter(([, l]) => l.every((d) => used.has(d.id))).map(([k]) => k).concat(["16", "A0", "53", "52", "56"]));
 })();
 
 /** Texte d'une tuile de la liste, par id de dhikr ajouté (pour continuer dans la bonne liste). */
@@ -166,7 +168,7 @@ export const ENTRY_SECTION: Record<string, string> = {
   "satan-priere": "priere",
   "apres-salam": "apres",
   matin: "matinsoir", soir: "matinsoir",
-  dormir: "sommeil", frayeur: "sommeil", reve: "sommeil",
+  dormir: "sommeil", "coucher-suite": "sommeil", "matinsoir-suite": "matinsoir", frayeur: "sommeil", reve: "sommeil",
   angoisse: "epreuves", affliction: "epreuves", ennemi: "epreuves", groupe: "epreuves", doutes: "epreuves", dettes: "epreuves", peche: "epreuves",
   marche: "occasions", hilal: "occasions", iftar: "occasions", qadr: "occasions",
   afflige: "sante", "visite-malade": "sante",
