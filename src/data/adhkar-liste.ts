@@ -11,6 +11,7 @@
  */
 import type { Dhikr } from "@/data/adhkar";
 import { ajoutsAdhkar } from "@/data/adhkar-ajouts";
+import { apresPriereAdhkar } from "@/data/adhkar-occasions";
 import { LIVRE_CHAPTERS } from "@/data/adhkar-livre-2";
 import { livreAll } from "@/data/livre-book";
 
@@ -19,7 +20,7 @@ export type ListeIcon =
   | "maison-sortie" | "maison-entree" | "marche" | "mosquee-entree" | "mosquee-sortie" | "adhan" | "ouverture"
   | "rukou" | "relever" | "sujud" | "assis" | "sujud-coran" | "tashahhud" | "salawat" | "salam-avant" | "salam-apres"
   | "istikhara" | "matin" | "soir" | "dormir" | "frayeur" | "reve" | "qunut" | "witr" | "angoisse" | "affliction"
-  | "ennemi" | "groupe" | "doute" | "dette" | "satan" | "peche" | "defaut";
+  | "iftar" | "souk" | "afflige" | "hilal" | "qadr" | "ennemi" | "groupe" | "doute" | "dette" | "satan" | "peche" | "defaut";
 
 export interface ListeEntry {
   id: string;
@@ -64,7 +65,7 @@ export const LISTE: ListeEntry[] = [
   { id: "tashahhud", title: "Pendant le Tashahhud", ar: T("14"), icon: "tashahhud", list: one("livre-14a") },
   { id: "salawat", title: "Formule de la prière sur le Prophète", ar: "الصَّلَاةُ عَلَى النَّبِيِّ ﷺ", icon: "salawat", list: one("livre-14b") },
   { id: "avant-salam", title: "Des invocations après le Tashahhud et avant le salaam", ar: T("15"), icon: "salam-avant", list: ch("15") },
-  { id: "apres-salam", title: "Des invocations à réciter après le salaam (salut final)", ar: T("16"), icon: "salam-apres", list: ch("16") },
+  { id: "apres-salam", title: "Des invocations à réciter après le salaam (salut final)", ar: T("16"), icon: "salam-apres", list: [...apresPriereAdhkar, ...one("livre-16d")] },
   { id: "istikhara", title: "L'invocation de la consultation (Al-Istikhara)", ar: T("19"), icon: "istikhara", list: ch("19") },
   { id: "matin", title: "Des invocations à réciter le matin", ar: "أَذْكَارُ الصَّبَاحِ", icon: "matin", to: "/matin" },
   { id: "soir", title: "Des invocations à réciter le soir", ar: "أَذْكَارُ الْمَسَاءِ", icon: "soir", to: "/soir" },
@@ -80,6 +81,11 @@ export const LISTE: ListeEntry[] = [
   { id: "doutes", title: "Invocation pour celui qui est atteint de doutes dans sa foi", ar: "وَسْوَسَةُ الْإِيمَانِ", icon: "doute", list: aj("doutes-foi") },
   { id: "dettes", title: "Des invocations à réciter pour l'acquittement des dettes", ar: "قَضَاءُ الدَّيْنِ", icon: "dette", list: aj("dettes") },
   { id: "satan-priere", title: "Distractions de Satan en prière", ar: T("10"), icon: "satan", list: ch("10") },
+  { id: "marche", title: "En entrant au marché", ar: "دُخُولُ السُّوقِ", icon: "souk", list: aj("marche") },
+  { id: "afflige", title: "En voyant quelqu'un d'éprouvé", ar: "مَنْ رَأَى صَاحِبَ بَلَاءٍ", icon: "afflige", list: aj("afflige") },
+  { id: "hilal", title: "En voyant le croissant de lune", ar: "رُؤْيَةُ الْهِلَالِ", icon: "hilal", list: aj("hilal") },
+  { id: "iftar", title: "À la rupture du jeûne", ar: "عِنْدَ الْإِفْطَارِ", icon: "iftar", list: aj("iftar") },
+  { id: "qadr", title: "Durant la nuit du Destin", ar: "لَيْلَةُ الْقَدْرِ", icon: "qadr", list: aj("laylat-qadr") },
   { id: "peche", title: "Des invocations à réciter après avoir commis un péché", ar: "بَعْدَ الذَّنْبِ", icon: "peche", list: one("livre-61c") },
 ];
 
@@ -88,7 +94,7 @@ export const LISTE_CHAPTERS_USED = (() => {
   const used = new Set(LISTE.flatMap((e) => (e.list ?? []).map((d) => d.id)));
   const byCh = new Map<string, Dhikr[]>();
   for (const d of livreAll) byCh.set(chapterKey(d.id), [...(byCh.get(chapterKey(d.id)) ?? []), d]);
-  return new Set([...byCh.entries()].filter(([, l]) => l.every((d) => used.has(d.id))).map(([k]) => k));
+  return new Set([...byCh.entries()].filter(([, l]) => l.every((d) => used.has(d.id))).map(([k]) => k).concat(["16"]));
 })();
 
 /** Texte d'une tuile de la liste, par id de dhikr ajouté (pour continuer dans la bonne liste). */

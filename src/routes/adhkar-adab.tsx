@@ -10,7 +10,7 @@ import {
   Hourglass,
   // @@ICONIMPORT
   ArrowDownToLine, ArrowDownUp, BookOpenCheck, CheckCheck, ChevronsDown, ChevronsUp, CircleHelp, CloudMoon, CloudRain, Compass, DoorOpen,
-  Droplet, Ghost, Hand, HeartCrack, LogIn, LogOut, Megaphone, RotateCcw, ShieldCheck, Sun, Sunset, Swords, Toilet, Wallet,
+  Droplet, Ghost, Hand, HeartCrack, LogIn, LogOut, Megaphone, RotateCcw, ShieldCheck, Sun, Sunset, Swords, Store, MoonStar, Toilet, Wallet,
   ArrowLeft, BedDouble, Brush, CupSoda, Shirt, Footprints, Handshake, Star, BookOpen, Droplets, HandHeart, Heart, HeartPulse, Home, Landmark, Luggage, MessageCircle,
   Moon, Plane, Repeat2, Search, Sparkles, Sunrise, UtensilsCrossed, Wind, Users, type LucideIcon,
 } from "lucide-react";
@@ -98,7 +98,7 @@ const LISTE_ICONS: Record<ListeIcon, LucideIcon> = {
   relever: ChevronsUp, sujud: ArrowDownToLine, assis: ArrowDownUp, "sujud-coran": BookOpenCheck, tashahhud: Hand,
   salawat: Heart, "salam-avant": ShieldCheck, "salam-apres": CheckCheck, istikhara: Compass, matin: Sun, soir: Sunset,
   dormir: BedDouble, frayeur: Ghost, reve: CloudMoon, qunut: Moon, witr: Star, angoisse: CloudRain, affliction: HeartCrack,
-  ennemi: Swords, groupe: Users, doute: CircleHelp, dette: Wallet, satan: ShieldAlert, peche: RotateCcw, defaut: BookOpen,
+  iftar: UtensilsCrossed, souk: Store, afflige: HandHeart, hilal: MoonStar, qadr: Sparkles, ennemi: Swords, groupe: Users, doute: CircleHelp, dette: Wallet, satan: ShieldAlert, peche: RotateCcw, defaut: BookOpen,
 };
 
 /** Une tuile de la liste : icône, titre, étoile de favori. */

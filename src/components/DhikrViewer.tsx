@@ -8,7 +8,7 @@ import {
   ChevronRight,
   Home,
   Check,
-  Leaf,
+  Info,
   List,
   Hash,
   MoreHorizontal,
@@ -33,6 +33,8 @@ import { GHAMIDI_UNAVAILABLE_REASON } from "@/lib/adhkarGhamidi";
 import { COUNTER_DHIKR_IDS } from "@/lib/dhikrCounter";
 import { cn } from "@/lib/utils";
 import { useSmartBack } from "@/lib/nav";
+import { useLocalState } from "@/lib/storage";
+import { LIVRE_CHAPTERS } from "@/data/adhkar-livre-2";
 
 const ARABIC_SIZE: Record<ReadingSize, string> = {
   normal: "text-[calc(1.5rem*var(--ar-k))] leading-[2] sm:text-[calc(1.9rem*var(--ar-k))] sm:leading-[2]",
@@ -98,8 +100,9 @@ export function DhikrViewer({
    */
   const [idx, setIdx] = useState(initialIndex ?? 0);
   const { prefs, updateAdhkar } = usePreferences();
-  const showFrancais = prefs.adhkar.francais;
   const showPhonetic = prefs.adhkar.phonetique;
+  /** Langue de lecture : « ar » = tout en arabe, « fr » = tout en français (translittération + traduction), jamais mélangé. */
+  const [lang, setLang] = useLocalState<"ar" | "fr">("adhkar:viewer-lang", "fr");
   const fontSize = prefs.adhkar.textSize;
   /** Préférences d'affichage/taille/audio : centralisées dans ⚙️ Paramètres
    * > Adhkār (chantier "Paramètres centralisés") — cet écran ne les
@@ -132,6 +135,11 @@ export function DhikrViewer({
   }, [list.length]);
 
   const dhikr = list[Math.min(idx, list.length - 1)];
+
+  /** Chapitre du livre d'où vient ce dhikr (id « livre-<n><lettre> ») : sert de « quand le dire » quand rien n'est précisé. */
+  const chapter = dhikr.id.startsWith("livre-") ? LIVRE_CHAPTERS[dhikr.id.slice(6).replace(/[a-z]+$/, "")] : undefined;
+  const chapterAr = chapter?.ar;
+  const quandFr = dhikr.context || chapter?.title;
   /** "Version actuelle" (§13 mission) — inchangée : verseKeys exacts, jamais
    * un index de tableau, voir src/lib/dhikrAudio.ts. Le profil "ghamdi"
    * (§14 mission) reste honnêtement indisponible tant qu'aucun fichier
@@ -307,12 +315,14 @@ export function DhikrViewer({
           </button>
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-              {label ??
-                (category === "morning"
-                  ? "Adhkâr du matin"
-                  : category === "evening"
-                    ? "Adhkâr du soir"
-                    : "Adhkâr")}
+              {lang === "ar"
+                ? null
+                : (label ??
+                  (category === "morning"
+                    ? "Adhkâr du matin"
+                    : category === "evening"
+                      ? "Adhkâr du soir"
+                      : "Adhkâr"))}
               <span
                 className={cn(
                   "ml-2 font-bold tabular-nums",
@@ -322,9 +332,21 @@ export function DhikrViewer({
                 {idx + 1} / {list.length}
               </span>
             </p>
-            <h1 className="line-clamp-2 font-display text-base font-semibold leading-snug text-foreground sm:text-lg">
-              {dhikr.title}
-            </h1>
+            {lang === "ar" ? (
+              <h1 lang="ar" dir="rtl" className="font-arabic text-lg font-semibold leading-[2] text-foreground">
+                {dhikr.titleAr ?? chapterAr ?? dhikr.title}
+              </h1>
+            ) : (
+              <h1 className="line-clamp-2 font-display text-base font-semibold leading-snug text-foreground sm:text-lg">
+                {dhikr.title}
+              </h1>
+            )}
+            {lang === "fr" && quandFr && (
+              <p className="mt-0.5 text-xs leading-snug text-gold">
+                <span className="font-semibold">Quand : </span>
+                {quandFr}
+              </p>
+            )}
             {dhikr.category === "dua_coran" && quranRefLabel(dhikr.reference) && (
               <p className="mt-0.5 text-xs font-semibold text-gold">
                 <QuranRefLink verseKey={dhikr.verseKeys?.[0] ?? dhikr.reference.match(/Coran (d+:d+)/)?.[1] ?? "1:1"}>
@@ -334,12 +356,25 @@ export function DhikrViewer({
             )}
           </div>
           <div className="flex shrink-0 items-center gap-1">
+            <div role="group" aria-label="Langue" className="flex overflow-hidden rounded-full border border-border text-xs font-semibold">
+              {(["ar", "fr"] as const).map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => setLang(l)}
+                  aria-pressed={lang === l}
+                  className={cn("px-2.5 py-1.5 transition", lang === l ? "bg-primary text-primary-foreground" : "text-muted-foreground")}
+                >
+                  {l === "ar" ? "عربي" : "FR"}
+                </button>
+              ))}
+            </div>
             <button
               onClick={() => setLiveOpen(true)}
-              aria-label="Vivre ce dhikr"
+              aria-label="Informations : source et explication"
               className="grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-primary"
             >
-              <Leaf className="size-[18px]" />
+              <Info className="size-[18px]" />
             </button>
           </div>
         </header>
@@ -355,40 +390,35 @@ export function DhikrViewer({
           onClick={onTapEdges}
           className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-3 py-3 sm:px-6"
         >
-          <div style={{ ["--ar-k" as string]: arabicScale(dhikr.arabic) } as React.CSSProperties}>
-            {dhikr.book ? (
-              <BookText text={dhikr.book} notes={dhikr.bookNotes} className={ARABIC_SIZE[fontSize]} />
-            ) : (
-              <QuranDhikrText dhikr={dhikr} className={ARABIC_SIZE[fontSize]} />
-            )}
-          </div>
-
-          {showPhonetic && dhikr.phonetic && (
-            <p
-              className={cn(
-                "border-t border-border pt-3 italic leading-relaxed text-foreground",
-                TEXT_SIZE[fontSize],
+          {lang === "ar" ? (
+            <div style={{ ["--ar-k" as string]: arabicScale(dhikr.arabic) } as React.CSSProperties}>
+              {dhikr.book ? (
+                <BookText text={dhikr.book} notes={dhikr.bookNotes} className={ARABIC_SIZE[fontSize]} />
+              ) : (
+                <QuranDhikrText dhikr={dhikr} className={ARABIC_SIZE[fontSize]} />
               )}
-            >
-              {dhikr.phonetic}
-            </p>
-          )}
-
-          {showFrancais && (
-            <p
-              className={cn(
-                "border-t border-border pt-3 leading-relaxed text-foreground",
-                TEXT_SIZE[fontSize],
+            </div>
+          ) : (
+            <>
+              {dhikr.phonetic && showPhonetic && (
+                <p className={cn("italic leading-relaxed text-foreground", TEXT_SIZE[fontSize])}>{dhikr.phonetic}</p>
               )}
-            >
-              {dhikr.translation}
-              {dhikr.translationStatus === "draft" && (
-                <>
-                  {" "}
-                  <SourceInfo title="À propos de la traduction" notes={<p>Traduction brouillon, à relire.</p>} />
-                </>
-              )}
-            </p>
+              <p
+                className={cn(
+                  "leading-relaxed text-foreground",
+                  dhikr.phonetic && showPhonetic && "border-t border-border pt-3",
+                  TEXT_SIZE[fontSize],
+                )}
+              >
+                {dhikr.translation}
+                {dhikr.translationStatus === "draft" && (
+                  <>
+                    {" "}
+                    <SourceInfo title="À propos de la traduction" notes={<p>Traduction brouillon, à relire.</p>} />
+                  </>
+                )}
+              </p>
+            </>
           )}
         </div>
 
@@ -512,7 +542,7 @@ export function DhikrViewer({
               {dhikr.collection ? (
                 <div className="flex items-center gap-3 rounded-xl px-3 py-3">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
-                    <Leaf className="size-4 opacity-0" aria-hidden />
+                    <Info className="size-4 opacity-0" aria-hidden />
                   </span>
                   <SourceInfo
                     sourceTitle={dhikr.collection}
@@ -559,7 +589,7 @@ export function DhikrViewer({
             >
               <div className="flex items-center justify-between gap-3 px-5 pb-3 pt-4">
                 <h2 className="flex items-center gap-2 font-display text-lg font-semibold">
-                  <Leaf className="size-5 text-primary" /> Vivre ce dhikr
+                  <Info className="size-5 text-primary" /> À propos de ce dhikr
                 </h2>
                 <button
                   onClick={() => setLiveOpen(false)}

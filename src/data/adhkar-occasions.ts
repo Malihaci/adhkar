@@ -707,34 +707,136 @@ export const apresPriereAdhkar: Dhikr[] = [
       "Pratique régulière du Prophète ﷺ rapportée directement (type A), nombre 3 explicite.",
     validationStatus: "verified_source",
   },
+  ...[
+    {
+      id: "apres-priere-3",
+      title: "Lâ ilâha illa-llâh… Allâhumma lâ mâni'a limâ a'tayt",
+      titleAr: "لا إله إلا الله وحده لا شريك له ... اللهم لا مانع لما أعطيت",
+      arabic:
+        "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+      phonetic:
+        "Lâ ilâha illa-llâhu wahdahu lâ sharîka lah, lahu-l-mulku wa lahu-l-hamdu wa huwa 'alâ kulli shay'in qadîr. Allâhumma lâ mâni'a limâ a'tayt, wa lâ mu'tiya limâ mana't, wa lâ yanfa'u dhâ-l-jaddi minka-l-jadd",
+      translation:
+        "Il n'y a de divinité qu'Allah, Seul, sans associé ; à Lui la royauté, à Lui la louange, et Il est capable de toute chose. Ô Allah, nul ne peut empêcher ce que Tu accordes, nul ne peut accorder ce que Tu retiens, et la richesse ou le rang de celui qui en a ne lui sert à rien auprès de Toi.",
+      repetitions: 1,
+      explanation:
+        "Al-Mughîra ibn Shuʿba rapporte que le Prophète ﷺ disait cela à la fin de chaque prière obligatoire.",
+      reference: "Source : Sahih al-Bukhari 844 · Sahih Muslim 593 ⓘ",
+      context: "Après chaque prière obligatoire, après l'istighfâr",
+      collection: "Sahih al-Bukhari et Sahih Muslim",
+      hadithNumber: "al-Bukhari 844 · Muslim 593",
+    },
+    {
+      id: "apres-priere-4",
+      title: "Subhâna-llâh — 33 fois",
+      titleAr: "سبحان الله ٣٣",
+      arabic: "سُبْحَانَ اللَّهِ",
+      phonetic: "Subhâna-llâh",
+      translation: "Gloire à Allah.",
+      repetitions: 33,
+      explanation: "Premier des trois tasbîh : 33 fois.",
+    },
+    {
+      id: "apres-priere-5",
+      title: "Al-hamdu li-llâh — 33 fois",
+      titleAr: "الحمد لله ٣٣",
+      arabic: "الْحَمْدُ لِلَّهِ",
+      phonetic: "Al-hamdu li-llâh",
+      translation: "Louange à Allah.",
+      repetitions: 33,
+      explanation: "Deuxième des trois tasbîh : 33 fois.",
+    },
+    {
+      id: "apres-priere-6",
+      title: "Allâhu akbar — 33 fois",
+      titleAr: "الله أكبر ٣٣",
+      arabic: "اللَّهُ أَكْبَرُ",
+      phonetic: "Allâhu akbar",
+      translation: "Allah est le Plus Grand.",
+      repetitions: 33,
+      explanation: "Troisième des trois tasbîh : 33 fois (cela fait 99).",
+    },
+    {
+      id: "apres-priere-7",
+      title: "Pour compléter cent : Lâ ilâha illa-llâhu wahdahu…",
+      titleAr: "تمام المائة",
+      arabic:
+        "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+      phonetic:
+        "Lâ ilâha illa-llâhu wahdahu lâ sharîka lah, lahu-l-mulku wa lahu-l-hamdu wa huwa 'alâ kulli shay'in qadîr",
+      translation:
+        "Il n'y a de divinité qu'Allah, Seul, sans associé ; à Lui la royauté, à Lui la louange, et Il est capable de toute chose.",
+      repetitions: 1,
+      explanation:
+        "Le Prophète ﷺ a dit : « Quiconque glorifie Allah 33 fois après chaque prière, Le loue 33 fois, proclame Sa grandeur 33 fois — cela fait 99 — et dit pour compléter cent : « Lâ ilâha illa-llâhu… », ses fautes seront pardonnées, fussent-elles comme l'écume de la mer. »",
+      merits: "Le pardon des péchés est explicitement mentionné dans ce hadith.",
+    },
+  ].map((d, n): Dhikr => {
+    const fromTasbih = d.id === "apres-priere-4" || d.id === "apres-priere-5" || d.id === "apres-priere-6" || d.id === "apres-priere-7";
+    return {
+      category: "apres_priere",
+      merits: "",
+      reference: fromTasbih ? "Source : Sahih Muslim 597 ⓘ" : "",
+      context: fromTasbih ? "Après chaque prière obligatoire, après les invocations précédentes" : "",
+      propheticEvidenceType: "A",
+      primarySource: fromTasbih ? "Sahih Muslim" : "Sahih al-Bukhari",
+      collection: fromTasbih ? "Sahih Muslim" : "Sahih al-Bukhari",
+      hadithNumber: fromTasbih ? "597" : "844",
+      narrator: fromTasbih ? "Abu Hurayra (رضي الله عنه)" : "Al-Mughira ibn Shu'ba (رضي الله عنه)",
+      authenticityGrade: "Sahih (recueil authentique par consensus)",
+      authenticityGrader: fromTasbih ? "Muslim" : "Al-Bukhari et Muslim",
+      evidenceSummaryFr: fromTasbih
+        ? "Parole directe du Prophète ﷺ (type A) ; les nombres 33/33/33 et la formule de complément à 100 sont explicites dans le hadith."
+        : "Pratique du Prophète ﷺ rapportée par al-Mughîra (type A) : il le disait à la fin de chaque prière obligatoire.",
+      validationStatus: "verified_source",
+      ...d,
+    };
+  }),
   {
-    id: "apres-priere-2",
+    ...coucherAdhkar.find((d) => d.id === "coucher-2")!,
+    id: "apres-priere-8",
     category: "apres_priere",
-    title: "Tasbih 33 · Tahmid 33 · Takbir 33 + complément à 100",
-    titleAr: "تسبيح ٣٣ وتحميد ٣٣ وتكبير ٣٣ وتمام المائة",
-    arabic:
-      "سُبْحَانَ اللَّهِ (×33) الْحَمْدُ لِلَّهِ (×33) اللَّهُ أَكْبَرُ (×33) لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-    phonetic:
-      "Subhâna-llâh (×33), Al-hamdu li-llâh (×33), Allâhu akbar (×33), puis : Lâ ilâha illa-llâhu wahdahu lâ sharîka lah, lahu-l-mulku wa lahu-l-hamdu wa huwa 'alâ kulli shay'in Qadîr",
-    translation:
-      "Gloire à Allah (33 fois). Louange à Allah (33 fois). Allah est le Plus Grand (33 fois) — cela fait 99 — puis, pour compléter cent : nulle divinité sauf Allah, seul et sans associé, à Lui la royauté, à Lui la louange, et Il est capable de toute chose.",
-    repetitions: 1,
+    title: "Āyat al-Kursî (2:255)",
     explanation:
-      "Abu Hurayra (qu'Allah l'agrée) rapporte que le Messager d'Allah ﷺ a dit : « Quiconque glorifie Allah après chaque prière 33 fois, Le loue 33 fois, proclame Sa grandeur 33 fois — cela fait 99 — et dit, pour compléter cent : [la formule ci-dessus], ses péchés seront pardonnés, fussent-ils abondants comme l'écume de la mer. »",
-    merits: "Le pardon des péchés est explicitement mentionné dans cette narration.",
-    reference: "Source : Sahih Muslim 597a ⓘ",
+      "Le Prophète ﷺ a dit : « Celui qui récite Āyat al-Kursî à la fin de chaque prière obligatoire, rien ne l'empêche d'entrer au Paradis, sinon la mort. »",
+    merits: "",
+    reference: "Source : an-Nasâ'î (as-Sunan al-Kubrâ), d'après « Al-Adhkâr wa-l-Âdâb » ⓘ",
     context: "Après chaque prière obligatoire",
-    propheticEvidenceType: "A",
-    primarySource: "Sahih Muslim",
-    collection: "Sahih Muslim",
-    hadithNumber: "597a",
-    narrator: "Abu Hurayra (رضي الله عنه)",
-    authenticityGrade: "Sahih (recueil authentique par consensus)",
-    authenticityGrader: "Muslim",
+    primarySource: "an-Nasâ'î",
+    collection: "an-Nasâ'î (as-Sunan al-Kubrâ)",
+    hadithNumber: undefined,
+    narrator: undefined,
+    authenticityGrade: undefined,
+    authenticityGrader: undefined,
     evidenceSummaryFr:
-      "Parole directe du Prophète ﷺ (type A) ; les nombres 33/33/33 et la formule de complément à 100 sont explicites dans le texte du hadith.",
-    validationStatus: "verified_source",
+      "Source reprise du livre « Al-Adhkâr wa-l-Âdâb » (an-Nasâ'î). Numéro et degré NON revérifiés depuis le conteneur : à confirmer avant de considérer ce texte comme validé.",
+    validationStatus: "needs_review",
   },
+  ...(["m-02-ikhlas", "m-03-falaq", "m-04-nas"] as const).map((mid, n): Dhikr => {
+    const base = adhkar.find((d) => d.id === mid)!;
+    return {
+      ...base,
+      id: `apres-priere-${9 + n}`,
+      category: "apres_priere",
+      title: base.title.replace(/^\d+\.\s*/, ""),
+      repetitions: 1,
+      explanation:
+        "ʿUqba ibn ʿÂmir : « Le Messager d'Allah ﷺ m'a ordonné de réciter les mu'awwidhât (al-Falaq et an-Nâs) à la fin de chaque prière. » Al-Ikhlâs est jointe à elles dans l'usage courant (hadith d'Abû Dâwûd 5082 et at-Tirmidhî 3575 : Ikhlâs et les deux protectrices, trois fois, le matin et le soir).",
+      merits: "",
+      reference: "Source : Sunan Abî Dâwûd 1523 · Jâmiʿ at-Tirmidhî 2903 ⓘ",
+      context: "Après chaque prière obligatoire",
+      propheticEvidenceType: "B",
+      primarySource: "Sunan Abî Dâwûd",
+      collection: "Sunan Abî Dâwûd et Jâmiʿ at-Tirmidhî",
+      hadithNumber: "Abû Dâwûd 1523 · at-Tirmidhî 2903",
+      narrator: "ʿUqba ibn ʿÂmir (رضي الله عنه)",
+      authenticityGrade: "Ṣaḥīḥ (al-Albânî) ; ḥasan (at-Tirmidhî)",
+      authenticityGrader: "al-Albânî, at-Tirmidhî",
+      evidenceSummaryFr:
+        "Le Prophète ﷺ a ordonné à ʿUqba de réciter les deux protectrices (al-Mu'awwidhatayn) après chaque prière (type B). Al-Ikhlâs est ajoutée par les savants, pas par ce hadith précis.",
+      validationStatus: "verified_source",
+    };
+  }),
 ];
 
 /**

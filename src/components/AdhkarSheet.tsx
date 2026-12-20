@@ -182,6 +182,17 @@ export function AdhkarSheet({
                 <Grid>{favTiles.map(renderTile)}</Grid>
               </Section>
             )}
+            <Link
+              to="/adhkar-adab"
+              onClick={onClose}
+              className="surface-card mb-4 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 transition active:scale-[0.99]"
+            >
+              <span className="min-w-0">
+                <span className="block font-display text-[0.95rem] font-bold text-foreground">Tous les adhkār</span>
+                <span className="block text-xs text-muted-foreground">Par situation, dans l'ordre de la journée</span>
+              </span>
+              <span lang="ar" dir="rtl" className="shrink-0 font-arabic text-lg text-primary">كل الأذكار</span>
+            </Link>
             <Section title="Occasions">
               <Grid>{OCCASIONS.map(renderTile)}</Grid>
             </Section>
