@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bell, BookMarked, BookOpen, CalendarDays, Share2, Clock, Compass, Download, Flower2, Headphones, Search, Settings, Sparkles, Trophy, X, type LucideIcon } from "lucide-react";
+import { Bell, BookMarked, BookOpen, CalendarDays, Share2, Clock, Compass, Download, Flower2, Headphones, Heart, Search, Settings, Sparkles, Trophy, X, type LucideIcon } from "lucide-react";
 import { useInstallPrompt } from "@/lib/pwaInstall";
 import { sharePage } from "@/lib/pageShare";
 
@@ -35,6 +35,7 @@ export function PlusSheet({
     ...(canInstall && !isStandalone
       ? [{ to: "/install" as const, label: "Installer l'application", icon: Download }]
       : []),
+    { to: "/favoris" as const, label: "Favoris", icon: Heart },
     { to: "/hadith" as const, label: "Hadiths (Al-Bukhārī, Muslim)", icon: BookOpen },
     { to: "/ecoute-sourates" as const, label: "Écoute de sourates", icon: Headphones },
     // Fiche de la sourate (livre « أول مرة أتدبر القرآن ») : commence par la Fatiha.
