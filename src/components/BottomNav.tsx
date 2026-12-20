@@ -37,13 +37,14 @@ export function BottomNav() {
 
   /**
    * Touche retour du téléphone : une feuille ouverte compte comme un « écran ».
-   * Retour = ferme la feuille (on reste sur la page). Les entrées d'historique
-   * laissées par une feuille fermée en cliquant un lien sont sautées en silence.
+   * Retour = ferme la feuille (on reste sur la page). Si l'on a ouvert une page
+   * depuis la feuille, revenir en arrière rouvre la feuille (le menu d'où l'on vient).
    */
   useEffect(() => {
     if (sheet === null) return;
     const here = window.location.pathname + window.location.search;
-    window.history.pushState({ ...window.history.state, __sheet: 1 }, "");
+    // Déjà sur l'entrée « feuille ouverte » (retour depuis une page ouverte par la feuille) : pas de doublon.
+    if (!window.history.state?.__sheet) window.history.pushState({ ...window.history.state, __sheet: sheet }, "");
     return () => {
       // Fermeture par la croix / le fond : on retire l'entrée ajoutée (sauf si on a changé de page).
       setTimeout(() => {
@@ -55,7 +56,7 @@ export function BottomNav() {
   useEffect(() => {
     const onPop = () => {
       if (sheetRef.current !== null) setSheet(null);
-      else if (window.history.state?.__sheet) window.history.back();
+      else if (window.history.state?.__sheet) setSheet(window.history.state.__sheet as Sheet);
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
