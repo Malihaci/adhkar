@@ -29,7 +29,7 @@ export interface Dhikr {
   /**
    * Champs de provenance stricte (chantier adhkār authentiques : coucher,
    * sortie, voyage). Optionnels pour ne rien casser sur matin/soir
-   * existants. Quand présents, affichés via le ⓘ (SourceInfo) plutôt que
+   * existants. Quand présents, affichés via le (SourceInfo) plutôt que
    * dans le corps du texte — transparence sans polluer la lecture.
    */
   context?: string;

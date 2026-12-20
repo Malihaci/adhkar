@@ -36,7 +36,7 @@ export const coucherAdhkar: Dhikr[] = [
     explanation:
       "D'après Aisha (qu'Allah l'agrée) : chaque nuit avant de se coucher, le Prophète ﷺ joignait ses mains, soufflait dedans après avoir récité Al-Ikhlâs, Al-Falaq et An-Nâs, puis passait ses mains sur tout ce qu'il pouvait atteindre de son corps en commençant par la tête, le visage et l'avant du corps. Il faisait cela trois fois.",
     merits: "",
-    reference: "Source : Sahih al-Bukhari 5017 ⓘ",
+    reference: "Source : Sahih al-Bukhari 5017",
     context: "Chaque nuit, avant de dormir",
     propheticEvidenceType: "A",
     primarySource: "Sahih al-Bukhari",
@@ -64,7 +64,7 @@ export const coucherAdhkar: Dhikr[] = [
       "Le récit authentique (Abu Hurayra) rapporte qu'un être (identifié ensuite comme un démon) chargé de voler dans les provisions de la Zakât fut intercepté trois nuits de suite par Abu Hurayra, et lui enseigna : « Quand tu vas te coucher, récite Ayat al-Kursi jusqu'au bout ; un gardien d'Allah restera avec toi et aucun démon ne t'approchera jusqu'au matin. » Le lendemain, le Prophète ﷺ confirma : « Il t'a dit la vérité, alors qu'il est un grand menteur. C'était un démon. »",
     merits:
       "La preuve établit une confirmation prophétique de cet enseignement (transmis, de façon inhabituelle, par un démon) — et non une pratique que le Prophète ﷺ décrivait comme sienne chaque soir.",
-    reference: "Source : Sahih al-Bukhari 2311 ⓘ",
+    reference: "Source : Sahih al-Bukhari 2311",
     context: "Au coucher",
     propheticEvidenceType: "B",
     primarySource: "Sahih al-Bukhari",
@@ -89,7 +89,7 @@ export const coucherAdhkar: Dhikr[] = [
     explanation:
       "Fatima (qu'Allah l'agrée) demanda un serviteur au Prophète ﷺ. Il lui répondit : « Ne veux-tu pas que je t'indique mieux que cela ? À ton coucher, dis 33 fois Subhânallah, 33 fois Al-hamdulillah et 34 fois Allâhu Akbar. » Ali (qu'Allah l'agrée) rapporte ne jamais avoir délaissé cela depuis, pas même la nuit de la bataille de Siffin.",
     merits: "",
-    reference: "Source : Sahih al-Bukhari 5362 ⓘ",
+    reference: "Source : Sahih al-Bukhari 5362",
     context: "Au coucher — 1ʳᵉ étape de la séquence 33 → 33 → 34",
     propheticEvidenceType: "B",
     primarySource: "Sahih al-Bukhari",
@@ -114,7 +114,7 @@ export const coucherAdhkar: Dhikr[] = [
     explanation:
       "Deuxième étape de la même séquence enseignée à Fatima (qu'Allah l'agrée) par le Prophète ﷺ (voir Sahih al-Bukhari 5362).",
     merits: "",
-    reference: "Source : Sahih al-Bukhari 5362 ⓘ",
+    reference: "Source : Sahih al-Bukhari 5362",
     context: "Au coucher — 2ᵉ étape de la séquence 33 → 33 → 34",
     propheticEvidenceType: "B",
     primarySource: "Sahih al-Bukhari",
@@ -140,7 +140,7 @@ export const coucherAdhkar: Dhikr[] = [
     explanation:
       "Troisième et dernière étape de la même séquence enseignée à Fatima (qu'Allah l'agrée) par le Prophète ﷺ (voir Sahih al-Bukhari 5362).",
     merits: "",
-    reference: "Source : Sahih al-Bukhari 5362 ⓘ",
+    reference: "Source : Sahih al-Bukhari 5362",
     context: "Au coucher — 3ᵉ étape de la séquence 33 → 33 → 34",
     propheticEvidenceType: "B",
     primarySource: "Sahih al-Bukhari",
@@ -166,7 +166,7 @@ export const coucherAdhkar: Dhikr[] = [
     explanation:
       "D'après Hudhayfa (qu'Allah l'agrée) : quand le Prophète ﷺ voulait se coucher, il disait cette invocation ; et à son réveil, il disait : « Louange à Allah qui nous a rendu la vie après nous avoir fait mourir (le sommeil), et c'est vers Lui la résurrection. »",
     merits: "",
-    reference: "Source : Sahih al-Bukhari 6324 ⓘ",
+    reference: "Source : Sahih al-Bukhari 6324",
     context: "Au moment de se coucher",
     propheticEvidenceType: "A",
     primarySource: "Sahih al-Bukhari",
@@ -194,7 +194,7 @@ export const coucherAdhkar: Dhikr[] = [
     explanation:
       "Le Prophète ﷺ dit à Al-Bara' ibn Azib : « Quand tu vas te coucher, fais tes ablutions comme pour la prière, puis allonge-toi sur ton côté droit et dis cette invocation. Si tu meurs [cette nuit], tu meurs sur la Fitra (la nature saine de l'Islam) ; fais-en tes dernières paroles. » Al-Bara' ayant voulu répéter « et en Ton messager que Tu as envoyé », le Prophète ﷺ le corrigea : « Non, dis : en Ton prophète que Tu as envoyé. »",
     merits: "",
-    reference: "Source : Sahih al-Bukhari 6311 ⓘ",
+    reference: "Source : Sahih al-Bukhari 6311",
     context: "Au coucher, après les ablutions",
     propheticEvidenceType: "B",
     primarySource: "Sahih al-Bukhari",
@@ -222,7 +222,7 @@ export const coucherAdhkar: Dhikr[] = [
     explanation:
       "Le Prophète ﷺ enseigna que lorsqu'on va se coucher, on doit secouer sa literie avec le pan de son vêtement, invoquer le nom d'Allah, puis, en s'allongeant sur le côté droit, prononcer cette invocation.",
     merits: "",
-    reference: "Source : Sahih Muslim 2714a ⓘ",
+    reference: "Source : Sahih Muslim 2714a",
     context: "Au coucher, en s'allongeant sur le côté droit",
     propheticEvidenceType: "A",
     primarySource: "Sahih Muslim",
@@ -250,7 +250,7 @@ export const coucherAdhkar: Dhikr[] = [
     explanation:
       "Abdullah ibn Umar rapporte cette invocation directement du Messager d'Allah ﷺ (« d'un meilleur que Umar : le Messager d'Allah ﷺ ») pour celui qui va se coucher.",
     merits: "",
-    reference: "Source : Sahih Muslim 2712 ⓘ",
+    reference: "Source : Sahih Muslim 2712",
     context: "Au coucher",
     propheticEvidenceType: "A",
     primarySource: "Sahih Muslim",
@@ -278,7 +278,7 @@ export const coucherAdhkar: Dhikr[] = [
       "Le Prophète ﷺ a dit : « Quiconque récite les deux versets à la fin de Sourate Al-Baqara durant une nuit, cela lui suffit. »",
     merits:
       "La preuve établit la récitation « durant une nuit » — elle n'établit pas que le Prophète ﷺ les récitait systématiquement juste avant de dormir en particulier.",
-    reference: "Source : Sahih al-Bukhari 5009 ⓘ",
+    reference: "Source : Sahih al-Bukhari 5009",
     context: "Durant la nuit",
     propheticEvidenceType: "A",
     primarySource: "Sahih al-Bukhari",
@@ -307,7 +307,7 @@ export const sortieAdhkar: Dhikr[] = [
     explanation:
       "Le Prophète ﷺ a dit : « Quand un homme sort de sa maison et dit cette invocation, il lui est dit à cet instant : tu es guidé, épargné et protégé, et les démons s'éloignent de lui. »",
     merits: "",
-    reference: "Source : Sunan Abi Dawud 5095 ⓘ",
+    reference: "Source : Sunan Abi Dawud 5095",
     context: "En sortant de la maison",
     propheticEvidenceType: "A",
     primarySource: "Sunan Abi Dawud",
@@ -335,7 +335,7 @@ export const sortieAdhkar: Dhikr[] = [
     explanation:
       "Umm Salama, épouse du Prophète ﷺ, rapporte que chaque fois qu'il sortait de chez elle, il levait son regard vers le ciel et prononçait cette invocation.",
     merits: "",
-    reference: "Source : Sunan Abi Dawud 5094 ⓘ",
+    reference: "Source : Sunan Abi Dawud 5094",
     context: "En sortant de la maison",
     propheticEvidenceType: "A",
     primarySource: "Sunan Abi Dawud",
@@ -371,7 +371,7 @@ export const voyageAdhkar: Dhikr[] = [
     explanation:
       "Ibn Umar (qu'Allah les agrée, lui et son père) rapporte que lorsque le Prophète ﷺ s'installait sur sa monture en sortant pour un voyage, il disait le takbir trois fois, puis cette invocation complète.",
     merits: "",
-    reference: "Source : Sahih Muslim 1342 ⓘ",
+    reference: "Source : Sahih Muslim 1342",
     context: "Au départ, en montant sur le moyen de transport",
     propheticEvidenceType: "A",
     primarySource: "Sahih Muslim",
@@ -396,7 +396,7 @@ export const voyageAdhkar: Dhikr[] = [
     explanation:
       "Jabir ibn Abdullah (qu'Allah l'agrée) rapporte : « Nous disions le takbir quand nous montions [une hauteur], et nous disions le tasbih quand nous descendions. »",
     merits: "",
-    reference: "Source : Sahih al-Bukhari 2993 ⓘ",
+    reference: "Source : Sahih al-Bukhari 2993",
     context: "En chemin — montées et descentes du trajet",
     propheticEvidenceType: "C",
     primarySource: "Sahih al-Bukhari",
@@ -422,7 +422,7 @@ export const voyageAdhkar: Dhikr[] = [
     explanation:
       "Khawla bint Hakim rapporte avoir entendu le Messager d'Allah ﷺ dire : « Quiconque s'arrête en un lieu puis dit cette invocation, rien ne lui nuira jusqu'à ce qu'il reparte de ce lieu. »",
     merits: "",
-    reference: "Source : Sahih Muslim 2708a ⓘ",
+    reference: "Source : Sahih Muslim 2708a",
     context: "En s'arrêtant dans un lieu, pendant le trajet",
     propheticEvidenceType: "A",
     primarySource: "Sahih Muslim",
@@ -448,7 +448,7 @@ export const voyageAdhkar: Dhikr[] = [
     explanation:
       "Salim rapporte que son père, Ibn Umar (qu'Allah les agrée), disait à un homme qui partait en voyage : « Approche, que je te fasse mes adieux comme le Messager d'Allah ﷺ nous faisait ses adieux », puis prononçait cette invocation.",
     merits: "",
-    reference: "Source : Jami' at-Tirmidhi 3443 ⓘ",
+    reference: "Source : Jami' at-Tirmidhi 3443",
     context: "Adieu à un proche qui part en voyage (dit par celui qui reste)",
     propheticEvidenceType: "A",
     primarySource: "Jami' at-Tirmidhi",
@@ -475,7 +475,7 @@ export const voyageAdhkar: Dhikr[] = [
     explanation:
       "Anas (qu'Allah l'agrée) rapporte qu'un homme vint trouver le Prophète ﷺ en lui disant : « Ô Messager d'Allah, je veux voyager, donne-moi des provisions. » Le Prophète ﷺ lui répondit avec cette invocation, en l'complétant à sa demande.",
     merits: "",
-    reference: "Source : Jami' at-Tirmidhi 3444 ⓘ",
+    reference: "Source : Jami' at-Tirmidhi 3444",
     context: "Invocation faite pour un voyageur, à sa demande",
     propheticEvidenceType: "B",
     primarySource: "Jami' at-Tirmidhi",
@@ -502,7 +502,7 @@ export const voyageAdhkar: Dhikr[] = [
     explanation:
       "Selon le même hadith d'Ibn Umar : au retour, le Prophète ﷺ répétait l'invocation complète du départ (takbir puis « Subhana-lladhi sakhkhara lana hadha... »), en y ajoutant ces mots.",
     merits: "",
-    reference: "Source : Sahih Muslim 1342 ⓘ",
+    reference: "Source : Sahih Muslim 1342",
     context: "Au retour de voyage",
     propheticEvidenceType: "A",
     primarySource: "Sahih Muslim",
@@ -532,7 +532,7 @@ export const reveilAdhkar: Dhikr[] = [
     explanation:
       "D'après Hudhayfa (qu'Allah l'agrée) : à son réveil, le Prophète ﷺ disait cette invocation (la même narration donne aussi celle du coucher, « Bismika Allâhumma amûtu wa ahyâ »).",
     merits: "",
-    reference: "Source : Sahih al-Bukhari 6324 ⓘ",
+    reference: "Source : Sahih al-Bukhari 6324",
     context: "Au réveil",
     propheticEvidenceType: "A",
     primarySource: "Sahih al-Bukhari",
@@ -560,7 +560,7 @@ export const reveilAdhkar: Dhikr[] = [
     explanation:
       "Le Prophète ﷺ a dit : « Celui qui se réveille la nuit et dit [ces paroles], puis dit : Ô Allah, pardonne-moi — ou fait une invocation —, il lui sera répondu ; et s'il fait ses ablutions puis prie, sa prière sera acceptée. »",
     merits: "L'invocation est exaucée et la prière acceptée, d'après le hadith.",
-    reference: "Source : Sahih al-Bukhari 1154 ⓘ",
+    reference: "Source : Sahih al-Bukhari 1154",
     context: "En se réveillant pendant la nuit",
     propheticEvidenceType: "B",
     primarySource: "Sahih al-Bukhari",
@@ -587,7 +587,7 @@ export const reveilAdhkar: Dhikr[] = [
     explanation:
       "Ibn ʿAbbâs (qu'Allah l'agrée) raconte avoir passé la nuit chez Maymûna : à son réveil, le Prophète ﷺ essuya le sommeil de son visage avec la main, puis récita les dix derniers versets d'Âl ʿImrân, regardant vers le ciel, avant de faire ses ablutions et de prier.",
     merits: "",
-    reference: "Source : Sahih al-Bukhari 183 · Sahih Muslim 763 ⓘ",
+    reference: "Source : Sahih al-Bukhari 183 · Sahih Muslim 763",
     context: "Au réveil pendant la nuit, avant les ablutions",
     propheticEvidenceType: "A",
     primarySource: "Sahih al-Bukhari",
@@ -614,7 +614,7 @@ export const reveilAdhkar: Dhikr[] = [
     explanation:
       "Hadith d'Abû Hurayra (qu'Allah l'agrée). Le Prophète ﷺ en donne la raison : on ne sait pas où sa main a passé la nuit.",
     merits: "",
-    reference: "Source : Sahih Muslim 278 ⓘ",
+    reference: "Source : Sahih Muslim 278",
     context: "Au réveil, avant de plonger la main dans un récipient d'eau",
     propheticEvidenceType: "B",
     primarySource: "Sahih Muslim",
@@ -638,7 +638,7 @@ export const reveilAdhkar: Dhikr[] = [
     repetitions: 1,
     explanation: "Se nettoyer la bouche et les dents avec le siwak en se levant.",
     merits: "",
-    reference: "Source : Sahih al-Bukhari 245 · Sahih Muslim 255 ⓘ",
+    reference: "Source : Sahih al-Bukhari 245 · Sahih Muslim 255",
     context: "En se levant de son sommeil",
     propheticEvidenceType: "A",
     primarySource: "Sahih al-Bukhari",
@@ -664,7 +664,7 @@ export const reveilAdhkar: Dhikr[] = [
     repetitions: 1,
     explanation: "Hadith d'Abû Hurayra (qu'Allah l'agrée).",
     merits: "",
-    reference: "Source : Sahih Muslim 238 ⓘ",
+    reference: "Source : Sahih Muslim 238",
     context: "Au réveil, avec de l'eau",
     propheticEvidenceType: "B",
     primarySource: "Sahih Muslim",
@@ -694,7 +694,7 @@ export const apresPriereAdhkar: Dhikr[] = [
     explanation:
       "Thawban (qu'Allah l'agrée) rapporte que lorsque le Messager d'Allah ﷺ terminait sa prière, il demandait pardon trois fois puis disait cette invocation.",
     merits: "",
-    reference: "Source : Sahih Muslim 591 ⓘ",
+    reference: "Source : Sahih Muslim 591",
     context: "Juste après le salut de la prière obligatoire",
     propheticEvidenceType: "A",
     primarySource: "Sahih Muslim",
@@ -721,7 +721,7 @@ export const apresPriereAdhkar: Dhikr[] = [
       repetitions: 1,
       explanation:
         "Al-Mughîra ibn Shuʿba rapporte que le Prophète ﷺ disait cela à la fin de chaque prière obligatoire.",
-      reference: "Source : Sahih al-Bukhari 844 · Sahih Muslim 593 ⓘ",
+      reference: "Source : Sahih al-Bukhari 844 · Sahih Muslim 593",
       context: "Après chaque prière obligatoire, après l'istighfâr",
       collection: "Sahih al-Bukhari et Sahih Muslim",
       hadithNumber: "al-Bukhari 844 · Muslim 593",
@@ -776,7 +776,7 @@ export const apresPriereAdhkar: Dhikr[] = [
     return {
       category: "apres_priere",
       merits: "",
-      reference: fromTasbih ? "Source : Sahih Muslim 597 ⓘ" : "",
+      reference: fromTasbih ? "Source : Sahih Muslim 597" : "",
       context: fromTasbih ? "Après chaque prière obligatoire, après les invocations précédentes" : "",
       propheticEvidenceType: "A",
       primarySource: fromTasbih ? "Sahih Muslim" : "Sahih al-Bukhari",
@@ -800,7 +800,7 @@ export const apresPriereAdhkar: Dhikr[] = [
     explanation:
       "Le Prophète ﷺ a dit : « Celui qui récite Āyat al-Kursî à la fin de chaque prière obligatoire, rien ne l'empêche d'entrer au Paradis, sinon la mort. »",
     merits: "",
-    reference: "Source : an-Nasâ'î (as-Sunan al-Kubrâ), d'après « Al-Adhkâr wa-l-Âdâb » ⓘ",
+    reference: "Source : an-Nasâ'î (as-Sunan al-Kubrâ), d'après « Al-Adhkâr wa-l-Âdâb »",
     context: "Après chaque prière obligatoire",
     primarySource: "an-Nasâ'î",
     collection: "an-Nasâ'î (as-Sunan al-Kubrâ)",
@@ -823,7 +823,7 @@ export const apresPriereAdhkar: Dhikr[] = [
       explanation:
         "ʿUqba ibn ʿÂmir : « Le Messager d'Allah ﷺ m'a ordonné de réciter les mu'awwidhât (al-Falaq et an-Nâs) à la fin de chaque prière. » Al-Ikhlâs est jointe à elles dans l'usage courant (hadith d'Abû Dâwûd 5082 et at-Tirmidhî 3575 : Ikhlâs et les deux protectrices, trois fois, le matin et le soir).",
       merits: "",
-      reference: "Source : Sunan Abî Dâwûd 1523 · Jâmiʿ at-Tirmidhî 2903 ⓘ",
+      reference: "Source : Sunan Abî Dâwûd 1523 · Jâmiʿ at-Tirmidhî 2903",
       context: "Après chaque prière obligatoire",
       propheticEvidenceType: "B",
       primarySource: "Sunan Abî Dâwûd",
