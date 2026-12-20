@@ -27,7 +27,7 @@ function ChallengesPage() {
   const challengeReminders = smart.challenges !== false;
 
   return (
-    <AppShell title="Mes défis" subtitle="Dhikr ensemble" hideSettings>
+    <AppShell back title="Mes défis" subtitle="Dhikr ensemble" hideSettings>
       <div className="space-y-5">
         <Link
           to="/defis/nouveau"

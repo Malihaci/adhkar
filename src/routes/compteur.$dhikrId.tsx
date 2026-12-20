@@ -77,14 +77,14 @@ function CounterPage() {
 
   if (dhikrId !== FREE_COUNTER_ID && !dhikr) {
     return (
-      <AppShell title="Compteur" hideSettings>
+      <AppShell back title="Compteur" hideSettings>
         <p className="surface-card p-6 text-center text-sm text-muted-foreground">Dhikr introuvable.</p>
       </AppShell>
     );
   }
 
   return (
-    <AppShell title="Compteur" subtitle={dhikrShortTitle(dhikrId)} hideSettings>
+    <AppShell back title="Compteur" subtitle={dhikrShortTitle(dhikrId)} hideSettings>
       <div className="-mt-3 space-y-3">
         {fridayMode && (
           <p className="rounded-full bg-primary/8 px-4 py-1.5 text-center text-xs font-medium text-primary">

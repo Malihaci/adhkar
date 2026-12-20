@@ -87,7 +87,7 @@ function NewChallengePage() {
   const dhikrOptions = [...counterDhikrList().map((d) => d.id), FREE_COUNTER_ID];
 
   return (
-    <AppShell title="Créer un défi" subtitle="Rapide et simple" hideSettings>
+    <AppShell back title="Créer un défi" subtitle="Rapide et simple" hideSettings>
       <div className="space-y-6">
         <div>
           <Label>Dhikr</Label>

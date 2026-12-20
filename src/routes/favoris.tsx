@@ -51,7 +51,7 @@ function FavorisPage() {
   const isEmpty = dhikrList.length === 0 && ayahFavKeys.length === 0;
 
   return (
-    <AppShell title="Favoris" subtitle="المفضلة">
+    <AppShell back title="Favoris" subtitle="المفضلة">
       <div className="space-y-4">
         <div className="grid grid-cols-3 gap-2">
           {(

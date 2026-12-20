@@ -143,7 +143,7 @@ function ChallengePage() {
   if (error && !challenge) {
     const status = (error as { status?: number }).status;
     return (
-      <AppShell title="Défi Dhikr" hideSettings>
+      <AppShell back title="Défi Dhikr" hideSettings>
         <p className="surface-card p-6 text-center text-sm text-muted-foreground">
           {status === 404
             ? "Ce défi n'existe pas ou a expiré."
@@ -154,14 +154,14 @@ function ChallengePage() {
   }
   if (!challenge) {
     return (
-      <AppShell title="Défi Dhikr" hideSettings>
+      <AppShell back title="Défi Dhikr" hideSettings>
         <p className="surface-card p-6 text-center text-sm text-muted-foreground">Chargement…</p>
       </AppShell>
     );
   }
 
   return (
-    <AppShell title={challenge.title} subtitle={dhikrShortTitle(challenge.dhikrId)} hideSettings>
+    <AppShell back title={challenge.title} subtitle={dhikrShortTitle(challenge.dhikrId)} hideSettings>
       <div className="space-y-5">
         {search.nouveau && <ShareBanner challenge={challenge} />}
         {!local ? (

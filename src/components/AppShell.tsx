@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Settings } from "lucide-react";
+import { ArrowLeft, Settings } from "lucide-react";
+import { useSmartBack } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
@@ -22,6 +23,8 @@ interface Props {
    * la bonne section du centre de paramètres plutôt que de forcer
    * l'utilisateur à la retrouver (chantier "Simplifier Horaires + Accueil"). */
   settingsSearch?: { section?: string };
+  /** Flèche « retour » : revient à la page d'où l'on vient. */
+  back?: boolean;
 }
 
 export function AppShell({
@@ -33,7 +36,9 @@ export function AppShell({
   hideSettings,
   settingsHref = "/parametres",
   settingsSearch,
+  back,
 }: Props) {
+  const goBack = useSmartBack("/");
   return (
     <div className={cn("min-h-dvh bg-background", homeHeader ? "pb-6" : "pb-24")}>
       {!homeHeader && (
@@ -50,7 +55,17 @@ export function AppShell({
             </p>
           ) : (
             <>
-              <div className="min-w-0">
+              {back && (
+                <button
+                  type="button"
+                  onClick={goBack}
+                  aria-label="Retour"
+                  className="grid size-11 shrink-0 place-items-center rounded-full border border-border bg-card text-foreground transition hover:border-primary/40"
+                >
+                  <ArrowLeft className="size-5" />
+                </button>
+              )}
+              <div className="min-w-0 flex-1">
                 <h1 className="truncate font-display text-2xl font-semibold">{title}</h1>
                 {subtitle && <p className="mt-0.5 text-sm text-muted-foreground">{subtitle}</p>}
               </div>

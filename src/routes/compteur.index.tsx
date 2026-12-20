@@ -26,7 +26,7 @@ function CounterHub() {
   const finished = challenges.filter((c) => c.reached && new Date(c.endsAt).getTime() >= weekStart).length;
 
   return (
-    <AppShell title="Compteur de dhikr" subtitle="Choisissez un dhikr" hideSettings>
+    <AppShell back title="Compteur de dhikr" subtitle="Choisissez un dhikr" hideSettings>
       <div className="space-y-5">
         <div className="space-y-3">
           {counterDhikrList().map((d) => (
