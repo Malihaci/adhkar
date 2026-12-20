@@ -8,6 +8,7 @@
 import type { Dhikr } from "@/data/adhkar";
 import { livreAdhkar } from "@/data/adhkar-livre";
 import { livreAdhkar2 } from "@/data/adhkar-livre-2";
+import { BOOK_FR } from "@/data/livre-book-fr";
 
 const M = "رَوَاهُ مُسْلِمٌ.";
 const B = "رَوَاهُ الْبُخَارِيُّ.";
@@ -860,9 +861,21 @@ const BOOK: Record<string, { t: string; n: string[] }> = {
 };
 
 /** Toutes les fiches du livre, avec leur texte « comme dans le livre » quand il est transcrit. */
+/** Traduction française du texte complet : tournures standard générées, le reste dans livre-book-fr.ts. */
+function bookFrOf(d: Dhikr, raw: string): string | undefined {
+  const manual = BOOK_FR[d.id];
+  if (manual) return manual.replaceAll("@@", d.translation);
+  // « Le Prophète ﷺ a dit : « … » » : le récit se limite à cette phrase (tout le texte cité est la formule).
+  const fr = d.translation.replace(/\s*\(Dans le livre[^)]*\)\.?$/, "");
+  const simple = new RegExp(`^${NB} «\\{\\{[^{}]*\\}\\}»<n>\\.$`).test(raw.replace(/<\d+>/g, "<n>"));
+  return simple ? `Le Prophète ﷺ a dit : « {{${fr}}} ».` : undefined;
+}
+
 export const livreAll: Dhikr[] = [...livreAdhkar, ...livreAdhkar2]
   .map((d) => {
     const b = BOOK[d.id];
-    return b ? { ...d, book: b.t.replaceAll("@@", d.arabic), bookNotes: b.n } : d;
+    if (!b) return d;
+    const book = b.t.replaceAll("@@", d.arabic);
+    return { ...d, book, bookNotes: b.n, bookFr: bookFrOf(d, book) };
   })
   .sort((a, b) => a.id.localeCompare(b.id));

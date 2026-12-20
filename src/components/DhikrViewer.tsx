@@ -75,6 +75,23 @@ interface Props {
   persist?: boolean;
 }
 
+/** Texte français complet du livre : la formule (entre {{ }}) est mise en valeur comme en arabe. */
+function FrBook({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/\{\{(.+?)\}\}/gs).map((part, i) =>
+        i % 2 === 1 ? (
+          <span key={i} className="font-semibold text-gold">
+            {part}
+          </span>
+        ) : (
+          <span key={i}>{part}</span>
+        ),
+      )}
+    </>
+  );
+}
+
 export function DhikrViewer({
   list,
   accent = "primary",
@@ -399,8 +416,8 @@ export function DhikrViewer({
           {showFrancais && (
             <>
               <p className={cn("border-t border-border pt-3 leading-relaxed text-foreground", TEXT_SIZE[fontSize])}>
-                {dhikr.translation}
-                {dhikr.translationStatus === "draft" && (
+                {dhikr.bookFr ? <FrBook text={dhikr.bookFr} /> : dhikr.translation}
+                {(dhikr.translationStatus === "draft" || dhikr.bookFr) && (
                   <>
                     {" "}
                     <SourceInfo title="À propos de la traduction" notes={<p>Traduction brouillon, à relire.</p>} />
