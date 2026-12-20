@@ -105,7 +105,7 @@ export const LISTE_CHAPTERS_USED = (() => {
   const used = new Set(LISTE.flatMap((e) => (e.list ?? []).map((d) => d.id)));
   const byCh = new Map<string, Dhikr[]>();
   for (const d of livreAll) byCh.set(chapterKey(d.id), [...(byCh.get(chapterKey(d.id)) ?? []), d]);
-  return new Set([...byCh.entries()].filter(([, l]) => l.every((d) => used.has(d.id))).map(([k]) => k).concat(["16"]));
+  return new Set([...byCh.entries()].filter(([, l]) => l.every((d) => used.has(d.id))).map(([k]) => k).concat(["16", "A0"]));
 })();
 
 /** Texte d'une tuile de la liste, par id de dhikr ajouté (pour continuer dans la bonne liste). */
