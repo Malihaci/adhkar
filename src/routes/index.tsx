@@ -7,6 +7,7 @@ import { HomeInspiration } from "@/components/HomeInspiration";
 import { HomeFasting } from "@/components/HomeFasting";
 import { HomeIftar } from "@/components/HomeIftar";
 import { InstallBanner } from "@/components/InstallBanner";
+import { HomeAfterPrayer } from "@/components/HomeAfterPrayer";
 import { HomeHubs } from "@/components/HomeHubs";
 import { HomeNow } from "@/components/HomeNow";
 import { useDayPeriod } from "@/lib/dayPeriod";
@@ -65,6 +66,7 @@ function Index() {
         <HomeIftar />
         {/* Accueil v2 : une action prioritaire + « Continuer ». Les défis
             (Kahf du vendredi, dhikr) restent dessous quand ils existent. */}
+        <HomeAfterPrayer now={period.now} timings={timings} />
         <HomeHubs morningPct={morning.pct} eveningPct={evening.pct} />
         <HomeNow counts={progress.counts} moment={period.adhkar} />
         <div className="space-y-2 empty:hidden">
