@@ -7,6 +7,7 @@ import {
   ChevronUp,
   ChevronLeft,
   ChevronRight,
+  Bookmark,
   Copy,
   Heart,
   Home,
@@ -355,6 +356,26 @@ function MushafPage() {
     try {
       if (key) window.localStorage.setItem("nm-quran-resume", JSON.stringify({ key, at: Date.now() }));
       else window.localStorage.removeItem("nm-quran-resume");
+    } catch {
+      /* stockage indisponible */
+    }
+  };
+  /** Marque-page manuel (indépendant de la position de reprise ci-dessus). */
+  const [bookmarkKey, setBookmarkKey] = useState<string | null>(null);
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem("nm-quran-bookmark");
+      if (raw) setBookmarkKey((JSON.parse(raw) as { key?: string }).key ?? null);
+    } catch {
+      /* stockage indisponible */
+    }
+  }, []);
+  const toggleBookmark = (key: string) => {
+    const next = bookmarkKey === key ? null : key;
+    setBookmarkKey(next);
+    try {
+      if (next) window.localStorage.setItem("nm-quran-bookmark", JSON.stringify({ key: next, at: Date.now() }));
+      else window.localStorage.removeItem("nm-quran-bookmark");
     } catch {
       /* stockage indisponible */
     }
@@ -1985,6 +2006,7 @@ function MushafPage() {
                             // toutes les pages.
                             w.end && "self-center",
                             isMark && "bg-[#8fd1ae]/40",
+                            w.key === bookmarkKey && "bg-gold/15",
                             isSel && "bg-primary/15",
                             isPlaying && "bg-[#8fd1ae]/30",
                             isPlayingWord && "bg-[#8fd1ae]/45",
@@ -2000,8 +2022,15 @@ function MushafPage() {
                               lang="fr"
                               dir="ltr"
                               style={{ WebkitTextStroke: 0 }}
-                              className="flex size-[1.1em] items-center justify-center rounded-full border-[1.5px] border-gold text-gold"
+                              className="relative flex size-[1.1em] items-center justify-center rounded-full border-[1.5px] border-gold text-gold"
                             >
+                              {w.key === bookmarkKey && (
+                                <Bookmark
+                                  aria-label="Marque-page"
+                                  className="absolute -top-[0.75em] left-1/2 size-[0.8em] -translate-x-1/2 fill-gold text-gold"
+                                  strokeWidth={1.5}
+                                />
+                              )}
                               <span
                                 className={cn(
                                   "block font-sans font-bold leading-none tabular-nums",
@@ -2052,7 +2081,7 @@ function MushafPage() {
                 <X className="size-[18px]" strokeWidth={1.75} />
               </button>
             </div>
-            <div className="grid grid-cols-5 gap-1">
+            <div className="grid grid-cols-6 gap-1">
               {(
                 [
                   {
@@ -2070,6 +2099,13 @@ function MushafPage() {
                     icon: Heart,
                     active: isFavorite("ayah", selKey),
                     onClick: () => toggleFavorite("ayah", selKey),
+                  },
+                  {
+                    key: "bookmark",
+                    label: bookmarkKey === selKey ? "Retirer" : "Marquer",
+                    icon: Bookmark,
+                    active: bookmarkKey === selKey,
+                    onClick: () => toggleBookmark(selKey),
                   },
                   { key: "copy", label: "Copier", icon: Copy, onClick: copySelectedVerse },
                   {
