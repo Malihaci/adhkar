@@ -229,7 +229,8 @@ export const SECTIONS: ListeSection[] = [
   { id: "occasions", label: "Occasions de l'année", ar: "مناسبات" },
   { id: "voyage", label: "Voyage et ḥajj", ar: "السفر والحج" },
   { id: "repas", label: "Repas et boisson", ar: "الطعام والشراب" },
-  { id: "sante", label: "Maladie, deuil et épreuve d'autrui", ar: "المرض والجنازة" },
+  { id: "sante", label: "Maladie", ar: "المرض" },
+  { id: "deuil", label: "Deuil et défunt", ar: "الجنازة والتعزية" },
   { id: "social", label: "Vie sociale, mariage et caractère", ar: "المعاشرة والأخلاق" },
   { id: "nature", label: "Pluie, vent, animaux", ar: "الريح والمطر" },
   { id: "dhikr", label: "Tasbīḥ, istighfār et rappels", ar: "التسبيح والاستغفار" },
@@ -251,7 +252,7 @@ export const ENTRY_SECTION: Record<string, string> = {
   dormir: "sommeil", "coucher-suite": "sommeil", "matinsoir-suite": "matinsoir", frayeur: "sommeil", reve: "sommeil",
   angoisse: "epreuves", affliction: "epreuves", ennemi: "epreuves", groupe: "epreuves", doutes: "epreuves", dettes: "epreuves", peche: "epreuves",
   marche: "occasions", hilal: "occasions", iftar: "occasions", qadr: "occasions",
-  afflige: "sante", "visite-malade": "sante",
+  afflige: "epreuves", "visite-malade": "sante",
   istisqa: "nature", "apres-pluie": "nature",
   "pret-rembourse": "social", "coeur-ferme": "dhikr", arafa: "voyage", "apres-fajr": "apres", "joie-deplaisir": "occasions",
 };
@@ -259,7 +260,7 @@ export const ENTRY_SECTION: Record<string, string> = {
 /** Section d'un chapitre du livre selon son thème. */
 export const THEME_SECTION: Record<string, string> = {
   merites: "savoir", haqqallah: "savoir", ibadat: "savoir", liqa: "savoir",
-  purification: "purif", nadafa: "purif", priere: "priere", maladie: "sante", janaza: "sante", epreuve: "epreuves",
+  purification: "purif", nadafa: "purif", priere: "priere", maladie: "sante", janaza: "deuil", epreuve: "epreuves",
   voyage: "voyage", hajj: "voyage", maison: "maison", libas: "habillement", repas: "repas", tamam: "repas",
   mariage: "social", relations: "social", societe: "social", mara: "social", haqqkhalq: "social", assemblee: "social",
   kalam: "social", akhlaq: "social", sifat: "social", interdits: "social",
@@ -270,5 +271,4 @@ export const THEME_SECTION: Record<string, string> = {
 export const SECTION_GROUPS: Record<string, string[]> = {
   priere: ["avant", "priere", "apres"],
   mosquee: ["mosquee", "avant"],
-  sante: ["sante", "epreuves"],
 };

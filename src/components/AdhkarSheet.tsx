@@ -2,9 +2,11 @@ import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   BookOpen,
+  CloudRain,
   DoorOpen,
   Hash,
   HandHeart,
+  HeartCrack,
   Headphones,
   HeartPulse,
   Landmark,
@@ -64,7 +66,9 @@ const OCCASIONS: Tile[] = [
   { id: "habillement", label: "Habillement", arabic: "اللباس", color: HUB_COLORS[5], icon: <Shirt />, to: "/adhkar-adab", s: "habillement" },
   { id: "voyage", label: "Voyage", arabic: "السفر", color: HUB_COLORS[1], icon: <Luggage />, to: "/adhkar-adab", s: "voyage" },
   { id: "repas", label: "Repas", arabic: "الطعام", color: HUB_COLORS[6], icon: <UtensilsCrossed />, to: "/adhkar-adab", s: "repas" },
-  { id: "sante", label: "Santé, épreuves", arabic: "المرض", color: HUB_COLORS[4], icon: <HeartPulse />, to: "/adhkar-adab", s: "sante" },
+  { id: "sante", label: "Maladie", arabic: "المرض", color: HUB_COLORS[4], icon: <HeartPulse />, to: "/adhkar-adab", s: "sante" },
+  { id: "epreuves", label: "Angoisse, épreuves", arabic: "الكرب والبلاء", color: HUB_COLORS[0], icon: <CloudRain />, to: "/adhkar-adab", s: "epreuves" },
+  { id: "deuil", label: "Deuil et défunt", arabic: "الجنازة", color: HUB_COLORS[7], icon: <HeartCrack />, to: "/adhkar-adab", s: "deuil" },
   { id: "social", label: "Vie sociale", arabic: "المعاشرة", color: HUB_COLORS[2], icon: <Users />, to: "/adhkar-adab", s: "social" },
 ];
 const INVOCATIONS: Tile[] = [
@@ -83,7 +87,7 @@ const ADHKAR_TILES: Tile[] = [
 /** Réserve des raccourcis « Adhkār » : on affiche toujours 3 cartes, les favoris cèdent leur place aux suivants. */
 const ADHKAR_POOL: Tile[] = [
   ...ADHKAR_TILES,
-  ...["priere", "reveil", "dormir", "voyage", "repas", "habillement", "sante", "social"]
+  ...["priere", "reveil", "dormir", "voyage", "repas", "habillement", "sante", "epreuves", "deuil", "social"]
     .map((id) => OCCASIONS.find((t) => t.id === id))
     .filter((t): t is Tile => !!t),
 ];
