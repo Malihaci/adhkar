@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BookOpen, ChevronRight } from "lucide-react";
+import { Bookmark, BookOpen, ChevronRight } from "lucide-react";
 import { morningAdhkar, eveningAdhkar } from "@/data/adhkar";
 import { coucherAdhkar } from "@/data/adhkar-occasions";
 import { SURAH_NAMES } from "@/data/surah-names";
@@ -106,10 +106,14 @@ export function HomeNow({
   // du jour ne propose pas déjà la même chose.
   const showResume =
     !!lastAt && Date.now() - lastAt <= RECENT_MS && lastPage > 1 && !getWirdResumeTarget(wird, lastPage);
+  // Marque-page manuel (posé depuis la lecture du Mushaf) : prioritaire sur « Continuer ».
+  const [bookmark] = useLocalState<{ key?: string; page?: number } | null>("nm-quran-bookmark", null);
+  const [bmSurah, bmAyah] = (bookmark?.key ?? "").split(":").map(Number);
+  const hasBookmark = !!bookmark?.page && bmSurah >= 1 && bmSurah <= 114 && bmAyah >= 1;
   const surahName =
     lastSurah && lastSurah.page === lastPage ? SURAH_NAMES[lastSurah.surah - 1] : undefined;
 
-  if (!hero && !showResume) return null;
+  if (!hero && !showResume && !hasBookmark) return null;
 
   return (
     <section aria-label="À faire maintenant" className="space-y-3">
@@ -137,7 +141,25 @@ export function HomeNow({
           </Link>
         </div>
       )}
-      {showResume && (
+      {hasBookmark ? (
+        <Link
+          to="/quran/page/$page"
+          params={{ page: String(bookmark!.page) }}
+          className="surface-card flex min-h-[4.5rem] items-center gap-3.5 rounded-[20px] px-3.5 py-3 transition duration-150 active:scale-[0.99]"
+        >
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--gold)]/15 text-[var(--gold)]">
+            <Bookmark className="size-[22px] fill-current" aria-hidden />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Mon marque-page</span>
+            <span className="mt-0.5 block text-[17px] font-semibold leading-tight text-foreground">
+              {SURAH_NAMES[bmSurah - 1]} · āyah {bmAyah} · page {bookmark!.page}
+            </span>
+          </span>
+          <ChevronRight className="size-5 shrink-0 text-primary" aria-hidden />
+        </Link>
+      ) : (
+        showResume && (
         <Link
           to="/quran/page/$page"
           params={{ page: String(lastPage) }}
@@ -154,6 +176,7 @@ export function HomeNow({
           </span>
           <ChevronRight className="size-5 shrink-0 text-primary" aria-hidden />
         </Link>
+        )
       )}
     </section>
   );

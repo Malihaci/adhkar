@@ -374,7 +374,7 @@ function MushafPage() {
     const next = bookmarkKey === key ? null : key;
     setBookmarkKey(next);
     try {
-      if (next) window.localStorage.setItem("nm-quran-bookmark", JSON.stringify({ key: next, at: Date.now() }));
+      if (next) window.localStorage.setItem("nm-quran-bookmark", JSON.stringify({ key: next, page, at: Date.now() }));
       else window.localStorage.removeItem("nm-quran-bookmark");
     } catch {
       /* stockage indisponible */
