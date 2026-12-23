@@ -23,7 +23,7 @@ import { DhikrViewer } from "@/components/DhikrViewer";
 import { LIVRE_SOURCE_NOTE, LIVRE_TITLE } from "@/data/adhkar-livre";
 import { LIVRE_CHAPTERS } from "@/data/adhkar-livre-2";
 import { livreAll } from "@/data/livre-book";
-import { ENTRY_SECTION, LISTE, LISTE_CHAPTERS_USED, SECTIONS, SECTION_GROUPS, THEME_SECTION, chapterKey, type ListeIcon } from "@/data/adhkar-liste";
+import { CHAPTER_SHORT, ENTRY_SECTION, LISTE, LISTE_CHAPTERS_USED, SECTIONS, SECTION_GROUPS, THEME_SECTION, chapterKey, type ListeIcon } from "@/data/adhkar-liste";
 import { useLocalState } from "@/lib/storage";
 import { useSmartBack } from "@/lib/nav";
 import { SearchElsewhere } from "@/components/SearchElsewhere";
@@ -158,7 +158,7 @@ function AdhkarAdabPage() {
         return {
           key: `c:${k}`,
           sec: THEME_SECTION[theme] ?? "savoir",
-          title: LIVRE_CHAPTERS[k].title,
+          title: CHAPTER_SHORT[k] ?? LIVRE_CHAPTERS[k].title,
           ar: LIVRE_CHAPTERS[k].ar,
           Icon: THEME_ICONS[theme] ?? BookOpen,
           to: "/adhkar-adab" as const,
