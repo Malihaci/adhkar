@@ -67,7 +67,6 @@ export function BelowText({
         )}
       >
         {shown}
-        {info && !long && <> {info}</>}
       </p>
       {long && (
         <button
