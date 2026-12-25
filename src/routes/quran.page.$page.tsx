@@ -2175,6 +2175,7 @@ function MushafPage() {
                 isCurrentSession ? toggle() : resumeVerse ? void playSurahEndFromAnchor() : playFromAnchor()
               }
               aria-label={playing ? "Pause" : "Lecture"}
+              data-tour="quran-lire"
               className="-mt-5 flex flex-col items-center gap-0.5 px-2 active:scale-95"
             >
               <span className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_14px_-4px_rgba(31,122,87,.6)] ring-4 ring-card/85">
@@ -2702,6 +2703,7 @@ function SurahBanner({ nameArabic, surah, versesCount }: { nameArabic: string; s
         to="/sourate/$surah"
         params={{ surah: String(surah) }}
         aria-label="Découvrir la sourate"
+        data-tour="quran-bulb"
         // La zone gauche de l'écran sert à tourner la page : ce lien doit garder
         // son clic (sinon le tap était avalé par « page suivante »).
         onClick={(e) => e.stopPropagation()}
@@ -3271,11 +3273,11 @@ function BarBtn({
     </>
   );
   return to ? (
-    <Link to={to} aria-label={label} className={cls}>
+    <Link to={to} aria-label={label} data-tour={`quran-${label.toLowerCase()}`} className={cls}>
       {inner}
     </Link>
   ) : (
-    <button type="button" onClick={onClick} aria-label={label} className={cls}>
+    <button type="button" onClick={onClick} aria-label={label} data-tour={`quran-${label.toLowerCase()}`} className={cls}>
       {inner}
     </button>
   );

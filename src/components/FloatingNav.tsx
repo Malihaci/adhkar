@@ -52,7 +52,7 @@ export function FloatingNav({ items, global }: { items: NavItem[]; global?: bool
         {items.map((item) => {
           if (item.primary) {
             return (
-              <li key={item.key} className="flex-[2.2] px-1">
+              <li key={item.key} data-tour={`nav-${item.key}`} className="flex-[2.2] px-1">
                 <button
                   type="button"
                   onClick={item.onClick}
@@ -91,7 +91,7 @@ export function FloatingNav({ items, global }: { items: NavItem[]; global?: bool
             </>
           );
           return (
-            <li key={item.key} className="flex-1">
+            <li key={item.key} data-tour={`nav-${item.key}`} className="flex-1">
               {item.to ? (
                 <Link to={item.to} aria-label={item.label} className={className}>
                   {content}

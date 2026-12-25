@@ -1,8 +1,9 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bell, BookMarked, BookOpen, CalendarDays, Share2, Clock, Compass, Download, Flower2, Headphones, Heart, Search, Settings, Sparkles, Trophy, X, type LucideIcon } from "lucide-react";
+import { Bell, BookMarked, BookOpen, CalendarDays, Share2, Clock, Compass, Download, Flower2, Headphones, Heart, HelpCircle, Search, Settings, Sparkles, Trophy, X, type LucideIcon } from "lucide-react";
 import { useInstallPrompt } from "@/lib/pwaInstall";
 import { sharePage } from "@/lib/pageShare";
+import { TOURS, startTour, type TourId } from "@/lib/tour";
 
 /**
  * "Plus" — point d'accès unique aux contenus/réglages secondaires (§5/§I
@@ -24,6 +25,11 @@ export function PlusSheet({
   actions?: { label: string; icon: LucideIcon; onClick: () => void }[];
 }) {
   const { canInstall, isStandalone } = useInstallPrompt();
+  const [tourOpen, setTourOpen] = useState(false);
+  const launchTour = (ids: TourId[]) => {
+    onClose();
+    setTimeout(() => startTour(ids), 250); // laisse la feuille se refermer
+  };
   // Sans action de partage propre à la page, Plus propose de partager la page en cours.
   const actions = pageActions.some((a) => /partag/i.test(a.label))
     ? pageActions
@@ -89,6 +95,38 @@ export function PlusSheet({
               <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">{label}</span>
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => setTourOpen((v) => !v)}
+            aria-expanded={tourOpen}
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition hover:bg-muted"
+          >
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-muted text-muted-foreground">
+              <HelpCircle className="size-4" />
+            </span>
+            <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">Visite guidée</span>
+          </button>
+          {tourOpen && (
+            <div className="space-y-1 pb-1 ps-12">
+              <button
+                type="button"
+                onClick={() => launchTour(TOURS.map((t) => t.id))}
+                className="w-full rounded-xl bg-primary/10 px-3 py-2.5 text-start text-sm font-semibold text-primary"
+              >
+                Les trois parcours
+              </button>
+              {TOURS.map((t, n) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => launchTour([t.id])}
+                  className="w-full rounded-xl px-3 py-2.5 text-start text-sm text-foreground hover:bg-muted"
+                >
+                  {n + 1}. {t.title}
+                </button>
+              ))}
+            </div>
+          )}
           {items.map(({ to, params, label, icon: Icon }) => (
             <Link
               key={to}

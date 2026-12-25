@@ -95,7 +95,7 @@ function HadithPage() {
     // ⚙️ retirée de cet écran : les réglages restent dans Plus › Paramètres.
     <AppShell title="Hadiths" hideSettings>
       <div className="space-y-4">
-        <div role="tablist" aria-label="Recueil" className="grid grid-cols-4 gap-1.5">
+        <div data-tour="hadith-recueil" role="tablist" aria-label="Recueil" className="grid grid-cols-4 gap-1.5">
           {BOOKS.map((b) => (
             <button
               key={b.id}
@@ -127,6 +127,7 @@ function HadithPage() {
             value={q}
             dir={/[\u0600-\u06FF]/.test(q) ? "rtl" : "ltr"}
             aria-label="Chercher un hadith"
+            data-tour="hadith-search"
             onChange={(e) => {
               setQ(e.target.value);
               setShown(PAGE);

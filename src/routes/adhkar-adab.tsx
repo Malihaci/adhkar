@@ -325,7 +325,7 @@ function AdhkarAdabPage() {
       {showNote && <p className="mb-3 text-xs leading-relaxed text-muted-foreground">{LIVRE_SOURCE_NOTE}</p>}
 
       <div className="mb-3 flex items-center gap-2">
-        <label className="relative block min-w-0 flex-1">
+        <label data-tour="adab-search" className="relative block min-w-0 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             value={query}
@@ -347,6 +347,7 @@ function AdhkarAdabPage() {
             <LangToggle lang={lang} onChange={setLang} />
             <button
               type="button"
+              data-tour="adab-favoris"
               onClick={() => setOnlyFavs((v) => !v)}
               aria-pressed={onlyFavs}
               className={
@@ -373,7 +374,7 @@ function AdhkarAdabPage() {
               const Icon = tile.Icon;
               const color = HUB_COLORS[n % HUB_COLORS.length];
               return (
-                <div key={tile.key} className="relative">
+                <div key={tile.key} data-tour={n === 0 ? "adab-card" : undefined} className="relative">
                   <Link
                     to={tile.to as "/adhkar-adab"}
                     search={tile.search}

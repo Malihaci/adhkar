@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { BottomNav } from "@/components/BottomNav";
+import { GuidedTour } from "@/components/GuidedTour";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -201,8 +202,13 @@ function RootComponent() {
  * lecteur du Coran garde la sienne (même style, avec les commandes de lecture). */
 function GlobalNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  if (pathname.startsWith("/quran")) return null;
-  return <BottomNav />;
+  // La visite guidée reste montée sur toutes les pages (elle traverse l'accueil, le Coran, etc.).
+  return (
+    <>
+      <GuidedTour />
+      {!pathname.startsWith("/quran") && <BottomNav />}
+    </>
+  );
 }
 
 /** ⚙️ Paramètres > Général > "Réduire les animations" (§17 mission) — un
