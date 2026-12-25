@@ -327,7 +327,14 @@ function MushafPage() {
    * moment de `onEnded`, `load()` réutilise la même URL déjà en cache HTTP
    * du navigateur et démarre sans nouvelle attente réseau.
    */
-  const preloadRef = useRef<HTMLAudioElement | null>(null);
+  /** Deux lecteurs <audio> en alternance : pendant que l'un joue, l'autre a déjà
+   * chargé l'āyah suivante ; au changement d'āyah on lance simplement l'autre
+   * (aucun rechargement de source, donc aucun blanc, même pour les āyāt courtes). */
+  const elARef = useRef<HTMLAudioElement | null>(null);
+  const elBRef = useRef<HTMLAudioElement | null>(null);
+  const standbyKeyRef = useRef<string | null>(null);
+  const standbyUrlRef = useRef<string | null>(null);
+  const standbyEl = () => (audioRef.current === elARef.current ? elBRef.current : elARef.current);
   const [queue, setQueue] = useState<string[]>([]);
   const [qIndex, setQIndex] = useState(0);
   /** Miroirs SYNCHRONES de la file courante : les callbacks audio (ended,
@@ -552,7 +559,7 @@ function MushafPage() {
       .then((local) => {
         if (local) {
           blobCache.current.set(url, local);
-          void measureTrim(url, local);
+          void measureTrim(url, local).then(() => primeStandby());
           return;
         }
         return fetch(url)
@@ -560,7 +567,7 @@ function MushafPage() {
           .then((b) => {
             const obj = URL.createObjectURL(b);
             blobCache.current.set(url, obj);
-            void measureTrim(url, obj);
+            void measureTrim(url, obj).then(() => primeStandby());
           });
       })
       .catch(() => {
@@ -586,6 +593,19 @@ function MushafPage() {
       loadedKeyRef.current = key;
       audioRetryRef.current = 0;
       const url = audioUrlForKey(key);
+      const sb = standbyEl();
+      if (autoplay && sb && standbyKeyRef.current === key && sb.src && sb.readyState >= 2) {
+        const old = el;
+        audioRef.current = sb;
+        standbyKeyRef.current = null;
+        standbyUrlRef.current = null;
+        old.pause();
+        sb.playbackRate = speed;
+        sb.play().catch(() => {
+          if (loadSessionRef.current === sessionId) setPlaying(false);
+        });
+        return;
+      }
       const apply = (src: string) => {
         // Une source résolue après une commande plus récente est ignorée.
         if (loadSessionRef.current !== sessionId) return;
@@ -627,10 +647,35 @@ function MushafPage() {
   // la vitesse reste active d'une ayah à l'autre
   useEffect(() => {
     if (audioRef.current) audioRef.current.playbackRate = speed;
+    if (standbyEl()) standbyEl()!.playbackRate = speed;
   }, [speed]);
 
+  /** Charge (ou recharge, quand le fichier local est prêt) l'āyah suivante dans le lecteur en attente. */
+  const primeStandby = () => {
+    const sb = standbyEl();
+    const url = standbyUrlRef.current;
+    if (!sb || !url) return;
+    const src = playableUrl(url);
+    if (sb.dataset.src === src) return;
+    sb.dataset.src = src;
+    sb.preload = "auto";
+    sb.src = src;
+    sb.load();
+    sb.playbackRate = speed;
+    const lead = trimCache.current.get(url)?.lead ?? 0;
+    if (lead > 0) {
+      sb.addEventListener(
+        "loadedmetadata",
+        () => {
+          if (sb.dataset.src === src && sb.currentTime < lead) sb.currentTime = lead;
+        },
+        { once: true },
+      );
+    }
+  };
+
   // Précharge l'ayah suivante de la file pendant que l'ayah courante joue —
-  // voir le commentaire sur `preloadRef` plus haut. Ne joue jamais ce second
+  // voir le commentaire sur `elARef` plus haut. Ne joue jamais ce second
   // élément, ne touche jamais à `audioRef` (celui réellement audible).
   useEffect(() => {
     const wanted = new Set<string>();
@@ -640,18 +685,12 @@ function MushafPage() {
     releaseBlobs(wanted);
     for (const k of [queue[qIndex + 1], queue[qIndex + 2]]) if (k) prefetchBlob(audioUrlForKey(k));
     const nextKey = queue[qIndex + 1];
+    standbyKeyRef.current = null;
+    standbyUrlRef.current = null;
     if (!nextKey) return;
-    let el = preloadRef.current;
-    if (!el) {
-      el = new Audio();
-      el.preload = "auto";
-      preloadRef.current = el;
-    }
-    const url = audioUrlForKey(nextKey);
-    if (el.src !== url) {
-      el.src = url;
-      el.load();
-    }
+    standbyKeyRef.current = nextKey;
+    standbyUrlRef.current = audioUrlForKey(nextKey);
+    primeStandby();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [queue, qIndex, reciterId]);
 
@@ -706,11 +745,14 @@ function MushafPage() {
       el.removeAttribute("src");
       el.load();
     }
-    const pre = preloadRef.current;
+    const pre = standbyEl();
     if (pre) {
       pre.removeAttribute("src");
+      delete pre.dataset.src;
       pre.load();
     }
+    standbyKeyRef.current = null;
+    standbyUrlRef.current = null;
     releaseBlobs(new Set());
     setQueue([]);
     setQIndex(0);
@@ -1857,16 +1899,27 @@ function MushafPage() {
         prefs.quran.pageBackground === "white" ? "bg-white" : "bg-[#fcf9ef]",
       )}
     >
-      <audio
-        ref={audioRef}
-        preload="none"
-        onEnded={onEnded}
-        onError={onAudioError}
-        onTimeUpdate={(e) => {
-          const el = e.currentTarget;
-          setProgress(el.duration ? (el.currentTime / el.duration) * 100 : 0);
-        }}
-      />
+      {[elARef, elBRef].map((r, i) => (
+        <audio
+          key={i}
+          ref={(el) => {
+            r.current = el;
+            if (el && !audioRef.current) audioRef.current = el;
+          }}
+          preload="none"
+          onEnded={(e) => {
+            if (e.currentTarget === audioRef.current) onEnded();
+          }}
+          onError={(e) => {
+            if (e.currentTarget === audioRef.current) onAudioError();
+          }}
+          onTimeUpdate={(e) => {
+            const el = e.currentTarget;
+            if (el !== audioRef.current) return;
+            setProgress(el.duration ? (el.currentTime / el.duration) * 100 : 0);
+          }}
+        />
+      ))}
 
       {/* En-tête ultra-compacte : sourate/page + recherche, une seule fois.
           Plus fine en paysage pour laisser le maximum d'espace au Mushaf. */}
