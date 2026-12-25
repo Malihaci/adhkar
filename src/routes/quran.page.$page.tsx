@@ -2312,6 +2312,8 @@ function MushafPage() {
             onHeight={setBelowH}
             onSourceChange={(src) => updateQuran({ belowSource: src })}
             onClose={() => updateQuran({ belowSource: "none" })}
+            bookmarkKey={bookmarkKey}
+            onToggleBookmark={toggleBookmark}
             verseArabic={Object.fromEntries((verses ?? []).map((v) => [v.key, v.arabic]))}
             bottomOffset={`calc(${barFolded ? "2.75rem" : "5.5rem"} + env(safe-area-inset-bottom))`}
           />

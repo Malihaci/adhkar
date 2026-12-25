@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Copy, Sparkles, X } from "lucide-react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Copy, Bookmark, Sparkles, X } from "lucide-react";
 import { ChoiceSelect } from "@/components/ChoiceSelect";
 import { SourceInfo } from "@/components/SourceInfo";
 import { BELOW_SOURCES, fetchBelowText, belowSourceInfo } from "@/lib/belowContent";
@@ -670,6 +670,8 @@ export function BelowPanel({
   onClose,
   verseArabic,
   bottomOffset = "0px",
+  bookmarkKey,
+  onToggleBookmark,
 }: {
   /** Toutes les āyāt de la page (dans l'ordre). */
   verseKeys: string[];
@@ -688,6 +690,9 @@ export function BelowPanel({
   verseArabic?: Record<string, string>;
   /** Hauteur de la barre du bas fixe : le volet descend jusqu'au bord de l'écran derrière elle (fond opaque), le texte garde ce padding interne. */
   bottomOffset?: string;
+  /** Āyah du marque-page actuel (s'il y en a un) et bascule pour l'āyah suivie. */
+  bookmarkKey?: string | null;
+  onToggleBookmark?: (key: string) => void;
 }) {
   const info = belowSourceInfo(source);
   const [height, setHeight] = useState(180);
@@ -880,6 +885,18 @@ export function BelowPanel({
         >
           {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
         </button>
+        {onToggleBookmark && (
+          <button
+            type="button"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={() => onToggleBookmark(verseKey)}
+            aria-label={bookmarkKey === verseKey ? "Retirer le marque-page" : "Marquer cette āyah"}
+            aria-pressed={bookmarkKey === verseKey}
+            className="mt-1 grid size-8 shrink-0 place-items-center rounded-full text-primary hover:bg-muted"
+          >
+            <Bookmark className={cn("size-4", bookmarkKey === verseKey && "fill-gold text-gold")} />
+          </button>
+        )}
         <button
           type="button"
           onPointerDown={(e) => e.stopPropagation()}
