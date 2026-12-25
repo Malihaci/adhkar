@@ -34,6 +34,8 @@ const CATEGORY_LABEL: Record<DhikrCategory, string> = {
   dua_coran: "Duʿāʾ du Coran",
   livre: "Adhkār et ādāb",
   ruqya: "Ruqya",
+  prophete: "Duʿāʾ du Prophète ﷺ",
+  istighfar: "Istighfār",
 };
 
 type Tab = "tous" | "adhkar" | "coran";

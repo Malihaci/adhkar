@@ -69,7 +69,7 @@ interface Props {
   /** Libellé affiché en haut (par défaut : matin / soir) */
   label?: string;
   /** Cible du bouton retour */
-  backTo?: "/" | "/favoris" | "/duas-coran" | "/adhkar-adab";
+  backTo?: "/" | "/favoris" | "/duas-coran" | "/adhkar-adab" | "/duas-prophete" | "/istighfar";
   /** Petite ligne sous le titre (ex. « Invoque en pensant à … »). */
   banner?: string;
   /** Mémoriser la position de lecture (désactivé pour le parcours Favoris) */
@@ -128,7 +128,7 @@ export function DhikrViewer({
 }: Props) {
   useImmersive();
   const [plusOpen, setPlusOpen] = useState(false);
-  const goBack = useSmartBack(backTo === "/favoris" || backTo === "/duas-coran" || backTo === "/adhkar-adab" ? backTo : "/");
+  const goBack = useSmartBack(backTo);
   const { progress, increment, reset, setLastRead } = useDailyProgress();
   const { isFavorite, toggle } = useFavorites();
   const category = list[0]?.category ?? "morning";

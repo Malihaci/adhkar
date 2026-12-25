@@ -43,7 +43,7 @@ import { VoiceSearchButton } from "@/components/VoiceSearchButton";
  * tuile ouvre directement la lecture des adhkār, sans liste intermédiaire.
  */
 
-type TileTo = "/mes-duas" | "/reveil" | "/duas-proches" | "/adhkar-adab" | "/duas-coran" | "/compteur" | "/defis";
+type TileTo = "/mes-duas" | "/reveil" | "/duas-proches" | "/duas-prophete" | "/istighfar" | "/adhkar-adab" | "/duas-coran" | "/compteur" | "/defis";
 interface Tile {
   id: string;
   label: string;
@@ -73,6 +73,8 @@ const OCCASIONS: Tile[] = [
 ];
 const INVOCATIONS: Tile[] = [
   { id: "coran", label: "Duʿāʾ du Coran", arabic: "أدعية القرآن", color: HUB_COLORS[2], icon: <BookOpen />, to: "/duas-coran" },
+  { id: "prophete", label: "Duʿāʾ du Prophète ﷺ", arabic: "أدعية النبي ﷺ", color: HUB_COLORS[3], icon: <Sparkles />, to: "/duas-prophete" },
+  { id: "istighfar", label: "Demander pardon", arabic: "الاستغفار", color: HUB_COLORS[6], icon: <Repeat2 />, to: "/istighfar" },
   { id: "proches", label: "Duʿāʾ pour les proches", arabic: "أدعية الأحبة", color: HUB_COLORS[4], icon: <HandHeart />, to: "/duas-proches" },
   { id: "mes-duas", label: "Mes duʿāʾ", arabic: "أدعيتي", color: HUB_COLORS[5], icon: <PenLine />, to: "/mes-duas" },
   { id: "ruqya", label: "Ruqya", arabic: "الرقية الشرعية", color: HUB_COLORS[1], icon: <ShieldPlus />, to: "/adhkar-adab", g: "ruqya" },

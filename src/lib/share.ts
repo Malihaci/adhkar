@@ -17,6 +17,8 @@ const CATEGORY_ROUTE: Record<DhikrCategory, string> = {
   dua_coran: "/duas-coran",
   livre: "/adhkar-adab",
   ruqya: "/adhkar-adab",
+  prophete: "/duas-prophete",
+  istighfar: "/istighfar",
 };
 
 export function buildDhikrShareText(dhikr: Dhikr, index?: number): string {

@@ -17,6 +17,7 @@ import { Route as CoucherRouteImport } from './routes/coucher'
 import { Route as CycleRouteImport } from './routes/cycle'
 import { Route as DuasCoranRouteImport } from './routes/duas-coran'
 import { Route as DuasProchesRouteImport } from './routes/duas-proches'
+import { Route as DuasPropheteRouteImport } from './routes/duas-prophete'
 import { Route as EcouteRouteImport } from './routes/ecoute'
 import { Route as EcouteSouratesRouteImport } from './routes/ecoute-sourates'
 import { Route as FavorisRouteImport } from './routes/favoris'
@@ -24,6 +25,7 @@ import { Route as FavorisLectureRouteImport } from './routes/favoris-lecture'
 import { Route as HadithRouteImport } from './routes/hadith'
 import { Route as HorairesRouteImport } from './routes/horaires'
 import { Route as InstallRouteImport } from './routes/install'
+import { Route as IstighfarRouteImport } from './routes/istighfar'
 import { Route as KhatmaRouteImport } from './routes/khatma'
 import { Route as MatinRouteImport } from './routes/matin'
 import { Route as MesDuasRouteImport } from './routes/mes-duas'
@@ -94,6 +96,11 @@ const DuasProchesRoute = DuasProchesRouteImport.update({
   path: '/duas-proches',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DuasPropheteRoute = DuasPropheteRouteImport.update({
+  id: '/duas-prophete',
+  path: '/duas-prophete',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EcouteRoute = EcouteRouteImport.update({
   id: '/ecoute',
   path: '/ecoute',
@@ -127,6 +134,11 @@ const HorairesRoute = HorairesRouteImport.update({
 const InstallRoute = InstallRouteImport.update({
   id: '/install',
   path: '/install',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IstighfarRoute = IstighfarRouteImport.update({
+  id: '/istighfar',
+  path: '/istighfar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KhatmaRoute = KhatmaRouteImport.update({
@@ -284,6 +296,7 @@ export interface FileRoutesByFullPath {
   '/cycle': typeof CycleRoute
   '/duas-coran': typeof DuasCoranRoute
   '/duas-proches': typeof DuasProchesRoute
+  '/duas-prophete': typeof DuasPropheteRoute
   '/ecoute': typeof EcouteRoute
   '/ecoute-sourates': typeof EcouteSouratesRoute
   '/favoris': typeof FavorisRoute
@@ -291,6 +304,7 @@ export interface FileRoutesByFullPath {
   '/hadith': typeof HadithRoute
   '/horaires': typeof HorairesRoute
   '/install': typeof InstallRoute
+  '/istighfar': typeof IstighfarRoute
   '/khatma': typeof KhatmaRoute
   '/matin': typeof MatinRoute
   '/mes-duas': typeof MesDuasRoute
@@ -330,6 +344,7 @@ export interface FileRoutesByTo {
   '/cycle': typeof CycleRoute
   '/duas-coran': typeof DuasCoranRoute
   '/duas-proches': typeof DuasProchesRoute
+  '/duas-prophete': typeof DuasPropheteRoute
   '/ecoute': typeof EcouteRoute
   '/ecoute-sourates': typeof EcouteSouratesRoute
   '/favoris': typeof FavorisRoute
@@ -337,6 +352,7 @@ export interface FileRoutesByTo {
   '/hadith': typeof HadithRoute
   '/horaires': typeof HorairesRoute
   '/install': typeof InstallRoute
+  '/istighfar': typeof IstighfarRoute
   '/khatma': typeof KhatmaRoute
   '/matin': typeof MatinRoute
   '/mes-duas': typeof MesDuasRoute
@@ -377,6 +393,7 @@ export interface FileRoutesById {
   '/cycle': typeof CycleRoute
   '/duas-coran': typeof DuasCoranRoute
   '/duas-proches': typeof DuasProchesRoute
+  '/duas-prophete': typeof DuasPropheteRoute
   '/ecoute': typeof EcouteRoute
   '/ecoute-sourates': typeof EcouteSouratesRoute
   '/favoris': typeof FavorisRoute
@@ -384,6 +401,7 @@ export interface FileRoutesById {
   '/hadith': typeof HadithRoute
   '/horaires': typeof HorairesRoute
   '/install': typeof InstallRoute
+  '/istighfar': typeof IstighfarRoute
   '/khatma': typeof KhatmaRoute
   '/matin': typeof MatinRoute
   '/mes-duas': typeof MesDuasRoute
@@ -425,6 +443,7 @@ export interface FileRouteTypes {
     | '/cycle'
     | '/duas-coran'
     | '/duas-proches'
+    | '/duas-prophete'
     | '/ecoute'
     | '/ecoute-sourates'
     | '/favoris'
@@ -432,6 +451,7 @@ export interface FileRouteTypes {
     | '/hadith'
     | '/horaires'
     | '/install'
+    | '/istighfar'
     | '/khatma'
     | '/matin'
     | '/mes-duas'
@@ -471,6 +491,7 @@ export interface FileRouteTypes {
     | '/cycle'
     | '/duas-coran'
     | '/duas-proches'
+    | '/duas-prophete'
     | '/ecoute'
     | '/ecoute-sourates'
     | '/favoris'
@@ -478,6 +499,7 @@ export interface FileRouteTypes {
     | '/hadith'
     | '/horaires'
     | '/install'
+    | '/istighfar'
     | '/khatma'
     | '/matin'
     | '/mes-duas'
@@ -517,6 +539,7 @@ export interface FileRouteTypes {
     | '/cycle'
     | '/duas-coran'
     | '/duas-proches'
+    | '/duas-prophete'
     | '/ecoute'
     | '/ecoute-sourates'
     | '/favoris'
@@ -524,6 +547,7 @@ export interface FileRouteTypes {
     | '/hadith'
     | '/horaires'
     | '/install'
+    | '/istighfar'
     | '/khatma'
     | '/matin'
     | '/mes-duas'
@@ -564,6 +588,7 @@ export interface RootRouteChildren {
   CycleRoute: typeof CycleRoute
   DuasCoranRoute: typeof DuasCoranRoute
   DuasProchesRoute: typeof DuasProchesRoute
+  DuasPropheteRoute: typeof DuasPropheteRoute
   EcouteRoute: typeof EcouteRoute
   EcouteSouratesRoute: typeof EcouteSouratesRoute
   FavorisRoute: typeof FavorisRoute
@@ -571,6 +596,7 @@ export interface RootRouteChildren {
   HadithRoute: typeof HadithRoute
   HorairesRoute: typeof HorairesRoute
   InstallRoute: typeof InstallRoute
+  IstighfarRoute: typeof IstighfarRoute
   KhatmaRoute: typeof KhatmaRoute
   MatinRoute: typeof MatinRoute
   MesDuasRoute: typeof MesDuasRoute
@@ -656,6 +682,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DuasProchesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/duas-prophete': {
+      id: '/duas-prophete'
+      path: '/duas-prophete'
+      fullPath: '/duas-prophete'
+      preLoaderRoute: typeof DuasPropheteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ecoute': {
       id: '/ecoute'
       path: '/ecoute'
@@ -703,6 +736,13 @@ declare module '@tanstack/react-router' {
       path: '/install'
       fullPath: '/install'
       preLoaderRoute: typeof InstallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/istighfar': {
+      id: '/istighfar'
+      path: '/istighfar'
+      fullPath: '/istighfar'
+      preLoaderRoute: typeof IstighfarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/khatma': {
@@ -958,6 +998,7 @@ const rootRouteChildren: RootRouteChildren = {
   CycleRoute: CycleRoute,
   DuasCoranRoute: DuasCoranRoute,
   DuasProchesRoute: DuasProchesRoute,
+  DuasPropheteRoute: DuasPropheteRoute,
   EcouteRoute: EcouteRoute,
   EcouteSouratesRoute: EcouteSouratesRoute,
   FavorisRoute: FavorisRoute,
@@ -965,6 +1006,7 @@ const rootRouteChildren: RootRouteChildren = {
   HadithRoute: HadithRoute,
   HorairesRoute: HorairesRoute,
   InstallRoute: InstallRoute,
+  IstighfarRoute: IstighfarRoute,
   KhatmaRoute: KhatmaRoute,
   MatinRoute: MatinRoute,
   MesDuasRoute: MesDuasRoute,

@@ -18,6 +18,8 @@
 import type { Dhikr } from "@/data/adhkar";
 import { adhkar } from "./adhkar.ts";
 import { duasCoran } from "./duas-coran.ts";
+import { duasProphete } from "./duas-prophete.ts";
+import { istighfarList } from "./istighfar.ts";
 import { ruqyaAdhkar } from "./adhkar-ruqya.ts";
 
 export const coucherAdhkar: Dhikr[] = [
@@ -854,4 +856,6 @@ export const ALL_ADHKAR: Dhikr[] = [
   ...apresPriereAdhkar,
   ...duasCoran,
   ...ruqyaAdhkar,
+  ...duasProphete,
+  ...istighfarList,
 ];
