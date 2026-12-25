@@ -517,6 +517,34 @@ function MushafPage() {
    * distante si le téléchargement échoue (CORS/réseau). */
   const blobCache = useRef(new Map<string, string>());
   const blobPending = useRef(new Set<string>());
+  /** Silence au début / à la fin de chaque fichier d'āyah (mesuré sur le fichier téléchargé).
+   * Certains récitateurs (Saʿīdī, Yāsir…) laissent un blanc après chaque āyah : on enchaîne
+   * dès que la récitation est finie, sans attendre la fin du fichier. */
+  const trimCache = useRef(new Map<string, { lead: number; tail: number }>());
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const measureTrim = async (url: string, objUrl: string) => {
+    if (trimCache.current.has(url)) return;
+    try {
+      const AC: typeof AudioContext | undefined =
+        window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AC) return;
+      const ctx = (audioCtxRef.current ??= new AC());
+      const buf = await ctx.decodeAudioData(await (await fetch(objUrl)).arrayBuffer());
+      const ch = buf.getChannelData(0);
+      const thr = 0.012;
+      let a = 0;
+      while (a < ch.length && Math.abs(ch[a]) < thr) a++;
+      let b = ch.length - 1;
+      while (b > a && Math.abs(ch[b]) < thr) b--;
+      const sr = buf.sampleRate;
+      // marges : on garde un souffle avant/après pour ne jamais couper la voix
+      const lead = Math.max(0, a / sr - 0.04);
+      const tail = Math.max(0, (ch.length - 1 - b) / sr - 0.12);
+      trimCache.current.set(url, { lead: lead > 0.08 ? lead : 0, tail: tail > 0.08 ? tail : 0 });
+    } catch {
+      /* mesure impossible : lecture normale */
+    }
+  };
   const prefetchBlob = (url: string) => {
     if (blobCache.current.has(url) || blobPending.current.has(url)) return;
     blobPending.current.add(url);
@@ -524,12 +552,15 @@ function MushafPage() {
       .then((local) => {
         if (local) {
           blobCache.current.set(url, local);
+          void measureTrim(url, local);
           return;
         }
         return fetch(url)
           .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("audio"))))
           .then((b) => {
-            blobCache.current.set(url, URL.createObjectURL(b));
+            const obj = URL.createObjectURL(b);
+            blobCache.current.set(url, obj);
+            void measureTrim(url, obj);
           });
       })
       .catch(() => {
@@ -561,6 +592,16 @@ function MushafPage() {
         el.src = src;
         el.load();
         el.playbackRate = speed;
+        const lead = trimCache.current.get(url)?.lead ?? 0;
+        if (lead > 0) {
+          el.addEventListener(
+            "loadedmetadata",
+            () => {
+              if (loadSessionRef.current === sessionId && el.currentTime < lead) el.currentTime = lead;
+            },
+            { once: true },
+          );
+        }
         if (autoplay) {
           el.play().catch(() => {
             if (loadSessionRef.current === sessionId) setPlaying(false);
@@ -613,6 +654,29 @@ function MushafPage() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [queue, qIndex, reciterId]);
+
+  // Enchaînement sans blanc : passe à l'āyah suivante dès que la voix est finie.
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0;
+    let firedFor = -1;
+    const tick = () => {
+      const el = audioRef.current;
+      const q = queueRef.current;
+      const key = q[qIndexRef.current];
+      if (el && key && !el.paused && el.duration && loadedKeyRef.current === key && qIndexRef.current + 1 < q.length) {
+        const tail = trimCache.current.get(audioUrlForKey(key))?.tail ?? 0;
+        if (tail > 0 && el.duration - el.currentTime <= tail && firedFor !== loadSessionRef.current) {
+          firedFor = loadSessionRef.current;
+          onEndedRef.current();
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing, reciterId]);
 
   /**
    * Construit la file en appliquant la répétition par ayah puis par
