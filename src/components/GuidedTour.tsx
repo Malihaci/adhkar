@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { X } from "lucide-react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { readJSON, writeJSON } from "@/lib/storage";
 import { TOURS, TOUR_DONE_KEY, TOUR_EVENT, type TourId, type TourStep } from "@/lib/tour";
@@ -91,6 +92,16 @@ export function GuidedTour() {
 
   const step = steps?.[i];
 
+  // Touche retour du téléphone : ferme la visite (la page revient en arrière comme d'habitude).
+  const running = !!steps;
+  useEffect(() => {
+    if (!running) return;
+    const onPop = () => stop();
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [running]);
+
   // Va sur la bonne page puis suit le bouton visé (il peut apparaître après le chargement).
   useEffect(() => {
     if (!step) return;
@@ -128,8 +139,8 @@ export function GuidedTour() {
 
   return (
     <div className="fixed inset-0 z-[100]" role="dialog" aria-modal="true" aria-label="Visite guidée">
-      {/* Bloque les appuis sur l'appli pendant la visite. */}
-      <div className="absolute inset-0" onClick={(e) => e.stopPropagation()} />
+      {/* Bloque les appuis sur l'appli ; un appui sur le fond sombre ferme la visite. */}
+      <div className="absolute inset-0" onClick={stop} />
       {box ? (
         <div
           aria-hidden
@@ -143,7 +154,15 @@ export function GuidedTour() {
         className="absolute inset-x-3 mx-auto max-w-sm rounded-2xl border border-border bg-card p-4 shadow-xl"
         style={place}
       >
-        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+        <button
+          type="button"
+          onClick={stop}
+          aria-label="Fermer la visite guidée"
+          className="absolute end-2 top-2 grid size-9 place-items-center rounded-full text-muted-foreground active:scale-95"
+        >
+          <X className="size-5" />
+        </button>
+        <p className="pe-8 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Parcours {step.tourIndex + 1}/{step.tourCount} · {step.tourTitle}
         </p>
         <p lang="ar" dir="rtl" className="font-arabic text-sm leading-[2] text-muted-foreground">
