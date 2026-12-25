@@ -39,3 +39,17 @@ export function CycleIcon({
     </span>
   );
 }
+
+/** Œuf : marque le jour d'ovulation estimée (sur fond rose foncé). */
+export function EggIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 12 14" className={className} role="img" aria-label="Ovulation">
+      <path
+        d="M6 1C3.6 1 1.4 5 1.4 8.4 1.4 11 3.4 13 6 13s4.6-2 4.6-4.6C10.6 5 8.4 1 6 1z"
+        fill="#fff"
+        stroke="#a21caf"
+        strokeWidth="1.6"
+      />
+    </svg>
+  );
+}

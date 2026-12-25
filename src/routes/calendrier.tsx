@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
-import { CycleIcon } from "@/components/CycleIcon";
+import { EggIcon } from "@/components/CycleIcon";
 import {
   CAL_TAG_LABELS,
   hijriEvents,
@@ -136,7 +136,7 @@ function dayInfo(date: Date): DayInfo {
 }
 
 /** Prochaines dates (premier jour de chaque événement), à partir d'aujourd'hui. */
-function upcoming(from: Date, count: number) {
+function upcoming(from: Date, count: number, skip?: Set<string>) {
   const out: { date: Date; event: CalEvent }[] = [];
   const seen = new Set<string>();
   let prevIds = new Set(dayInfo(addDays(from, -1)).events.map((e) => e.id));
@@ -146,7 +146,7 @@ function upcoming(from: Date, count: number) {
     const ids = new Set(info.events.map((e) => e.id));
     for (const e of info.events) {
       // Une seule ligne par période (début), et les jours blancs une seule fois.
-      if (prevIds.has(e.id) || seen.has(e.id)) continue;
+      if (prevIds.has(e.id) || seen.has(e.id) || skip?.has(e.id)) continue;
       seen.add(e.id);
       out.push({ date: d, event: e });
       if (out.length >= count) break;
@@ -154,6 +154,32 @@ function upcoming(from: Date, count: number) {
     prevIds = ids;
   }
   return out;
+}
+
+/** Grands rendez-vous affichés en cartes avec le nombre de jours restants. */
+const BIG_EVENTS = [
+  { id: "debut-ramadan", label: "Ramadan" },
+  { id: "aid-al-fitr", label: "ʿĪd al-Fitr" },
+  { id: "tarwiya", label: "Hajj" },
+  { id: "aid-al-adha", label: "ʿĪd al-Adha" },
+] as const;
+const BIG_IDS = new Set<string>(BIG_EVENTS.map((e) => e.id));
+
+function daysUntil(from: Date, to: Date) {
+  const t = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  return Math.round((t(to) - t(from)) / 86400000);
+}
+/** « aujourd'hui », « demain » ou « dans N j ». */
+function inDaysLabel(n: number) {
+  return n <= 0 ? "aujourd'hui" : n === 1 ? "demain" : `dans ${n} j`;
+}
+/** Première date (à partir de `from`) où l'événement commence, ou null. */
+function firstDateOf(id: string, from: Date): Date | null {
+  for (let i = 0; i < 420; i++) {
+    const d = addDays(from, i);
+    if (dayInfo(d).events.some((e) => e.id === id)) return d;
+  }
+  return null;
 }
 
 function CalendrierPage() {
@@ -207,7 +233,16 @@ function CalendrierPage() {
   }, [anchor, mode, offset]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const sel = useMemo(() => (selected ? dayInfo(selected) : null), [selected, offset]); // eslint-disable-line react-hooks/exhaustive-deps
-  const next = useMemo(() => (today ? upcoming(today, 5) : []), [today, offset]); // eslint-disable-line react-hooks/exhaustive-deps
+  const next = useMemo(() => (today ? upcoming(today, 5, BIG_IDS) : []), [today, offset]); // eslint-disable-line react-hooks/exhaustive-deps
+  const big = useMemo(
+    () =>
+      today
+        ? BIG_EVENTS.map((b) => ({ ...b, date: firstDateOf(b.id, today) }))
+            .filter((b): b is { id: (typeof BIG_EVENTS)[number]["id"]; label: string; date: Date } => !!b.date)
+        : [],
+    [today, offset], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  const arafaDate = useMemo(() => (today ? firstDateOf("arafa", today) : null), [today, offset]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!grid || !selected || !today || !sel) {
     return (
@@ -291,6 +326,17 @@ function CalendrierPage() {
               const big = mode === "greg" ? String(c.date.getDate()) : String(c.hijri?.day ?? "");
               const small = mode === "greg" ? String(c.hijri?.day ?? "") : shortGreg(c.date);
               const ck = cycleOf(c.date);
+              const ckBg =
+                ck === "period"
+                  ? "bg-rose-600 text-white"
+                  : ck === "predicted"
+                    ? "border-[1.5px] border-dashed border-rose-400"
+                    : ck === "fertile" || ck === "peak"
+                      ? "bg-pink-200 text-pink-950 dark:bg-pink-400/30 dark:text-pink-50"
+                      : ck === "ovulation"
+                        ? "bg-fuchsia-700 text-white"
+                        : null;
+              const ckOnDark = ck === "period" || ck === "ovulation";
               const cycleText = ck && cycle ? describeCycleDay(dayNum(isoOf(c.date)), cycle) : null;
               const label = `${gregDayLabel(c.date)}, ${hijriFr(c.date)}${c.events[0] ? `, ${c.events[0].title}` : ""}${cycleText ? `, ${cycleText}` : ""}`;
               return (
@@ -302,18 +348,18 @@ function CalendrierPage() {
                   aria-pressed={isSel}
                   className={cn(
                     "relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-xl transition",
-                    isSel ? "bg-primary text-primary-foreground" : c.background && BG_CLASS[c.background],
+                    isSel ? "bg-primary text-primary-foreground" : (ckBg ?? (c.background && BG_CLASS[c.background])),
                     isToday && !isSel && "ring-2 ring-inset ring-primary",
                   )}
                 >
                   <span className={cn("text-base leading-5", isSel || isToday ? "font-bold" : "font-medium")}>
                     {big}
                   </span>
-                  {ck && <CycleIcon kind={ck} simple onDark={isSel} className="absolute right-1 top-1 size-3" />}
+                  {ck === "ovulation" && !isSel && <EggIcon className="absolute right-1 top-1 size-3.5" />}
                   <span
                     className={cn(
                       "whitespace-nowrap text-[10px] leading-3",
-                      isSel ? "text-primary-foreground/80" : "text-muted-foreground",
+                      isSel ? "text-primary-foreground/80" : ckOnDark ? "text-white/85" : "text-muted-foreground",
                     )}
                   >
                     {small}
@@ -364,45 +410,6 @@ function CalendrierPage() {
           </button>
         </div>
 
-        {/* Légende */}
-        <div className="space-y-1.5 px-1 text-xs text-muted-foreground">
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            {BG_ORDER.map((b) => (
-              <span key={b} className="flex items-center gap-1.5">
-                <span className={cn("h-3 w-4 rounded", BG_CLASS[b])} />
-                {CAL_TAG_LABELS[b]}
-              </span>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
-            {DOT_ORDER.map((k) => (
-              <span key={k} className="flex items-center gap-1.5">
-                <span className={cn("size-2 rounded-full", DOT_CLASS[k])} />
-                {CAL_TAG_LABELS[k]}
-              </span>
-            ))}
-          </div>
-          {cycle && (
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <Link to="/cycle" className="font-semibold text-foreground underline-offset-2 hover:underline">
-                Mon cycle :
-              </Link>
-              <span className="flex items-center gap-1">
-                <CycleIcon kind="period" className="size-3" /> Règles
-              </span>
-              <span className="flex items-center gap-1">
-                <CycleIcon kind="predicted" className="size-3" /> Prévues
-              </span>
-              <span className="flex items-center gap-1">
-                <CycleIcon kind="fertile" simple className="size-3" /> Fertile
-              </span>
-              <span className="flex items-center gap-1">
-                <CycleIcon kind="ovulation" simple className="size-3" /> Ovulation
-              </span>
-            </div>
-          )}
-        </div>
-
         {/* Fiche du jour choisi */}
         <section className="surface-card space-y-3 p-5" aria-live="polite">
           <div>
@@ -411,7 +418,16 @@ function CalendrierPage() {
           </div>
           {cycle && cycleOf(selected) && (
             <p className="flex items-center gap-2 rounded-xl bg-rose-500/10 px-3 py-2 text-sm">
-              <CycleIcon kind={cycleOf(selected)!} simple className="size-4 shrink-0" />
+              <i
+                aria-hidden
+                className={cn(
+                  "size-3.5 shrink-0 rounded-full",
+                  cycleOf(selected) === "period" && "bg-rose-600",
+                  cycleOf(selected) === "predicted" && "border border-dashed border-rose-400",
+                  (cycleOf(selected) === "fertile" || cycleOf(selected) === "peak") && "bg-pink-300",
+                  cycleOf(selected) === "ovulation" && "bg-fuchsia-700",
+                )}
+              />
               <span>
                 <span className="font-semibold">Mon cycle</span> · {describeCycleDay(dayNum(isoOf(selected)), cycle)}
                 {cycleOf(selected) !== "period" && (
@@ -455,10 +471,43 @@ function CalendrierPage() {
                 </figure>
               ))}
             </>
-          ) : (
-            <p className="text-sm text-muted-foreground">Aucune date particulière ce jour-là.</p>
-          )}
+          ) : null}
         </section>
+
+        {/* Grands rendez-vous : jours restants */}
+        {big.length > 0 && (
+          <section className="space-y-2">
+            <h2 className="px-1 font-display text-lg font-semibold">Les grands rendez-vous</h2>
+            <div className="-mx-4 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {big.map((b, i) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => {
+                    setSelected(b.date);
+                    setAnchor(b.date);
+                  }}
+                  className={cn(
+                    "flex w-[7.25rem] shrink-0 snap-start flex-col rounded-2xl border px-2.5 py-2 text-left",
+                    i === 0 ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground",
+                  )}
+                >
+                  <span className="text-xs font-semibold">{b.label}</span>
+                  <span className="flex items-baseline gap-1">
+                    <span className="font-display text-2xl font-bold leading-tight">{Math.max(0, daysUntil(today, b.date))}</span>
+                    <span className="text-xs font-semibold">jours</span>
+                  </span>
+                  <span className="text-[11.5px] font-semibold">{shortGreg(b.date)} {b.date.getFullYear()}</span>
+                  <span className="text-[11px] leading-snug opacity-90">{hijriFr(b.date)}</span>
+                </button>
+              ))}
+            </div>
+            <p className="px-1 text-xs leading-snug text-muted-foreground">
+              {arafaDate ? `Jour de ʿArafa : ${shortGreg(arafaDate)}. ` : ""}Dates calculées (Umm al-Qurā), prévisionnelles ;
+              les jours restants suivent votre réglage de date hégirienne.
+            </p>
+          </section>
+        )}
 
         {/* Prochaines dates */}
         {next.length > 0 && (
@@ -480,18 +529,52 @@ function CalendrierPage() {
                     <span className="block text-[11px] text-muted-foreground">{hijriFr(date)}</span>
                   </span>
                   <span className="min-w-0 flex-1 text-sm font-semibold text-foreground">{event.title}</span>
-                  <span
-                    className={cn(
-                      "shrink-0",
-                      event.background ? cn("h-3 w-4 rounded", BG_CLASS[event.background]) : "size-2 rounded-full",
-                      !event.background && event.dot && DOT_CLASS[event.dot],
-                    )}
-                  />
+                  <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary">
+                    {inDaysLabel(daysUntil(today, date))}
+                  </span>
                 </button>
               ))}
             </div>
           </section>
         )}
+
+        {/* Légende (repliée) */}
+        <details className="surface-card group px-4 py-3 text-xs text-muted-foreground">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-foreground">
+            Légende des couleurs
+            <ChevronRight className="size-4 transition-transform group-open:rotate-90" aria-hidden />
+          </summary>
+          <div className="mt-3 space-y-1.5">
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
+              {BG_ORDER.map((b) => (
+                <span key={b} className="flex items-center gap-1.5">
+                  <span className={cn("h-3 w-4 rounded", BG_CLASS[b])} />
+                  {CAL_TAG_LABELS[b]}
+                </span>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
+              {DOT_ORDER.map((k) => (
+                <span key={k} className="flex items-center gap-1.5">
+                  <span className={cn("size-2 rounded-full", DOT_CLASS[k])} />
+                  {CAL_TAG_LABELS[k]}
+                </span>
+              ))}
+            </div>
+            {cycle && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <Link to="/cycle" className="font-semibold text-foreground underline-offset-2 hover:underline">
+                  Mon cycle :
+                </Link>
+                <span className="flex items-center gap-1.5"><i className="size-3 rounded-full bg-rose-600" /> Règles</span>
+                <span className="flex items-center gap-1.5"><i className="size-3 rounded-full border border-dashed border-rose-400" /> Prévues</span>
+                <span className="flex items-center gap-1.5"><i className="size-3 rounded-full bg-pink-200 dark:bg-pink-400/30" /> Fertile</span>
+                <span className="flex items-center gap-1.5"><i className="size-3 rounded-full bg-fuchsia-700" /> Ovulation</span>
+              </div>
+            )}
+          </div>
+        </details>
+
 
         {/* Ajustement : suivre l'annonce de sa mosquée */}
         <section className="surface-card space-y-2 p-4">

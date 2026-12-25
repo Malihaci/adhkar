@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, CalendarDays, Check, ChevronLeft, ChevronRight, Download, Droplet, Pencil, Upload } from "lucide-react";
 import { ChoiceSelect } from "@/components/ChoiceSelect";
-import { CycleIcon } from "@/components/CycleIcon";
+import { EggIcon } from "@/components/CycleIcon";
 import { cn } from "@/lib/utils";
 import {
   computeCycle,
@@ -61,14 +61,29 @@ function CyclePage() {
   const fert = view.fert;
   const ovul = fertileWindows(stats.next).find((w) => w.ovulation >= todayN)?.ovulation ?? null;
 
-  const startPeriod = () => setData((d) => ({ ...d, open: today }));
-  const endPeriod = () =>
+  // Au début des règles, les jours suivants sont marqués d'un coup selon la durée moyenne de la femme
+  // (6 jours sans historique) : plus rien à saisir jour après jour. Si les règles se terminent plus tôt,
+  // « Mes règles sont terminées » retire les jours à venir ; si elles durent plus longtemps, les jours
+  // suivants se marquent d'eux-mêmes tant que ce n'est pas clôturé.
+  /** Confirmation après « Mes règles ont commencé » (sous le calendrier) : permet d'annuler le marquage. */
+  const [undo, setUndo] = useState<{ prev: CycleData; from: number; to: number } | null>(null);
+  const startPeriod = () => {
+    setUndo({ prev: data, from: todayN, to: todayN + stats.periodLength - 1 });
+    setData((d) => {
+      const set = new Set(d.days);
+      for (let i = 0; i < stats.periodLength; i++) set.add(isoFromNum(todayN + i));
+      return { ...d, days: [...set].sort(), open: today };
+    });
+  };
+  const endPeriod = () => {
+    setUndo(null);
     setData((d) => {
       if (!d.open) return d;
-      const set = new Set(d.days);
+      const set = new Set(d.days.filter((iso) => dayNum(iso) <= todayN));
       for (let n = dayNum(d.open); n <= todayN; n++) set.add(isoFromNum(n));
       return { ...d, days: [...set].sort(), open: null };
     });
+  };
 
   if (!hydrated) return <div className="min-h-[100dvh] bg-background" />;
 
@@ -153,6 +168,27 @@ function CyclePage() {
           </div>
 
           <CycleCalendar todayN={todayN} view={view} />
+          {undo && (
+            <section
+              role="status"
+              className="mt-2 flex shrink-0 items-center justify-between gap-3 rounded-2xl bg-primary px-4 py-2.5 text-primary-foreground"
+            >
+              <p className="text-sm leading-snug">
+                {undo.to - undo.from + 1} jours marqués, du {fmtLong(undo.from)} au {fmtLong(undo.to)}{" "}
+                <span className="opacity-85">(votre moyenne)</span>
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setData(undo.prev);
+                  setUndo(null);
+                }}
+                className="h-9 shrink-0 rounded-full bg-white/20 px-3 text-sm font-bold active:scale-95"
+              >
+                Annuler
+              </button>
+            </section>
+          )}
           <ShowInCalendar />
         </>
       )}
@@ -227,7 +263,8 @@ function CycleCalendar({ todayN, view }: { todayN: number; view: CycleView }) {
                 const kind = cycleDayKind(n, view);
                 const on = kind === "period";
                 const pred = kind === "predicted";
-                const fertile = kind === "fertile" || kind === "peak" || kind === "ovulation";
+                const fertile = kind === "fertile" || kind === "peak";
+                const ovulation = kind === "ovulation";
                 return (
                   <button
                     key={n}
@@ -236,15 +273,16 @@ function CycleCalendar({ todayN, view }: { todayN: number; view: CycleView }) {
                     aria-label={`${i + 1} ${MONTHS[m]} : ${describe(n)}`}
                     className={cn(
                       "relative m-auto grid aspect-square h-full max-h-12 place-items-center rounded-full text-sm",
-                      on && "bg-rose-500 font-semibold text-white",
+                      on && "bg-rose-600 font-semibold text-white",
                       pred && "border-[1.5px] border-dashed border-rose-400",
-                      fertile && "font-semibold",
+                      fertile && "bg-pink-200 font-semibold text-pink-950 dark:bg-pink-400/30 dark:text-pink-50",
+                      ovulation && "bg-fuchsia-700 font-semibold text-white",
                       n === todayN && "outline outline-2 outline-offset-1 outline-foreground",
                       n === sel && "ring-2 ring-primary ring-offset-1 ring-offset-card",
                     )}
                   >
                     {i + 1}
-                    {fertile && kind && <CycleIcon kind={kind} className="absolute -right-0.5 -top-0.5 size-3.5" />}
+                    {ovulation && <EggIcon className="absolute -right-1 -top-1.5 size-4" />}
                   </button>
                 );
               })}
@@ -259,15 +297,16 @@ function CycleCalendar({ todayN, view }: { todayN: number; view: CycleView }) {
             <span className="font-medium">{fmtLong(sel)}</span> · <span className="text-muted-foreground">{describe(sel)}</span>
           </>
         ) : (
-          <span className="text-xs text-muted-foreground">Estimation à partir de vos cycles, pas une mesure.</span>
+          <span className="text-xs text-muted-foreground">
+            Fertile : jours où une grossesse est possible, d'après vos cycles. Estimation, pas une mesure.
+          </span>
         )}
       </p>
       <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
-        <span className="flex items-center gap-1.5"><i className="size-2.5 rounded-full bg-rose-500" /> Règles</span>
-        <span className="flex items-center gap-1.5"><i className="size-2.5 rounded-full border border-dashed border-rose-400" /> Prévues</span>
-        <span className="flex items-center gap-1"><CycleIcon kind="fertile" className="size-3.5" /> Fertile</span>
-        <span className="flex items-center gap-1"><CycleIcon kind="peak" className="size-3.5" /> Très fertile</span>
-        <span className="flex items-center gap-1"><CycleIcon kind="ovulation" className="size-3.5" /> Ovulation estimée</span>
+        <span className="flex items-center gap-1.5"><i className="size-3 rounded-full bg-rose-600" /> Règles</span>
+        <span className="flex items-center gap-1.5"><i className="size-3 rounded-full border border-dashed border-rose-400" /> Prévues</span>
+        <span className="flex items-center gap-1.5"><i className="size-3 rounded-full bg-pink-200 dark:bg-pink-400/30" /> Fertile</span>
+        <span className="flex items-center gap-1.5"><i className="size-3 rounded-full bg-fuchsia-700" /> Ovulation</span>
       </div>
     </section>
   );
