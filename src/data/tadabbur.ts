@@ -27,7 +27,7 @@ export const baqaraJuz1: AyahTadabbur[] = [
     "amalAr": "اسْتَمِعْ إِلَى القُرْآنِ الكَرِيمِ بِتَعْظِيمٍ وَتَدَبَّرْ آيَاتِهِ.",
     "amalFr": "Écoute le Coran avec vénération et médite sur sa grandeur aujourd'hui.",
     "tawjihAr": "القُرْآنُ الكَرِيمُ كَلَامُ اللَّهِ المُعْجِزُ الَّذِي يَجِبُ الخُضُوعُ لَهُ.",
-    "tawjihFr": "Le Noble Coran est la parole miraculeuse de Dieu à laquelle l'esprit doit se soumettre.",
+    "tawjihFr": "Le Noble Coran est la parole miraculeuse de Allah à laquelle l'esprit doit se soumettre.",
     "words": [
       {
         "word": "الرحيم",
@@ -167,7 +167,7 @@ export const baqaraJuz1: AyahTadabbur[] = [
     "amalAr": "ادْعُ اللَّهَ أَنْ يَجْعَلَكَ مِنَ المَفْلُوحِينَ المَهْدِيِّينَ.",
     "amalFr": "Invoque Allah d'un cœur sincère pour qu'Il t'accorde la réussite absolue.",
     "tawjihAr": "الفَلاَحُ الحَقِيقِيُّ لاَ يُنَالُ إِلاَّ بِٱتِّبَاعِ هُدَى اللَّهِ وَالتَّمَسُّكِ بِشَرِيعَتِهِ.",
-    "tawjihFr": "Le succès véritable ne s'obtient qu'en suivant la voie tracée par Dieu.",
+    "tawjihFr": "Le succès véritable ne s'obtient qu'en suivant la voie tracée par Allah.",
     "words": [
       {
         "word": "المفلحون",
@@ -5486,7 +5486,7 @@ export const baqaraJuz1: AyahTadabbur[] = [
     "tadabburAr": "الإِيمَانُ فِي الإِسْلَامِ شَامِلٌ لِجَمِيعِ الأَنْبِيَاءِ وَالرُّسُلِ وَالكُتُبِ المُنَزَّلَةِ دُونَ تَفْرِيقٍ.",
     "tadabburFr": "La foi islamique englobe tous les prophètes et les livres révélés par Allah, sans faire aucune distinction entre eux.",
     "amalAr": "جَدِّدْ إِيمَانَكَ اليَوْمَ بِالإِقْرَارِ بِجَمِيعِ أَنْبِيَاءِ اللهِ وَرُسُلِهِ.",
-    "amalFr": "Renouvelle aujourd'hui ta foi en affirmant ta croyance en tous les prophètes de Dieu.",
+    "amalFr": "Renouvelle aujourd'hui ta foi en affirmant ta croyance en tous les prophètes de Allah.",
     "tawjihAr": "عَدَمُ التَّفْرِيقِ بَيْنَ الرُّسُلِ أَصْلٌ مِنْ أُصُولِ العَقِيدَةِ.",
     "tawjihFr": "Ne faire aucune distinction entre les messagers est un pilier fondamental de la foi.",
     "words": [

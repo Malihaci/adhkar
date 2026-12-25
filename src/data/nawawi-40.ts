@@ -287,7 +287,7 @@ export const NAWAWI_40: NawawiHadith[] = [
   {
     "n": 31,
     "ar": "عَنْ أَبِي الْعَبَّاسِ سَهْلِ بْنِ سَعْدٍ السَّاعِدِيّ رَضِيَ اللهُ عَنْهُ قَالَ: جَاءَ رَجُلٌ إلَى النَّبِيِّ صلى الله عليه و سلم فَقَالَ: يَا رَسُولَ اللهِ! دُلَّنِي عَلَى عَمَلٍ إذَا عَمِلْتُهُ أَحَبَّنِي اللهُ وَأَحَبَّنِي النَّاسُ؛ فَقَالَ: ازْهَدْ فِي الدُّنْيَا يُحِبَّك اللهُ، وَازْهَدْ فِيمَا عِنْدَ النَّاسِ يُحِبَّك النَّاسُ . حديث حسن، رَوَاهُ ابْنُ مَاجَهْ [رقم:4102]، وَغَيْرُهُ بِأَسَانِيدَ حَسَنَةٍ",
-    "fr": "Selon Abou al-‘Abbas Sahl ibn Sa’d as-Sa’idi (qu’Allah l’agrée), qui a dit : Un homme est venu voir le Prophète (ﷺ) et a dit : « Ô Messager d’Allah, montre-moi une œuvre qui fera que Dieu m’aime et que les gens m’aiment. » Il (ﷺ) répondit : « Détache-toi du monde, Allah t’aimera. Détache-toi de ce que possèdent les gens, les gens t’aimeront. » Un hadith bon rapporté par Ibn Majah et d’autres, avec une bonne chaîne",
+    "fr": "Selon Abou al-‘Abbas Sahl ibn Sa’d as-Sa’idi (qu’Allah l’agrée), qui a dit : Un homme est venu voir le Prophète (ﷺ) et a dit : « Ô Messager d’Allah, montre-moi une œuvre qui fera que Allah m’aime et que les gens m’aiment. » Il (ﷺ) répondit : « Détache-toi du monde, Allah t’aimera. Détache-toi de ce que possèdent les gens, les gens t’aimeront. » Un hadith bon rapporté par Ibn Majah et d’autres, avec une bonne chaîne",
     "source": "Ibn Mājah",
     "grade": "ḥasan",
     "lesson": "Se détacher du monde mène à l'amour d'Allah ; se détacher de ce que possèdent les gens mène à leur amour.",

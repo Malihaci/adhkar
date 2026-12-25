@@ -648,7 +648,7 @@ const ajouts: Dhikr[] = [
     phonetic:
       "Allâhu akbar, Allâhu akbar, Allâhu akbaru min khalqihi jamî'â, Allâhu a'azzu mimmâ akhâfu wa ahdhar, a'ûdhu bi-llâhi lladhî lâ ilâha illâ huwa, al-mumsiki s-samâwâti s-sab'a an yaqa'na 'alâ l-ardi illâ bi-idhnih, min sharri Iblîsa wa junûdihi wa atbâ'ihi wa ashyâ'ihi mina l-jinni wa l-ins. Ilâhî kun lanâ jârâ (3 fois) min sharrihim, jalla thanâ'uk, wa tabâraka smuk, wa lâ ilâha ghayruk",
     translation:
-      "Allah est le plus grand, Allah est le plus grand, Allah est plus grand que toute Sa création. Allah est plus puissant que ce que je crains et redoute. Je cherche refuge auprès d'Allah — nulle divinité sauf Lui —, qui retient les sept cieux de tomber sur la terre sauf par Sa permission, contre le mal d'Iblîs, de ses armées, de ses suivants et de ses partisans, djinns et humains. Mon Dieu, sois notre protecteur contre leur mal (3 fois). Majestueuse est Ta louange, béni est Ton nom, et il n'y a pas de divinité autre que Toi.",
+      "Allah est le plus grand, Allah est le plus grand, Allah est plus grand que toute Sa création. Allah est plus puissant que ce que je crains et redoute. Je cherche refuge auprès d'Allah — nulle divinité sauf Lui —, qui retient les sept cieux de tomber sur la terre sauf par Sa permission, contre le mal d'Iblîs, de ses armées, de ses suivants et de ses partisans, djinns et humains. Allah, sois notre protecteur contre leur mal (3 fois). Majestueuse est Ta louange, béni est Ton nom, et il n'y a pas de divinité autre que Toi.",
     translationStatus: "draft",
     repetitions: 1,
     explanation:
