@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { DuaCollection } from "@/components/DuaCollection";
-import { duasProphete } from "@/data/duas-prophete";
+import { DUA_PROPHETE_THEMES, duasProphete } from "@/data/duas-prophete";
 
 export const Route = createFileRoute("/duas-prophete")({
   head: () => ({ meta: [{ title: "Duʿāʾ du Prophète ﷺ" }, { name: "description", content: "Invocations du Prophète ﷺ avec leurs sources." }] }),
@@ -21,7 +21,8 @@ function Page() {
       path="/duas-prophete"
       index={i}
       onOpen={(n) => void navigate({ to: "/duas-prophete", search: { i: n } })}
-      note="Recueils de ʿAbd al-Muḥsin al-ʿAbbâd (« Adʿiyat an-Nabî ﷺ ») et de ʿAbd ar-Razzâq al-Badr (« Jawâmiʿ min adʿiyat an-Nabî ﷺ »). Références et degrés : ceux des livres. Traductions en brouillon, à relire."
+      sections={DUA_PROPHETE_THEMES}
+      note="Recueil unique tiré des livres d'adʿiya, sans doublons. Les invocations faibles (ḍaʿīf) sont signalées : ne les attribue pas avec certitude au Prophète ﷺ. Traductions en brouillon, à relire. Les invocations du Coran sont dans « Duʿāʾ du Coran »."
     />
   );
 }

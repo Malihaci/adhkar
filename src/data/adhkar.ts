@@ -45,6 +45,10 @@ export interface Dhikr {
   validationStatus?: "verified_source" | "needs_review";
   /** "draft" : traduction française faite par Claude, à relire (affichée comme telle). */
   translationStatus?: "draft";
+  /** Hadith faible (ḍaʿīf) : signalé à l'écran, dans les listes et au partage. */
+  weak?: boolean;
+  /** Degré non vérifié : signalé de la même façon. */
+  unverified?: boolean;
   /**
    * Renseigné UNIQUEMENT quand ce dhikr est un texte coranique exact (ex.
    * Āyat al-Kursī, Al-Ikhlāṣ, Al-Falaq, An-Nās) : verseKeys exacts, dans

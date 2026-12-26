@@ -1,3 +1,4 @@
+import { WeakBadge } from "@/components/WeakBadge";
 import { FloatingNav } from "@/components/FloatingNav";
 import { PlusSheet } from "@/components/PlusSheet";
 import { useImmersive } from "@/lib/useImmersive";
@@ -379,6 +380,7 @@ export function DhikrViewer({
             <h1 className="font-display text-xl font-bold leading-snug text-foreground sm:text-2xl">
               {dhikr.title}
             </h1>
+            <WeakBadge dhikr={dhikr} />
             {banner && <p className="mt-0.5 text-xs font-semibold text-primary">{banner}</p>}
             {showFrancais && quandFr && (
               <p className="mt-1 text-xs leading-snug text-gold">

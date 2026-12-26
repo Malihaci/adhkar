@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowLeft, Search, Star } from "lucide-react";
 import { DhikrViewer } from "@/components/DhikrViewer";
 import { LangToggle, useAdhkarLang } from "@/components/LangToggle";
+import { WeakBadge } from "@/components/WeakBadge";
 import { quranRefLabel } from "@/data/surah-names";
 import type { Dhikr } from "@/data/adhkar";
 import { useSmartBack } from "@/lib/nav";
@@ -27,6 +28,7 @@ export function DuaCollection({ title, titleAr, list, path, index, onOpen, secti
   const [lang, setLang] = useAdhkarLang();
   const ar = lang === "ar";
   const [query, setQuery] = useState("");
+  const [theme, setTheme] = useState<string | null>(null);
   const goBack = useSmartBack("/");
   const { isFavorite, toggle } = useFavorites();
 
@@ -37,6 +39,7 @@ export function DuaCollection({ title, titleAr, list, path, index, onOpen, secti
   const q = normalizeText(query);
   const shown = list
     .map((d, i) => ({ d, i }))
+    .filter(({ d }) => q || !theme || d.theme === theme)
     .filter(({ d }) => !q || normalizeText(`${d.title} ${d.arabic} ${d.translation} ${d.phonetic} ${d.reference}`).includes(q));
 
   return (
@@ -70,6 +73,22 @@ export function DuaCollection({ title, titleAr, list, path, index, onOpen, secti
         />
       </label>
 
+      {sections && !q && (
+        <div className="mb-3 flex flex-wrap gap-2">
+          {[[null, "Tout"] as const, ...Object.entries(sections)].map(([key, label]) => (
+            <button
+              key={key ?? "tout"}
+              type="button"
+              onClick={() => setTheme(key)}
+              aria-pressed={theme === key}
+              className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${theme === key ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+
       <ul className="space-y-2">
         {shown.map(({ d, i }, n) => (
           <li key={d.id}>
@@ -83,6 +102,7 @@ export function DuaCollection({ title, titleAr, list, path, index, onOpen, secti
                 className="surface-card block w-full rounded-2xl py-3 pe-12 ps-4 text-left transition hover:border-primary/40"
               >
                 <span className="block font-medium text-foreground">{d.title}</span>
+                <WeakBadge dhikr={d} />
                 <span lang="ar" dir="rtl" className="mt-1 block truncate pb-1 text-right font-arabic text-lg leading-[2] text-primary">
                   {d.arabic}
                 </span>

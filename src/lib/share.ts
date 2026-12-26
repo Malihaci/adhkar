@@ -24,6 +24,7 @@ const CATEGORY_ROUTE: Record<DhikrCategory, string> = {
 export function buildDhikrShareText(dhikr: Dhikr, index?: number): string {
   const lines = [dhikr.arabic, "", dhikr.translation];
   if (dhikr.reference) lines.push("", dhikr.reference);
+  if (dhikr.weak) lines.push("⚠ Hadith faible (ḍaʿīf) : ne pas l'attribuer avec certitude au Prophète ﷺ.");
   if (typeof window !== "undefined") {
     const route = CATEGORY_ROUTE[dhikr.category];
     if (route) {
