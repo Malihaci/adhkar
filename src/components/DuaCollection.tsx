@@ -1,6 +1,24 @@
-import { useState } from "react";
-import { ArrowLeft, Search, Star } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import {
+  ArrowLeft,
+  BookOpen,
+  CloudRain,
+  Compass,
+  HandHeart,
+  Landmark,
+  LayoutGrid,
+  Moon,
+  Repeat2,
+  ScrollText,
+  Search,
+  ShieldPlus,
+  Sparkles,
+  Star,
+  Sun,
+  Users,
+} from "lucide-react";
 import { DhikrViewer } from "@/components/DhikrViewer";
+import { HUB_COLORS, HubCardBody, HubGrid, hubCardClass } from "@/components/HubCard";
 import { LangToggle, useAdhkarLang } from "@/components/LangToggle";
 import { WeakBadge } from "@/components/WeakBadge";
 import { quranRefLabel } from "@/data/surah-names";
@@ -9,38 +27,80 @@ import { useSmartBack } from "@/lib/nav";
 import { normalizeText } from "@/lib/normalize";
 import { useFavorites } from "@/lib/storage";
 
+/** Icône et nom arabe de chaque carte de thème. */
+const THEME_CARDS: Record<string, { ar: string; icon: ReactNode }> = {
+  pardon: { ar: "التوبة والاستغفار", icon: <Repeat2 /> },
+  refuge: { ar: "الاستعاذة", icon: <ShieldPlus /> },
+  guidee: { ar: "الهداية والقلب", icon: <Compass /> },
+  bien: { ar: "الدنيا والآخرة", icon: <Sun /> },
+  priere: { ar: "في الصلاة", icon: <Landmark /> },
+  matinsoir: { ar: "الصباح والمساء والنوم", icon: <Moon /> },
+  epreuve: { ar: "الكرب والمرض", icon: <CloudRain /> },
+  louange: { ar: "الحمد والصلاة على النبي ﷺ", icon: <HandHeart /> },
+  occasions: { ar: "أحوال الحياة", icon: <Users /> },
+  coran: { ar: "من القرآن", icon: <BookOpen /> },
+  hadith: { ar: "من السنة", icon: <ScrollText /> },
+};
+
 interface Props {
   title: string;
   titleAr: string;
   list: Dhikr[];
   path: "/duas-prophete" | "/istighfar";
-  /** Position ouverte en lecture (sinon : la liste). */
+  /** Carte choisie : un thème (lecture directe) ou « all » (la liste). Absente : les cartes. */
+  theme?: string;
+  /** Position ouverte en lecture, dans le thème choisi ou dans tout le recueil. */
   index?: number;
-  onOpen: (i: number) => void;
-  /** Titres intercalés dans la liste, par thème. */
-  sections?: Record<string, string>;
-  /** Sources, affichées sous la liste. */
+  /** Invocation ouverte par un lien partagé. */
+  dhikrId?: string;
+  onNavigate: (search: { t?: string; i?: number }) => void;
+  /** Thèmes : une carte chacun, et un titre dans la liste. */
+  sections: Record<string, string>;
+  /** Sources, affichées en bas de page. */
   note: string;
 }
 
-/** Recueil de duʿāʾ : liste avec recherche, puis lecture une par une. */
-export function DuaCollection({ title, titleAr, list, path, index, onOpen, sections, note }: Props) {
+/** Recueil de duʿāʾ : cartes par thème (lecture directe), ou « Tout » (liste avec recherche). */
+export function DuaCollection({ title, titleAr, list, path, theme, index, dhikrId, onNavigate, sections, note }: Props) {
   const [lang, setLang] = useAdhkarLang();
   const ar = lang === "ar";
   const [query, setQuery] = useState("");
-  const [theme, setTheme] = useState<string | null>(null);
   const goBack = useSmartBack("/");
   const { isFavorite, toggle } = useFavorites();
 
-  if (index !== undefined && Number.isFinite(index)) {
-    return <DhikrViewer list={list} accent="gold" label={title} backTo={path} initialIndex={index} persist={false} />;
+  const picked = theme && theme !== "all" && sections[theme] ? theme : null;
+  const shared = dhikrId ? list.findIndex((d) => d.id === dhikrId) : -1;
+  const reading = shared >= 0 || (index !== undefined && Number.isFinite(index));
+  if (picked || reading) {
+    const inTheme = picked ? list.filter((d) => d.theme === picked) : list;
+    return (
+      <DhikrViewer
+        key={picked ?? "all"}
+        list={inTheme}
+        accent="gold"
+        label={picked ? sections[picked]! : title}
+        backTo={path}
+        initialIndex={shared >= 0 ? shared : reading ? index : 0}
+        persist={false}
+      />
+    );
   }
 
   const q = normalizeText(query);
+  const showList = !!q || theme === "all";
   const shown = list
     .map((d, i) => ({ d, i }))
-    .filter(({ d }) => q || !theme || d.theme === theme)
     .filter(({ d }) => !q || normalizeText(`${d.title} ${d.arabic} ${d.translation} ${d.phonetic} ${d.reference}`).includes(q));
+  const cards = [
+    { key: "all", label: "Tout", ar: "الكل", icon: <LayoutGrid />, count: list.length },
+    ...Object.entries(sections).map(([key, label]) => ({
+      key,
+      label,
+      ar: THEME_CARDS[key]?.ar ?? label,
+      icon: THEME_CARDS[key]?.icon ?? <Sparkles />,
+      count: list.filter((d) => d.theme === key).length,
+    })),
+  ];
 
   return (
     <div className="mx-auto min-h-[100dvh] max-w-2xl bg-background px-4 pb-28 pt-4">
@@ -73,32 +133,32 @@ export function DuaCollection({ title, titleAr, list, path, index, onOpen, secti
         />
       </label>
 
-      {sections && !q && (
-        <div className="mb-3 flex flex-wrap gap-2">
-          {[[null, "Tout"] as const, ...Object.entries(sections)].map(([key, label]) => (
+      {!showList && (
+        <HubGrid>
+          {cards.map((c, n) => (
             <button
-              key={key ?? "tout"}
+              key={c.key}
               type="button"
-              onClick={() => setTheme(key)}
-              aria-pressed={theme === key}
-              className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${theme === key ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}
+              onClick={() => onNavigate({ t: c.key })}
+              className={`${hubCardClass} h-full min-h-[6.25rem] justify-center`}
             >
-              {label}
+              <HubCardBody label={c.label} arabic={c.ar} color={HUB_COLORS[n % HUB_COLORS.length]!} icon={c.icon} note={c.count} lang={lang} />
             </button>
           ))}
-        </div>
+        </HubGrid>
       )}
 
+      {showList && (
       <ul className="space-y-2">
         {shown.map(({ d, i }, n) => (
           <li key={d.id}>
-            {sections && d.theme && d.theme !== shown[n - 1]?.d.theme && (
+            {d.theme && d.theme !== shown[n - 1]?.d.theme && (
               <h2 className="mb-2 mt-4 font-display text-base font-semibold">{sections[d.theme]}</h2>
             )}
             <div className="relative">
               <button
                 type="button"
-                onClick={() => onOpen(i)}
+                onClick={() => onNavigate({ t: "all", i })}
                 className="surface-card block w-full rounded-2xl py-3 pe-12 ps-4 text-left transition hover:border-primary/40"
               >
                 <span className="block font-medium text-foreground">{d.title}</span>
@@ -128,6 +188,7 @@ export function DuaCollection({ title, titleAr, list, path, index, onOpen, secti
           </li>
         )}
       </ul>
+      )}
       <p className="mt-5 text-xs leading-relaxed text-muted-foreground">{note}</p>
     </div>
   );

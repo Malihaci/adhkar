@@ -29,7 +29,9 @@ export function buildDhikrShareText(dhikr: Dhikr, index?: number): string {
     const route = CATEGORY_ROUTE[dhikr.category];
     if (route) {
       const url = new URL(route, window.location.origin);
-      if (typeof index === "number") url.searchParams.set("i", String(index));
+      // Recueils par thème : la position change selon la carte ouverte, on partage l'identifiant.
+      if (dhikr.category === "prophete" || dhikr.category === "istighfar") url.searchParams.set("d", dhikr.id);
+      else if (typeof index === "number") url.searchParams.set("i", String(index));
       lines.push("", url.toString());
     }
   }
