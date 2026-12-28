@@ -2,7 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { BookOpen } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { SourceInfo } from "@/components/SourceInfo";
-import { afterReadingDua, anasKhatmaPractice, khatmaCaution, khatmaInvitation } from "@/data/khatma";
+import {
+  afterReadingDua,
+  anasKhatmaPractice,
+  khatmaCaution,
+  khatmaInvitation,
+  nawawiKhatmDuas,
+} from "@/data/khatma";
 
 export const Route = createFileRoute("/khatma")({
   head: () => ({
@@ -78,6 +84,28 @@ function KhatmaPage() {
         <div className="surface-card space-y-2 p-5">
           <p className="text-sm leading-relaxed text-foreground">{khatmaInvitation}</p>
         </div>
+
+        <h2 className="px-1 pt-2 font-display text-base font-semibold text-foreground">
+          Les invocations proposées par an-Nawawī
+        </h2>
+        <p className="px-1 text-sm leading-relaxed text-muted-foreground">
+          Dans at-Tibyān, an-Nawawī (m. 676 H) recommande d'invoquer après le khatm et propose ces invocations. Ce n'est pas
+          une formule transmise du Prophète ﷺ : chacun peut invoquer avec ses propres mots. Traductions en brouillon.
+        </p>
+        {nawawiKhatmDuas.map((d) => (
+          <div key={d.title} className="surface-card space-y-2 p-5">
+            <h3 className="font-display text-sm font-semibold text-foreground">{d.title}</h3>
+            <p lang="ar" dir="rtl" className="font-arabic text-right text-xl leading-[2.2] text-primary">
+              {d.arabic}
+            </p>
+            <p className="text-sm leading-relaxed text-foreground">{d.translationFr}</p>
+          </div>
+        ))}
+        <p className="px-1 text-xs leading-relaxed text-muted-foreground">
+          Source : an-Nawawī, at-Tibyān fī ādāb ḥamalat al-Qurʾān, p. 160-162. Quant à la longue invocation attribuée à Ibn
+          Taymiyya, imprimée dans certains Mushaf, Ibn Bāz dit ne pas connaître la véracité de cette attribution et ne l'avoir
+          trouvée dans aucun de ses livres (Majmūʿ Fatāwā, 11/358).
+        </p>
       </div>
     </AppShell>
   );
