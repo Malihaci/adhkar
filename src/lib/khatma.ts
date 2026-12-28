@@ -81,6 +81,27 @@ export function addDaysISO(iso: string, days: number): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
+export const PRAYERS_WITH_READING = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"] as const;
+export type ReadingPrayer = (typeof PRAYERS_WITH_READING)[number];
+/** Après l'heure d'une prière, on propose encore de lire « après » elle pendant ce délai. */
+const AFTER_PRAYER_GRACE_MIN = 60;
+
+/** Prières du jour après lesquelles on peut encore lire. */
+export function prayersStillOpen(timings: Record<ReadingPrayer, string>, now = new Date()): ReadingPrayer[] {
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  return PRAYERS_WITH_READING.filter((k) => {
+    const [h, m] = timings[k].split(":").map((x) => parseInt(x, 10));
+    return h! * 60 + m! + AFTER_PRAYER_GRACE_MIN >= nowMin;
+  });
+}
+
+/** « 3 » ou « 3 à 4 » : répartition de `pages` sur `parts`. */
+export function splitLabel(pages: number, parts: number): string {
+  const min = Math.floor(pages / parts);
+  const max = Math.ceil(pages / parts);
+  return min === max || min === 0 ? String(max) : `${min} à ${max}`;
+}
+
 export interface WirdState {
   id: string;
   /** Page du Mushaf où la lecture commence (1 par défaut) : le programme couvre startPage → 604. */

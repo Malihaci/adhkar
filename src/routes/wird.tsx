@@ -13,10 +13,15 @@ import {
   effectiveSchedule,
   encodeKhatmaShare,
   isUpcoming,
+  prayersStillOpen,
+  PRAYERS_WITH_READING,
+  splitLabel,
   todayISO,
   TOTAL_MUSHAF_PAGES,
   type WirdState,
 } from "@/lib/khatma";
+import { PRAYER_LABELS, usePrayerTimings } from "@/lib/prayerTimes";
+import { hijriParts } from "@/lib/dateFr";
 import { cn } from "@/lib/utils";
 
 interface WirdSearch {
@@ -82,6 +87,45 @@ function formatDay(iso: string): string {
   return new Date(iso + "T00:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 }
 
+/** Veille du prochain 1er Ramadan (calendrier Umm al-Qurā, avec le décalage choisi), à partir de `startISO`. */
+function eveOfRamadan(startISO: string): string {
+  for (let i = 1; i <= 400; i++) {
+    const h = hijriParts(new Date(addDaysISO(startISO, i) + "T12:00:00"));
+    if (h && h.month === 9 && h.day === 1) return addDaysISO(startISO, i - 1);
+  }
+  return "";
+}
+
+const END_PRESETS: { id: string; label: string; end: (start: string) => string }[] = [
+  { id: "ramadan", label: "Avant Ramadan", end: eveOfRamadan },
+  { id: "30", label: "30 jours", end: (s) => addDaysISO(s, 29) },
+  { id: "60", label: "60 jours", end: (s) => addDaysISO(s, 59) },
+  { id: "90", label: "90 jours", end: (s) => addDaysISO(s, 89) },
+];
+
+/** Ce qui reste à lire aujourd'hui, réparti sur les prières encore à venir. */
+function PrayerSplit({ startPage, endPage }: { startPage: number; endPage: number }) {
+  const [lastPage] = useLocalState<number>("quran-last-page", 1);
+  const { timings } = usePrayerTimings();
+  const from = lastPage > startPage && lastPage <= endPage ? lastPage : startPage;
+  const left = endPage - from + 1;
+  const open = timings ? prayersStillOpen(timings) : null;
+  const names = (open ?? []).slice(0, Math.min(open?.length ?? 0, left)).map((k) => PRAYER_LABELS[k]);
+  const pages = (n: number) => `${splitLabel(left, n)} page${Math.ceil(left / n) > 1 ? "s" : ""}`;
+  return (
+    <p className="rounded-xl bg-primary/10 px-3 py-2 text-xs leading-relaxed text-foreground">
+      <span className="font-semibold">
+        Reste {left} page{left > 1 ? "s" : ""} aujourd'hui.
+      </span>{" "}
+      {!open
+        ? `Environ ${pages(PRAYERS_WITH_READING.length)} après chaque prière.`
+        : names.length === 0
+          ? "Tu peux les lire ce soir."
+          : `Environ ${pages(names.length)} après ${names.join(", ")}.`}
+    </p>
+  );
+}
+
 function createWirdStateFromJoin(joined: {
   name?: string;
   durationDays: number;
@@ -132,10 +176,10 @@ function JoinPreview({
 
 function CreateWird({ onCreate }: { onCreate: (w: WirdState) => void }) {
   const [mode, setMode] = useState<"perso" | "groupe">("perso");
-  const [basis, setBasis] = useState<"duree" | "pages" | "dates">("dates");
+  const [basis, setBasis] = useState<"dates" | "pages">("dates");
   const [startDate, setStartDate] = useState(todayISO);
-  const [endDate, setEndDate] = useState("");
-  const [custom, setCustom] = useState("");
+  const [customEnd, setCustomEnd] = useState("");
+  const [preset, setPreset] = useState<string | null>(null);
   const [customPages, setCustomPages] = useState("");
   const [groupName, setGroupName] = useState("");
   const [startPageInput, setStartPageInput] = useState("");
@@ -157,6 +201,7 @@ function CreateWird({ onCreate }: { onCreate: (w: WirdState) => void }) {
     else startGroup(days);
   };
 
+  const endDate = preset && startDate ? (END_PRESETS.find((p) => p.id === preset)?.end(startDate) ?? "") : customEnd;
   const dateDays = startDate && endDate ? daysBetweenInclusive(startDate, endDate) : 0;
   const perDayMin = dateDays > 0 ? Math.floor(pagesLeft / dateDays) : 0;
   const perDayMax = dateDays > 0 ? Math.ceil(pagesLeft / dateDays) : 0;
@@ -199,23 +244,6 @@ function CreateWird({ onCreate }: { onCreate: (w: WirdState) => void }) {
         />
       )}
 
-      <div className="surface-card space-y-1.5 rounded-2xl p-3">
-        <label htmlFor="wird-start-page" className="text-xs font-semibold text-foreground">
-          Commencer à la page
-        </label>
-        <input
-          id="wird-start-page"
-          inputMode="numeric"
-          value={startPageInput}
-          onChange={(e) => setStartPageInput(e.target.value.replace(/\D/g, "").slice(0, 3))}
-          placeholder="1 (début du Coran) — ex. 293 pour Al-Kahf"
-          className="h-11 w-full rounded-xl border border-border bg-background px-4 text-sm"
-        />
-        <p className="text-[11px] text-muted-foreground">
-          La lecture commence à la page {startPage} et va jusqu'à la page {TOTAL_MUSHAF_PAGES} ({pagesLeft} pages).
-        </p>
-      </div>
-
       <div className="flex gap-1 rounded-full border border-border p-1">
         <button
           onClick={() => setBasis("dates")}
@@ -224,16 +252,7 @@ function CreateWird({ onCreate }: { onCreate: (w: WirdState) => void }) {
             basis === "dates" ? "bg-secondary text-foreground" : "text-muted-foreground",
           )}
         >
-          Dates
-        </button>
-        <button
-          onClick={() => setBasis("duree")}
-          className={cn(
-            "flex-1 rounded-full py-2 text-xs font-semibold transition",
-            basis === "duree" ? "bg-secondary text-foreground" : "text-muted-foreground",
-          )}
-        >
-          Durée
+          Date de fin
         </button>
         <button
           onClick={() => setBasis("pages")}
@@ -248,6 +267,23 @@ function CreateWird({ onCreate }: { onCreate: (w: WirdState) => void }) {
 
       {basis === "dates" ? (
         <div className="surface-card space-y-3 rounded-2xl p-3">
+          <p className="text-xs font-semibold text-foreground">Je veux finir</p>
+          <div className="grid grid-cols-2 gap-2">
+            {END_PRESETS.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => setPreset(p.id)}
+                aria-pressed={preset === p.id}
+                className={cn(
+                  "h-11 rounded-xl border text-sm font-semibold transition active:scale-95",
+                  preset === p.id ? "border-primary bg-primary text-primary-foreground" : "border-border",
+                )}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
           <div className="grid grid-cols-2 gap-2">
             <label className="block text-xs font-semibold text-foreground">
               Début
@@ -264,7 +300,10 @@ function CreateWird({ onCreate }: { onCreate: (w: WirdState) => void }) {
                 type="date"
                 value={endDate}
                 min={startDate}
-                onChange={(e) => setEndDate(e.target.value)}
+                onChange={(e) => {
+                  setPreset(null);
+                  setCustomEnd(e.target.value);
+                }}
                 className="mt-1 h-11 w-full min-w-0 rounded-xl border border-border bg-background px-3 text-sm font-normal"
               />
             </label>
@@ -280,13 +319,24 @@ function CreateWird({ onCreate }: { onCreate: (w: WirdState) => void }) {
                   {pagesLeft} pages sur {dateDays} jour{dateDays > 1 ? "s" : ""}
                   {dateDays > pagesLeft ? ` (terminé en ${pagesLeft} jours à 1 page par jour)` : ""}
                 </p>
+                {perDayMax >= PRAYERS_WITH_READING.length && (
+                  <p className="mt-1 text-xs font-medium text-foreground">
+                    Soit environ {splitLabel(perDayMax, PRAYERS_WITH_READING.length)} pages après
+                    chaque prière
+                  </p>
+                )}
               </>
             ) : (
               <p className="text-xs text-muted-foreground">
-                {endDate ? "La date de fin doit suivre la date de début." : "Choisis la date de fin."}
+                {endDate ? "La date de fin doit suivre la date de début." : "Choisis quand finir."}
               </p>
             )}
           </div>
+          {preset === "ramadan" && (
+            <p className="text-center text-[11px] text-muted-foreground">
+              Date calculée (Umm al-Qurā) : elle peut différer d'un jour de l'annonce du Ramadan.
+            </p>
+          )}
           <button
             onClick={startFromDates}
             disabled={dateDays <= 0 || (mode === "groupe" && !groupName.trim())}
@@ -295,44 +345,6 @@ function CreateWird({ onCreate }: { onCreate: (w: WirdState) => void }) {
             Créer
           </button>
         </div>
-      ) : basis === "duree" ? (
-        <>
-          <div className="grid grid-cols-3 gap-2">
-            {[30, 60, 90].map((d) => (
-              <button
-                key={d}
-                onClick={() => (mode === "perso" ? start(d) : startGroup(d))}
-                disabled={mode === "groupe" && !groupName.trim()}
-                className="surface-card flex flex-col items-center gap-1 rounded-2xl px-3 py-4 transition hover:-translate-y-0.5 hover:border-gold/40 disabled:opacity-40"
-              >
-                <span className="font-display text-xl font-bold text-gold">{d}</span>
-                <span className="text-xs text-muted-foreground">jours</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <input
-              inputMode="numeric"
-              value={custom}
-              onChange={(e) => setCustom(e.target.value.replace(/\D/g, ""))}
-              placeholder="Durée personnalisée (jours)"
-              className="h-12 flex-1 rounded-2xl border border-border bg-background px-4 text-sm"
-            />
-            <button
-              onClick={() => {
-                const d = Number(custom);
-                if (d <= 0) return;
-                if (mode === "perso") start(d);
-                else startGroup(d);
-              }}
-              disabled={!custom || (mode === "groupe" && !groupName.trim())}
-              className="h-12 shrink-0 rounded-2xl bg-primary px-5 text-sm font-semibold text-primary-foreground disabled:opacity-40"
-            >
-              Créer
-            </button>
-          </div>
-        </>
       ) : (
         <>
           <div className="grid grid-cols-4 gap-2">
@@ -372,6 +384,30 @@ function CreateWird({ onCreate }: { onCreate: (w: WirdState) => void }) {
           )}
         </>
       )}
+
+      <details>
+        <summary className="cursor-pointer py-1 text-center text-xs font-medium text-muted-foreground underline">
+          Options (page de départ{startPage > 1 ? ` : ${startPage}` : ""})
+        </summary>
+        <div className="mt-2">
+      <div className="surface-card space-y-1.5 rounded-2xl p-3">
+        <label htmlFor="wird-start-page" className="text-xs font-semibold text-foreground">
+          Commencer à la page
+        </label>
+        <input
+          id="wird-start-page"
+          inputMode="numeric"
+          value={startPageInput}
+          onChange={(e) => setStartPageInput(e.target.value.replace(/\D/g, "").slice(0, 3))}
+          placeholder="1 (début du Coran) — ex. 293 pour Al-Kahf"
+          className="h-11 w-full rounded-xl border border-border bg-background px-4 text-sm"
+        />
+        <p className="text-[11px] text-muted-foreground">
+          La lecture commence à la page {startPage} et va jusqu'à la page {TOTAL_MUSHAF_PAGES} ({pagesLeft} pages).
+        </p>
+      </div>
+        </div>
+      </details>
 
       <p className="text-center text-xs text-muted-foreground">
         Les pages à lire sont réparties automatiquement, sans trou ni répétition.
@@ -493,6 +529,7 @@ function ActiveWird({
             style={{ width: `${(wird.lastCompletedDay / totalDays) * 100}%` }}
           />
         </div>
+        {!isUpcoming(wird) && <PrayerSplit startPage={today.startPage} endPage={today.endPage} />}
         <p className="text-xs text-muted-foreground">
           Jour {today.day}/{totalDays} · fin prévue le {formatDay(addDaysISO(wird.startDateISO, totalDays - 1))}
         </p>
