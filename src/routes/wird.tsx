@@ -4,12 +4,16 @@ import { Check, ChevronRight, Share2, Sparkles, Users } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { useLocalState } from "@/lib/storage";
 import {
+  addDaysISO,
   buildKhatmaSchedule,
   createWirdState,
+  daysBetweenInclusive,
   daysElapsedSince,
   decodeKhatmaShare,
   effectiveSchedule,
   encodeKhatmaShare,
+  isUpcoming,
+  todayISO,
   TOTAL_MUSHAF_PAGES,
   type WirdState,
 } from "@/lib/khatma";
@@ -74,6 +78,10 @@ function WirdPage() {
   );
 }
 
+function formatDay(iso: string): string {
+  return new Date(iso + "T00:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+}
+
 function createWirdStateFromJoin(joined: {
   name?: string;
   durationDays: number;
@@ -124,7 +132,9 @@ function JoinPreview({
 
 function CreateWird({ onCreate }: { onCreate: (w: WirdState) => void }) {
   const [mode, setMode] = useState<"perso" | "groupe">("perso");
-  const [basis, setBasis] = useState<"duree" | "pages">("duree");
+  const [basis, setBasis] = useState<"duree" | "pages" | "dates">("dates");
+  const [startDate, setStartDate] = useState(todayISO);
+  const [endDate, setEndDate] = useState("");
   const [custom, setCustom] = useState("");
   const [customPages, setCustomPages] = useState("");
   const [groupName, setGroupName] = useState("");
@@ -145,6 +155,16 @@ function CreateWird({ onCreate }: { onCreate: (w: WirdState) => void }) {
     const days = Math.ceil(pagesLeft / pagesPerDay);
     if (mode === "perso") start(days);
     else startGroup(days);
+  };
+
+  const dateDays = startDate && endDate ? daysBetweenInclusive(startDate, endDate) : 0;
+  const perDayMin = dateDays > 0 ? Math.floor(pagesLeft / dateDays) : 0;
+  const perDayMax = dateDays > 0 ? Math.ceil(pagesLeft / dateDays) : 0;
+  const startFromDates = () => {
+    if (dateDays <= 0 || (mode === "groupe" && !groupName.trim())) return;
+    // Jamais plus de jours que de pages : une page au minimum par jour.
+    const days = Math.min(dateDays, pagesLeft);
+    onCreate(createWirdState(days, mode === "groupe" ? groupName.trim() : undefined, startPage, startDate));
   };
 
   return (
@@ -192,11 +212,20 @@ function CreateWird({ onCreate }: { onCreate: (w: WirdState) => void }) {
           className="h-11 w-full rounded-xl border border-border bg-background px-4 text-sm"
         />
         <p className="text-[11px] text-muted-foreground">
-          La lecture démarre aujourd'hui à la page {startPage} et va jusqu'à la page {TOTAL_MUSHAF_PAGES} ({pagesLeft} pages).
+          La lecture commence à la page {startPage} et va jusqu'à la page {TOTAL_MUSHAF_PAGES} ({pagesLeft} pages).
         </p>
       </div>
 
       <div className="flex gap-1 rounded-full border border-border p-1">
+        <button
+          onClick={() => setBasis("dates")}
+          className={cn(
+            "flex-1 rounded-full py-2 text-xs font-semibold transition",
+            basis === "dates" ? "bg-secondary text-foreground" : "text-muted-foreground",
+          )}
+        >
+          Dates
+        </button>
         <button
           onClick={() => setBasis("duree")}
           className={cn(
@@ -217,7 +246,56 @@ function CreateWird({ onCreate }: { onCreate: (w: WirdState) => void }) {
         </button>
       </div>
 
-      {basis === "duree" ? (
+      {basis === "dates" ? (
+        <div className="surface-card space-y-3 rounded-2xl p-3">
+          <div className="grid grid-cols-2 gap-2">
+            <label className="block text-xs font-semibold text-foreground">
+              Début
+              <input
+                type="date"
+                value={startDate}
+                onChange={(e) => setStartDate(e.target.value)}
+                className="mt-1 h-11 w-full min-w-0 rounded-xl border border-border bg-background px-3 text-sm font-normal"
+              />
+            </label>
+            <label className="block text-xs font-semibold text-foreground">
+              Fin
+              <input
+                type="date"
+                value={endDate}
+                min={startDate}
+                onChange={(e) => setEndDate(e.target.value)}
+                className="mt-1 h-11 w-full min-w-0 rounded-xl border border-border bg-background px-3 text-sm font-normal"
+              />
+            </label>
+          </div>
+          <div className="rounded-xl bg-primary/10 px-3 py-3 text-center" aria-live="polite">
+            {dateDays > 0 ? (
+              <>
+                <p className="font-display text-2xl font-bold text-primary">
+                  {perDayMin === perDayMax || perDayMin === 0 ? perDayMax : `${perDayMin} à ${perDayMax}`} page
+                  {perDayMax > 1 ? "s" : ""} par jour
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {pagesLeft} pages sur {dateDays} jour{dateDays > 1 ? "s" : ""}
+                  {dateDays > pagesLeft ? ` (terminé en ${pagesLeft} jours à 1 page par jour)` : ""}
+                </p>
+              </>
+            ) : (
+              <p className="text-xs text-muted-foreground">
+                {endDate ? "La date de fin doit suivre la date de début." : "Choisis la date de fin."}
+              </p>
+            )}
+          </div>
+          <button
+            onClick={startFromDates}
+            disabled={dateDays <= 0 || (mode === "groupe" && !groupName.trim())}
+            className="h-12 w-full rounded-2xl bg-primary text-sm font-semibold text-primary-foreground disabled:opacity-40"
+          >
+            Créer
+          </button>
+        </div>
+      ) : basis === "duree" ? (
         <>
           <div className="grid grid-cols-3 gap-2">
             {[30, 60, 90].map((d) => (
@@ -403,7 +481,9 @@ function ActiveWird({
             <Users className="size-4 text-primary" /> {wird.name}
           </p>
         )}
-        <p className="text-xs uppercase tracking-wide text-muted-foreground">Aujourd'hui</p>
+        <p className="text-xs uppercase tracking-wide text-muted-foreground">
+          {isUpcoming(wird) ? `Commence le ${formatDay(wird.startDateISO)}` : "Aujourd'hui"}
+        </p>
         <p className="font-display text-2xl font-bold text-foreground">
           Pages {today.startPage} → {today.endPage}
         </p>
@@ -414,7 +494,7 @@ function ActiveWird({
           />
         </div>
         <p className="text-xs text-muted-foreground">
-          Jour {today.day}/{totalDays}
+          Jour {today.day}/{totalDays} · fin prévue le {formatDay(addDaysISO(wird.startDateISO, totalDays - 1))}
         </p>
 
         {isLate && !wird.redistributedFrom && (
@@ -446,12 +526,14 @@ function ActiveWird({
         >
           <ChevronRight className="size-4" /> Continuer
         </Link>
-        <button
-          onClick={markDone}
-          className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-border text-sm font-semibold text-foreground transition active:scale-95"
-        >
-          <Check className="size-4" /> J'ai terminé la lecture d'aujourd'hui
-        </button>
+        {!isUpcoming(wird) && (
+          <button
+            onClick={markDone}
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl border border-border text-sm font-semibold text-foreground transition active:scale-95"
+          >
+            <Check className="size-4" /> J'ai terminé la lecture d'aujourd'hui
+          </button>
+        )}
       </div>
 
       <div className="flex gap-2">

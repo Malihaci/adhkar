@@ -64,6 +64,23 @@ export function todayISO(): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
+/** Nombre de jours d'une date à l'autre, les deux comprises (0 ou moins si la fin précède le début). */
+export function daysBetweenInclusive(startISO: string, endISO: string): number {
+  const ms = new Date(endISO + "T00:00:00").getTime() - new Date(startISO + "T00:00:00").getTime();
+  return Math.round(ms / 86400000) + 1;
+}
+
+/** La date de départ choisie n'est pas encore arrivée. */
+export function isUpcoming(state: Pick<WirdState, "startDateISO">): boolean {
+  return state.startDateISO > todayISO();
+}
+
+export function addDaysISO(iso: string, days: number): string {
+  const d = new Date(iso + "T00:00:00");
+  d.setDate(d.getDate() + days);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 export interface WirdState {
   id: string;
   /** Page du Mushaf où la lecture commence (1 par défaut) : le programme couvre startPage → 604. */
@@ -80,13 +97,18 @@ export interface WirdState {
   redistributedFrom?: { fromDay: number; fromPage: number };
 }
 
-export function createWirdState(durationDays: number, name?: string, startPage = 1): WirdState {
+export function createWirdState(
+  durationDays: number,
+  name?: string,
+  startPage = 1,
+  startDateISO = todayISO(),
+): WirdState {
   return {
     id: `wird-${Date.now()}`,
     startPage: Math.min(TOTAL_MUSHAF_PAGES, Math.max(1, Math.floor(startPage) || 1)),
     name,
     durationDays,
-    startDateISO: todayISO(),
+    startDateISO,
     lastCompletedDay: 0,
     createdAt: new Date().toISOString(),
     isGroup: !!name,
@@ -139,7 +161,7 @@ export function getWirdResumeTarget(
   wird: WirdState | null,
   lastMushafPage: number | null,
 ): WirdResumeTarget | null {
-  if (!wird) return null;
+  if (!wird || isUpcoming(wird)) return null;
   const schedule = effectiveSchedule(wird);
   const totalDays = schedule.length;
   if (wird.lastCompletedDay >= totalDays) return null; // Khatma entière terminée

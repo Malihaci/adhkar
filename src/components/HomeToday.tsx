@@ -2,7 +2,7 @@ import { BookOpen, Moon, Sparkles, Sunrise } from "lucide-react";
 import { morningAdhkar, eveningAdhkar } from "@/data/adhkar";
 import { coucherAdhkar } from "@/data/adhkar-occasions";
 import { useLocalState } from "@/lib/storage";
-import { daysElapsedSince, effectiveSchedule, type WirdState } from "@/lib/khatma";
+import { daysElapsedSince, effectiveSchedule, isUpcoming, type WirdState } from "@/lib/khatma";
 import { adhkarStatus } from "@/lib/todayState";
 import type { AdhkarMoment } from "@/lib/dayPeriod";
 import { ACTION_COLORS, ActionCard } from "@/components/ActionCard";
@@ -35,7 +35,7 @@ export function HomeToday({
 
   let overdue: { day: number; startPage: number; endPage: number; yesterday: boolean } | null = null;
   let today: { day: number; startPage: number; endPage: number } | null = null;
-  if (wird) {
+  if (wird && !isUpcoming(wird)) {
     const schedule = effectiveSchedule(wird);
     const next = wird.lastCompletedDay + 1;
     const elapsed = daysElapsedSince(wird.startDateISO);

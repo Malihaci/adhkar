@@ -4,7 +4,7 @@ import { morningAdhkar, eveningAdhkar } from "@/data/adhkar";
 import { coucherAdhkar } from "@/data/adhkar-occasions";
 import { SURAH_NAMES } from "@/data/surah-names";
 import { useLocalState } from "@/lib/storage";
-import { daysElapsedSince, effectiveSchedule, getWirdResumeTarget, type WirdState } from "@/lib/khatma";
+import { daysElapsedSince, effectiveSchedule, isUpcoming, getWirdResumeTarget, type WirdState } from "@/lib/khatma";
 import { adhkarStatus } from "@/lib/todayState";
 import type { AdhkarMoment } from "@/lib/dayPeriod";
 
@@ -57,7 +57,7 @@ export function HomeNow({
 
   let overdue: { day: number; startPage: number; endPage: number; yesterday: boolean } | null = null;
   let today: { day: number; startPage: number; endPage: number } | null = null;
-  if (wird) {
+  if (wird && !isUpcoming(wird)) {
     const schedule = effectiveSchedule(wird);
     const next = wird.lastCompletedDay + 1;
     const elapsed = daysElapsedSince(wird.startDateISO);
