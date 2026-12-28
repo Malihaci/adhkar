@@ -20,6 +20,7 @@ import { adhkar } from "./adhkar.ts";
 import { duasCoran } from "./duas-coran.ts";
 import { duasProphete } from "./duas-prophete.ts";
 import { istighfarList } from "./istighfar.ts";
+import { khatmDuaList } from "./khatm-duas.ts";
 import { ruqyaAdhkar } from "./adhkar-ruqya.ts";
 
 export const coucherAdhkar: Dhikr[] = [
@@ -858,4 +859,5 @@ export const ALL_ADHKAR: Dhikr[] = [
   ...ruqyaAdhkar,
   ...duasProphete,
   ...istighfarList,
+  ...khatmDuaList,
 ];

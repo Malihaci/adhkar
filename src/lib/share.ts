@@ -19,6 +19,7 @@ const CATEGORY_ROUTE: Record<DhikrCategory, string> = {
   ruqya: "/adhkar-adab",
   prophete: "/duas-prophete",
   istighfar: "/istighfar",
+  khatm: "/khatma",
 };
 
 export function buildDhikrShareText(dhikr: Dhikr, index?: number): string {
@@ -30,7 +31,7 @@ export function buildDhikrShareText(dhikr: Dhikr, index?: number): string {
     if (route) {
       const url = new URL(route, window.location.origin);
       // Recueils par thème : la position change selon la carte ouverte, on partage l'identifiant.
-      if (dhikr.category === "prophete" || dhikr.category === "istighfar") url.searchParams.set("d", dhikr.id);
+      if (dhikr.category === "prophete" || dhikr.category === "istighfar" || dhikr.category === "khatm") url.searchParams.set("d", dhikr.id);
       else if (typeof index === "number") url.searchParams.set("i", String(index));
       lines.push("", url.toString());
     }

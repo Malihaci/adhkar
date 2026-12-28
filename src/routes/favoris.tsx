@@ -36,6 +36,7 @@ const CATEGORY_LABEL: Record<DhikrCategory, string> = {
   ruqya: "Ruqya",
   prophete: "Duʿāʾ du Prophète ﷺ",
   istighfar: "Istighfār",
+  khatm: "Fin du Coran",
 };
 
 type Tab = "tous" | "adhkar" | "coran";

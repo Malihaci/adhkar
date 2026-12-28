@@ -39,6 +39,9 @@ const THEME_CARDS: Record<string, { ar: string; icon: ReactNode }> = {
   louange: { ar: "الحمد والصلاة على النبي ﷺ", icon: <HandHeart /> },
   occasions: { ar: "أحوال الحياة", icon: <Users /> },
   coran: { ar: "من القرآن", icon: <BookOpen /> },
+  apres: { ar: "بعد التلاوة", icon: <Sparkles /> },
+  mushaf: { ar: "دعاء ختم القرآن", icon: <BookOpen /> },
+  nawawi: { ar: "دعوات النووي", icon: <ScrollText /> },
   hadith: { ar: "من السنة", icon: <ScrollText /> },
 };
 
@@ -46,7 +49,7 @@ interface Props {
   title: string;
   titleAr: string;
   list: Dhikr[];
-  path: "/duas-prophete" | "/istighfar";
+  path: "/duas-prophete" | "/istighfar" | "/khatma";
   /** Carte choisie : un thème (lecture directe) ou « all » (la liste). Absente : les cartes. */
   theme?: string;
   /** Position ouverte en lecture, dans le thème choisi ou dans tout le recueil. */
@@ -58,10 +61,12 @@ interface Props {
   sections: Record<string, string>;
   /** Sources, affichées en bas de page. */
   note: string;
+  /** Contenu libre sous les cartes. */
+  extra?: ReactNode;
 }
 
 /** Recueil de duʿāʾ : cartes par thème (lecture directe), ou « Tout » (liste avec recherche). */
-export function DuaCollection({ title, titleAr, list, path, theme, index, dhikrId, onNavigate, sections, note }: Props) {
+export function DuaCollection({ title, titleAr, list, path, theme, index, dhikrId, onNavigate, sections, note, extra }: Props) {
   const [lang, setLang] = useAdhkarLang();
   const ar = lang === "ar";
   const [query, setQuery] = useState("");
@@ -189,6 +194,7 @@ export function DuaCollection({ title, titleAr, list, path, theme, index, dhikrI
         )}
       </ul>
       )}
+      {!showList && extra}
       <p className="mt-5 text-xs leading-relaxed text-muted-foreground">{note}</p>
     </div>
   );

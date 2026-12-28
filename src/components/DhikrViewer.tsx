@@ -70,7 +70,7 @@ interface Props {
   /** Libellé affiché en haut (par défaut : matin / soir) */
   label?: string;
   /** Cible du bouton retour */
-  backTo?: "/" | "/favoris" | "/duas-coran" | "/adhkar-adab" | "/duas-prophete" | "/istighfar";
+  backTo?: "/" | "/favoris" | "/duas-coran" | "/adhkar-adab" | "/duas-prophete" | "/istighfar" | "/khatma";
   /** Petite ligne sous le titre (ex. « Invoque en pensant à … »). */
   banner?: string;
   /** Mémoriser la position de lecture (désactivé pour le parcours Favoris) */
