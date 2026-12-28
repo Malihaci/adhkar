@@ -2,16 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { BookOpen } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { SourceInfo } from "@/components/SourceInfo";
-import { anasKhatmaPractice, khatmaCaution, khatmaInvitation } from "@/data/khatma";
+import { afterReadingDua, anasKhatmaPractice, khatmaCaution, khatmaInvitation } from "@/data/khatma";
 
 export const Route = createFileRoute("/khatma")({
   head: () => ({
     meta: [
-      { title: "Fin de lecture du Coran — ختم القرآن" },
+      { title: "Après la lecture du Coran — بعد تلاوة القرآن" },
       {
         name: "description",
         content:
-          "Ce que les sources établissent réellement sur la fin de lecture complète du Coran — sans invocation prophétique inventée.",
+          "L'invocation après la lecture du Coran, et ce que les sources établissent sur la fin de lecture complète.",
       },
     ],
   }),
@@ -20,8 +20,24 @@ export const Route = createFileRoute("/khatma")({
 
 function KhatmaPage() {
   return (
-    <AppShell title="Fin de lecture du Coran" subtitle="ختم القرآن">
+    <AppShell title="Après la lecture du Coran" subtitle="بعد تلاوة القرآن">
       <div className="space-y-4">
+        <div className="surface-card space-y-3 p-5">
+          <h2 className="font-display text-base font-semibold text-foreground">Après chaque lecture</h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">{afterReadingDua.context}</p>
+          <p lang="ar" dir="rtl" className="font-arabic text-right text-2xl leading-[2.2] text-primary">
+            {afterReadingDua.arabic}
+          </p>
+          <p className="text-sm italic leading-relaxed text-muted-foreground">{afterReadingDua.phonetic}</p>
+          <p className="text-sm leading-relaxed text-foreground">{afterReadingDua.translationFr}</p>
+          <p className="border-t border-border/60 pt-2 text-xs text-muted-foreground">
+            {afterReadingDua.reference} · {afterReadingDua.grade}
+          </p>
+        </div>
+
+        <h2 className="px-1 pt-2 font-display text-base font-semibold text-foreground">
+          À la fin du Coran entier (khatm)
+        </h2>
         <div className="surface-card space-y-3 p-5">
           <p className="text-sm leading-relaxed text-foreground">{khatmaCaution}</p>
         </div>

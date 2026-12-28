@@ -389,7 +389,7 @@ function ActiveWird({
           Commencer une nouvelle Khatma
         </button>
         <Link to="/khatma" className="block text-xs text-muted-foreground underline">
-          Ce que disent les sources sur la fin de lecture (Khatma)
+          Invocation après la lecture et fin du Coran (Khatm)
         </Link>
       </div>
     );
