@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Bookmark, BookOpen, ChevronRight } from "lucide-react";
+import { Bookmark, BookOpen, ChevronRight, Headphones } from "lucide-react";
 import { morningAdhkar, eveningAdhkar } from "@/data/adhkar";
 import { coucherAdhkar } from "@/data/adhkar-occasions";
 import { SURAH_NAMES } from "@/data/surah-names";
@@ -113,15 +113,23 @@ export function HomeNow({
   const surahName =
     lastSurah && lastSurah.page === lastPage ? SURAH_NAMES[lastSurah.surah - 1] : undefined;
 
-  if (!hero && !showResume && !hasBookmark) return null;
-
   return (
     <section aria-label="À faire maintenant" className="space-y-3">
       {hero && (
-        <div className="rounded-[28px] border border-[color-mix(in_srgb,var(--gold)_45%,transparent)] bg-[color-mix(in_srgb,var(--gold)_20%,var(--card))] p-5">
+        <div className="rounded-[28px] border border-[color-mix(in_srgb,var(--gold)_45%,transparent)] bg-[color-mix(in_srgb,var(--gold)_20%,var(--card))] p-5 relative">
+          <Link
+            to="/ecoute-sourates"
+            aria-label="Écouter le Coran"
+            className="absolute end-4 top-4 flex w-16 flex-col items-center gap-1 text-[var(--gold-foreground)] transition active:scale-95"
+          >
+            <span className="grid size-14 place-items-center rounded-full border border-[color-mix(in_srgb,var(--gold)_60%,transparent)] bg-card shadow-sm">
+              <Headphones className="size-6" aria-hidden />
+            </span>
+            <span className="text-[11px] font-semibold leading-tight">Écouter</span>
+          </Link>
           <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--gold-foreground)]/80">À faire maintenant</p>
-          <h2 className="mt-2 font-display text-[1.7rem] font-semibold leading-tight text-foreground">{hero.title}</h2>
-          <p className="mt-1.5 text-[15px] leading-snug text-muted-foreground">{hero.sub}</p>
+          <h2 className="mt-2 pe-20 font-display text-[1.7rem] font-semibold leading-tight text-foreground">{hero.title}</h2>
+          <p className="mt-1.5 pe-20 text-[15px] leading-snug text-muted-foreground">{hero.sub}</p>
           {hero.pct !== undefined && (
             <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--gold)_30%,transparent)]" aria-hidden>
               <div
@@ -140,6 +148,18 @@ export function HomeNow({
             <ChevronRight className="size-5" aria-hidden />
           </Link>
         </div>
+      )}
+      {!hero && (
+        <Link
+          to="/ecoute-sourates"
+          className="surface-card flex min-h-[4.5rem] items-center gap-3.5 rounded-[20px] px-3.5 py-3 transition duration-150 active:scale-[0.99]"
+        >
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
+            <Headphones className="size-[22px]" aria-hidden />
+          </span>
+          <span className="min-w-0 flex-1 text-[17px] font-semibold leading-tight text-foreground">Écouter le Coran</span>
+          <ChevronRight className="size-5 shrink-0 text-primary" aria-hidden />
+        </Link>
       )}
       {hasBookmark ? (
         <Link
