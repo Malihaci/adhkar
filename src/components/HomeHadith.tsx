@@ -5,6 +5,7 @@ import { HADITHS_ACCUEIL } from "@/data/hadith-accueil";
 import { HADITHS_AUTRES } from "@/data/hadiths-autres";
 import { ACTIONS_ACCUEIL } from "@/data/hadith-accueil-actions";
 import { NAWAWI_40 } from "@/data/nawawi-40";
+import { NAWAWI_ESSENTIEL } from "@/data/nawawi-40-essentiel";
 import { NAWAWI_SHARH } from "@/data/nawawi-40-sharh";
 import { matnAr, matnFr } from "@/lib/matn";
 import { fmtSource, narratorOf } from "@/lib/sourceFmt";
@@ -29,7 +30,8 @@ DUA_BY_HADITH.set("autres-2540", {
   source: "Al-Bukhārī 1032 · à dire en voyant la pluie tomber (phonétique : Allāhumma ṣayyiban nāfiʿan)",
 });
 
-/** Accueil : hadiths courts seulement (longueur du français), jamais coupés ; les longs restent sur la page Hadith. */
+/** Accueil : hadiths courts seulement (longueur du français). Exception : les 40 d'an-Nawawī, dont les longs
+ * affichent leur phrase essentielle (NAWAWI_ESSENTIEL). */
 const MAX_SHORT = 260;
 
 /** Chaque hadith : corps seul, geste concret (qui ne répète pas le hadith), référence et rapporteur dans le « i ». */
@@ -74,7 +76,8 @@ const nawawi: HadithShown[] = NAWAWI_40.map((h) => ({
 const POOL: HadithShown[] = [];
 for (let i = 0; i < Math.max(court.length, extra.length, nawawi.length, autres.length); i++) {
   for (const list of [court, extra, autres]) if (list[i] && list[i].fr.length <= MAX_SHORT) POOL.push(list[i]);
-  if (nawawi[i] && nawawi[i].fr.length <= MAX_SHORT) POOL.push(nawawi[i]);
+  // Les 40 : tous ; un long n'affiche que sa phrase essentielle.
+  if (nawawi[i]) POOL.push(nawawi[i]);
 }
 const IDS = POOL.map((h) => h.id);
 
@@ -103,7 +106,11 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
   const i = (((start + step) % n) + n) % n;
   const h = POOL[i];
   const more = moreId === h.id;
-  const sharh = h.id.startsWith("nawawi-") ? NAWAWI_SHARH[Number(h.id.slice(7))] : undefined;
+  const nawawiN = h.id.startsWith("nawawi-") ? Number(h.id.slice(7)) : 0;
+  const sharh = nawawiN ? NAWAWI_SHARH[nawawiN] : undefined;
+  const key = nawawiN && h.fr.length > MAX_SHORT ? NAWAWI_ESSENTIEL[nawawiN] : undefined;
+  // Carte repliée d'un long hadith : la phrase essentielle seule.
+  const shown = key && !more ? key : h;
   const own = DUA_BY_HADITH.get(h.id);
   const pick = DUAS.length ? DUAS[(i * 7) % DUAS.length] : undefined;
   const dua: HadithDua | undefined = own ?? (pick ? { arabic: pick.arabic, french: pick.french, source: pick.source } : undefined);
@@ -120,7 +127,7 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
     />
   );
   // Un hadith d'an-Nawawī est cité entre guillemets seulement s'il n'en contient pas déjà.
-  const body = h.fr.includes("«") ? h.fr : `« ${h.fr} »`;
+  const body = shown.fr.includes("«") ? shown.fr : `« ${shown.fr} »`;
 
   return (
     <section
@@ -141,10 +148,20 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
       )}
       <article className={embedded ? "space-y-2.5" : "mt-2 space-y-2.5"}>
         <p lang="ar" dir="rtl" className="py-1 text-center font-arabic text-[1.2rem] leading-[2.2] text-foreground">
-          {h.ar}
+          {shown.ar}
         </p>
         <p className="text-[13px] leading-snug text-foreground">
           {body} {refInfo}
+          {key && (
+            <button
+              type="button"
+              aria-expanded={more}
+              onClick={() => setMoreId(more ? null : h.id)}
+              className="ml-1 inline-flex min-h-9 items-center align-middle text-[13px] font-semibold text-primary underline"
+            >
+              {more ? "moins" : "Extrait · plus"}
+            </button>
+          )}
         </p>
         {more && sharh && (
           <div className="rounded-xl bg-background/70 px-3 py-2.5">
@@ -213,11 +230,11 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
       </article>
       <div className="mt-3 flex items-center justify-end gap-1 border-t border-border/60 pt-1.5">
         <ListenButton
-          key={h.id}
+          key={`${h.id}-${more}`}
           className="mr-1"
           segments={() => [
-            { text: h.ar, lang: "ar" },
-            { text: h.fr, lang: "fr" },
+            { text: shown.ar, lang: "ar" },
+            { text: shown.fr, lang: "fr" },
           ]}
         />
         <button
