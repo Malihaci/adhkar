@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { HADITH_COURT } from "@/data/hadith-court";
 import { HADITHS_ACCUEIL } from "@/data/hadith-accueil";
 import { HADITHS_AUTRES } from "@/data/hadiths-autres";
@@ -91,7 +91,7 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
   const [step, setStep] = useState(0);
   const [start, setStart] = useState<number | null>(null);
   const [fullId, setFullId] = useState<string | null>(null);
-  // « + » : leçon, mise en pratique et doua ; se referme en changeant de hadith.
+  // Flèche du titre : explication, leçon, mise en pratique et doua ; se referme en changeant de hadith.
   const [moreId, setMoreId] = useState<string | null>(null);
   const n = POOL.length;
   useEffect(() => {
@@ -131,7 +131,18 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
       aria-label="Un hadith à retenir"
       className={embedded ? undefined : "rounded-[28px] border border-primary/15 bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))] px-5 py-4"}
     >
-      {!embedded && <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Hadith du jour</p>}
+      {!embedded && (
+        <button
+          type="button"
+          aria-expanded={more}
+          aria-label={more ? "Replier le hadith" : "Voir l'explication, la leçon et les actions"}
+          onClick={() => setMoreId(more ? null : h.id)}
+          className="flex min-h-9 w-full items-center justify-between gap-2 text-left text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground"
+        >
+          <span>Hadith du jour</span>
+          <ChevronDown className={`size-5 shrink-0 transition-transform ${more ? "rotate-180" : ""}`} />
+        </button>
+      )}
       <article className={embedded ? "space-y-2.5" : "mt-2 space-y-2.5"}>
         {collapsed ? (
           <p>
@@ -220,16 +231,6 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
         )}
       </article>
       <div className="mt-3 flex items-center justify-end gap-1 border-t border-border/60 pt-1.5">
-        <button
-          type="button"
-          aria-expanded={more}
-          aria-label={more ? "Masquer la leçon et les actions" : "Voir la leçon et les actions"}
-          onClick={() => setMoreId(more ? null : h.id)}
-          className="mr-auto inline-flex h-11 items-center gap-1.5 rounded-full bg-primary px-4 text-[14px] font-semibold text-primary-foreground active:scale-95"
-        >
-          {more ? <Minus className="size-5" /> : <Plus className="size-5" />}
-          {more ? "Moins" : "Plus"}
-        </button>
         <ListenButton
           key={h.id}
           className="mr-1"

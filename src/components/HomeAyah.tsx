@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Check, ChevronRight, X } from "lucide-react";
+import { Check, ChevronRight, MoreHorizontal, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { HOME_BTN, HOME_BTN_SOFT, HOME_BTN_TEXT, HOME_CARD } from "@/lib/homeStyle";
 import { useLocalState } from "@/lib/storage";
@@ -57,6 +57,8 @@ function pointOf(a: AyahDuJour, s: Step): AyahPoint | undefined {
 export function HomeAyah({ now }: { now: Date }) {
   const [list, setList] = useState<AyahDuJour[] | null>(null);
   const [step, setStep] = useState<Step | null>(null);
+  // « … » après la traduction : affiche Comprendre · Agir · Voir plus.
+  const [actionsFor, setActionsFor] = useState<string | null>(null);
   useEffect(() => {
     let alive = true;
     import("@/data/ayah-du-jour").then((m) => alive && setList(m.AYAT_DU_JOUR.filter(isShort)));
@@ -117,23 +119,34 @@ export function HomeAyah({ now }: { now: Date }) {
             label: `Voir la page ${a.page} du Mushaf`,
             onClick: () => navigate({ to: "/quran/page/$page", params: { page: String(a.page) } }),
           }}
-        />
-      </p>
-      <div className="mt-4 grid grid-cols-[1fr_1fr_auto] items-center gap-2">
-        {hasUnderstand ? (
-          <button type="button" onClick={() => setStep("understand")} className={HOME_BTN_SOFT}>
-            Comprendre
-          </button>
-        ) : (
-          <span />
-        )}
-        <button type="button" onClick={() => setStep("act")} className={HOME_BTN}>
-          Agir
+        />{" "}
+        <button
+          type="button"
+          aria-expanded={actionsFor === a.key}
+          aria-label="Comprendre, agir, voir plus"
+          onClick={() => setActionsFor(actionsFor === a.key ? null : a.key)}
+          className="inline-grid size-9 place-items-center rounded-full align-middle text-primary active:bg-primary/10"
+        >
+          <MoreHorizontal className="size-5" />
         </button>
-        <Link to="/etude/$surah/$ayah" params={{ surah, ayah }} className={HOME_BTN_TEXT}>
-          Voir plus
-        </Link>
-      </div>
+      </p>
+      {actionsFor === a.key && (
+        <div className="mt-4 grid grid-cols-[1fr_1fr_auto] items-center gap-2">
+          {hasUnderstand ? (
+            <button type="button" onClick={() => setStep("understand")} className={HOME_BTN_SOFT}>
+              Comprendre
+            </button>
+          ) : (
+            <span />
+          )}
+          <button type="button" onClick={() => setStep("act")} className={HOME_BTN}>
+            Agir
+          </button>
+          <Link to="/etude/$surah/$ayah" params={{ surah, ayah }} className={HOME_BTN_TEXT}>
+            Voir plus
+          </Link>
+        </div>
+      )}
 
       {step && point && (
         <div className="fixed inset-0 z-[60] bg-black/40" onClick={() => setStep(null)}>
