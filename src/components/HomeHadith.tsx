@@ -5,6 +5,7 @@ import { HADITHS_ACCUEIL } from "@/data/hadith-accueil";
 import { HADITHS_AUTRES } from "@/data/hadiths-autres";
 import { ACTIONS_ACCUEIL } from "@/data/hadith-accueil-actions";
 import { NAWAWI_40 } from "@/data/nawawi-40";
+import { NAWAWI_SHARH } from "@/data/nawawi-40-sharh";
 import { matnAr, matnFr } from "@/lib/matn";
 import { fmtSource, narratorOf } from "@/lib/sourceFmt";
 import { DUA_POOL } from "@/data/dua-du-moment";
@@ -106,6 +107,7 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
   const h = POOL[i];
   const collapsed = h.fr.length > FOLD_OVER && fullId !== h.id;
   const more = moreId === h.id;
+  const sharh = h.id.startsWith("nawawi-") ? NAWAWI_SHARH[Number(h.id.slice(7))] : undefined;
   const own = DUA_BY_HADITH.get(h.id);
   const pick = DUAS.length ? DUAS[(i * 7) % DUAS.length] : undefined;
   const dua: HadithDua | undefined = own ?? (pick ? { arabic: pick.arabic, french: pick.french, source: pick.source } : undefined);
@@ -151,6 +153,31 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
               {body} {refInfo}
             </p>
           </>
+        )}
+        {more && sharh && (
+          <div className="rounded-xl bg-background/70 px-3 py-2.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+              Explication · Ibn Daqīq al-ʿĪd
+            </p>
+            <p className="mt-1 text-[13px] leading-snug text-foreground">
+              {sharh.fr}{" "}
+              <SourceInfo
+                title="Source de l'explication"
+                notes={
+                  <p>
+                    Ibn Daqīq al-ʿĪd (m. 702 H), Sharḥ al-Arbaʿīn an-Nawawiyya, p. {sharh.page} (shamela.ws). Extrait ;
+                    traduction française en brouillon, à relire.
+                  </p>
+                }
+              />
+            </p>
+            <details key={h.id} className="mt-1.5">
+              <summary className="cursor-pointer text-[13px] font-semibold text-primary underline">Source en arabe</summary>
+              <p lang="ar" dir="rtl" className="mt-1 text-right font-naskh text-[1rem] leading-[2.2] text-foreground">
+                {sharh.ar}
+              </p>
+            </details>
+          </div>
         )}
         {more && h.lesson && (
           <div className="rounded-xl bg-background/70 px-3 py-2.5">
