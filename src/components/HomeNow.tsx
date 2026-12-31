@@ -16,9 +16,9 @@ const DHIKR_META = {
   sleep: { label: "Adhkār avant de dormir", sub: "Avant le coucher", to: "/coucher" },
 } as const;
 
-/** Bouton principal : or un peu plus soutenu que la carte (fond or aussi), texte brun (même teinte clair/sombre via les jetons `--gold`). */
+/** Bouton principal : or un peu plus soutenu que la carte. */
 const CTA =
-  "flex h-[52px] w-full items-center justify-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--gold)_85%,transparent)] bg-[color-mix(in_srgb,var(--gold)_75%,var(--card))] text-[17px] font-semibold text-[var(--gold-foreground)] transition duration-150 active:scale-[0.99]";
+  "flex h-12 shrink-0 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--gold)_85%,transparent)] bg-[color-mix(in_srgb,var(--gold)_75%,var(--card))] px-4 text-[15px] font-semibold text-[var(--gold-foreground)] transition duration-150 active:scale-[0.99]";
 
 interface Hero {
   title: string;
@@ -27,7 +27,6 @@ interface Hero {
   pct?: number;
   cta: string;
   to: string;
-  params?: Record<string, string>;
   search?: Record<string, unknown>;
   /** Adhkār avec récitation enregistrée : bouton casque à côté du bouton principal. */
   listen?: "morning" | "evening";
@@ -72,38 +71,22 @@ export function HomeNow({
     }
   }
 
-  let hero: Hero | null = null;
-  if (status && !status.done && meta && moment) {
-    hero = {
-      title: meta.label,
-      sub: status.started
-        ? `${status.completed} sur ${status.total} faits`
-        : `${meta.sub} · ${status.total} invocations`,
-      pct: status.started ? status.pct : undefined,
-      cta: status.started ? "Continuer" : "Commencer",
-      to: meta.to,
-      listen: moment === "morning" || moment === "evening" ? moment : undefined,
-      search: moment === "morning" || moment === "evening" ? { i: status.firstUndoneIndex ?? 0 } : undefined,
-    };
-  } else if (today) {
-    hero = {
-      title: "Lecture du jour",
-      sub: `Pages ${today.startPage} → ${today.endPage}`,
-      cta: "Lire",
-      to: "/quran/page/$page",
-      params: { page: String(today.startPage) },
-      search: { end: today.endPage, shared: "wird" },
-    };
-  } else if (overdue) {
-    hero = {
-      title: overdue.yesterday ? "Lecture d'hier, non lue" : `Lecture restée en attente · jour ${overdue.day}`,
-      sub: `Pages ${overdue.startPage} → ${overdue.endPage}`,
-      cta: "Lire",
-      to: "/quran/page/$page",
-      params: { page: String(overdue.startPage) },
-      search: { end: overdue.endPage, shared: "wird" },
-    };
-  }
+  const hero: Hero | null =
+    status && !status.done && meta && moment
+      ? {
+          title: meta.label,
+          sub: status.started ? `${status.completed} sur ${status.total} faits` : `${status.total} invocations`,
+          pct: status.started ? status.pct : undefined,
+          cta: status.started ? "Continuer" : "Commencer",
+          to: meta.to,
+          listen: moment === "morning" || moment === "evening" ? moment : undefined,
+          search: moment === "morning" || moment === "evening" ? { i: status.firstUndoneIndex ?? 0 } : undefined,
+        }
+      : null;
+
+  // Lecture du jour (Wird) : toujours sur sa propre carte, à côté des adhkār.
+  const reading = today ?? overdue;
+  const totalDays = wird ? effectiveSchedule(wird).length : 0;
 
   // « Continuer » : seulement si le Coran a été lu récemment et que la Lecture
   // du jour ne propose pas déjà la même chose.
@@ -116,43 +99,72 @@ export function HomeNow({
   const surahName =
     lastSurah && lastSurah.page === lastPage ? SURAH_NAMES[lastSurah.surah - 1] : undefined;
 
-  if (!hero && !showResume && !hasBookmark) return null;
+  if (!hero && !reading && !showResume && !hasBookmark) return null;
 
   return (
     <section aria-label="À faire maintenant" className="space-y-3">
       {hero && (
-        <div className="rounded-[28px] border border-[color-mix(in_srgb,var(--gold)_45%,transparent)] bg-[color-mix(in_srgb,var(--gold)_20%,var(--card))] p-5">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--gold-foreground)]/80">À faire maintenant</p>
-          <h2 className="mt-2 font-display text-[1.7rem] font-semibold leading-tight text-foreground">{hero.title}</h2>
-          <p className="mt-1.5 text-[15px] leading-snug text-muted-foreground">{hero.sub}</p>
+        <div className="rounded-[24px] border border-[color-mix(in_srgb,var(--gold)_45%,transparent)] bg-[color-mix(in_srgb,var(--gold)_20%,var(--card))] p-4 shadow-[var(--shadow-elevated)]">
+          <div className="flex items-center gap-2.5">
+            <div className="min-w-0 flex-1">
+              <h2 className="font-display text-[1.35rem] font-semibold leading-tight text-foreground">{hero.title}</h2>
+              <p className="mt-0.5 text-[13px] text-muted-foreground">{hero.sub}</p>
+            </div>
+            {hero.listen && (
+              <Link
+                to="/ecoute"
+                search={{ m: hero.listen }}
+                aria-label={`Écouter les ${hero.title}`}
+                className="grid size-12 shrink-0 place-items-center rounded-full border border-[color-mix(in_srgb,var(--gold)_85%,transparent)] bg-card text-[var(--gold-foreground)] dark:text-gold transition duration-150 active:scale-95"
+              >
+                <Headphones className="size-[22px]" aria-hidden />
+              </Link>
+            )}
+            <Link to={hero.to} search={hero.search as never} className={CTA}>
+              {hero.cta}
+            </Link>
+          </div>
           {hero.pct !== undefined && (
-            <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--gold)_30%,transparent)]" aria-hidden>
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--gold)_30%,transparent)]" aria-hidden>
               <div
                 className="h-full rounded-full bg-[var(--gold)] transition-[width] duration-300"
                 style={{ width: `${Math.max(hero.pct, 4)}%` }}
               />
             </div>
           )}
-          <div className={`flex items-center gap-2.5 ${hero.pct !== undefined ? "mt-4" : "mt-5"}`}>
-            <Link
-              to={hero.to}
-              params={hero.params as never}
-              search={hero.search as never}
-              className={CTA}
-            >
-              {hero.cta}
-              <ChevronRight className="size-5" aria-hidden />
+        </div>
+      )}
+      {reading && wird && (
+        <div className="surface-card rounded-[24px] p-4">
+          <div className="flex items-center gap-2.5">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
+              <BookOpen className="size-[22px]" aria-hidden />
+            </span>
+            <Link to="/wird" className="min-w-0 flex-1">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                {today ? "Lecture du jour · Wird" : "En attente · Wird"}
+              </span>
+              <span className="block text-[17px] font-bold leading-tight text-foreground">
+                Pages {reading.startPage} → {reading.endPage}
+              </span>
+              <span className="block text-[13px] text-muted-foreground">
+                Jour {reading.day} sur {totalDays}
+              </span>
             </Link>
-            {hero.listen && (
-              <Link
-                to="/ecoute"
-                search={{ m: hero.listen }}
-                aria-label={`Écouter les ${hero.title}`}
-                className="grid size-[52px] shrink-0 place-items-center rounded-full border border-[color-mix(in_srgb,var(--gold)_85%,transparent)] bg-card text-[var(--gold-foreground)] transition duration-150 active:scale-95"
-              >
-                <Headphones className="size-6" aria-hidden />
-              </Link>
-            )}
+            <Link
+              to="/quran/page/$page"
+              params={{ page: String(reading.startPage) }}
+              search={{ end: reading.endPage, shared: "wird" } as never}
+              className="flex h-12 shrink-0 items-center rounded-full bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition active:scale-95"
+            >
+              Lire
+            </Link>
+          </div>
+          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-primary/15" aria-hidden>
+            <div
+              className="h-full rounded-full bg-primary"
+              style={{ width: `${(wird.lastCompletedDay / totalDays) * 100}%` }}
+            />
           </div>
         </div>
       )}
@@ -160,37 +172,29 @@ export function HomeNow({
         <Link
           to="/quran/page/$page"
           params={{ page: String(bookmark!.page) }}
-          className="surface-card flex min-h-[4.5rem] items-center gap-3.5 rounded-[20px] px-3.5 py-3 transition duration-150 active:scale-[0.99]"
+          aria-label="Mon marque-page"
+          className="surface-card flex min-h-[3.25rem] items-center gap-3 rounded-[20px] px-4 py-2 transition duration-150 active:scale-[0.99]"
         >
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--gold)]/15 text-[var(--gold)]">
-            <Bookmark className="size-[22px] fill-current" aria-hidden />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Mon marque-page</span>
-            <span className="mt-0.5 block text-[17px] font-semibold leading-tight text-foreground">
-              {SURAH_NAMES[bmSurah - 1]} · āyah {bmAyah} · page {bookmark!.page}
-            </span>
+          <Bookmark className="size-5 shrink-0 fill-current text-[var(--gold)]" aria-hidden />
+          <span className="min-w-0 flex-1 truncate text-[15px] text-muted-foreground">
+            <b className="font-semibold text-foreground">{SURAH_NAMES[bmSurah - 1]} {bmAyah}</b> · page {bookmark!.page}
           </span>
           <ChevronRight className="size-5 shrink-0 text-primary" aria-hidden />
         </Link>
       ) : (
         showResume && (
-        <Link
-          to="/quran/page/$page"
-          params={{ page: String(lastPage) }}
-          className="surface-card flex min-h-[4.5rem] items-center gap-3.5 rounded-[20px] px-3.5 py-3 transition duration-150 active:scale-[0.99]"
-        >
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
-            <BookOpen className="size-[22px]" aria-hidden />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Continuer</span>
-            <span className="mt-0.5 block text-[17px] font-semibold leading-tight text-foreground">
+          <Link
+            to="/quran/page/$page"
+            params={{ page: String(lastPage) }}
+            aria-label="Continuer ma lecture"
+            className="surface-card flex min-h-[3.25rem] items-center gap-3 rounded-[20px] px-4 py-2 transition duration-150 active:scale-[0.99]"
+          >
+            <BookOpen className="size-5 shrink-0 text-primary" aria-hidden />
+            <span className="min-w-0 flex-1 truncate text-[15px] font-semibold text-foreground">
               {surahName ? `${surahName} · page ${lastPage}` : `Page ${lastPage} du Mushaf`}
             </span>
-          </span>
-          <ChevronRight className="size-5 shrink-0 text-primary" aria-hidden />
-        </Link>
+            <ChevronRight className="size-5 shrink-0 text-primary" aria-hidden />
+          </Link>
         )
       )}
     </section>

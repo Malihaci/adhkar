@@ -17,25 +17,30 @@ export function HomeHero() {
   }, []);
   const hijri = now ? hijriFr(now) : "";
   return (
-    <header className="flex items-start justify-between gap-3 px-1 pb-1 pt-2">
-      {/* Salutation retirée : seule la basmala (en haut de l'accueil) reste. */}
-      <div className="min-w-0">
-        <p className="min-h-[1.25rem] text-sm font-semibold text-foreground/80">
-          {now ? gregorianFr(now) : ""}
-        </p>
-        {hijri && (
-          <Link to="/calendrier" className="block text-[13.5px] font-semibold text-primary">
-            {hijri}
-          </Link>
-        )}
+    // Bandeau clair pleine largeur ; la première carte de l'accueil vient le chevaucher.
+    <header className="-mx-4 -mt-3 rounded-b-[34px] bg-[color-mix(in_srgb,var(--primary)_17%,var(--card))] px-5 pb-16 pt-3 sm:-mx-5">
+      <p lang="ar" dir="rtl" className="text-center font-arabic text-[1.15rem] leading-[2.2] text-foreground">
+        بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      </p>
+      <div className="mt-1 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="min-h-[1.75rem] font-display text-[1.45rem] font-bold leading-tight text-foreground">
+            {now ? gregorianFr(now) : ""}
+          </p>
+          {hijri && (
+            <Link to="/calendrier" className="block text-[14px] font-semibold text-primary">
+              {hijri}
+            </Link>
+          )}
+        </div>
+        <Link
+          to="/calendrier"
+          aria-label="Ouvrir le calendrier"
+          className="grid size-12 shrink-0 place-items-center rounded-full bg-card text-primary transition active:scale-95"
+        >
+          <CalendarDays className="size-5" />
+        </Link>
       </div>
-      <Link
-        to="/calendrier"
-        aria-label="Ouvrir le calendrier"
-        className="grid size-12 shrink-0 place-items-center rounded-full border border-border bg-card text-primary transition active:scale-95"
-      >
-        <CalendarDays className="size-5" />
-      </Link>
     </header>
   );
 }

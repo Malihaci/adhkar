@@ -3,7 +3,8 @@ import { AppShell } from "@/components/AppShell";
 import { morningAdhkar, eveningAdhkar } from "@/data/adhkar";
 import { useDailyProgress } from "@/lib/storage";
 import { HomeHero } from "@/components/HomeHero";
-import { HomeInspiration } from "@/components/HomeInspiration";
+import { HomeHadith } from "@/components/HomeHadith";
+import { HomeDua } from "@/components/HomeDua";
 import { HomeFasting } from "@/components/HomeFasting";
 import { HomeIftar } from "@/components/HomeIftar";
 import { InstallBanner } from "@/components/InstallBanner";
@@ -55,15 +56,12 @@ function Index() {
   return (
     <AppShell title="Accueil" homeHeader>
       {hydrated && !prefs.onboarded && <OnboardingModal />}
-      <div className="space-y-3">
-        <p lang="ar" dir="rtl" className="-mb-2 -mt-1 text-center font-arabic text-[0.85rem] leading-[2] text-muted-foreground">
-          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-        </p>
-        <HomeHero />
+      <HomeHero />
+      <div className="relative -mt-12 space-y-3">
         <InstallBanner />
         <HomeFasting now={period.now} />
         <HomeIftar />
-        {/* Accueil v2 : une action prioritaire + « Continuer ». Les défis
+        {/* Action du moment, lecture du jour (Wird), marque-page. Les défis
             (Kahf du vendredi, dhikr) restent dessous quand ils existent. */}
         <HomeAfterPrayer now={period.now} timings={timings} />
         <HomeNow counts={progress.counts} moment={period.adhkar} />
@@ -72,10 +70,9 @@ function Index() {
           <DhikrChallengeCard />
         </div>
 
-        {/* Āyah du moment, puis « Inspiration » (hadith ou dhikr). */}
         <HomeAyah now={period.now} />
-        <HomeInspiration now={period.now} />
-
+        <HomeHadith now={period.now} />
+        <HomeDua now={period.now} />
       </div>
 
     </AppShell>

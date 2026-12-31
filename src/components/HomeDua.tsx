@@ -44,7 +44,7 @@ const TITLES: Record<string, string> = {
  * tant que tous ceux du moment n'ont pas été vus. Le bloc se replie avec la
  * flèche du titre ; précédent / suivant sont en bas. */
 export function HomeDua({ now, embedded = false }: { now: Date; embedded?: boolean }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [offset, setOffset] = useState(0);
   const [startId, setStartId] = useState<string | null>(null);
   const list = dhikrListFor(now);
@@ -111,6 +111,7 @@ export function HomeDua({ now, embedded = false }: { now: Date; embedded?: boole
         </div>
       )}
 
+      {(open || embedded) && (
       <div className="mt-3 flex items-center justify-end gap-1 border-t border-border/60 pt-1.5">
         <ListenButton key={item.id} segments={() => duaSegments(item)} className="mr-1" />
         <button
@@ -130,6 +131,7 @@ export function HomeDua({ now, embedded = false }: { now: Date; embedded?: boole
           <ChevronRight className="size-5" />
         </button>
       </div>
+      )}
     </section>
   );
 }

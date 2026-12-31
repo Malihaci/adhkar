@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
 import { HADITH_COURT } from "@/data/hadith-court";
 import { HADITHS_ACCUEIL } from "@/data/hadith-accueil";
 import { HADITHS_AUTRES } from "@/data/hadiths-autres";
@@ -40,6 +40,8 @@ const court: HadithShown[] = HADITH_COURT.map((h) => ({
   ar: h.ar,
   fr: matnFr(h.fr),
   narrator: narratorOf(h.fr) ?? undefined,
+  lesson: h.lesson,
+  quand: h.quand,
   action: h.action,
 }));
 const extra: HadithShown[] = HADITHS_ACCUEIL.filter((h) => ACTIONS_ACCUEIL[h.id]).map((h) => ({
@@ -66,6 +68,7 @@ const nawawi: HadithShown[] = NAWAWI_40.map((h) => ({
   ar: matnAr(h.ar),
   fr: matnFr(h.fr),
   narrator: narratorOf(h.fr) ?? undefined,
+  lesson: h.lesson,
   action: h.action,
 }));
 
@@ -87,6 +90,8 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
   const [step, setStep] = useState(0);
   const [start, setStart] = useState<number | null>(null);
   const [fullId, setFullId] = useState<string | null>(null);
+  // « + » : leçon, mise en pratique et doua ; se referme en changeant de hadith.
+  const [moreId, setMoreId] = useState<string | null>(null);
   const n = POOL.length;
   useEffect(() => {
     const next = () => {
@@ -100,6 +105,7 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
   const i = (((start + step) % n) + n) % n;
   const h = POOL[i];
   const collapsed = h.fr.length > FOLD_OVER && fullId !== h.id;
+  const more = moreId === h.id;
   const own = DUA_BY_HADITH.get(h.id);
   const pick = DUAS.length ? DUAS[(i * 7) % DUAS.length] : undefined;
   const dua: HadithDua | undefined = own ?? (pick ? { arabic: pick.arabic, french: pick.french, source: pick.source } : undefined);
@@ -123,7 +129,7 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
       aria-label="Un hadith à retenir"
       className={embedded ? undefined : "rounded-[28px] border border-primary/15 bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))] px-5 py-4"}
     >
-      {!embedded && <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Un hadith à retenir</p>}
+      {!embedded && <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Hadith du jour</p>}
       <article className={embedded ? "space-y-2.5" : "mt-2 space-y-2.5"}>
         {collapsed ? (
           <p>
@@ -146,7 +152,20 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
             </p>
           </>
         )}
-        {h.action && (
+        {more && h.lesson && (
+          <div className="rounded-xl bg-background/70 px-3 py-2.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Leçon à retenir</p>
+            <p className="mt-1 text-[13px] leading-snug text-foreground">
+              {h.lesson}{" "}
+              <SourceInfo
+                title="À propos de ce texte"
+                notes={<p>Leçon rédigée par l'application, sans source savante : brouillon à relire.</p>}
+              />
+            </p>
+            {h.quand && <p className="mt-2 text-[13px] leading-snug text-muted-foreground">Quand : {h.quand}</p>}
+          </div>
+        )}
+        {more && h.action && (
           <div className="rounded-xl border border-primary/20 bg-primary/5 px-3 py-2.5">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">À mettre en pratique</p>
             <p className="mt-1 text-[13px] leading-snug text-foreground">
@@ -158,7 +177,7 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
             </p>
           </div>
         )}
-        {dua && (
+        {more && dua && (
           <div className="rounded-xl bg-background/70 px-3 py-2.5">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gold">
               {own ? "Doua liée au hadith" : "Doua du jour"}
@@ -174,6 +193,16 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
         )}
       </article>
       <div className="mt-3 flex items-center justify-end gap-1 border-t border-border/60 pt-1.5">
+        <button
+          type="button"
+          aria-expanded={more}
+          aria-label={more ? "Masquer la leçon et les actions" : "Voir la leçon et les actions"}
+          onClick={() => setMoreId(more ? null : h.id)}
+          className="mr-auto inline-flex h-11 items-center gap-1.5 rounded-full bg-primary px-4 text-[14px] font-semibold text-primary-foreground active:scale-95"
+        >
+          {more ? <Minus className="size-5" /> : <Plus className="size-5" />}
+          {more ? "Moins" : "Plus"}
+        </button>
         <ListenButton
           key={h.id}
           className="mr-1"
