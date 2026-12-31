@@ -29,10 +29,8 @@ DUA_BY_HADITH.set("autres-2540", {
   source: "Al-Bukhārī 1032 · à dire en voyant la pluie tomber (phonétique : Allāhumma ṣayyiban nāfiʿan)",
 });
 
-/** Au-delà de cette longueur (français), le hadith est replié derrière « Lire le hadith en entier ». */
-const FOLD_OVER = 650;
-/** Hadiths courts d'Al-Bukhārī / Muslim hors an-Nawawī : seulement jusqu'à cette longueur. */
-const MAX_SHORT = 300;
+/** Accueil : hadiths courts seulement (longueur du français), jamais coupés ; les longs restent sur la page Hadith. */
+const MAX_SHORT = 260;
 
 /** Chaque hadith : corps seul, geste concret (qui ne répète pas le hadith), référence et rapporteur dans le « i ». */
 const court: HadithShown[] = HADITH_COURT.map((h) => ({
@@ -76,7 +74,7 @@ const nawawi: HadithShown[] = NAWAWI_40.map((h) => ({
 const POOL: HadithShown[] = [];
 for (let i = 0; i < Math.max(court.length, extra.length, nawawi.length, autres.length); i++) {
   for (const list of [court, extra, autres]) if (list[i] && list[i].fr.length <= MAX_SHORT) POOL.push(list[i]);
-  if (nawawi[i]) POOL.push(nawawi[i]);
+  if (nawawi[i] && nawawi[i].fr.length <= MAX_SHORT) POOL.push(nawawi[i]);
 }
 const IDS = POOL.map((h) => h.id);
 
@@ -90,7 +88,6 @@ const DUAS = DUA_POOL.filter((d) => d.kind === "dua" && /Bukh|Muslim/.test(d.sou
 export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean }) {
   const [step, setStep] = useState(0);
   const [start, setStart] = useState<number | null>(null);
-  const [fullId, setFullId] = useState<string | null>(null);
   // Flèche du titre : explication, leçon, mise en pratique et doua ; se referme en changeant de hadith.
   const [moreId, setMoreId] = useState<string | null>(null);
   const n = POOL.length;
@@ -105,7 +102,6 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
   if (start === null || n === 0) return null;
   const i = (((start + step) % n) + n) % n;
   const h = POOL[i];
-  const collapsed = h.fr.length > FOLD_OVER && fullId !== h.id;
   const more = moreId === h.id;
   const sharh = h.id.startsWith("nawawi-") ? NAWAWI_SHARH[Number(h.id.slice(7))] : undefined;
   const own = DUA_BY_HADITH.get(h.id);
@@ -144,27 +140,12 @@ export function HomeHadith({ embedded = false }: { now: Date; embedded?: boolean
         </button>
       )}
       <article className={embedded ? "space-y-2.5" : "mt-2 space-y-2.5"}>
-        {collapsed ? (
-          <p>
-            <button
-              type="button"
-              onClick={() => setFullId(h.id)}
-              className="min-h-11 rounded-full border border-primary/25 bg-[color-mix(in_srgb,var(--primary)_24%,var(--card))] px-4 text-[14px] font-semibold text-foreground"
-            >
-              Lire le hadith en entier
-            </button>{" "}
-            {refInfo}
-          </p>
-        ) : (
-          <>
-            <p lang="ar" dir="rtl" className="py-1 text-center font-arabic text-[1.2rem] leading-[2.2] text-foreground">
-              {h.ar}
-            </p>
-            <p className="text-[13px] leading-snug text-foreground">
-              {body} {refInfo}
-            </p>
-          </>
-        )}
+        <p lang="ar" dir="rtl" className="py-1 text-center font-arabic text-[1.2rem] leading-[2.2] text-foreground">
+          {h.ar}
+        </p>
+        <p className="text-[13px] leading-snug text-foreground">
+          {body} {refInfo}
+        </p>
         {more && sharh && (
           <div className="rounded-xl bg-background/70 px-3 py-2.5">
             <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
