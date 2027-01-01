@@ -1156,68 +1156,202 @@ export const FICHES_ENFANTS: Fiche[] = [
   {
     "id": "enfants-13-15",
     "titre": "13 à 15 ans",
-    "pourquoi": "Selon la source, c'est un âge de force, pas forcément de crise : semer des messages positifs.",
-    "chapitre": "Les enfants de 13 à 15 ans",
+    "pourquoi": "La puberté : le début de la responsabilité devant Allah. Une force à accompagner, pas une crise à subir.",
+    "chapitre": "Les enfants de 13 à 15 ans (sermons sur cet âge, 1 à 4)",
+    "resume": [
+      "Ne pas excuser ni condamner avec « c'est l'adolescence » : il est capable de grandes choses.",
+      "Comprendre ses changements et protéger sa pudeur.",
+      "Dialoguer beaucoup ; féliciter avant de conseiller ; ne jamais se moquer.",
+      "Connaître ses amis et les accueillir à la maison.",
+      "Découvrir ses talents au lieu d'imposer les nôtres.",
+      "Lui envoyer souvent des messages positifs : « J'ai confiance en toi. »"
+    ],
+    "sections": [
+      {
+        "titre": "Changer de regard",
+        "points": [
+          {
+            "t": "L'adolescence est une chance",
+            "detail": "Le Coran montre des jeunes remarquables : Ibrāhīm, Ismāʿīl, Maryam, les gens de la Caverne.",
+            "page": "p. 96-97"
+          },
+          {
+            "t": "Beaucoup de Compagnons avaient cet âge",
+            "detail": "Ibn ʿAbbās, Anas, ʿAlī enfant, Asmāʾ à 14 ans : ils portaient des responsabilités.",
+            "page": "p. 97, 101-110"
+          },
+          {
+            "t": "La crise n'est pas une fatalité",
+            "detail": "Selon le sermon, « c'est l'adolescence » devient vite une excuse, pour le parent comme pour le jeune.",
+            "page": "p. 96-99"
+          }
+        ]
+      },
+      {
+        "titre": "Comprendre ses changements et agir",
+        "points": [
+          {
+            "t": "Le corps grandit vite : ménager",
+            "detail": "Plus de fatigue et de sommeil : éviter les travaux pénibles et ne pas le blâmer tant qu'il assume études, travail et adoration.",
+            "page": "p. 112"
+          },
+          {
+            "t": "La pudeur : la protéger",
+            "detail": "Frapper avant d'entrer dans sa chambre ; les parents se changent à l'écart ; pas de paroles grossières entre adultes.",
+            "page": "p. 112"
+          },
+          {
+            "t": "Les amis comptent",
+            "detail": "L'entourer de bons groupes (mosquée, école, famille, voisins), inviter ses amis, connaître leurs parents.",
+            "page": "p. 112"
+          },
+          {
+            "t": "Ses idées changent vite",
+            "detail": "Parler beaucoup avec lui de ce qu'il aime, répondre à ses questions, des livres à la maison, des gens de savoir autour de lui.",
+            "page": "p. 113"
+          },
+          {
+            "t": "Il s'emporte et se croit visé",
+            "detail": "Avant un conseil : féliciter ce qu'il a fait de bien et dire qu'on l'aime. Ne pas se moquer de son émotion.",
+            "page": "p. 113"
+          },
+          {
+            "t": "La puberté : en parler soi-même",
+            "detail": "Le père à son fils, la mère à sa fille, avec des mots de leur âge, avant qu'ils ne cherchent ailleurs. Encourager la conscience d'être vu par Allah.",
+            "page": "p. 113"
+          },
+          {
+            "t": "Il veut être seul, critique tout",
+            "detail": "Cela fait partie de l'âge : garder le lien.",
+            "page": "p. 113"
+          },
+          {
+            "t": "Il admire des célébrités",
+            "detail": "Lui faire connaître les Prophètes, les Compagnons et des personnes pieuses et savantes d'aujourd'hui.",
+            "page": "p. 114"
+          }
+        ]
+      },
+      {
+        "titre": "Découvrir ses talents",
+        "points": [
+          {
+            "t": "Ne pas décider à sa place",
+            "detail": "Décider qui il doit devenir puis l'y forcer est, selon le sermon, le grand danger de cet âge.",
+            "page": "p. 115-116"
+          },
+          {
+            "t": "Plusieurs formes d'intelligence",
+            "detail": "Les mots, les nombres, le corps, les relations, la réflexion, la voix et le rythme, les images, la nature : observer où il brille.",
+            "page": "p. 117-125"
+          }
+        ]
+      },
+      {
+        "titre": "Les messages positifs",
+        "points": [
+          {
+            "t": "Ce qu'on répète, il le croit",
+            "detail": "« Je te fais confiance », « Je peux compter sur toi », « Tu as de la pudeur ».",
+            "page": "p. 127"
+          },
+          {
+            "t": "Varier la façon de le dire",
+            "detail": "Une parole, une accolade, une tape sur l'épaule, un éloge devant les autres, un cadeau.",
+            "page": "p. 130"
+          },
+          {
+            "t": "Saluer chaque effort",
+            "detail": "Et chaque changement en mieux.",
+            "page": "p. 130"
+          }
+        ]
+      },
+      {
+        "titre": "Comment le Prophète ﷺ faisait",
+        "points": [
+          {
+            "t": "Il disait son affection avant le conseil",
+            "detail": "Il prit la main de Muʿādh, lui dit « je t'aime », puis lui recommanda une invocation après chaque prière. Muʿādh avait embrassé l'islam vers 18 ans.",
+            "ar": "يَا مُعَاذُ وَاللَّهِ إِنِّي لأُحِبُّكَ وَاللَّهِ إِنِّي لأُحِبُّكَ . فَقَالَ أُوصِيكَ يَا مُعَاذُ لاَ تَدَعَنَّ فِي دُبُرِ كُلِّ صَلاَةٍ تَقُولُ اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+            "page": "p. 113",
+            "ref": "Abū Dāwūd 1522"
+          },
+          {
+            "t": "Il invoquait pour un jeune",
+            "detail": "Pour Ibn ʿAbbās : que Dieu lui donne la compréhension de la religion. Invoquez pour lui devant lui.",
+            "ar": "اللَّهُمَّ فَقِّهْهُ فِي الدِّينِ",
+            "ref": "al-Bukhārī 143"
+          },
+          {
+            "t": "Il louait les qualités de chacun",
+            "detail": "De chaque Compagnon il relevait une force différente : la miséricorde d'Abū Bakr, la fermeté de ʿUmar, la pudeur de ʿUthmān…",
+            "ar": "أَرْحَمُ أُمَّتِي بِأُمَّتِي أَبُو بَكْرٍ وَأَشَدُّهُمْ فِي أَمْرِ اللَّهِ عُمَرُ وَأَصْدَقُهُمْ حَيَاءً عُثْمَانُ",
+            "page": "p. 129",
+            "ref": "Tirmidhī 3790"
+          }
+        ]
+      },
+      {
+        "titre": "Ce qu'en dit Ibn al-Qayyim",
+        "points": [
+          {
+            "t": "L'écarter de ce qui détruit la raison",
+            "detail": "Alcool et drogue, et la fréquentation de ceux dont on craint la corruption.",
+            "ar": "والحذر كل الحذر من تَمْكِينه من تنَاول مَا يزِيل عقله من مُسكر وَغَيره أَو عشرَة من يخْشَى فَسَاده أَو كَلَامه لَهُ أَو الْأَخْذ فِي يَده فَإِن ذَلِك الْهَلَاك كُله",
+            "ref": "Ibn al-Qayyim, Tuḥfat al-mawdūd, p. 242"
+          },
+          {
+            "t": "Le laisser tout faire n'est pas l'aimer",
+            "detail": "Certains parents croient honorer leur enfant en le laissant suivre ses envies : ils lui font du tort.",
+            "ar": "وَكم مِمَّن أَشْقَى وَلَده وفلذة كبده فِي الدُّنْيَا وَالْآخِرَة بإهماله وَترك تأديبه وإعانته لَهُ على شهواته وَيَزْعُم أَنه يُكرمهُ وَقد أهانه وَأَنه يرحمه وَقد ظلمه",
+            "ref": "Ibn al-Qayyim, Tuḥfat al-mawdūd, p. 242"
+          }
+        ]
+      }
+    ],
+    "eviter": [
+      {
+        "t": "Les étiquettes",
+        "detail": "« Têtu », « paresseux », « on ne peut pas compter sur toi », « bavarde ».",
+        "page": "p. 127"
+      },
+      {
+        "t": "Se moquer de son émotion ou de sa façon de faire",
+        "detail": "Il se ferme.",
+        "page": "p. 113"
+      },
+      {
+        "t": "Entrer sans frapper",
+        "detail": "Cela blesse sa pudeur.",
+        "page": "p. 112"
+      }
+    ],
     "preuves": [
       {
         "type": "coran",
-        "key": "24:59",
-        "fr": "Quand les enfants atteignent la puberté, qu'ils demandent la permission d'entrer.",
-        "ar": "وَإِذَا بَلَغَ ٱلْأَطْفَـٰلُ مِنكُمُ ٱلْحُلُمَ فَلْيَسْتَـْٔذِنُوا۟ كَمَا ٱسْتَـْٔذَنَ ٱلَّذِينَ مِن قَبْلِهِمْ ۚ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمْ ءَايَـٰتِهِۦ ۗ وَٱللَّهُ عَلِيمٌ حَكِيمٌ"
-      },
-      {
-        "type": "hadith",
-        "ar": "فَمَا قَالَ لِي أُفٍّ‏",
-        "fr": "Anas, au service du Prophète ﷺ dix ans : il ne lui a jamais dit « ouf », ni « pourquoi as-tu fait cela ? ».",
-        "ref": "al-Bukhārī 6038"
+        "key": "37:102",
+        "ar": "فَلَمَّا بَلَغَ مَعَهُ ٱلسَّعْىَ قَالَ يَـٰبُنَىَّ إِنِّىٓ أَرَىٰ فِى ٱلْمَنَامِ أَنِّىٓ أَذْبَحُكَ فَٱنظُرْ مَاذَا تَرَىٰ ۚ قَالَ يَـٰٓأَبَتِ ٱفْعَلْ مَا تُؤْمَرُ ۖ سَتَجِدُنِىٓ إِن شَآءَ ٱللَّهُ مِنَ ٱلصَّـٰبِرِينَ",
+        "fr": "Ibrāhīm à son fils : « Mon enfant, je me vois en songe en train de t'immoler. Vois donc ce que tu en penses. » Il répondit : « Père, fais ce qui t'est ordonné. » (Même pour une chose immense, le père demande son avis.)"
       }
     ],
-    "faire": [
-      {
-        "t": "Enseigner et respecter la demande de permission",
-        "detail": "",
-        "ref": "Coran 24:59"
-      },
-      {
-        "t": "Expliquer les changements du corps et les obligations",
-        "detail": "Avec pudeur et clarté.",
-        "page": "p. 95-130"
-      },
-      {
-        "t": "Le responsabiliser",
-        "detail": "",
-        "page": "p. 95-130"
-      },
-      {
-        "t": "Dire : « J'ai confiance en toi. »",
-        "detail": "Phrase proposée."
-      },
-      {
-        "t": "Situation (proposition)",
-        "detail": "Il claque la porte : attendre le calme, puis demander ce qui s'est passé."
-      }
+    "action": "Lui dire une qualité précise que vous voyez en lui, et l'écouter vingt minutes sans juger.",
+    "notes": [
+      "Les « huit intelligences » viennent d'une théorie de psychologie citée par le sermon ; ce n'est ni un texte religieux ni une science établie. À prendre comme une aide pour observer."
+    ],
+    "provenance": [
+      "Les points avec une page viennent des quatre sermons sur les 13-15 ans (p. 95-130), résumés et traduits."
     ],
     "sources": [
       {
         "livre": "SH",
         "pages": "p. 95-130"
-      }
-    ],
-    "provenance": [
-      "Les phrases à dire et les situations sont des propositions de l'application, pas des textes du livre ni des hadiths."
-    ],
-    "eviter": [
-      {
-        "t": "« Tu es nul », « encore ta crise d'ado »",
-        "detail": "Proposition."
       },
       {
-        "t": "Le reprocher sans cesse",
-        "detail": "",
-        "ref": "al-Bukhārī 6038"
+        "livre": "TM",
+        "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
       }
-    ],
-    "action": "Dire un encouragement précis par jour."
+    ]
   },
   {
     "id": "enfants-16-18",
