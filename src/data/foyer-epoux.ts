@@ -34,7 +34,7 @@ export const FICHES_EPOUX: Fiche[] = [
       {
         "type": "hadith",
         "ar": "فَاتَّقُوا اللَّهَ فِي النِّسَاءِ فَإِنَّكُمْ أَخَذْتُمُوهُنَّ بِأَمَانِ اللَّهِ وَاسْتَحْلَلْتُمْ فُرُوجَهُنَّ بِكَلِمَةِ اللَّهِ وَلَكُمْ عَلَيْهِنَّ أَنْ لاَ يُوطِئْنَ فُرُشَكُمْ أَحَدًا تَكْرَهُونَهُ. فَإِنْ فَعَلْنَ ذَلِكَ فَاضْرِبُوهُنَّ ضَرْبًا غَيْرَ مُبَرِّحٍ وَلَهُنَّ عَلَيْكُمْ رِزْقُهُنَّ وَكِسْوَتُهُنَّ بِالْمَعْرُوفِ",
-        "fr": "« Craignez Allah au sujet des femmes : vous les avez prises comme un dépôt confié par Allah, et l'intimité avec elles vous est devenue licite par la parole d'Allah. Vous avez sur elles le droit qu'elles ne laissent entrer chez vous personne que vous détestez ; si elles le font, corrigez-les sans violence. Et elles ont sur vous le droit d'être nourries et vêtues convenablement. » (Extrait du sermon d'adieu. En France, frapper son conjoint est un délit.)",
+        "fr": "« Craignez Allah au sujet des femmes : vous les avez prises comme un dépôt confié par Allah, et l'intimité avec elles vous est devenue licite par la parole d'Allah. Vous avez sur elles le droit qu'elles ne laissent entrer chez vous personne que vous détestez ; si elles le font, frappez-les d'un coup sans violence. Et elles ont sur vous le droit d'être nourries et vêtues convenablement. » (Extrait du sermon d'adieu. En France, frapper son conjoint est un délit.)",
         "ref": "Muslim 1218"
       }
     ],
@@ -126,7 +126,7 @@ export const FICHES_EPOUX: Fiche[] = [
       {
         "type": "hadith",
         "ar": "فَاتَّقُوا اللَّهَ فِي النِّسَاءِ فَإِنَّكُمْ أَخَذْتُمُوهُنَّ بِأَمَانِ اللَّهِ وَاسْتَحْلَلْتُمْ فُرُوجَهُنَّ بِكَلِمَةِ اللَّهِ وَلَكُمْ عَلَيْهِنَّ أَنْ لاَ يُوطِئْنَ فُرُشَكُمْ أَحَدًا تَكْرَهُونَهُ. فَإِنْ فَعَلْنَ ذَلِكَ فَاضْرِبُوهُنَّ ضَرْبًا غَيْرَ مُبَرِّحٍ وَلَهُنَّ عَلَيْكُمْ رِزْقُهُنَّ وَكِسْوَتُهُنَّ بِالْمَعْرُوفِ",
-        "fr": "« Craignez Allah au sujet des femmes : vous les avez prises comme un dépôt confié par Allah, et l'intimité avec elles vous est devenue licite par la parole d'Allah. Vous avez sur elles le droit qu'elles ne laissent entrer chez vous personne que vous détestez ; si elles le font, corrigez-les sans violence. Et elles ont sur vous le droit d'être nourries et vêtues convenablement. » (Extrait du sermon d'adieu. En France, frapper son conjoint est un délit.)",
+        "fr": "« Craignez Allah au sujet des femmes : vous les avez prises comme un dépôt confié par Allah, et l'intimité avec elles vous est devenue licite par la parole d'Allah. Vous avez sur elles le droit qu'elles ne laissent entrer chez vous personne que vous détestez ; si elles le font, frappez-les d'un coup sans violence. Et elles ont sur vous le droit d'être nourries et vêtues convenablement. » (Extrait du sermon d'adieu. En France, frapper son conjoint est un délit.)",
         "ref": "Muslim 1218"
       }
     ],
