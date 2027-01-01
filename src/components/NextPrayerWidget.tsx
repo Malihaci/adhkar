@@ -1,34 +1,35 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { formatCountdown, getNextPrayer, MOSQUE_KIND_LABELS, PRAYER_LABELS, usePrayerTimings } from "@/lib/prayerTimes";
+import {
+  formatCountdown,
+  getNextPrayer,
+  MOSQUE_KIND_LABELS,
+  PRAYER_LABELS,
+  usePrayerTimings,
+} from "@/lib/prayerTimes";
 
 /**
- * Affiché uniquement quand les horaires viennent de la mosquée (calendrier, ou
- * calcul réglé sur ses horaires) : jamais un calcul non réglé sur l'accueil.
- */
-
-/**
- * Zone "Prochaine prière" de l'accueil — réutilise EXACTEMENT la même
- * source que la page Horaires et le moteur de rappels (`usePrayerTimings`,
- * src/lib/prayerTimes.ts) : jamais un second calcul indépendant.
+ * « Prochaine prière » de l'accueil — même source que la page Horaires et les
+ * rappels (`usePrayerTimings`). La provenance est toujours écrite dessous : un
+ * calcul n'est jamais présenté comme l'horaire publié par la mosquée.
  */
 export function NextPrayerWidget() {
-  const { timings, settings, mosqueActive, mosqueKind } = usePrayerTimings();
+  const { timings, settings, mosqueKind } = usePrayerTimings();
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
-    if (!mosqueActive) return;
     const id = window.setInterval(() => setNow(new Date()), 15_000);
     return () => window.clearInterval(id);
-  }, [mosqueActive]);
+  }, []);
 
-  if (!mosqueActive) return null;
   if (!timings) return null;
   const next = getNextPrayer(timings, now);
   if (!next) return null;
 
   const hh = next.time.getHours().toString().padStart(2, "0");
   const mm = next.time.getMinutes().toString().padStart(2, "0");
+  const place =
+    settings.mode === "auto" && settings.latitude != null ? "Ma position" : settings.city;
 
   return (
     <Link
@@ -47,7 +48,9 @@ export function NextPrayerWidget() {
         </span>
       </span>
       <span className="text-[11px] text-muted-foreground">
-        {settings.mosqueName} · {mosqueKind && MOSQUE_KIND_LABELS[mosqueKind]}
+        {mosqueKind
+          ? `${settings.mosqueName} · ${MOSQUE_KIND_LABELS[mosqueKind]}`
+          : `${place ?? "Ville non définie"} · calcul automatique`}
       </span>
     </Link>
   );

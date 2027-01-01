@@ -9,6 +9,7 @@ import { HomeFasting } from "@/components/HomeFasting";
 import { HomeIftar } from "@/components/HomeIftar";
 import { InstallBanner } from "@/components/InstallBanner";
 import { HomeAfterPrayer } from "@/components/HomeAfterPrayer";
+import { NextPrayerWidget } from "@/components/NextPrayerWidget";
 import { MoveSuggestion } from "@/components/MoveSuggestion";
 import { HomeNow } from "@/components/HomeNow";
 import { useDayPeriod } from "@/lib/dayPeriod";
@@ -59,6 +60,7 @@ function Index() {
       {hydrated && !prefs.onboarded && <OnboardingModal />}
       <HomeHero />
       <div className="home-cards relative -mt-12 flex flex-col gap-3">
+        <NextPrayerWidget />
         <InstallBanner />
         <HomeFasting now={period.now} />
         <HomeIftar />
