@@ -32,6 +32,7 @@ import { usePreferences, type ReadingSize } from "@/lib/preferences";
 import { useSmartReminderPrefs, wirdModeOf, type WirdReminderMode } from "@/lib/smartReminders";
 import {
   CALC_METHODS,
+  getCalendarEnd,
   getMosqueCalendar,
   getMosqueCalendarStatus,
   makeMosqueId,
@@ -41,6 +42,8 @@ import {
   type MosqueCalendar,
   type PrayerSettings,
 } from "@/lib/prayerTimes";
+import { MosqueCalibration } from "@/components/MosqueCalibration";
+import { defaultMosqueCalc, searchPlaces, type FoundPlace } from "@/lib/mosqueCalc";
 import { MOSQUE_PRESETS } from "@/data/mosque-calendars-preset";
 import { RECITERS, TAJWEED_COLORS, TAJWEED_LEGEND } from "@/lib/mushaf";
 import { belowSourceInfo } from "@/lib/belowContent";
@@ -48,11 +51,11 @@ import { cn } from "@/lib/utils";
 
 /** Validité réelle d'un calendrier pré-rempli — jamais une année écrite en dur. */
 function presetCoverage(calendar: MosqueCalendar): string {
-  const last = Object.keys(calendar.days).sort().pop();
+  const last = getCalendarEnd(calendar);
   if (!last) return "calendrier vide";
   const end = new Date(last + "T23:59:59");
   const label = end.toLocaleDateString("fr-FR");
-  return end.getTime() < Date.now() ? `calendrier terminé le ${label}` : `jusqu'au ${label}`;
+  return end.getTime() < Date.now() ? `calendrier terminé le ${label}` : `jusqu'au ${label}${last.startsWith("2027") ? " (2027 d'après 2026, à vérifier)" : ""}`;
 }
 
 /**
@@ -257,7 +260,9 @@ function ParametresPage() {
   // --- Horaires (déplacé depuis la page Horaires — chantier "Simplifier
   // Horaires + Accueil" : la page principale ne garde que l'essentiel, tout
   // le réglage vit ici). Logique inchangée, simplement transplantée.
-  const { settings, setSettings, mosqueActive } = usePrayerTimings();
+  const { settings, setSettings, mosqueKind } = usePrayerTimings();
+  const [places, setPlaces] = useState<FoundPlace[]>([]);
+  const [placeStatus, setPlaceStatus] = useState<"idle" | "loading" | "notfound" | "offline">("idle");
   const [geoError, setGeoError] = useState<string | null>(null);
   const [mosqueDraft, setMosqueDraft] = useState({
     name: settings.mosqueName ?? "",
@@ -277,9 +282,10 @@ function ParametresPage() {
     setSettings({ ...settings, ...patch });
   };
 
-  const saveMosque = () => {
+  const saveMosque = async () => {
     const name = mosqueDraft.name.trim();
     const city = mosqueDraft.city.trim();
+    const mosqueId = makeMosqueId(name, city);
     updatePrayerSettings({
       source: "mosque",
       mosqueName: name || undefined,
@@ -287,8 +293,26 @@ function ParametresPage() {
       // Nouvel identifiant dès que nom/ville change — un calendrier déjà
       // importé pour une AUTRE mosquée ne doit jamais être réutilisé par
       // erreur (§10 chantier "horaires réels des mosquées").
-      mosqueId: name ? makeMosqueId(name, city) : undefined,
+      mosqueId,
+      // Même mosquée enregistrée à nouveau : son réglage est conservé.
+      mosqueCalc: settings.mosqueId === mosqueId ? settings.mosqueCalc : undefined,
     });
+    setPlaces([]);
+    setPlaceStatus("loading");
+    try {
+      const found = await searchPlaces(city);
+      setPlaces(found);
+      setPlaceStatus(found.length ? "idle" : "notfound");
+      if (!found.length) return;
+      // `prev` : la mosquée a pu changer pendant la recherche.
+      setSettings((prev) =>
+        prev.mosqueId === mosqueId && !prev.mosqueCalc
+          ? { ...prev, mosqueCalc: defaultMosqueCalc(found[0], prev.methodId, prev.school) }
+          : prev,
+      );
+    } catch {
+      setPlaceStatus("offline");
+    }
   };
 
   /**
@@ -330,7 +354,10 @@ function ParametresPage() {
       mosqueName: preset.name,
       mosqueCity: preset.city,
       mosqueId: preset.calendar.mosqueId,
+      mosqueCalc: undefined,
     });
+    setPlaces([]);
+    setPlaceStatus("idle");
     setMosqueCalendar(preset.calendar);
     setCalendarState(preset.calendar);
     setCalendarError(null);
@@ -766,20 +793,26 @@ function ParametresPage() {
             )}
           </div>
 
-          {mosqueSelected && mosqueActive && (
+          {mosqueSelected && mosqueKind === "calendar" && (
             <p className="mt-2 rounded-2xl border border-primary/30 bg-primary/5 px-4 py-3 text-center text-xs leading-relaxed text-foreground">
               Horaires réellement publiés par {settings.mosqueName}, importés manuellement le{" "}
               {calendar?.importedAt ? new Date(calendar.importedAt).toLocaleDateString("fr-FR") : ""}{" "}
               — jamais recalculés tant que ce calendrier couvre le jour.
             </p>
           )}
-          {mosqueSelected && !mosqueActive && (
+          {mosqueSelected && mosqueKind === "derived" && (
+            <p className="mt-2 rounded-2xl border border-gold/30 bg-gold/5 px-4 py-3 text-center text-xs leading-relaxed text-foreground">
+              Horaires 2027 établis d'après le calendrier 2026 de {settings.mosqueName}, heure
+              d'été corrigée — à vérifier auprès de la mosquée.
+            </p>
+          )}
+          {mosqueSelected && mosqueKind === null && (
             <p className="mt-2 rounded-2xl border border-gold/30 bg-gold/5 px-4 py-3 text-center text-xs leading-relaxed text-foreground">
               Aucune source autorisée ne permet de récupérer automatiquement les horaires publiés
               par cette mosquée (API MAWAQIT privée, non ouverte aux applications tierces ; la
               plupart des sites de mosquées ne publient qu'une image, pas de données exploitables).
-              Importez un calendrier ci-dessous si vous en avez un, sinon les horaires affichés
-              sont le calcul automatique.
+              Enregistrez votre mosquée avec sa ville ci-dessous, puis recopiez ses horaires du
+              jour : l'app calculera les suivants.
             </p>
           )}
           {calendarStatus && calendarStatus.daysRemaining <= 30 && (
@@ -817,9 +850,7 @@ function ParametresPage() {
           {settings.source === "mosque" && (
             <div className="mt-3 space-y-2 rounded-2xl border border-border bg-muted/30 p-3">
               <p className="text-xs leading-relaxed text-muted-foreground">
-                Aucune recherche automatique de mosquées n'est disponible. Identifiez votre
-                mosquée ici, puis importez son calendrier ci-dessous si vous en avez un — ses
-                horaires ne peuvent pas être récupérés automatiquement (voir la note ci-dessus).
+                Choisissez votre mosquée, ou ajoutez-la avec son nom et sa ville.
               </p>
 
               <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -867,11 +898,27 @@ function ParametresPage() {
               />
               <button
                 onClick={saveMosque}
-                disabled={!mosqueDraft.name.trim()}
+                disabled={!mosqueDraft.name.trim() || !mosqueDraft.city.trim() || placeStatus === "loading"}
                 className="h-11 w-full rounded-xl bg-primary text-sm font-semibold text-primary-foreground disabled:opacity-40"
               >
-                Enregistrer cette mosquée
+                {placeStatus === "loading" ? "Recherche de la ville…" : "Enregistrer cette mosquée"}
               </button>
+              {placeStatus === "notfound" && (
+                <p className="text-xs text-destructive">Ville introuvable : vérifiez son nom.</p>
+              )}
+              {placeStatus === "offline" && (
+                <p className="text-xs text-destructive">
+                  Recherche de la ville impossible : vérifiez la connexion, puis réessayez.
+                </p>
+              )}
+              {(mosqueKind === "calc" || mosqueKind === "calibrated") && (
+                <MosqueCalibration
+                  key={settings.mosqueId}
+                  settings={settings}
+                  places={places}
+                  onChange={updatePrayerSettings}
+                />
+              )}
 
               {calendar && calendar.mosqueId === settings.mosqueId ? (
                 <div className="space-y-2 rounded-xl border border-primary/30 bg-primary/5 p-3">

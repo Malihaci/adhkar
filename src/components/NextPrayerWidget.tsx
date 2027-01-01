@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { formatCountdown, getNextPrayer, PRAYER_LABELS, usePrayerTimings } from "@/lib/prayerTimes";
+import { formatCountdown, getNextPrayer, MOSQUE_KIND_LABELS, PRAYER_LABELS, usePrayerTimings } from "@/lib/prayerTimes";
 
 /**
- * Affiché uniquement quand un calendrier de mosquée (publié par la mosquée,
- * voir `mosque-calendars-preset.ts`) couvre le jour : jamais d'horaire calculé
- * présenté sur l'accueil tant que l'exactitude n'est pas garantie.
+ * Affiché uniquement quand les horaires viennent de la mosquée (calendrier, ou
+ * calcul réglé sur ses horaires) : jamais un calcul non réglé sur l'accueil.
  */
 
 /**
@@ -14,7 +13,7 @@ import { formatCountdown, getNextPrayer, PRAYER_LABELS, usePrayerTimings } from 
  * src/lib/prayerTimes.ts) : jamais un second calcul indépendant.
  */
 export function NextPrayerWidget() {
-  const { timings, settings, mosqueActive } = usePrayerTimings();
+  const { timings, settings, mosqueActive, mosqueKind } = usePrayerTimings();
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -48,7 +47,7 @@ export function NextPrayerWidget() {
         </span>
       </span>
       <span className="text-[11px] text-muted-foreground">
-        Horaires : {settings.mosqueName} (via Mawaqit)
+        {settings.mosqueName} · {mosqueKind && MOSQUE_KIND_LABELS[mosqueKind]}
       </span>
     </Link>
   );
