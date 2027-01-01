@@ -35,6 +35,7 @@ import {
   getCalendarEnd,
   getMosqueCalendar,
   getMosqueCalendarStatus,
+  isPresetMosque,
   makeMosqueId,
   parseMosqueCalendarInput,
   setMosqueCalendar,
@@ -44,6 +45,13 @@ import {
 } from "@/lib/prayerTimes";
 import { MosqueCalibration } from "@/components/MosqueCalibration";
 import { defaultMosqueCalc, searchPlaces, type FoundPlace } from "@/lib/mosqueCalc";
+import {
+  rememberCurrentMosque,
+  removeMyMosque,
+  switchToMosque,
+  useMyMosques,
+  type SavedMosque,
+} from "@/lib/myMosques";
 import { MOSQUE_PRESETS } from "@/data/mosque-calendars-preset";
 import { RECITERS, TAJWEED_COLORS, TAJWEED_LEGEND } from "@/lib/mushaf";
 import { belowSourceInfo } from "@/lib/belowContent";
@@ -282,10 +290,18 @@ function ParametresPage() {
     setSettings({ ...settings, ...patch });
   };
 
+  const myMosques = useMyMosques().filter((m) => !isPresetMosque(m.id));
+  useEffect(() => rememberCurrentMosque(), [settings, calendar]);
+
   const saveMosque = async () => {
     const name = mosqueDraft.name.trim();
     const city = mosqueDraft.city.trim();
     const mosqueId = makeMosqueId(name, city);
+    const known = myMosques.find((m) => m.id === mosqueId);
+    if (known && settings.mosqueId !== mosqueId) {
+      await openMosque(known);
+      return;
+    }
     updatePrayerSettings({
       source: "mosque",
       mosqueName: name || undefined,
@@ -340,6 +356,18 @@ function ParametresPage() {
     void queryClient.invalidateQueries({ queryKey: ["prayer-timings"] });
   };
 
+  /** Passe à une mosquée de la liste ; celle en cours y reste avec ses réglages. */
+  const openMosque = async (mosque: SavedMosque) => {
+    await switchToMosque(mosque);
+    setMosqueDraft({ name: mosque.name, city: mosque.city ?? "" });
+    setPlaces([]);
+    setPlaceStatus("idle");
+    setCalendarState(getMosqueCalendar());
+    setCalendarError(null);
+    setCalendarImported(null);
+    void queryClient.invalidateQueries({ queryKey: ["prayer-timings"] });
+  };
+
   /**
    * Mosquées pré-remplies (sur demande explicite) — capturées une fois
    * depuis la page publique mawaqit.net de chacune (jamais un appel
@@ -347,22 +375,7 @@ function ParametresPage() {
    * src/data/mosque-calendars-preset.ts).
    */
   const selectPreset = (preset: (typeof MOSQUE_PRESETS)[number]) => {
-    setMosqueDraft({ name: preset.name, city: preset.city });
-    setSettings({
-      ...settings,
-      source: "mosque",
-      mosqueName: preset.name,
-      mosqueCity: preset.city,
-      mosqueId: preset.calendar.mosqueId,
-      mosqueCalc: undefined,
-    });
-    setPlaces([]);
-    setPlaceStatus("idle");
-    setMosqueCalendar(preset.calendar);
-    setCalendarState(preset.calendar);
-    setCalendarError(null);
-    setCalendarImported(Object.keys(preset.calendar.days).length);
-    void queryClient.invalidateQueries({ queryKey: ["prayer-timings"] });
+    void openMosque({ id: preset.id, name: preset.name, city: preset.city });
   };
 
   const removeCalendar = () => {
@@ -852,6 +865,44 @@ function ParametresPage() {
               <p className="text-xs leading-relaxed text-muted-foreground">
                 Choisissez votre mosquée, ou ajoutez-la avec son nom et sa ville.
               </p>
+
+              {myMosques.length > 0 && (
+                <>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    Mes mosquées
+                  </p>
+                  <div className="space-y-1.5">
+                    {myMosques.map((m) => (
+                      <div
+                        key={m.id}
+                        className={cn(
+                          "flex items-center rounded-xl border text-xs",
+                          settings.mosqueId === m.id ? "border-primary/50 bg-primary/5" : "border-border",
+                        )}
+                      >
+                        <button
+                          onClick={() => settings.mosqueId !== m.id && void openMosque(m)}
+                          className="min-h-11 flex-1 px-3 py-2.5 text-left"
+                        >
+                          <span className="block font-semibold text-foreground">{m.name}</span>
+                          <span className="text-muted-foreground">{m.city}</span>
+                        </button>
+                        {settings.mosqueId === m.id ? (
+                          <Check className="mr-3 size-4 shrink-0 text-primary" />
+                        ) : (
+                          <button
+                            onClick={() => removeMyMosque(m.id)}
+                            aria-label={`Retirer ${m.name}`}
+                            className="grid size-11 shrink-0 place-items-center text-destructive"
+                          >
+                            <Trash2 className="size-4" />
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
 
               <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 Mosquées pré-remplies

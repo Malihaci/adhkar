@@ -9,6 +9,7 @@ import { HomeFasting } from "@/components/HomeFasting";
 import { HomeIftar } from "@/components/HomeIftar";
 import { InstallBanner } from "@/components/InstallBanner";
 import { HomeAfterPrayer } from "@/components/HomeAfterPrayer";
+import { MoveSuggestion } from "@/components/MoveSuggestion";
 import { HomeNow } from "@/components/HomeNow";
 import { useDayPeriod } from "@/lib/dayPeriod";
 import { HomeAyah } from "@/components/HomeAyah";
@@ -54,6 +55,7 @@ function Index() {
 
   return (
     <AppShell title="Accueil" homeHeader>
+      <MoveSuggestion />
       {hydrated && !prefs.onboarded && <OnboardingModal />}
       <HomeHero />
       <div className="home-cards relative -mt-12 flex flex-col gap-3">

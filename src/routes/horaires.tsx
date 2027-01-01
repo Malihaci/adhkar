@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Building2, ChevronRight, Clock, MapPin } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { MoveSuggestion } from "@/components/MoveSuggestion";
 import {
   MOSQUE_KIND_LABELS,
   PRAYER_KEYS,
@@ -141,6 +142,8 @@ function HorairesPage() {
             </div>
           </>
         )}
+
+        <MoveSuggestion invite />
 
         <p className="text-center text-xs text-muted-foreground">
           Source : {mosqueKind ? MOSQUE_KIND_LABELS[mosqueKind] : "calcul automatique"}

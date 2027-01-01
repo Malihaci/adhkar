@@ -157,9 +157,11 @@ const PRESET_2026_IDS = new Set([
   "grande mosquée de paris|paris",
 ]);
 
+export const isPresetMosque = (id: string) => PRESET_2026_IDS.has(id);
+
 /** Calendrier pré-rempli de 2026 : 2027 en est déduite. Un vrai calendrier
  * importé à partir de 2027 n'est jamais concerné. */
-function isPreset2026(calendar: MosqueCalendar): boolean {
+export function isPreset2026(calendar: MosqueCalendar): boolean {
   return PRESET_2026_IDS.has(calendar.mosqueId) && calendar.importedAt < "2027";
 }
 
