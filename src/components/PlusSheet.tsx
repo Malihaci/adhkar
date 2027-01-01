@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bell, BookMarked, BookOpen, CalendarDays, Share2, Clock, Compass, Download, Flower2, Headphones, Heart, HelpCircle, Search, Settings, Sparkles, Trophy, X, type LucideIcon } from "lucide-react";
+import { Bell, BookMarked, BookOpen, CalendarDays, Share2, Clock, Compass, Download, Flower2, Headphones, Heart, HelpCircle, Home, Search, Settings, Sparkles, Trophy, X, type LucideIcon } from "lucide-react";
 import { useInstallPrompt } from "@/lib/pwaInstall";
 import { sharePage } from "@/lib/pageShare";
 import { TOURS, startTour, type TourId } from "@/lib/tour";
@@ -47,6 +47,7 @@ export function PlusSheet({
     // Fiche de la sourate (livre « أول مرة أتدبر القرآن ») : commence par la Fatiha.
     { to: "/sourate/$surah" as const, params: { surah: "1" }, label: "Contexte de la sourate", icon: BookOpen },
     { to: "/tadabbur" as const, label: "Étude des āyāt", icon: Sparkles },
+    { to: "/foyer" as const, label: "Foyer & comportement", icon: Home },
     { to: "/quiz" as const, label: "Quiz islamique", icon: Trophy },
     { to: "/horaires" as const, label: "Horaires de prière", icon: Clock },
     { to: "/calendrier" as const, label: "Calendrier hégirien", icon: CalendarDays },

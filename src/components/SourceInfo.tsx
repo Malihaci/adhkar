@@ -17,6 +17,8 @@ interface SourceInfoProps {
   notes?: ReactNode;
   /** Lien d'action dans la fenêtre (ex. « Voir la source en arabe »). La fenêtre se ferme au clic. */
   action?: { label: string; onClick: () => void };
+  /** Lien vers l'ouvrage officiel (site de l'auteur ou de l'éditeur), ouvert dans un nouvel onglet. */
+  link?: { label: string; href: string };
   /** Fenêtre titrée autrement que « Provenance ». */
   title?: string;
   /** Texte cliquable (ex. « Al-Baqara 2:238 ») à la place de l'icône ⓘ. */
@@ -38,6 +40,7 @@ export function SourceInfo({
   nature,
   notes,
   action,
+  link,
   title,
   label,
 }: SourceInfoProps) {
@@ -93,6 +96,16 @@ export function SourceInfo({
               {authenticity && <Row label="Authenticité" value={authenticity} />}
               {nature && <Row label="Nature du texte" value={nature} />}
             </dl>
+            {link && (
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
+              >
+                {link.label}
+              </a>
+            )}
             <button
               onClick={() => setOpen(false)}
               className="mt-4 w-full rounded-full bg-muted py-2.5 text-sm font-semibold text-foreground"
