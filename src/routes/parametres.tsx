@@ -46,6 +46,15 @@ import { RECITERS, TAJWEED_COLORS, TAJWEED_LEGEND } from "@/lib/mushaf";
 import { belowSourceInfo } from "@/lib/belowContent";
 import { cn } from "@/lib/utils";
 
+/** Validité réelle d'un calendrier pré-rempli — jamais une année écrite en dur. */
+function presetCoverage(calendar: MosqueCalendar): string {
+  const last = Object.keys(calendar.days).sort().pop();
+  if (!last) return "calendrier vide";
+  const end = new Date(last + "T23:59:59");
+  const label = end.toLocaleDateString("fr-FR");
+  return end.getTime() < Date.now() ? `calendrier terminé le ${label}` : `jusqu'au ${label}`;
+}
+
 /**
  * Centre unique de paramètres (chantier "Paramètres intelligents et
  * centralisés") — une seule architecture (`src/lib/preferences.ts`) pour
@@ -828,7 +837,7 @@ function ParametresPage() {
                   >
                     <span>
                       <span className="block font-semibold text-foreground">{preset.name}</span>
-                      <span className="text-muted-foreground">{preset.city} · calendrier 2026</span>
+                      <span className="text-muted-foreground">{preset.city} · {presetCoverage(preset.calendar)}</span>
                     </span>
                     {settings.mosqueId === preset.id && (
                       <Check className="size-4 shrink-0 text-primary" />
@@ -838,7 +847,7 @@ function ParametresPage() {
               </div>
               <p className="text-[11px] leading-relaxed text-muted-foreground">
                 Calendrier capturé une fois depuis la page publique de chaque mosquée — jamais
-                resynchronisé automatiquement, à remplacer l'année prochaine.
+                resynchronisé automatiquement, à remplacer chaque année.
               </p>
 
               <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { Clock } from "lucide-react";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { Building2, ChevronRight, Clock, MapPin } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import {
   PRAYER_KEYS,
@@ -42,6 +42,13 @@ function HorairesPage() {
 
   const next = timings ? getNextPrayer(timings, now) : null;
 
+  // Le nom de la mosquée n'est mis en avant que si SES horaires sont affichés ;
+  // sinon on dit clairement que c'est un calcul (jamais substitué en silence).
+  const showMosque = mosqueActive && !!settings.mosqueName;
+  const mosqueMissing = settings.source === "mosque" && !!settings.mosqueName && !mosqueActive;
+  const place =
+    settings.mode === "auto" && settings.latitude != null ? "Ma position" : settings.city;
+
   return (
     <AppShell
       title="Horaires de prière"
@@ -49,6 +56,31 @@ function HorairesPage() {
       settingsSearch={{ section: "horaires" }}
     >
       <div className="space-y-4">
+        <Link
+          to="/parametres"
+          search={{ section: "horaires" }}
+          className="surface-card flex items-center gap-3 px-5 py-4 transition active:scale-[0.99]"
+        >
+          {showMosque ? (
+            <Building2 className="size-5 shrink-0 text-primary" />
+          ) : (
+            <MapPin className="size-5 shrink-0 text-muted-foreground" />
+          )}
+          <span className="min-w-0 flex-1">
+            <span className="block text-base font-semibold text-foreground">
+              {showMosque ? settings.mosqueName : place || "Ville non définie"}
+            </span>
+            <span className="block text-sm text-muted-foreground">
+              {showMosque
+                ? settings.mosqueCity
+                : mosqueMissing
+                  ? `Horaires calculés : pas de calendrier à jour pour ${settings.mosqueName}`
+                  : "Horaires calculés · Choisir ma mosquée"}
+            </span>
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+        </Link>
+
         {isPending ? (
           <div className="surface-card p-8 text-center text-sm text-muted-foreground">
             Chargement des horaires…
@@ -101,7 +133,7 @@ function HorairesPage() {
         )}
 
         <p className="text-center text-xs text-muted-foreground">
-          Source : {settings.source === "mosque" && mosqueActive ? "ma mosquée" : "calcul automatique"}
+          Source : {mosqueActive ? "calendrier de la mosquée" : "calcul automatique"}
         </p>
       </div>
     </AppShell>
