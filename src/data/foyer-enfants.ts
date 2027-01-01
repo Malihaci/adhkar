@@ -408,6 +408,26 @@ export const FICHES_ENFANTS: Fiche[] = [
         "livre": "TM",
         "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
       }
+    ],
+    "sermons": [
+      {
+        "titre": "Sermon 1",
+        "page": "https://drshaal.com/material/2051/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D9%81%D9%8A_%D8%A7%D9%84%D8%B3%D9%86%D9%88%D8%A7%D8%AA_%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB_%D8%A7%D9%84%D8%A3%D9%88%D9%84_1",
+        "video": "https://youtu.be/DrCIT3uqjPU",
+        "pdf": "https://cdn.islamark.com/public/drshaal/50e31e8d-1555-4b85-b7bb-95f2d3caaad1/c16a3853-959a-4d89-b259-cc8113bce219/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 2",
+        "page": "https://drshaal.com/material/2052/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D9%81%D9%8A_%D8%A7%D9%84%D8%B3%D9%86%D9%88%D8%A7%D8%AA_%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB_%D8%A7%D9%84%D8%A3%D9%88%D9%84_2",
+        "video": "https://youtu.be/vS0q1YHhLEc",
+        "pdf": "https://cdn.islamark.com/public/drshaal/6c30f570-d5b8-4906-9d8e-540f847eec6c/e37e047d-221b-4297-9726-1129b935a148/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 3",
+        "page": "https://drshaal.com/material/2053/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D9%81%D9%8A_%D8%A7%D9%84%D8%B3%D9%86%D9%88%D8%A7%D8%AA_%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB_%D8%A7%D9%84%D8%A3%D9%88%D9%84_3",
+        "video": "https://youtu.be/YnLuKHIWhUg",
+        "pdf": "https://cdn.islamark.com/public/drshaal/67a878ea-c8c9-471b-a30f-0b359df0a3ab/f84bfe8a-9cd7-438c-8aa2-cc0f693cd8f9/document_pdf.pdf"
+      }
     ]
   },
   {
@@ -698,6 +718,26 @@ export const FICHES_ENFANTS: Fiche[] = [
         "livre": "TM",
         "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
       }
+    ],
+    "sermons": [
+      {
+        "titre": "Sermon 1",
+        "page": "https://drshaal.com/material/2054/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9_%D9%88%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9_%D9%88%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3%D8%A9_1",
+        "video": "https://youtu.be/4GV79FfyukI",
+        "pdf": "https://cdn.islamark.com/public/drshaal/144479dd-b736-4473-b89b-45c44743e9f4/301552dc-d4a5-4787-af37-b873a46f6d93/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 2",
+        "page": "https://drshaal.com/material/2055/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9_%D9%88%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9_%D9%88%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3%D8%A9_2",
+        "video": "https://youtu.be/5DvI2EAEDPs",
+        "pdf": "https://cdn.islamark.com/public/drshaal/5f11b7f5-0cc1-4acf-b9e6-a4fe1b6309a7/0585bba8-bd7a-4421-a9ca-2a864d41ef56/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 3",
+        "page": "https://drshaal.com/material/2056/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9_%D9%88%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9_%D9%88%D8%A7%D9%84%D8%B3%D8%A7%D8%AF%D8%B3%D8%A9_3",
+        "video": "https://youtu.be/nabQiC35Y94",
+        "pdf": "https://cdn.islamark.com/public/drshaal/4acb829d-fd3a-48ae-8aaa-251fed1829d1/e53f7fd2-f88e-467b-8d35-d88ba10391a7/document_pdf.pdf"
+      }
     ]
   },
   {
@@ -940,6 +980,26 @@ export const FICHES_ENFANTS: Fiche[] = [
         "livre": "TM",
         "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
       }
+    ],
+    "sermons": [
+      {
+        "titre": "Sermon 1",
+        "page": "https://drshaal.com/material/2057/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9%D8%A9_%D9%88%D8%A7%D9%84%D8%AB%D8%A7%D9%85%D9%86%D8%A9_%D9%88%D8%A7%D9%84%D8%AA%D8%A7%D8%B3%D8%B9%D8%A9_1",
+        "video": "https://youtu.be/pOApoMduI38",
+        "pdf": "https://cdn.islamark.com/public/drshaal/f5bef390-2db4-4761-9481-167643cd793c/c2d91f2c-35fe-4e31-8228-7c4104e40c21/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 2",
+        "page": "https://drshaal.com/material/2058/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9%D8%A9_%D9%88%D8%A7%D9%84%D8%AB%D8%A7%D9%85%D9%86%D8%A9_%D9%88%D8%A7%D9%84%D8%AA%D8%A7%D8%B3%D8%B9%D8%A9_2",
+        "video": "https://youtu.be/1KTK9mwPhic",
+        "pdf": "https://cdn.islamark.com/public/drshaal/09efa6a8-1988-4bd8-9bde-5a94d8595774/e9eb0583-fc14-42b0-8f04-aa66203f90f4/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 3",
+        "page": "https://drshaal.com/material/2059/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9%D8%A9_%D9%88%D8%A7%D9%84%D8%AB%D8%A7%D9%85%D9%86%D8%A9_%D9%88%D8%A7%D9%84%D8%AA%D8%A7%D8%B3%D8%B9%D8%A9_3",
+        "video": "https://youtu.be/LWVgJdeYEzQ",
+        "pdf": "https://cdn.islamark.com/public/drshaal/5ce62f84-5ec9-4753-a3af-72b42de6b8d6/6b416b41-8f0c-46dd-87c6-34b92bd6f059/document_pdf.pdf"
+      }
     ]
   },
   {
@@ -1151,6 +1211,26 @@ export const FICHES_ENFANTS: Fiche[] = [
         "livre": "TM",
         "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
       }
+    ],
+    "sermons": [
+      {
+        "titre": "Sermon 1",
+        "page": "https://drshaal.com/material/2060/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1%D8%A9_%D9%88%D8%A7%D9%84%D8%AD%D8%A7%D8%AF%D9%8A%D8%A9_%D9%88%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9_%D8%B9%D8%B4%D8%B1%D8%A9_1",
+        "video": "https://youtu.be/QuXAKYxCvTY",
+        "pdf": "https://cdn.islamark.com/public/drshaal/5dd3339f-ec97-4284-a0f0-a42d5fd4952d/1d66218f-0e93-485f-914a-763b29ee8a4b/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 2",
+        "page": "https://drshaal.com/material/2061/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1%D8%A9_%D9%88%D8%A7%D9%84%D8%AD%D8%A7%D8%AF%D9%8A%D8%A9_%D9%88%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9_%D8%B9%D8%B4%D8%B1%D8%A9_2",
+        "video": "https://youtu.be/dqVOKpKohJ8",
+        "pdf": "https://cdn.islamark.com/public/drshaal/bce88d39-208c-49df-a755-8c5f14bf0e31/603bb927-5197-4104-91cf-b5fdb5ac3d27/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 3",
+        "page": "https://drshaal.com/material/2062/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1%D8%A9_%D9%88%D8%A7%D9%84%D8%AD%D8%A7%D8%AF%D9%8A%D8%A9_%D9%88%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9_%D8%B9%D8%B4%D8%B1%D8%A9_3",
+        "video": "https://youtu.be/wI_yEKWNE0E",
+        "pdf": "https://cdn.islamark.com/public/drshaal/459e19c0-7816-453c-a2a5-80275767ce08/b2bf3542-be0d-4397-8ce0-7ee2aa74c4ed/document_pdf.pdf"
+      }
     ]
   },
   {
@@ -1351,6 +1431,32 @@ export const FICHES_ENFANTS: Fiche[] = [
         "livre": "TM",
         "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
       }
+    ],
+    "sermons": [
+      {
+        "titre": "Sermon 1",
+        "page": "https://drshaal.com/material/2063/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9_%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9_%D9%88%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9_%D8%B9%D8%B4%D8%B1%D8%A9_1",
+        "video": "https://youtu.be/Kb2lJMDhNBM",
+        "pdf": "https://cdn.islamark.com/public/drshaal/8169787f-e3e2-4414-9fc8-221475f73fa3/26a3cf14-9615-4740-85f0-12a7680ac53c/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 2",
+        "page": "https://drshaal.com/material/2064/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9_%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9_%D9%88%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9_%D8%B9%D8%B4%D8%B1%D8%A9_2",
+        "video": "https://youtu.be/K2LPTYb6Keo",
+        "pdf": "https://cdn.islamark.com/public/drshaal/c83c5d8c-a1da-4cb9-b6bf-86804a720167/3c0f8fe4-223c-4eac-b133-7c55bfab2703/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 3",
+        "page": "https://drshaal.com/material/2065/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9_%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9_%D9%88%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9_%D8%B9%D8%B4%D8%B1%D8%A9_3",
+        "video": "https://youtu.be/_2-RfZCUzoQ",
+        "pdf": "https://cdn.islamark.com/public/drshaal/a0581dcc-0275-40a4-a242-34acc184fc55/bea28f49-bec4-4083-b08b-61fc80b8c3d9/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 4",
+        "page": "https://drshaal.com/material/2066/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9_%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9_%D9%88%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9_%D8%B9%D8%B4%D8%B1%D8%A9_4",
+        "video": "https://youtu.be/yjpYkAmvEVU",
+        "pdf": "https://cdn.islamark.com/public/drshaal/a7dc084f-9cab-42c7-88ad-8d9763996593/fcac981c-5b7b-4667-8e20-3b59d6221598/document_pdf.pdf"
+      }
     ]
   },
   {
@@ -1542,6 +1648,26 @@ export const FICHES_ENFANTS: Fiche[] = [
         "livre": "SH",
         "pages": "p. 131-145"
       }
+    ],
+    "sermons": [
+      {
+        "titre": "Sermon 1",
+        "page": "https://drshaal.com/material/2067/x",
+        "video": "https://youtu.be/Das_EbSIjeA",
+        "pdf": "https://cdn.islamark.com/public/drshaal/79cef7a5-1b62-4c70-83de-573650c12166/60710dfb-bdbf-4b8d-b0a5-78c200158959/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 2",
+        "page": "https://drshaal.com/material/2068/x",
+        "video": "https://youtu.be/pS2DVDWMU4A",
+        "pdf": "https://cdn.islamark.com/public/drshaal/4c062b97-eccb-4175-8ee1-1a7195df8431/37364cc8-ea83-4c7d-93be-0ad31cd0d58d/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 3",
+        "page": "https://drshaal.com/material/2069/x",
+        "video": "https://youtu.be/KJ2yuFVK7zo",
+        "pdf": "https://cdn.islamark.com/public/drshaal/4f40fe78-aab7-48af-8f61-99d1b33e916e/c452e245-b0f4-4f06-8c07-b8c45a1443f3/document_pdf.pdf"
+      }
     ]
   },
   {
@@ -1700,6 +1826,26 @@ export const FICHES_ENFANTS: Fiche[] = [
       {
         "livre": "SH",
         "pages": "p. 146-161"
+      }
+    ],
+    "sermons": [
+      {
+        "titre": "Sermon 1",
+        "page": "https://drshaal.com/material/2070/x",
+        "video": "https://youtu.be/ho-1lZc-S5s",
+        "pdf": "https://cdn.islamark.com/public/drshaal/695248ca-6dea-4c27-8492-8a35b91c70f1/fb6de3a0-d58f-4837-a3e9-5ef0650e5215/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 2",
+        "page": "https://drshaal.com/material/2071/x",
+        "video": "https://youtu.be/C3tA3J7Wsrs",
+        "pdf": "https://cdn.islamark.com/public/drshaal/697d3bc2-9b69-4af9-82b8-0236962329de/7ae89f4c-9dce-463c-bc92-25dc5c96e599/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 3",
+        "page": "https://drshaal.com/material/2072/x",
+        "video": "https://youtu.be/qsEJnwSCeeo",
+        "pdf": "https://cdn.islamark.com/public/drshaal/8a739810-c4db-4cbf-bbb5-082ee38d96f5/b68ad191-43e6-40d3-9781-a6f83d985a84/document_pdf.pdf"
       }
     ]
   },
@@ -1860,6 +2006,26 @@ export const FICHES_ENFANTS: Fiche[] = [
       {
         "livre": "SH",
         "pages": "p. 162-177"
+      }
+    ],
+    "sermons": [
+      {
+        "titre": "Sermon 1",
+        "page": "https://drshaal.com/material/2073/x",
+        "video": "https://youtu.be/0lNa1ibMWYA",
+        "pdf": "https://cdn.islamark.com/public/drshaal/1f8ccef0-3c6a-4104-aa21-89674c21e79a/969f5726-3e6b-4721-b375-6f829e74c320/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 2",
+        "page": "https://drshaal.com/material/2074/x",
+        "video": "https://youtu.be/QDrDMhP-IDM",
+        "pdf": "https://cdn.islamark.com/public/drshaal/a68a1b62-6f57-45f0-a1f6-1cde3dae765f/3ef42e52-9a70-450f-b388-17ca8e00644a/document_pdf.pdf"
+      },
+      {
+        "titre": "Sermon 3",
+        "page": "https://drshaal.com/material/2075/x",
+        "video": "https://youtu.be/AhhJJHTESPE",
+        "pdf": "https://cdn.islamark.com/public/drshaal/e4e3b15b-7c17-4b1c-b8a7-135f2df85bb6/dbda71f1-0496-49e9-93cb-38b9c6f6bc6c/document_pdf.pdf"
       }
     ]
   },

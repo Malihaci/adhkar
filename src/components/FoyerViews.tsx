@@ -147,6 +147,39 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
           </Bloc>
         )}
 
+        {f.sermons && (
+          <Bloc titre="Pour aller plus loin">
+            <p className="text-sm text-muted-foreground">
+              Les sermons complets, en arabe, sur le site du cheikh ash-Shaʿʿāl.
+            </p>
+            <ul className="mt-2 space-y-2">
+              {f.sermons.map((sermon) => (
+                <li key={sermon.page} className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                  <span className="text-sm font-medium">{sermon.titre}</span>
+                  {[
+                    { label: "Vidéo", href: sermon.video },
+                    { label: "PDF", href: sermon.pdf },
+                    { label: "Page", href: sermon.page },
+                  ].map(
+                    (lien) =>
+                      lien.href && (
+                        <a
+                          key={lien.label}
+                          href={lien.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${lien.label} : ${sermon.titre}`}
+                          className="py-1 text-sm font-medium text-primary underline underline-offset-4"
+                        >
+                          {lien.label}
+                        </a>
+                      ),
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Bloc>
+        )}
         {f.action && (
           <Bloc titre="Mon action cette semaine (proposition)">
             <label className="flex min-h-11 items-center gap-3 text-sm">

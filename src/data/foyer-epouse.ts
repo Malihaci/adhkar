@@ -16,7 +16,7 @@ export const LIVRES: Record<LivreId, { fr: string; court: string; titre: string;
   HJ: { fr: "Le ḥijāb dans la charia et la nature", court: "aṭ-Ṭarīfī", titre: "Al-Ḥijāb fī ash-sharʿ wa-l-fiṭra (الحجاب في الشرع والفطرة), Dār al-Minhāj, 1436/2015", auteur: "ʿAbd al-ʿAzīz aṭ-Ṭarīfī" },
   MM: { fr: "J'aime mon mari", court: "J'aime mon mari", titre: "J'aime mon mari. 57 procédés, trad. Mohammed Karimi, éd. Almadina, 3ᵉ éd. 2008", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh", liens: [{ label: "Lire le PDF", href: "https://islamicbulletin.org/fr/ebooks/women/mon_mari.pdf" }] },
   ME: { fr: "J'aime mon épouse", court: "J'aime mon épouse", titre: "J'aime mon épouse. 51 procédés, éd. Almadina", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh", liens: [{ label: "Lire le PDF", href: "https://islamicbulletin.org/fr/ebooks/women/mon_epouse.pdf" }] },
-  SH: { fr: "L'éducation des enfants (sermons)", court: "ash-Shaʿʿāl", titre: "Tarbiyat al-abnāʾ (تربية الأبناء), série de sermons, Damas, 2016", auteur: "cheikh Muḥammad Khayr ash-Shaʿʿāl", liens: [{ label: "Chaîne YouTube du cheikh", href: "https://www.youtube.com/DrShaalTube" }, { label: "Site du cheikh", href: "https://dr-shaal.com" }] },
+  SH: { fr: "L'éducation des enfants (sermons)", court: "ash-Shaʿʿāl", titre: "Tarbiyat al-abnāʾ (تربية الأبناء), série de sermons, Damas, 2016", auteur: "cheikh Muḥammad Khayr ash-Shaʿʿāl", liens: [{ label: "Chaîne YouTube du cheikh", href: "https://www.youtube.com/DrShaalTube" }, { label: "La série complète sur son site", href: "https://drshaal.com/series/283/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_-_2016" }] },
   TM: { fr: "Le présent sur les règles du nouveau-né", court: "Ibn al-Qayyim", titre: "Tuḥfat al-mawdūd bi-aḥkām al-mawlūd (تحفة المودود)", auteur: "Ibn Qayyim al-Jawziyya (m. 751 H)", liens: [{ label: "Lire le livre (al-Maktaba ash-Shāmila)", href: "https://shamela.ws/book/6266" }] },
   GH: { fr: "Éduquer par la vie des Compagnons", court: "al-Ghānim", titre: "Tarbiyat aṭfāl al-muslimīn bi-sīrat aṣḥāb sayyid al-anbiyāʾ", auteur: "Yazan al-Ghānim" },
 };
@@ -46,6 +46,8 @@ export interface Fiche {
   provenance?: string[];
   resume?: string[];
   sections?: { titre: string; points: Point[] }[];
+  /** Liens officiels vers chaque sermon de l'âge (page du cheikh, vidéo, PDF). */
+  sermons?: { titre: string; page: string; video?: string; pdf?: string }[];
   paroles?: { texte: string; page: string }[];
   preuves: Preuve[];
   faire?: Point[];
