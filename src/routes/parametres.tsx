@@ -32,6 +32,7 @@ import { usePreferences, type ReadingSize } from "@/lib/preferences";
 import { useSmartReminderPrefs, wirdModeOf, type WirdReminderMode } from "@/lib/smartReminders";
 import {
   CALC_METHODS,
+  chosenMethod,
   getCalendarEnd,
   getMosqueCalendar,
   getMosqueCalendarStatus,
@@ -44,6 +45,7 @@ import {
   type PrayerSettings,
 } from "@/lib/prayerTimes";
 import { MosqueCalibration } from "@/components/MosqueCalibration";
+import { CityPicker } from "@/components/CityPicker";
 import { NearbyMosques } from "@/components/NearbyMosques";
 import { defaultMosqueCalc, searchPlaces, type FoundPlace } from "@/lib/mosqueCalc";
 import {
@@ -270,10 +272,12 @@ function ParametresPage() {
   // --- Horaires (déplacé depuis la page Horaires — chantier "Simplifier
   // Horaires + Accueil" : la page principale ne garde que l'essentiel, tout
   // le réglage vit ici). Logique inchangée, simplement transplantée.
-  const { settings, setSettings, mosqueKind } = usePrayerTimings();
+  const { settings, setSettings, mosqueKind, timings } = usePrayerTimings();
   const [places, setPlaces] = useState<FoundPlace[]>([]);
   const [placeStatus, setPlaceStatus] = useState<"idle" | "loading" | "notfound" | "offline">("idle");
-  const [around, setAround] = useState<Position | null>(null);
+  const [around, setAround] = useState<
+    (Position & { city?: string; timeZone?: string }) | null
+  >(null);
   const [geoError, setGeoError] = useState<string | null>(null);
   const [mosqueDraft, setMosqueDraft] = useState({
     name: settings.mosqueName ?? "",
@@ -386,6 +390,19 @@ function ParametresPage() {
   const pickMosque = (mosque: SavedMosque) => {
     if (mosque.id === settings.mosqueId) return;
     void openMosque(myMosques.find((m) => m.id === mosque.id) ?? mosque);
+  };
+
+  /** Ville choisie : calcul immédiat, puis ses mosquées juste en dessous. */
+  const pickCity = (place: FoundPlace) => {
+    const city = place.place.split(",")[0];
+    updatePrayerSettings({
+      source: "auto",
+      mode: "manual",
+      city,
+      country: place.place.split(", ").pop(),
+      cityPlace: place,
+    });
+    setAround({ ...place, city });
   };
 
   const removeCalendar = () => {
@@ -1041,7 +1058,10 @@ function ParametresPage() {
           </p>
           <div className="flex gap-1 rounded-full border border-border p-1">
             <button
-              onClick={() => updatePrayerSettings({ mode: "manual" })}
+              onClick={() => {
+                setAround(null);
+                updatePrayerSettings({ mode: "manual" });
+              }}
               className={cn(
                 "flex-1 rounded-full py-2 text-xs font-semibold transition",
                 settings.mode === "manual" ? "bg-primary text-primary-foreground" : "text-muted-foreground",
@@ -1068,30 +1088,29 @@ function ParametresPage() {
           )}
 
           {settings.mode === "manual" && (
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              <input
-                value={settings.city ?? ""}
-                onChange={(e) => updatePrayerSettings({ city: e.target.value })}
-                placeholder="Ville"
-                className="h-11 rounded-xl border border-border bg-background px-3 text-sm"
-              />
-              <input
-                value={settings.country ?? ""}
-                onChange={(e) => updatePrayerSettings({ country: e.target.value })}
-                placeholder="Pays"
-                className="h-11 rounded-xl border border-border bg-background px-3 text-sm"
-              />
-            </div>
+            <>
+              <CityPicker settings={settings} timings={timings} onPick={pickCity} />
+              {settings.source === "auto" && (
+                <div className="mt-3">
+                  <NearbyMosques settings={settings} around={around} listOnly onPick={pickMosque} />
+                </div>
+              )}
+            </>
           )}
 
           <p className="mb-1.5 mt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             Méthode de calcul
           </p>
           <select
-            value={settings.methodId}
-            onChange={(e) => updatePrayerSettings({ methodId: Number(e.target.value) })}
+            value={chosenMethod(settings) ?? "region"}
+            onChange={(e) =>
+              updatePrayerSettings({
+                method: e.target.value === "region" ? "region" : Number(e.target.value),
+              })
+            }
             className="h-11 w-full rounded-xl border border-border bg-background px-3 text-sm"
           >
+            <option value="region">Habituelle de la région (conseillée)</option>
             {CALC_METHODS.map((m) => (
               <option key={m.id} value={m.id}>
                 {m.name}
@@ -1124,8 +1143,8 @@ function ParametresPage() {
           </div>
 
           <p className="mt-4 text-center text-[11px] leading-relaxed text-muted-foreground">
-            Horaires fournis par Al Adhan API (Islamic Network) — méthode affichée ici, jamais
-            calculée par l'application.
+            Horaires calculés sur votre téléphone, même hors ligne. Votre mosquée peut avoir
+            quelques minutes de différence.
           </p>
           <a
             href="/horaires"

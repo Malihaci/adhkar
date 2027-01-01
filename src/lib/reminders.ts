@@ -52,7 +52,7 @@ export interface ReminderConfig {
   weekday?: number;
   /**
    * Rappel lié à une prière réelle (§16-21/§24 mission) : l'heure effective
-   * est recalculée chaque jour à partir des horaires Al Adhan, jamais figée.
+   * est recalculée chaque jour à partir des horaires du jour, jamais figée.
    * Si les horaires sont indisponibles, ce rappel ne se déclenche pas —
    * jamais d'heure de repli inventée pour une prière.
    */

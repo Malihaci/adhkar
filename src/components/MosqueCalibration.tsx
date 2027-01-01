@@ -30,7 +30,6 @@ import { cn } from "@/lib/utils";
 
 const INPUT_KEYS: PrayerKey[] = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
 const SHOWN_KEYS: PrayerKey[] = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
-const EMPTY = { Fajr: "", Sunrise: "", Dhuhr: "", Asr: "", Maghrib: "", Isha: "" };
 
 /** Réglage à partir des horaires d'un jour : calendrier corrigé, ou calcul calé. */
 function settingsFor(
@@ -63,8 +62,10 @@ export function MosqueCalibration({
   places: FoundPlace[];
   onChange: (patch: Partial<PrayerSettings>) => void;
 }) {
-  const [times, setTimes] = useState<Record<PrayerKey, string>>(EMPTY);
-  const [ishaFixed, setIshaFixed] = useState(false);
+  // Seulement les heures modifiées : les autres cases montrent celles de l'app.
+  const [edited, setEdited] = useState<Partial<Record<PrayerKey, string>>>({});
+  const [fixedChoice, setIshaFixed] = useState<boolean | null>(null);
+  const [compared, setCompared] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [shared, setShared] = useState<SharedPick | null>(null);
@@ -80,6 +81,10 @@ export function MosqueCalibration({
       : calc;
   // Ouvert d'office pour une mosquée pas encore réglée ; ne se referme pas seul.
   const [open, setOpen] = useState(current?.kind === "calc");
+  const times = Object.fromEntries(
+    INPUT_KEYS.map((k) => [k, edited[k] ?? current?.timings[k] ?? ""]),
+  ) as Record<PrayerKey, string>;
+  const ishaFixed = fixedChoice ?? !!tuned?.ishaFixed;
   const ready = INPUT_KEYS.every((k) => k === "Sunrise" || times[k]);
 
   const { mosqueId, mosqueName, mosqueCity } = settings;
@@ -116,7 +121,9 @@ export function MosqueCalibration({
       return;
     }
     setError(null);
-    setTimes(EMPTY);
+    setEdited({});
+    setIshaFixed(null);
+    setCompared(false);
     onChange(result.patch);
     if (!share || !place || !mosqueId || !mosqueName) {
       setStatus("Horaires réglés.");
@@ -221,8 +228,8 @@ export function MosqueCalibration({
         )}
 
         <p className="text-xs leading-relaxed text-foreground">
-          Pour avoir exactement les horaires de votre mosquée, recopiez ceux d'aujourd'hui (l'adhān,
-          pas l'iqāma).
+          Ces heures sont celles de l'app pour aujourd'hui. Corrigez seulement celles qui sont
+          différentes dans votre mosquée (l'adhān, pas l'iqāma).
         </p>
         <div className="grid grid-cols-2 gap-2">
           {INPUT_KEYS.map((k) => (
@@ -232,10 +239,12 @@ export function MosqueCalibration({
               <input
                 type="time"
                 value={times[k]}
-                onChange={(e) => setTimes((t) => ({ ...t, [k]: e.target.value }))}
+                onChange={(e) => setEdited((t) => ({ ...t, [k]: e.target.value }))}
                 className="mt-0.5 h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground"
               />
-              <span className="block">Dans l'app : {current.timings[k] || "—"}</span>
+              {edited[k] !== undefined && edited[k] !== current.timings[k] && (
+                <span className="block">Avant : {current.timings[k] || "—"}</span>
+              )}
             </label>
           ))}
         </div>
@@ -258,9 +267,18 @@ export function MosqueCalibration({
             {status}
           </p>
         )}
+        <label className="flex min-h-11 items-center gap-2 text-xs text-foreground">
+          <input
+            type="checkbox"
+            checked={compared}
+            onChange={(e) => setCompared(e.target.checked)}
+            className="size-5 shrink-0 accent-primary"
+          />
+          J'ai comparé ces heures avec celles de ma mosquée (nécessaire pour partager)
+        </label>
         <button
           onClick={() => void calibrate(true)}
-          disabled={!ready}
+          disabled={!ready || !compared}
           className="h-11 w-full rounded-xl bg-primary text-sm font-semibold text-primary-foreground disabled:opacity-40"
         >
           Régler et partager
