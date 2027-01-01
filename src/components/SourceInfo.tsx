@@ -19,6 +19,8 @@ interface SourceInfoProps {
   action?: { label: string; onClick: () => void };
   /** Lien vers l'ouvrage officiel (site de l'auteur ou de l'éditeur), ouvert dans un nouvel onglet. */
   link?: { label: string; href: string };
+  /** Plusieurs liens « pour lire ou écouter plus ». */
+  links?: { label: string; href: string }[];
   /** Fenêtre titrée autrement que « Provenance ». */
   title?: string;
   /** Texte cliquable (ex. « Al-Baqara 2:238 ») à la place de l'icône ⓘ. */
@@ -41,6 +43,7 @@ export function SourceInfo({
   notes,
   action,
   link,
+  links,
   title,
   label,
 }: SourceInfoProps) {
@@ -96,16 +99,17 @@ export function SourceInfo({
               {authenticity && <Row label="Authenticité" value={authenticity} />}
               {nature && <Row label="Nature du texte" value={nature} />}
             </dl>
-            {link && (
+            {[...(link ? [link] : []), ...(links ?? [])].map((l) => (
               <a
-                href={link.href}
+                key={l.href}
+                href={l.href}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
+                className="mt-3 mr-4 inline-flex min-h-11 items-center text-sm font-medium text-blue-600 underline underline-offset-2 dark:text-blue-400"
               >
-                {link.label}
+                {l.label}
               </a>
-            )}
+            ))}
             <button
               onClick={() => setOpen(false)}
               className="mt-4 w-full rounded-full bg-muted py-2.5 text-sm font-semibold text-foreground"

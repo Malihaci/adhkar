@@ -4,28 +4,34 @@
  * tels quels des recueils numérisés (fawazahmed0/hadith-api).
  * Généré une première fois par script ; se modifie ensuite à la main.
  */
-export type LivreId = "SZ" | "TK" | "HJ" | "MM";
+export type LivreId = "SZ" | "TK" | "HJ" | "MM" | "ME" | "SH" | "GH" | "TM";
 
-export const LIVRES: Record<LivreId, { fr: string; court: string; titre: string; auteur: string; lien?: { label: string; href: string } }> = {
+export const LIVRES: Record<LivreId, { fr: string; court: string; titre: string; auteur: string; liens?: { label: string; href: string }[] }> = {
   SZ: {
     fr: "Les qualités de l'épouse vertueuse", court: "al-Badr", titre: "Ṣifāt az-zawja aṣ-ṣāliḥa (من صفات الزوجة الصالحة)",
     auteur: "cheikh ʿAbd ar-Razzāq al-Badr",
-    lien: { label: "Voir sur le site du cheikh", href: "https://www.al-badr.net/ebook/124" },
+    liens: [{ label: "Voir sur le site du cheikh", href: "https://www.al-badr.net/ebook/124" }],
   },
   TK: { fr: "L'honneur que l'islam accorde à la femme", court: "al-Badr", titre: "Takrīm al-Islām li-l-marʾa (تكريم الإسلام للمرأة), 1430/2009", auteur: "cheikh ʿAbd ar-Razzāq al-Badr" },
   HJ: { fr: "Le ḥijāb dans la charia et la nature", court: "aṭ-Ṭarīfī", titre: "Al-Ḥijāb fī ash-sharʿ wa-l-fiṭra (الحجاب في الشرع والفطرة), Dār al-Minhāj, 1436/2015", auteur: "ʿAbd al-ʿAzīz aṭ-Ṭarīfī" },
-  MM: { fr: "J'aime mon mari", court: "J'aime mon mari", titre: "J'aime mon mari. 57 procédés, trad. Mohammed Karimi, éd. Almadina, 3ᵉ éd. 2008", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh" },
+  MM: { fr: "J'aime mon mari", court: "J'aime mon mari", titre: "J'aime mon mari. 57 procédés, trad. Mohammed Karimi, éd. Almadina, 3ᵉ éd. 2008", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh", liens: [{ label: "Lire le PDF", href: "https://islamicbulletin.org/fr/ebooks/women/mon_mari.pdf" }] },
+  ME: { fr: "J'aime mon épouse", court: "J'aime mon épouse", titre: "J'aime mon épouse. 51 procédés, éd. Almadina", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh", liens: [{ label: "Lire le PDF", href: "https://islamicbulletin.org/fr/ebooks/women/mon_epouse.pdf" }] },
+  SH: { fr: "L'éducation des enfants (sermons)", court: "ash-Shaʿʿāl", titre: "Tarbiyat al-abnāʾ (تربية الأبناء), série de sermons, Damas, 2016", auteur: "cheikh Muḥammad Khayr ash-Shaʿʿāl", liens: [{ label: "Chaîne YouTube du cheikh", href: "https://www.youtube.com/DrShaalTube" }, { label: "La série complète sur son site", href: "https://drshaal.com/series/283/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_-_2016" }] },
+  TM: { fr: "Le présent sur les règles du nouveau-né", court: "Ibn al-Qayyim", titre: "Tuḥfat al-mawdūd bi-aḥkām al-mawlūd (تحفة المودود)", auteur: "Ibn Qayyim al-Jawziyya (m. 751 H)", liens: [{ label: "Lire le livre (al-Maktaba ash-Shāmila)", href: "https://shamela.ws/book/6266" }] },
+  GH: { fr: "Éduquer par la vie des Compagnons", court: "al-Ghānim", titre: "Tarbiyat aṭfāl al-muslimīn bi-sīrat aṣḥāb sayyid al-anbiyāʾ", auteur: "Yazan al-Ghānim" },
 };
 
 export type Preuve =
   | { type: "hadith"; ar?: string; fr: string; ref: string; grade?: string }
-  | { type: "coran"; key: string; fr: string };
+  | { type: "coran"; key: string; fr: string; ar?: string };
 
 export interface Point {
   t: string;
   page?: string;
   /** Explication simple du point. */
   detail: string;
+  /** Texte arabe exact, quand le point cite un savant. */
+  ar?: string;
   /** Texte sur lequel le point s'appuie. */
   ref?: string;
 }
@@ -38,6 +44,10 @@ export interface Fiche {
   chapitre: string;
   /** Précisions sur la provenance, affichées dans la fenêtre ⓘ. */
   provenance?: string[];
+  resume?: string[];
+  sections?: { titre: string; points: Point[] }[];
+  /** Liens officiels vers chaque sermon de l'âge (page du cheikh, vidéo, PDF). */
+  sermons?: { titre: string; page: string; video?: string; pdf?: string }[];
   paroles?: { texte: string; page: string }[];
   preuves: Preuve[];
   faire?: Point[];
@@ -57,12 +67,14 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "coran",
         "key": "4:1",
-        "fr": "Elle et l'homme viennent d'une même âme."
+        "fr": "Elle et l'homme viennent d'une même âme.",
+        "ar": " يَـٰٓأَيُّهَا ٱلنَّاسُ ٱتَّقُوا۟ رَبَّكُمُ ٱلَّذِى خَلَقَكُم مِّن نَّفْسٍ وَٰحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَنِسَآءً ۚ وَٱتَّقُوا۟ ٱللَّهَ ٱلَّذِى تَسَآءَلُونَ بِهِۦ وَٱلْأَرْحَامَ ۚ إِنَّ ٱللَّهَ كَانَ عَلَيْكُمْ رَقِيبًا"
       },
       {
         "type": "coran",
         "key": "30:21",
-        "fr": "Entre les époux, affection et miséricorde."
+        "fr": "Entre les époux, affection et miséricorde.",
+        "ar": "وَمِنْ ءَايَـٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ"
       },
       {
         "type": "hadith",
@@ -74,22 +86,26 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "coran",
         "key": "33:35",
-        "fr": "La même récompense pour les mêmes œuvres."
+        "fr": "La même récompense pour les mêmes œuvres.",
+        "ar": "إِنَّ ٱلْمُسْلِمِينَ وَٱلْمُسْلِمَـٰتِ وَٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ وَٱلْقَـٰنِتِينَ وَٱلْقَـٰنِتَـٰتِ وَٱلصَّـٰدِقِينَ وَٱلصَّـٰدِقَـٰتِ وَٱلصَّـٰبِرِينَ وَٱلصَّـٰبِرَٰتِ وَٱلْخَـٰشِعِينَ وَٱلْخَـٰشِعَـٰتِ وَٱلْمُتَصَدِّقِينَ وَٱلْمُتَصَدِّقَـٰتِ وَٱلصَّـٰٓئِمِينَ وَٱلصَّـٰٓئِمَـٰتِ وَٱلْحَـٰفِظِينَ فُرُوجَهُمْ وَٱلْحَـٰفِظَـٰتِ وَٱلذَّٰكِرِينَ ٱللَّهَ كَثِيرًا وَٱلذَّٰكِرَٰتِ أَعَدَّ ٱللَّهُ لَهُم مَّغْفِرَةً وَأَجْرًا عَظِيمًا"
       },
       {
         "type": "coran",
         "key": "4:4",
-        "fr": "Sa dot est à elle ; on ne la reprend pas, sauf si elle y renonce de bon cœur."
+        "fr": "Sa dot est à elle ; on ne la reprend pas, sauf si elle y renonce de bon cœur.",
+        "ar": "وَءَاتُوا۟ ٱلنِّسَآءَ صَدُقَـٰتِهِنَّ نِحْلَةً ۚ فَإِن طِبْنَ لَكُمْ عَن شَىْءٍ مِّنْهُ نَفْسًا فَكُلُوهُ هَنِيٓـًٔا مَّرِيٓـًٔا"
       },
       {
         "type": "coran",
         "key": "4:7",
-        "fr": "Elle a sa part d'héritage."
+        "fr": "Elle a sa part d'héritage.",
+        "ar": "لِّلرِّجَالِ نَصِيبٌ مِّمَّا تَرَكَ ٱلْوَٰلِدَانِ وَٱلْأَقْرَبُونَ وَلِلنِّسَآءِ نَصِيبٌ مِّمَّا تَرَكَ ٱلْوَٰلِدَانِ وَٱلْأَقْرَبُونَ مِمَّا قَلَّ مِنْهُ أَوْ كَثُرَ ۚ نَصِيبًا مَّفْرُوضًا"
       },
       {
         "type": "coran",
         "key": "4:19",
-        "fr": "Interdit de la contraindre ou de la retenir pour lui nuire ; « vivez avec elles convenablement »."
+        "fr": "Interdit de la contraindre ou de la retenir pour lui nuire ; « vivez avec elles convenablement ».",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا يَحِلُّ لَكُمْ أَن تَرِثُوا۟ ٱلنِّسَآءَ كَرْهًا ۖ وَلَا تَعْضُلُوهُنَّ لِتَذْهَبُوا۟ بِبَعْضِ مَآ ءَاتَيْتُمُوهُنَّ إِلَّآ أَن يَأْتِينَ بِفَـٰحِشَةٍ مُّبَيِّنَةٍ ۚ وَعَاشِرُوهُنَّ بِٱلْمَعْرُوفِ ۚ فَإِن كَرِهْتُمُوهُنَّ فَعَسَىٰٓ أَن تَكْرَهُوا۟ شَيْـًٔا وَيَجْعَلَ ٱللَّهُ فِيهِ خَيْرًا كَثِيرًا"
       },
       {
         "type": "hadith",
@@ -190,7 +206,8 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "coran",
         "key": "4:34",
-        "fr": "Les femmes vertueuses sont obéissantes à Allah."
+        "fr": "Les femmes vertueuses sont obéissantes à Allah.",
+        "ar": "ٱلرِّجَالُ قَوَّٰمُونَ عَلَى ٱلنِّسَآءِ بِمَا فَضَّلَ ٱللَّهُ بَعْضَهُمْ عَلَىٰ بَعْضٍ وَبِمَآ أَنفَقُوا۟ مِنْ أَمْوَٰلِهِمْ ۚ فَٱلصَّـٰلِحَـٰتُ قَـٰنِتَـٰتٌ حَـٰفِظَـٰتٌ لِّلْغَيْبِ بِمَا حَفِظَ ٱللَّهُ ۚ وَٱلَّـٰتِى تَخَافُونَ نُشُوزَهُنَّ فَعِظُوهُنَّ وَٱهْجُرُوهُنَّ فِى ٱلْمَضَاجِعِ وَٱضْرِبُوهُنَّ ۖ فَإِنْ أَطَعْنَكُمْ فَلَا تَبْغُوا۟ عَلَيْهِنَّ سَبِيلًا ۗ إِنَّ ٱللَّهَ كَانَ عَلِيًّا كَبِيرًا"
       },
       {
         "type": "hadith",
@@ -198,6 +215,13 @@ export const FICHES_EPOUSE: Fiche[] = [
         "ref": "Ibn Ḥibbān 4163",
         "grade": "ḥasan li-ghayrih (al-Albānī, cité dans le livret, p. 10)",
         "ar": "إِذَا صَلَّتِ المَرْأَةُ خَمْسَهَا، وَصَامَتْ شَهْرَهَا، وَحَصَّنَتْ فَرْجَهَا، وَأَطَاعَتْ بَعْلَهَا، دَخَلَتْ مِنْ أَيِّ أَبْوَابِ الجَنَّةِ شَاءَتْ"
+      },
+      {
+        "type": "hadith",
+        "ar": "إِذَا صَلَّتِ المَرْأَةُ خَمْسَهَا، وَصَامَتْ شَهْرَهَا، وَحَفِظَتْ فَرْجَهَا، وَأَطَاعَتْ زَوْجَهَا، قِيلَ لَهَا: ادْخُلِي الجَنَّةَ مِنْ أَيِّ أَبْوَابِ الجَنَّةِ شِئْتِ",
+        "fr": "Si la femme prie ses cinq prières, jeûne son mois, préserve sa chasteté et obéit à son mari, il lui sera dit : « Entre au Paradis par la porte du Paradis que tu veux. »",
+        "ref": "ʿAbd ar-Raḥmān ibn ʿAwf, Aḥmad 1661 (livret, p. 10)",
+        "grade": "ḥasan li-ghayrih (al-Albānī, Ṣaḥīḥ at-Targhīb 1932)"
       }
     ],
     "faire": [
@@ -225,9 +249,27 @@ export const FICHES_EPOUSE: Fiche[] = [
         "page": "p. 9"
       },
       {
-        "t": "Garder la prière, le jeûne et sa chasteté",
-        "detail": "Quatre œuvres, avec l'obéissance au mari, pour lesquelles le hadith promet le Paradis.",
-        "ref": "Ibn Ḥibbān 4163",
+        "t": "Prier les cinq prières",
+        "detail": "Accomplir assidûment les cinq prières obligatoires de chaque jour.",
+        "ref": "Aḥmad 1661",
+        "page": "p. 10-11"
+      },
+      {
+        "t": "Jeûner le mois de Ramadan",
+        "detail": "Jeûner le mois de Ramadan, et rattraper les jours manqués à cause des menstrues.",
+        "ref": "Aḥmad 1661, Muslim 335",
+        "page": "p. 10-11"
+      },
+      {
+        "t": "Préserver sa chasteté",
+        "detail": "S'éloigner de toute relation illicite (fornication, adultère…).",
+        "ref": "Aḥmad 1661",
+        "page": "p. 12"
+      },
+      {
+        "t": "Obéir à son mari dans le convenable",
+        "detail": "Le respecter et lui obéir dans le convenable (al-maʿrūf), tant que cela n'implique pas de désobéir à Allah.",
+        "ref": "Aḥmad 1661, al-Bukhārī 7257",
         "page": "p. 10-11"
       },
       {
@@ -261,7 +303,10 @@ export const FICHES_EPOUSE: Fiche[] = [
         "pages": "p. 6-11"
       }
     ],
-    "chapitre": "Son lien avec son Seigneur"
+    "chapitre": "Son lien avec son Seigneur",
+    "notes": [
+      "Les quatre conditions du hadith pour entrer au Paradis : les cinq prières, le jeûne de Ramadan, la chasteté et l'obéissance au mari dans le convenable."
+    ]
   },
   {
     "id": "mariage-simple",
@@ -432,6 +477,13 @@ export const FICHES_EPOUSE: Fiche[] = [
     "preuves": [
       {
         "type": "hadith",
+        "ar": "خَيْرُ النِّسَاءِ امْرَأَةٌ إِذَا نَظَرْتَ إِلَيْهَا سَرَّتْكَ، وَإِذَا أَمَرْتَهَا أَطَاعَتْكَ، وَإِذَا غِبْتَ عَنْهَا حَفِظَتْكَ فِي نَفْسِهَا وَمَالِكَ",
+        "fr": "La meilleure des femmes est celle qui te réjouit quand tu la regardes, t'obéit quand tu lui demandes (dans le convenable) et qui, en ton absence, préserve sa personne et tes biens.",
+        "ref": "Abū Hurayra, rapporté par Ibn Jarīr et Ibn Abī Ḥātim (Tafsīr Ibn Kathīr, 4:34), qui ajoute que le Prophète ﷺ récita alors le verset",
+        "grade": "degré non vérifié ; sens proche chez an-Nasāʾī 3231 (ḥasan ṣaḥīḥ)"
+      },
+      {
+        "type": "hadith",
         "ar": "الَّتِي تَسُرُّهُ إِذَا نَظَرَ وَتُطِيعُهُ إِذَا أَمَرَ وَلاَ تُخَالِفُهُ فِي نَفْسِهَا وَمَالِهَا بِمَا يَكْرَهُ",
         "fr": "La meilleure femme est celle qui le réjouit quand il la regarde, lui obéit quand il demande et ne le contrarie pas, ni dans sa personne ni dans son bien, par ce qu'il déteste.",
         "ref": "an-Nasāʾī 3231",
@@ -462,6 +514,11 @@ export const FICHES_EPOUSE: Fiche[] = [
         "detail": "S'habituer à lui obéir dans le bien, sans arrogance.",
         "ref": "an-Nasāʾī 3231",
         "page": "p. 16-17"
+      },
+      {
+        "t": "Préserver sa personne et ses biens en son absence",
+        "detail": "C'est la troisième qualité du hadith, et celle que nomme le verset.",
+        "ref": "Coran 4:34, Tafsīr Ibn Kathīr"
       },
       {
         "t": "Être propre et bien préparée à son retour",
@@ -548,7 +605,8 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "coran",
         "key": "30:21",
-        "fr": "Il a mis entre les époux affection et miséricorde."
+        "fr": "Il a mis entre les époux affection et miséricorde.",
+        "ar": "وَمِنْ ءَايَـٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ"
       }
     ],
     "faire": [
@@ -720,7 +778,8 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "coran",
         "key": "25:67",
-        "fr": "Les serviteurs du Tout Miséricordieux ne gaspillent pas et ne sont pas avares."
+        "fr": "Les serviteurs du Tout Miséricordieux ne gaspillent pas et ne sont pas avares.",
+        "ar": "وَٱلَّذِينَ إِذَآ أَنفَقُوا۟ لَمْ يُسْرِفُوا۟ وَلَمْ يَقْتُرُوا۟ وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا"
       }
     ],
     "faire": [
@@ -1007,22 +1066,26 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "coran",
         "key": "24:31",
-        "fr": "Baisser le regard, préserver sa chasteté, rabattre son voile, ne pas attirer l'attention."
+        "fr": "Baisser le regard, préserver sa chasteté, rabattre son voile, ne pas attirer l'attention.",
+        "ar": "وَقُل لِّلْمُؤْمِنَـٰتِ يَغْضُضْنَ مِنْ أَبْصَـٰرِهِنَّ وَيَحْفَظْنَ فُرُوجَهُنَّ وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا مَا ظَهَرَ مِنْهَا ۖ وَلْيَضْرِبْنَ بِخُمُرِهِنَّ عَلَىٰ جُيُوبِهِنَّ ۖ وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا لِبُعُولَتِهِنَّ أَوْ ءَابَآئِهِنَّ أَوْ ءَابَآءِ بُعُولَتِهِنَّ أَوْ أَبْنَآئِهِنَّ أَوْ أَبْنَآءِ بُعُولَتِهِنَّ أَوْ إِخْوَٰنِهِنَّ أَوْ بَنِىٓ إِخْوَٰنِهِنَّ أَوْ بَنِىٓ أَخَوَٰتِهِنَّ أَوْ نِسَآئِهِنَّ أَوْ مَا مَلَكَتْ أَيْمَـٰنُهُنَّ أَوِ ٱلتَّـٰبِعِينَ غَيْرِ أُو۟لِى ٱلْإِرْبَةِ مِنَ ٱلرِّجَالِ أَوِ ٱلطِّفْلِ ٱلَّذِينَ لَمْ يَظْهَرُوا۟ عَلَىٰ عَوْرَٰتِ ٱلنِّسَآءِ ۖ وَلَا يَضْرِبْنَ بِأَرْجُلِهِنَّ لِيُعْلَمَ مَا يُخْفِينَ مِن زِينَتِهِنَّ ۚ وَتُوبُوٓا۟ إِلَى ٱللَّهِ جَمِيعًا أَيُّهَ ٱلْمُؤْمِنُونَ لَعَلَّكُمْ تُفْلِحُونَ"
       },
       {
         "type": "coran",
         "key": "33:59",
-        "fr": "Ramener sur elles leurs grands voiles (jalābīb)."
+        "fr": "Ramener sur elles leurs grands voiles (jalābīb).",
+        "ar": "يَـٰٓأَيُّهَا ٱلنَّبِىُّ قُل لِّأَزْوَٰجِكَ وَبَنَاتِكَ وَنِسَآءِ ٱلْمُؤْمِنِينَ يُدْنِينَ عَلَيْهِنَّ مِن جَلَـٰبِيبِهِنَّ ۚ ذَٰلِكَ أَدْنَىٰٓ أَن يُعْرَفْنَ فَلَا يُؤْذَيْنَ ۗ وَكَانَ ٱللَّهُ غَفُورًا رَّحِيمًا"
       },
       {
         "type": "coran",
         "key": "33:32",
-        "fr": "Parler dignement, sans voix langoureuse."
+        "fr": "Parler dignement, sans voix langoureuse.",
+        "ar": "يَـٰنِسَآءَ ٱلنَّبِىِّ لَسْتُنَّ كَأَحَدٍ مِّنَ ٱلنِّسَآءِ ۚ إِنِ ٱتَّقَيْتُنَّ فَلَا تَخْضَعْنَ بِٱلْقَوْلِ فَيَطْمَعَ ٱلَّذِى فِى قَلْبِهِۦ مَرَضٌ وَقُلْنَ قَوْلًا مَّعْرُوفًا"
       },
       {
         "type": "coran",
         "key": "24:30",
-        "fr": "L'homme aussi doit baisser le regard."
+        "fr": "L'homme aussi doit baisser le regard.",
+        "ar": "قُل لِّلْمُؤْمِنِينَ يَغُضُّوا۟ مِنْ أَبْصَـٰرِهِمْ وَيَحْفَظُوا۟ فُرُوجَهُمْ ۚ ذَٰلِكَ أَزْكَىٰ لَهُمْ ۗ إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا يَصْنَعُونَ"
       },
       {
         "type": "hadith",
