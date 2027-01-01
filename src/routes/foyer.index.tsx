@@ -1,8 +1,9 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { Heart } from "lucide-react";
+import { Heart, Shield } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { HUB_COLORS, HubCardBody, HubGrid, hubCardClass } from "@/components/HubCard";
 import { FICHES_EPOUSE } from "@/data/foyer-epouse";
+import { FICHES_EPOUX } from "@/data/foyer-epoux";
 
 export const Route = createFileRoute("/foyer/")({
   head: () => ({ meta: [{ title: "Foyer & comportement — NurMaLiHa" }] }),
@@ -21,6 +22,9 @@ function FoyerPage() {
             icon={<Heart />}
             note={`${FICHES_EPOUSE.length} thèmes`}
           />
+        </Link>
+        <Link to="/foyer/epoux" className={hubCardClass}>
+          <HubCardBody label="Le mari" color={HUB_COLORS[2]} icon={<Shield />} note={`${FICHES_EPOUX.length} thèmes`} />
         </Link>
       </HubGrid>
     </AppShell>

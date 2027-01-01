@@ -54,6 +54,8 @@ import { Route as ApiPushActionRouteImport } from './routes/api.push.$action'
 import { Route as EtudeSurahAyahRouteImport } from './routes/etude.$surah.$ayah'
 import { Route as FoyerEpouseIndexRouteImport } from './routes/foyer.epouse.index'
 import { Route as FoyerEpouseFicheRouteImport } from './routes/foyer.epouse.$fiche'
+import { Route as FoyerEpouxIndexRouteImport } from './routes/foyer.epoux.index'
+import { Route as FoyerEpouxFicheRouteImport } from './routes/foyer.epoux.$fiche'
 import { Route as QuranLireSurahRouteImport } from './routes/quran.lire.$surah'
 import { Route as QuranPagePageRouteImport } from './routes/quran.page.$page'
 import { Route as ApiChallengesIdJoinRouteImport } from './routes/api.challenges.$id.join'
@@ -284,6 +286,16 @@ const FoyerEpouseFicheRoute = FoyerEpouseFicheRouteImport.update({
   path: '/foyer/epouse/$fiche',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FoyerEpouxIndexRoute = FoyerEpouxIndexRouteImport.update({
+  id: '/foyer/epoux/',
+  path: '/foyer/epoux/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoyerEpouxFicheRoute = FoyerEpouxFicheRouteImport.update({
+  id: '/foyer/epoux/$fiche',
+  path: '/foyer/epoux/$fiche',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const QuranLireSurahRoute = QuranLireSurahRouteImport.update({
   id: '/quran/lire/$surah',
   path: '/quran/lire/$surah',
@@ -350,9 +362,11 @@ export interface FileRoutesByFullPath {
   '/api/push/$action': typeof ApiPushActionRoute
   '/etude/$surah/$ayah': typeof EtudeSurahAyahRoute
   '/foyer/epouse/$fiche': typeof FoyerEpouseFicheRoute
+  '/foyer/epoux/$fiche': typeof FoyerEpouxFicheRoute
   '/quran/lire/$surah': typeof QuranLireSurahRoute
   '/quran/page/$page': typeof QuranPagePageRoute
   '/foyer/epouse/': typeof FoyerEpouseIndexRoute
+  '/foyer/epoux/': typeof FoyerEpouxIndexRoute
   '/api/challenges/$id/join': typeof ApiChallengesIdJoinRoute
   '/api/challenges/$id/progress': typeof ApiChallengesIdProgressRoute
 }
@@ -401,9 +415,11 @@ export interface FileRoutesByTo {
   '/api/push/$action': typeof ApiPushActionRoute
   '/etude/$surah/$ayah': typeof EtudeSurahAyahRoute
   '/foyer/epouse/$fiche': typeof FoyerEpouseFicheRoute
+  '/foyer/epoux/$fiche': typeof FoyerEpouxFicheRoute
   '/quran/lire/$surah': typeof QuranLireSurahRoute
   '/quran/page/$page': typeof QuranPagePageRoute
   '/foyer/epouse': typeof FoyerEpouseIndexRoute
+  '/foyer/epoux': typeof FoyerEpouxIndexRoute
   '/api/challenges/$id/join': typeof ApiChallengesIdJoinRoute
   '/api/challenges/$id/progress': typeof ApiChallengesIdProgressRoute
 }
@@ -453,9 +469,11 @@ export interface FileRoutesById {
   '/api/push/$action': typeof ApiPushActionRoute
   '/etude/$surah/$ayah': typeof EtudeSurahAyahRoute
   '/foyer/epouse/$fiche': typeof FoyerEpouseFicheRoute
+  '/foyer/epoux/$fiche': typeof FoyerEpouxFicheRoute
   '/quran/lire/$surah': typeof QuranLireSurahRoute
   '/quran/page/$page': typeof QuranPagePageRoute
   '/foyer/epouse/': typeof FoyerEpouseIndexRoute
+  '/foyer/epoux/': typeof FoyerEpouxIndexRoute
   '/api/challenges/$id/join': typeof ApiChallengesIdJoinRoute
   '/api/challenges/$id/progress': typeof ApiChallengesIdProgressRoute
 }
@@ -506,9 +524,11 @@ export interface FileRouteTypes {
     | '/api/push/$action'
     | '/etude/$surah/$ayah'
     | '/foyer/epouse/$fiche'
+    | '/foyer/epoux/$fiche'
     | '/quran/lire/$surah'
     | '/quran/page/$page'
     | '/foyer/epouse/'
+    | '/foyer/epoux/'
     | '/api/challenges/$id/join'
     | '/api/challenges/$id/progress'
   fileRoutesByTo: FileRoutesByTo
@@ -557,9 +577,11 @@ export interface FileRouteTypes {
     | '/api/push/$action'
     | '/etude/$surah/$ayah'
     | '/foyer/epouse/$fiche'
+    | '/foyer/epoux/$fiche'
     | '/quran/lire/$surah'
     | '/quran/page/$page'
     | '/foyer/epouse'
+    | '/foyer/epoux'
     | '/api/challenges/$id/join'
     | '/api/challenges/$id/progress'
   id:
@@ -608,9 +630,11 @@ export interface FileRouteTypes {
     | '/api/push/$action'
     | '/etude/$surah/$ayah'
     | '/foyer/epouse/$fiche'
+    | '/foyer/epoux/$fiche'
     | '/quran/lire/$surah'
     | '/quran/page/$page'
     | '/foyer/epouse/'
+    | '/foyer/epoux/'
     | '/api/challenges/$id/join'
     | '/api/challenges/$id/progress'
   fileRoutesById: FileRoutesById
@@ -658,9 +682,11 @@ export interface RootRouteChildren {
   ApiPushActionRoute: typeof ApiPushActionRoute
   EtudeSurahAyahRoute: typeof EtudeSurahAyahRoute
   FoyerEpouseFicheRoute: typeof FoyerEpouseFicheRoute
+  FoyerEpouxFicheRoute: typeof FoyerEpouxFicheRoute
   QuranLireSurahRoute: typeof QuranLireSurahRoute
   QuranPagePageRoute: typeof QuranPagePageRoute
   FoyerEpouseIndexRoute: typeof FoyerEpouseIndexRoute
+  FoyerEpouxIndexRoute: typeof FoyerEpouxIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -980,6 +1006,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FoyerEpouseFicheRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/foyer/epoux/': {
+      id: '/foyer/epoux/'
+      path: '/foyer/epoux'
+      fullPath: '/foyer/epoux/'
+      preLoaderRoute: typeof FoyerEpouxIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/foyer/epoux/$fiche': {
+      id: '/foyer/epoux/$fiche'
+      path: '/foyer/epoux/$fiche'
+      fullPath: '/foyer/epoux/$fiche'
+      preLoaderRoute: typeof FoyerEpouxFicheRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/quran/lire/$surah': {
       id: '/quran/lire/$surah'
       path: '/quran/lire/$surah'
@@ -1092,9 +1132,11 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPushActionRoute: ApiPushActionRoute,
   EtudeSurahAyahRoute: EtudeSurahAyahRoute,
   FoyerEpouseFicheRoute: FoyerEpouseFicheRoute,
+  FoyerEpouxFicheRoute: FoyerEpouxFicheRoute,
   QuranLireSurahRoute: QuranLireSurahRoute,
   QuranPagePageRoute: QuranPagePageRoute,
   FoyerEpouseIndexRoute: FoyerEpouseIndexRoute,
+  FoyerEpouxIndexRoute: FoyerEpouxIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

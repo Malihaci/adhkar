@@ -4,7 +4,7 @@
  * tels quels des recueils numérisés (fawazahmed0/hadith-api).
  * Généré une première fois par script ; se modifie ensuite à la main.
  */
-export type LivreId = "SZ" | "TK" | "HJ" | "MM";
+export type LivreId = "SZ" | "TK" | "HJ" | "MM" | "ME";
 
 export const LIVRES: Record<LivreId, { fr: string; court: string; titre: string; auteur: string; lien?: { label: string; href: string } }> = {
   SZ: {
@@ -15,11 +15,12 @@ export const LIVRES: Record<LivreId, { fr: string; court: string; titre: string;
   TK: { fr: "L'honneur que l'islam accorde à la femme", court: "al-Badr", titre: "Takrīm al-Islām li-l-marʾa (تكريم الإسلام للمرأة), 1430/2009", auteur: "cheikh ʿAbd ar-Razzāq al-Badr" },
   HJ: { fr: "Le ḥijāb dans la charia et la nature", court: "aṭ-Ṭarīfī", titre: "Al-Ḥijāb fī ash-sharʿ wa-l-fiṭra (الحجاب في الشرع والفطرة), Dār al-Minhāj, 1436/2015", auteur: "ʿAbd al-ʿAzīz aṭ-Ṭarīfī" },
   MM: { fr: "J'aime mon mari", court: "J'aime mon mari", titre: "J'aime mon mari. 57 procédés, trad. Mohammed Karimi, éd. Almadina, 3ᵉ éd. 2008", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh" },
+  ME: { fr: "J'aime mon épouse", court: "J'aime mon épouse", titre: "J'aime mon épouse. 51 procédés, éd. Almadina", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh" },
 };
 
 export type Preuve =
   | { type: "hadith"; ar?: string; fr: string; ref: string; grade?: string }
-  | { type: "coran"; key: string; fr: string };
+  | { type: "coran"; key: string; fr: string; ar?: string };
 
 export interface Point {
   t: string;
@@ -57,12 +58,14 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "coran",
         "key": "4:1",
-        "fr": "Elle et l'homme viennent d'une même âme."
+        "fr": "Elle et l'homme viennent d'une même âme.",
+        "ar": " يَـٰٓأَيُّهَا ٱلنَّاسُ ٱتَّقُوا۟ رَبَّكُمُ ٱلَّذِى خَلَقَكُم مِّن نَّفْسٍ وَٰحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَنِسَآءً ۚ وَٱتَّقُوا۟ ٱللَّهَ ٱلَّذِى تَسَآءَلُونَ بِهِۦ وَٱلْأَرْحَامَ ۚ إِنَّ ٱللَّهَ كَانَ عَلَيْكُمْ رَقِيبًا"
       },
       {
         "type": "coran",
         "key": "30:21",
-        "fr": "Entre les époux, affection et miséricorde."
+        "fr": "Entre les époux, affection et miséricorde.",
+        "ar": "وَمِنْ ءَايَـٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ"
       },
       {
         "type": "hadith",
@@ -74,22 +77,26 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "coran",
         "key": "33:35",
-        "fr": "La même récompense pour les mêmes œuvres."
+        "fr": "La même récompense pour les mêmes œuvres.",
+        "ar": "إِنَّ ٱلْمُسْلِمِينَ وَٱلْمُسْلِمَـٰتِ وَٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ وَٱلْقَـٰنِتِينَ وَٱلْقَـٰنِتَـٰتِ وَٱلصَّـٰدِقِينَ وَٱلصَّـٰدِقَـٰتِ وَٱلصَّـٰبِرِينَ وَٱلصَّـٰبِرَٰتِ وَٱلْخَـٰشِعِينَ وَٱلْخَـٰشِعَـٰتِ وَٱلْمُتَصَدِّقِينَ وَٱلْمُتَصَدِّقَـٰتِ وَٱلصَّـٰٓئِمِينَ وَٱلصَّـٰٓئِمَـٰتِ وَٱلْحَـٰفِظِينَ فُرُوجَهُمْ وَٱلْحَـٰفِظَـٰتِ وَٱلذَّٰكِرِينَ ٱللَّهَ كَثِيرًا وَٱلذَّٰكِرَٰتِ أَعَدَّ ٱللَّهُ لَهُم مَّغْفِرَةً وَأَجْرًا عَظِيمًا"
       },
       {
         "type": "coran",
         "key": "4:4",
-        "fr": "Sa dot est à elle ; on ne la reprend pas, sauf si elle y renonce de bon cœur."
+        "fr": "Sa dot est à elle ; on ne la reprend pas, sauf si elle y renonce de bon cœur.",
+        "ar": "وَءَاتُوا۟ ٱلنِّسَآءَ صَدُقَـٰتِهِنَّ نِحْلَةً ۚ فَإِن طِبْنَ لَكُمْ عَن شَىْءٍ مِّنْهُ نَفْسًا فَكُلُوهُ هَنِيٓـًٔا مَّرِيٓـًٔا"
       },
       {
         "type": "coran",
         "key": "4:7",
-        "fr": "Elle a sa part d'héritage."
+        "fr": "Elle a sa part d'héritage.",
+        "ar": "لِّلرِّجَالِ نَصِيبٌ مِّمَّا تَرَكَ ٱلْوَٰلِدَانِ وَٱلْأَقْرَبُونَ وَلِلنِّسَآءِ نَصِيبٌ مِّمَّا تَرَكَ ٱلْوَٰلِدَانِ وَٱلْأَقْرَبُونَ مِمَّا قَلَّ مِنْهُ أَوْ كَثُرَ ۚ نَصِيبًا مَّفْرُوضًا"
       },
       {
         "type": "coran",
         "key": "4:19",
-        "fr": "Interdit de la contraindre ou de la retenir pour lui nuire ; « vivez avec elles convenablement »."
+        "fr": "Interdit de la contraindre ou de la retenir pour lui nuire ; « vivez avec elles convenablement ».",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا يَحِلُّ لَكُمْ أَن تَرِثُوا۟ ٱلنِّسَآءَ كَرْهًا ۖ وَلَا تَعْضُلُوهُنَّ لِتَذْهَبُوا۟ بِبَعْضِ مَآ ءَاتَيْتُمُوهُنَّ إِلَّآ أَن يَأْتِينَ بِفَـٰحِشَةٍ مُّبَيِّنَةٍ ۚ وَعَاشِرُوهُنَّ بِٱلْمَعْرُوفِ ۚ فَإِن كَرِهْتُمُوهُنَّ فَعَسَىٰٓ أَن تَكْرَهُوا۟ شَيْـًٔا وَيَجْعَلَ ٱللَّهُ فِيهِ خَيْرًا كَثِيرًا"
       },
       {
         "type": "hadith",
@@ -190,7 +197,8 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "coran",
         "key": "4:34",
-        "fr": "Les femmes vertueuses sont obéissantes à Allah."
+        "fr": "Les femmes vertueuses sont obéissantes à Allah.",
+        "ar": "ٱلرِّجَالُ قَوَّٰمُونَ عَلَى ٱلنِّسَآءِ بِمَا فَضَّلَ ٱللَّهُ بَعْضَهُمْ عَلَىٰ بَعْضٍ وَبِمَآ أَنفَقُوا۟ مِنْ أَمْوَٰلِهِمْ ۚ فَٱلصَّـٰلِحَـٰتُ قَـٰنِتَـٰتٌ حَـٰفِظَـٰتٌ لِّلْغَيْبِ بِمَا حَفِظَ ٱللَّهُ ۚ وَٱلَّـٰتِى تَخَافُونَ نُشُوزَهُنَّ فَعِظُوهُنَّ وَٱهْجُرُوهُنَّ فِى ٱلْمَضَاجِعِ وَٱضْرِبُوهُنَّ ۖ فَإِنْ أَطَعْنَكُمْ فَلَا تَبْغُوا۟ عَلَيْهِنَّ سَبِيلًا ۗ إِنَّ ٱللَّهَ كَانَ عَلِيًّا كَبِيرًا"
       },
       {
         "type": "hadith",
@@ -548,7 +556,8 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "coran",
         "key": "30:21",
-        "fr": "Il a mis entre les époux affection et miséricorde."
+        "fr": "Il a mis entre les époux affection et miséricorde.",
+        "ar": "وَمِنْ ءَايَـٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ"
       }
     ],
     "faire": [
@@ -720,7 +729,8 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "coran",
         "key": "25:67",
-        "fr": "Les serviteurs du Tout Miséricordieux ne gaspillent pas et ne sont pas avares."
+        "fr": "Les serviteurs du Tout Miséricordieux ne gaspillent pas et ne sont pas avares.",
+        "ar": "وَٱلَّذِينَ إِذَآ أَنفَقُوا۟ لَمْ يُسْرِفُوا۟ وَلَمْ يَقْتُرُوا۟ وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا"
       }
     ],
     "faire": [
@@ -1007,22 +1017,26 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "coran",
         "key": "24:31",
-        "fr": "Baisser le regard, préserver sa chasteté, rabattre son voile, ne pas attirer l'attention."
+        "fr": "Baisser le regard, préserver sa chasteté, rabattre son voile, ne pas attirer l'attention.",
+        "ar": "وَقُل لِّلْمُؤْمِنَـٰتِ يَغْضُضْنَ مِنْ أَبْصَـٰرِهِنَّ وَيَحْفَظْنَ فُرُوجَهُنَّ وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا مَا ظَهَرَ مِنْهَا ۖ وَلْيَضْرِبْنَ بِخُمُرِهِنَّ عَلَىٰ جُيُوبِهِنَّ ۖ وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا لِبُعُولَتِهِنَّ أَوْ ءَابَآئِهِنَّ أَوْ ءَابَآءِ بُعُولَتِهِنَّ أَوْ أَبْنَآئِهِنَّ أَوْ أَبْنَآءِ بُعُولَتِهِنَّ أَوْ إِخْوَٰنِهِنَّ أَوْ بَنِىٓ إِخْوَٰنِهِنَّ أَوْ بَنِىٓ أَخَوَٰتِهِنَّ أَوْ نِسَآئِهِنَّ أَوْ مَا مَلَكَتْ أَيْمَـٰنُهُنَّ أَوِ ٱلتَّـٰبِعِينَ غَيْرِ أُو۟لِى ٱلْإِرْبَةِ مِنَ ٱلرِّجَالِ أَوِ ٱلطِّفْلِ ٱلَّذِينَ لَمْ يَظْهَرُوا۟ عَلَىٰ عَوْرَٰتِ ٱلنِّسَآءِ ۖ وَلَا يَضْرِبْنَ بِأَرْجُلِهِنَّ لِيُعْلَمَ مَا يُخْفِينَ مِن زِينَتِهِنَّ ۚ وَتُوبُوٓا۟ إِلَى ٱللَّهِ جَمِيعًا أَيُّهَ ٱلْمُؤْمِنُونَ لَعَلَّكُمْ تُفْلِحُونَ"
       },
       {
         "type": "coran",
         "key": "33:59",
-        "fr": "Ramener sur elles leurs grands voiles (jalābīb)."
+        "fr": "Ramener sur elles leurs grands voiles (jalābīb).",
+        "ar": "يَـٰٓأَيُّهَا ٱلنَّبِىُّ قُل لِّأَزْوَٰجِكَ وَبَنَاتِكَ وَنِسَآءِ ٱلْمُؤْمِنِينَ يُدْنِينَ عَلَيْهِنَّ مِن جَلَـٰبِيبِهِنَّ ۚ ذَٰلِكَ أَدْنَىٰٓ أَن يُعْرَفْنَ فَلَا يُؤْذَيْنَ ۗ وَكَانَ ٱللَّهُ غَفُورًا رَّحِيمًا"
       },
       {
         "type": "coran",
         "key": "33:32",
-        "fr": "Parler dignement, sans voix langoureuse."
+        "fr": "Parler dignement, sans voix langoureuse.",
+        "ar": "يَـٰنِسَآءَ ٱلنَّبِىِّ لَسْتُنَّ كَأَحَدٍ مِّنَ ٱلنِّسَآءِ ۚ إِنِ ٱتَّقَيْتُنَّ فَلَا تَخْضَعْنَ بِٱلْقَوْلِ فَيَطْمَعَ ٱلَّذِى فِى قَلْبِهِۦ مَرَضٌ وَقُلْنَ قَوْلًا مَّعْرُوفًا"
       },
       {
         "type": "coran",
         "key": "24:30",
-        "fr": "L'homme aussi doit baisser le regard."
+        "fr": "L'homme aussi doit baisser le regard.",
+        "ar": "قُل لِّلْمُؤْمِنِينَ يَغُضُّوا۟ مِنْ أَبْصَـٰرِهِمْ وَيَحْفَظُوا۟ فُرُوجَهُمْ ۚ ذَٰلِكَ أَزْكَىٰ لَهُمْ ۗ إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا يَصْنَعُونَ"
       },
       {
         "type": "hadith",
