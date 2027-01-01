@@ -11,7 +11,13 @@
  */
 
 import { useQuery } from "@tanstack/react-query";
-import { computeMosqueTimings, shiftToDate, type MosqueCalc } from "@/lib/mosqueCalc";
+import {
+  applyCorrection,
+  computeMosqueTimings,
+  shiftToDate,
+  type MosqueCalc,
+  type MosqueCorrection,
+} from "@/lib/mosqueCalc";
 import { readJSON, writeJSON, useLocalState } from "@/lib/storage";
 
 const API = "https://api.aladhan.com/v1";
@@ -77,6 +83,8 @@ export interface PrayerSettings {
   mosqueId?: string;
   /** Calcul propre à cette mosquée (mosquée ajoutée sans calendrier). */
   mosqueCalc?: MosqueCalc;
+  /** Correction du calendrier, d'après des horaires récents de la mosquée. */
+  mosqueCorrection?: MosqueCorrection;
   mode: LocationMode;
   city?: string;
   country?: string;
@@ -174,20 +182,64 @@ export function getCalendarEnd(calendar: MosqueCalendar): string | null {
 /**
  * - "calendar" : horaires publiés par la mosquée ;
  * - "derived" : calendrier 2026 reporté sur 2027, à vérifier ;
+ * - "corrected" : calendrier ajusté sur un jour récent de la mosquée ;
+ * - "shared" : réglé sur des horaires recopiés par d'autres utilisateurs ;
  * - "calibrated" : calcul réglé sur un jour réel de la mosquée ;
  * - "calc" : calcul pour la ville de la mosquée, non réglé.
  */
-export type MosqueKind = "calendar" | "derived" | "calibrated" | "calc";
+export type MosqueKind = 
+  "calendar" | "derived" | "corrected" | "shared" | "calibrated" | "calc";
 
 export const MOSQUE_KIND_LABELS: Record<MosqueKind, string> = {
   calendar: "calendrier de la mosquée",
   derived: "d'après le calendrier 2026 de la mosquée, à vérifier",
+  corrected: "calendrier de la mosquée, ajusté sur ses horaires récents",
+  shared: "horaires recopiés par d'autres utilisateurs, à vérifier",
   calibrated: "calcul réglé sur les horaires de la mosquée",
   calc: "calcul automatique, pas encore réglé sur la mosquée",
 };
 
+/**
+ * Relevés plus récents que le calendrier de 2026, utilisés tant que la personne
+ * n'a pas fait son propre réglage.
+ * Orly : écran Mawaqit fourni par l'utilisateur le 01/01/2027 (Maghrib 17:10,
+ * ʿIshāʾ 19:00 ; les autres heures étaient identiques au calendrier).
+ */
+const PRESET_CORRECTIONS: Record<string, MosqueCorrection> = {
+  "mosquee d'orly|orly": {
+    adjust: { Maghrib: 2 },
+    ishaFixed: "19:00",
+    calibratedOn: "2027-01-01",
+  },
+};
+
+export function getCorrection(s: PrayerSettings, kind: MosqueKind): MosqueCorrection | undefined {
+  return (
+    s.mosqueCorrection ??
+    (kind === "derived" && s.mosqueId ? PRESET_CORRECTIONS[s.mosqueId] : undefined)
+  );
+}
+
 /** Horaires de la mosquée choisie pour un jour, avec leur provenance. */
 export function resolveMosqueTimings(
+  settings: PrayerSettings,
+  calendar: MosqueCalendar | null,
+  dateISO: string,
+): { timings: PrayerTimings; kind: MosqueKind } | null {
+  const base = resolveBaseTimings(settings, calendar, dateISO);
+  if (!base || base.kind === "calc" || base.kind === "calibrated") {
+    return base && settings.mosqueCalc?.shared ? { ...base, kind: "shared" } : base;
+  }
+  const correction = getCorrection(settings, base.kind);
+  if (!correction) return base;
+  return {
+    timings: applyCorrection(base.timings, correction),
+    kind: correction.shared ? "shared" : "corrected",
+  };
+}
+
+/** Avant correction : calendrier publié ou reporté, sinon calcul. */
+export function resolveBaseTimings(
   settings: PrayerSettings,
   calendar: MosqueCalendar | null,
   dateISO: string,
@@ -215,9 +267,9 @@ export function resolveMosqueTimings(
 }
 
 /** Réglage de plus de 30 jours : la précision baisse, surtout l'été. */
-export function isCalibrationOld(calc: MosqueCalc): boolean {
-  if (!calc.calibratedOn) return false;
-  return Date.now() - new Date(calc.calibratedOn + "T00:00:00").getTime() > 30 * 86_400_000;
+export function isCalibrationOld(c: { calibratedOn?: string } | undefined): boolean {
+  if (!c?.calibratedOn) return false;
+  return Date.now() - new Date(c.calibratedOn + "T00:00:00").getTime() > 30 * 86_400_000;
 }
 
 /**

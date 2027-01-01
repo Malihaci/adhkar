@@ -44,6 +44,7 @@ import {
   type PrayerSettings,
 } from "@/lib/prayerTimes";
 import { MosqueCalibration } from "@/components/MosqueCalibration";
+import { NearbyMosques } from "@/components/NearbyMosques";
 import { defaultMosqueCalc, searchPlaces, type FoundPlace } from "@/lib/mosqueCalc";
 import {
   rememberCurrentMosque,
@@ -312,6 +313,7 @@ function ParametresPage() {
       mosqueId,
       // Même mosquée enregistrée à nouveau : son réglage est conservé.
       mosqueCalc: settings.mosqueId === mosqueId ? settings.mosqueCalc : undefined,
+      mosqueCorrection: settings.mosqueId === mosqueId ? settings.mosqueCorrection : undefined,
     });
     setPlaces([]);
     setPlaceStatus("loading");
@@ -376,6 +378,12 @@ function ParametresPage() {
    */
   const selectPreset = (preset: (typeof MOSQUE_PRESETS)[number]) => {
     void openMosque({ id: preset.id, name: preset.name, city: preset.city });
+  };
+
+  /** Mosquée choisie dans « Trouver ma mosquée » : un réglage existant est gardé. */
+  const pickMosque = (mosque: SavedMosque) => {
+    if (mosque.id === settings.mosqueId) return;
+    void openMosque(myMosques.find((m) => m.id === mosque.id) ?? mosque);
   };
 
   const removeCalendar = () => {
@@ -863,8 +871,19 @@ function ParametresPage() {
           {settings.source === "mosque" && (
             <div className="mt-3 space-y-2 rounded-2xl border border-border bg-muted/30 p-3">
               <p className="text-xs leading-relaxed text-muted-foreground">
-                Choisissez votre mosquée, ou ajoutez-la avec son nom et sa ville.
+                Choisissez votre mosquée, puis réglez-la sur ses horaires du jour.
               </p>
+
+              {mosqueKind !== null && (
+                <MosqueCalibration
+                  key={settings.mosqueId}
+                  settings={settings}
+                  places={places}
+                  onChange={updatePrayerSettings}
+                />
+              )}
+
+              <NearbyMosques settings={settings} onPick={pickMosque} />
 
               {myMosques.length > 0 && (
                 <>
@@ -933,7 +952,7 @@ function ParametresPage() {
               </p>
 
               <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Ou une autre mosquée
+                Votre mosquée n'est pas dans la liste ?
               </p>
               <input
                 value={mosqueDraft.name}
@@ -961,14 +980,6 @@ function ParametresPage() {
                 <p className="text-xs text-destructive">
                   Recherche de la ville impossible : vérifiez la connexion, puis réessayez.
                 </p>
-              )}
-              {(mosqueKind === "calc" || mosqueKind === "calibrated") && (
-                <MosqueCalibration
-                  key={settings.mosqueId}
-                  settings={settings}
-                  places={places}
-                  onChange={updatePrayerSettings}
-                />
               )}
 
               {calendar && calendar.mosqueId === settings.mosqueId ? (

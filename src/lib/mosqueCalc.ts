@@ -24,9 +24,18 @@ export interface MosqueCalc {
   school: 0 | 1;
   /** Minutes ajoutées au calcul, par prière. */
   adjust: Partial<Record<PrayerKey, number>>;
+  /** ʿIshāʾ à heure fixe (souvent l'hiver) : jamais avant l'heure calculée. */
+  ishaFixed?: string;
   /** Jour dont les horaires ont servi au calage ; absent = non calé. */
   calibratedOn?: string;
+  /** Réglage repris d'autres utilisateurs : nombre de relevés concordants. */
+  shared?: number;
 }
+
+/** Correction posée sur le calendrier d'une mosquée (mêmes champs que le calcul). */
+export type MosqueCorrection = Pick<MosqueCalc, "adjust" | "ishaFixed" | "shared"> & {
+  calibratedOn: string;
+};
 
 /** Angles officiels des méthodes proposées dans les réglages (`CALC_METHODS`). */
 const METHOD_ANGLES: Record<
@@ -61,6 +70,17 @@ function toMinutes(hhmm: string): number {
 function toHHMM(minutes: number): string {
   const m = ((minutes % 1440) + 1440) % 1440;
   return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+}
+
+/** ʿIshāʾ peut tomber après minuit : « 00:10 » vient après « 23:50 ». */
+function ishaMinutes(hhmm: string): number {
+  const m = toMinutes(hhmm);
+  return m < 4 * 60 ? m + 1440 : m;
+}
+
+/** Heure fixe de la mosquée, sauf si la prière n'est pas encore entrée. */
+function withFixedIsha(isha: string, fixed: string | undefined): string {
+  return fixed && ishaMinutes(fixed) > ishaMinutes(isha) ? fixed : isha;
 }
 
 /** Décalage UTC (minutes) d'un fuseau à midi, le jour donné — heure d'été comprise. */
@@ -115,9 +135,10 @@ function rawMinutes(calc: MosqueCalc, dateISO: string): Record<PrayerKey, number
 export function computeMosqueTimings(calc: MosqueCalc, dateISO: string): PrayerTimings | null {
   const raw = rawMinutes(calc, dateISO);
   if (!raw) return null;
-  return Object.fromEntries(
+  const t = Object.fromEntries(
     KEYS.map((k) => [k, toHHMM(raw[k] + (calc.adjust[k] ?? 0))]),
   ) as unknown as PrayerTimings;
+  return { ...t, Isha: withFixedIsha(t.Isha, calc.ishaFixed) };
 }
 
 export type PublishedTimes = Omit<PrayerTimings, "Sunrise"> & { Sunrise?: string };
@@ -140,6 +161,7 @@ export function calibrateMosque(
   base: MosqueCalc,
   dateISO: string,
   published: PublishedTimes,
+  ishaIsFixed = false,
 ): { calc: MosqueCalc } | { error: string } {
   const best = <T>(
     values: readonly T[],
@@ -156,7 +178,17 @@ export function calibrateMosque(
     return found;
   };
   const fajr = best(ANGLES, "Fajr", (fajrAngle) => ({ fajrAngle }));
-  const isha = best(ANGLES, "Isha", (ishaAngle) => ({ ishaAngle }));
+  // Une heure fixe ne dit rien de l'angle : on garde celui déjà réglé, ou le
+  // plus grand qui reste avant cette heure (ʿIshāʾ jamais annoncé trop tôt).
+  const isha = ishaIsFixed
+    ? ([...(base.calibratedOn ? [base.ishaAngle] : []), ...[...ANGLES].reverse()]
+        .map((value) => {
+          const raw = rawMinutes({ ...base, ishaInterval: undefined, ishaAngle: value }, dateISO);
+          return raw ? { value, gap: gap(published.Isha, raw.Isha) } : null;
+        })
+        .find((x) => x && x.gap >= 0) ?? null)
+    : best(ANGLES, "Isha", (ishaAngle) => ({ ishaAngle }));
+  if (ishaIsFixed && !isha) return { error: FIXED_TOO_EARLY };
   const asr = best([0, 1] as const, "Asr", (school) => ({ school }));
   if (!fajr || !isha || !asr) return { error: "Calcul impossible pour ce lieu à cette date." };
 
@@ -167,22 +199,78 @@ export function calibrateMosque(
     ishaInterval: undefined,
     school: asr.value,
     adjust: {},
+    ishaFixed: ishaIsFixed ? published.Isha : undefined,
     calibratedOn: dateISO,
+    shared: undefined,
   };
   const raw = rawMinutes(calc, dateISO);
   if (!raw) return { error: "Calcul impossible pour ce lieu à cette date." };
+  const adjust = adjustments(raw, published, ishaIsFixed);
+  if (typeof adjust === "string") return { error: adjust };
+  return { calc: { ...calc, adjust } };
+}
+
+const FIXED_TOO_EARLY =
+  "Cette heure fixe de ʿIshāʾ tombe avant le début calculé de la prière : vérifiez l'heure et la ville.";
+const NAMES: Record<PrayerKey, string> = {
+  Fajr: "Fajr",
+  Sunrise: "Lever du soleil",
+  Dhuhr: "Dhuhr",
+  Asr: "ʿAsr",
+  Maghrib: "Maghrib",
+  Isha: "ʿIshāʾ",
+};
+
+/** Minutes d'écart par prière, ou un message si une heure est invraisemblable. */
+function adjustments(
+  computed: Record<PrayerKey, number>,
+  published: PublishedTimes,
+  ishaIsFixed: boolean,
+): MosqueCalc["adjust"] | string {
+  const adjust: MosqueCalc["adjust"] = {};
   for (const k of KEYS) {
     const p = published[k];
-    if (!p) continue;
-    const g = gap(p, raw[k]);
+    if (!p || (k === "Isha" && ishaIsFixed)) continue;
+    const g = gap(p, computed[k]);
     if (Math.abs(g) > MAX_ADJUST) {
-      return {
-        error: `L'heure « ${k} » (${p}) est trop éloignée du calcul (${toHHMM(raw[k])}) : vérifiez l'heure saisie et la ville.`,
-      };
+      return `« ${NAMES[k]} » (${p}) est trop éloigné de l'heure prévue (${toHHMM(computed[k])}) : vérifiez l'heure saisie et la ville.`;
     }
-    calc.adjust[k] = g;
+    adjust[k] = g;
   }
-  return { calc };
+  return adjust;
+}
+
+/** Comme `calibrateMosque`, pour une mosquée qui a un calendrier. */
+export function calibrateCalendar(
+  base: PrayerTimings,
+  dateISO: string,
+  published: PublishedTimes,
+  ishaIsFixed = false,
+): { correction: MosqueCorrection } | { error: string } {
+  const computed = Object.fromEntries(
+    KEYS.map((k) => [k, base[k] ? toMinutes(base[k]) : 0]),
+  ) as Record<PrayerKey, number>;
+  if (ishaIsFixed && gap(published.Isha, computed.Isha) < 0) return { error: FIXED_TOO_EARLY };
+  const adjust = adjustments(
+    computed,
+    base.Sunrise ? published : { ...published, Sunrise: undefined },
+    ishaIsFixed,
+  );
+  if (typeof adjust === "string") return { error: adjust };
+  return {
+    correction: {
+      adjust,
+      ishaFixed: ishaIsFixed ? published.Isha : undefined,
+      calibratedOn: dateISO,
+    },
+  };
+}
+
+export function applyCorrection(t: PrayerTimings, c: MosqueCorrection): PrayerTimings {
+  const out = Object.fromEntries(
+    KEYS.map((k) => [k, t[k] ? toHHMM(toMinutes(t[k]) + (c.adjust[k] ?? 0)) : t[k]]),
+  ) as unknown as PrayerTimings;
+  return { ...out, Isha: withFixedIsha(out.Isha, c.ishaFixed) };
 }
 
 /**

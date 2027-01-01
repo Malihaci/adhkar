@@ -41,6 +41,7 @@ import { Route as TadabburRouteImport } from './routes/tadabbur'
 import { Route as VoyageRouteImport } from './routes/voyage'
 import { Route as WirdRouteImport } from './routes/wird'
 import { Route as ApiChallengesRouteImport } from './routes/api.challenges'
+import { Route as ApiMosquesRouteImport } from './routes/api.mosques'
 import { Route as ChallengeIdRouteImport } from './routes/challenge.$id'
 import { Route as CompteurIndexRouteImport } from './routes/compteur.index'
 import { Route as CompteurDhikrIdRouteImport } from './routes/compteur.$dhikrId'
@@ -219,6 +220,11 @@ const ApiChallengesRoute = ApiChallengesRouteImport.update({
   path: '/api/challenges',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMosquesRoute = ApiMosquesRouteImport.update({
+  id: '/api/mosques',
+  path: '/api/mosques',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChallengeIdRoute = ChallengeIdRouteImport.update({
   id: '/challenge/$id',
   path: '/challenge/$id',
@@ -338,6 +344,7 @@ export interface FileRoutesByFullPath {
   '/voyage': typeof VoyageRoute
   '/wird': typeof WirdRoute
   '/api/challenges': typeof ApiChallengesRouteWithChildren
+  '/api/mosques': typeof ApiMosquesRoute
   '/challenge/$id': typeof ChallengeIdRoute
   '/compteur/$dhikrId': typeof CompteurDhikrIdRoute
   '/defis/nouveau': typeof DefisNouveauRoute
@@ -389,6 +396,7 @@ export interface FileRoutesByTo {
   '/voyage': typeof VoyageRoute
   '/wird': typeof WirdRoute
   '/api/challenges': typeof ApiChallengesRouteWithChildren
+  '/api/mosques': typeof ApiMosquesRoute
   '/challenge/$id': typeof ChallengeIdRoute
   '/compteur/$dhikrId': typeof CompteurDhikrIdRoute
   '/defis/nouveau': typeof DefisNouveauRoute
@@ -441,6 +449,7 @@ export interface FileRoutesById {
   '/voyage': typeof VoyageRoute
   '/wird': typeof WirdRoute
   '/api/challenges': typeof ApiChallengesRouteWithChildren
+  '/api/mosques': typeof ApiMosquesRoute
   '/challenge/$id': typeof ChallengeIdRoute
   '/compteur/$dhikrId': typeof CompteurDhikrIdRoute
   '/defis/nouveau': typeof DefisNouveauRoute
@@ -494,6 +503,7 @@ export interface FileRouteTypes {
     | '/voyage'
     | '/wird'
     | '/api/challenges'
+    | '/api/mosques'
     | '/challenge/$id'
     | '/compteur/$dhikrId'
     | '/defis/nouveau'
@@ -545,6 +555,7 @@ export interface FileRouteTypes {
     | '/voyage'
     | '/wird'
     | '/api/challenges'
+    | '/api/mosques'
     | '/challenge/$id'
     | '/compteur/$dhikrId'
     | '/defis/nouveau'
@@ -596,6 +607,7 @@ export interface FileRouteTypes {
     | '/voyage'
     | '/wird'
     | '/api/challenges'
+    | '/api/mosques'
     | '/challenge/$id'
     | '/compteur/$dhikrId'
     | '/defis/nouveau'
@@ -648,6 +660,7 @@ export interface RootRouteChildren {
   VoyageRoute: typeof VoyageRoute
   WirdRoute: typeof WirdRoute
   ApiChallengesRoute: typeof ApiChallengesRouteWithChildren
+  ApiMosquesRoute: typeof ApiMosquesRoute
   ChallengeIdRoute: typeof ChallengeIdRoute
   CompteurDhikrIdRoute: typeof CompteurDhikrIdRoute
   DefisNouveauRoute: typeof DefisNouveauRoute
@@ -889,6 +902,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChallengesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mosques': {
+      id: '/api/mosques'
+      path: '/api/mosques'
+      fullPath: '/api/mosques'
+      preLoaderRoute: typeof ApiMosquesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/challenge/$id': {
       id: '/challenge/$id'
       path: '/challenge/$id'
@@ -1082,6 +1102,7 @@ const rootRouteChildren: RootRouteChildren = {
   VoyageRoute: VoyageRoute,
   WirdRoute: WirdRoute,
   ApiChallengesRoute: ApiChallengesRouteWithChildren,
+  ApiMosquesRoute: ApiMosquesRoute,
   ChallengeIdRoute: ChallengeIdRoute,
   CompteurDhikrIdRoute: CompteurDhikrIdRoute,
   DefisNouveauRoute: DefisNouveauRoute,

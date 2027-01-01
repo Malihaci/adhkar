@@ -8,6 +8,7 @@ import {
   PRAYER_KEYS,
   PRAYER_LABELS,
   formatCountdown,
+  getCorrection,
   getNextPrayer,
   isCalibrationOld,
   usePrayerTimings,
@@ -51,7 +52,14 @@ function HorairesPage() {
   const mosqueMissing = settings.source === "mosque" && !!settings.mosqueName && !mosqueKind;
   const needsCalibration =
     mosqueKind === "calc" ||
-    (mosqueKind === "calibrated" && !!settings.mosqueCalc && isCalibrationOld(settings.mosqueCalc));
+    mosqueKind === "derived" ||
+    (!!mosqueKind &&
+      mosqueKind !== "calendar" &&
+      isCalibrationOld(
+        mosqueKind === "calibrated" || (mosqueKind === "shared" && !settings.mosqueCorrection)
+          ? settings.mosqueCalc
+          : getCorrection(settings, "derived"),
+      ));
   const place =
     settings.mode === "auto" && settings.latitude != null ? "Ma position" : settings.city;
 

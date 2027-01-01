@@ -3,7 +3,7 @@
  * l'autre, et suggestion de la plus proche quand elle change de ville.
  * Tout reste sur l'appareil : la position n'est envoyée nulle part ici.
  */
-import type { MosqueCalc } from "@/lib/mosqueCalc";
+import type { MosqueCalc, MosqueCorrection } from "@/lib/mosqueCalc";
 import {
   getMosqueCalendar,
   getPrayerSettings,
@@ -21,6 +21,7 @@ export interface SavedMosque {
   name: string;
   city?: string;
   calc?: MosqueCalc;
+  correction?: MosqueCorrection;
   /** Calendrier importé à la main pour cette mosquée. */
   calendar?: MosqueCalendar;
 }
@@ -49,12 +50,13 @@ export function rememberCurrentMosque() {
   if (!s.mosqueId || !s.mosqueName) return;
   const current = getMosqueCalendar();
   const calendar = current?.mosqueId === s.mosqueId && !isPreset2026(current) ? current : undefined;
-  if (!s.mosqueCalc && !calendar) return;
+  if (!s.mosqueCalc && !s.mosqueCorrection && !calendar) return;
   const entry: SavedMosque = {
     id: s.mosqueId,
     name: s.mosqueName,
     city: s.mosqueCity,
     calc: s.mosqueCalc,
+    correction: s.mosqueCorrection,
     calendar,
   };
   const list = getMyMosques();
@@ -65,8 +67,8 @@ export function rememberCurrentMosque() {
 
 /** Change de mosquée sans perdre les données de celle en cours. */
 export async function switchToMosque(target: SavedMosque) {
-  const saved = target.calendar ?? getMyMosques().find((m) => m.id === target.id)?.calendar;
-  let calendar = saved ?? null;
+  const saved = getMyMosques().find((m) => m.id === target.id);
+  let calendar = target.calendar ?? saved?.calendar ?? null;
   if (!calendar && isPresetMosque(target.id)) {
     // Chargé à la demande : ce fichier pèse lourd.
     const { MOSQUE_PRESETS } = await import("@/data/mosque-calendars-preset");
@@ -80,7 +82,8 @@ export async function switchToMosque(target: SavedMosque) {
     mosqueId: target.id,
     mosqueName: target.name,
     mosqueCity: target.city,
-    mosqueCalc: target.calc,
+    mosqueCalc: target.calc ?? saved?.calc,
+    mosqueCorrection: target.correction ?? saved?.correction,
   });
 }
 
@@ -129,6 +132,15 @@ export function distanceKm(a: Position, b: Position): number {
       Math.cos(b.latitude * rad) *
       Math.sin(((b.longitude - a.longitude) * rad) / 2) ** 2;
   return 12_742 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+/** Lieu de la mosquée en cours, pour le calcul et les relevés partagés. */
+export function mosquePlace(
+  s: PrayerSettings,
+): (Position & { timeZone: string; place?: string }) | null {
+  if (s.mosqueCalc) return s.mosqueCalc;
+  const preset = PRESET_PLACES.find((p) => p.id === s.mosqueId);
+  return preset ? { ...preset, timeZone: "Europe/Paris" } : null;
 }
 
 /** Au-delà, les horaires diffèrent assez pour proposer de changer. */
