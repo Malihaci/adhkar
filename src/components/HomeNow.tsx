@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Bookmark, BookOpen, ChevronRight, Headphones } from "lucide-react";
 import { morningAdhkar, eveningAdhkar } from "@/data/adhkar";
@@ -54,6 +55,9 @@ export function HomeNow({
 }) {
   const [wird, setWird] = useLocalState<WirdState | null>("adhkar:wird", null);
   const { timings } = usePrayerTimings();
+  // « Déjà lu » (Mushaf papier) : choix des jours, puis possibilité d'annuler.
+  const [asking, setAsking] = useState(false);
+  const [undo, setUndo] = useState<WirdState | null>(null);
   const [lastPage] = useLocalState<number>("quran-last-page", 1);
   const [lastAt] = useLocalState<number>("quran-last-read-at", 0);
   const [lastSurah] = useLocalState<{ page: number; surah: number } | null>("quran-last-surah", null);
@@ -119,7 +123,16 @@ export function HomeNow({
   const surahName =
     lastSurah && lastSurah.page === lastPage ? SURAH_NAMES[lastSurah.surah - 1] : undefined;
 
-  if (!hero && !reading && !showResume && !hasBookmark) return null;
+  /** Marque comme lus tous les jours jusqu'à `day`, sans ouvrir le Mushaf. */
+  const markRead = (day: number) => {
+    if (!wird) return;
+    setUndo(wird);
+    setAsking(false);
+    setWird({ ...wird, lastCompletedDay: Math.min(totalDays, day) });
+  };
+  const choice = "min-h-11 rounded-full border border-primary/25 px-4 text-[13px] font-semibold text-primary active:scale-95";
+
+  if (!hero && !reading && !showResume && !hasBookmark && !undo) return null;
 
   return (
     <section aria-label="À faire maintenant" className={`space-y-3 ${!hero && !reading ? "order-1" : ""}`}>
@@ -194,14 +207,42 @@ export function HomeNow({
               <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
             </Link>
           )}
-          {reading && wird && lateDays > 0 && (
-            <button
-              type="button"
-              onClick={() => setWird(redistributeLate(wird))}
-              className="w-full px-4 py-3 text-left text-[13px] font-semibold text-primary transition active:bg-primary/5"
-            >
-              Ou répartir le retard sur les jours restants
-            </button>
+          {reading && wird && (
+            <div className="flex flex-wrap items-center gap-2 px-4 py-2.5">
+              {asking ? (
+                <>
+                  <span className="w-full text-[13px] text-muted-foreground">J'ai lu sur mon Mushaf :</span>
+                  <button type="button" className={choice} onClick={() => markRead(reading.day + lateDays - 1)}>
+                    jusqu'à hier
+                  </button>
+                  <button type="button" className={choice} onClick={() => markRead(reading.day + lateDays)}>
+                    aujourd'hui aussi
+                  </button>
+                  <button
+                    type="button"
+                    className="min-h-11 px-2 text-[13px] text-muted-foreground underline"
+                    onClick={() => setAsking(false)}
+                  >
+                    Fermer
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className={choice}
+                    onClick={() => (lateDays > 0 ? setAsking(true) : markRead(reading.day))}
+                  >
+                    ✓ Déjà lu
+                  </button>
+                  {lateDays > 0 && (
+                    <button type="button" className={choice} onClick={() => setWird(redistributeLate(wird))}>
+                      Répartir le retard
+                    </button>
+                  )}
+                </>
+              )}
+            </div>
           )}
           {hasBookmark ? (
             <Link
@@ -238,6 +279,21 @@ export function HomeNow({
           )}
         </div>
       ) : null}
+      {undo && (
+        <p role="status" className="flex items-center justify-between gap-2 px-2 text-[13px] text-muted-foreground">
+          Lecture enregistrée.
+          <button
+            type="button"
+            className="min-h-11 px-2 font-semibold text-primary underline"
+            onClick={() => {
+              setWird(undo);
+              setUndo(null);
+            }}
+          >
+            Annuler
+          </button>
+        </p>
+      )}
     </section>
   );
 }
