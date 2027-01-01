@@ -35,18 +35,22 @@ function FichePage() {
         {f.pourquoi && <p className="px-1 font-display text-lg leading-snug">{f.pourquoi}</p>}
 
         {f.paroles && (
-          <Bloc titre={f.carte} action={<Sources fiche={f} />}>
+          <Bloc titre={f.chapitre} livre={LIVRES[f.sources[0].livre].fr} action={<Sources fiche={f} />}>
             {f.paroles.map((p) => (
               <blockquote key={p.texte} className="mb-3 last:mb-0">
                 <p className="font-display text-lg leading-snug">« {p.texte} »</p>
-                <p className="mt-1 text-xs text-muted-foreground">al-Badr, p. {p.page}</p>
+                <p className="mt-1 text-xs text-muted-foreground">p. {p.page}</p>
               </blockquote>
             ))}
           </Bloc>
         )}
 
         {f.preuves.length > 0 && (
-          <Bloc titre={f.paroles ? "Preuves" : f.carte} action={f.paroles ? undefined : <Sources fiche={f} />}>
+          <Bloc
+            titre={f.paroles ? "Preuves" : f.chapitre}
+            livre={f.paroles ? undefined : LIVRES[f.sources[0].livre].fr}
+            action={f.paroles ? undefined : <Sources fiche={f} />}
+          >
             <ul className="space-y-4">
               {f.preuves.map((p) => (
                 <li key={p.type === "coran" ? p.key : p.ref}>
@@ -59,12 +63,6 @@ function FichePage() {
 
         {f.faire && <Liste titre="À faire" points={f.faire} />}
         {f.eviter && <Liste titre="À éviter" points={f.eviter} eviter />}
-
-        {f.exemple && (
-          <Bloc titre="Exemple (proposition)">
-            <p className="text-sm leading-relaxed">{f.exemple}</p>
-          </Bloc>
-        )}
 
         {f.divergence && (
           <Bloc titre="Divergence entre savants">
@@ -114,14 +112,14 @@ function Sources({ fiche }: { fiche: Fiche }) {
         return (
           <SourceInfo
             key={s.livre}
-            label={`ⓘ ${livre.court}`}
+            label={fiche.sources.length > 1 ? `ⓘ ${livre.court}` : "ⓘ Source"}
             sourceTitle={livre.titre}
             sourceAuthor={livre.auteur}
             sourceReference={s.pages}
             link={livre.lien}
             notes={[
               "Traductions françaises : brouillon à relire.",
-              "Les points « à faire » et « à éviter » et leurs explications sont rédigés par l'application à partir des livres et des textes indiqués ; ce ne sont pas des citations de l'auteur.",
+              "« À faire » et « À éviter » : la page indique le passage du livre, la référence indique le hadith ou le verset. Le français est une reformulation, pas une citation mot à mot.",
               ...(fiche.provenance ?? []),
             ].map((n) => (
               <p key={n}>{n}</p>
@@ -133,13 +131,24 @@ function Sources({ fiche }: { fiche: Fiche }) {
   );
 }
 
-function Bloc({ titre, action, children }: { titre: string; action?: ReactNode; children: ReactNode }) {
+function Bloc({
+  titre,
+  livre,
+  action,
+  children,
+}: {
+  titre: string;
+  livre?: string;
+  action?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <section className="surface-card rounded-3xl px-4 py-3">
       <div className="mb-2 flex items-center justify-between gap-2">
         <h2 className="min-w-0 font-display text-xl font-semibold leading-tight text-primary">{titre}</h2>
         {action}
       </div>
+      {livre && <p className="-mt-1 mb-3 text-xs text-muted-foreground">Livre : {livre}</p>}
       {children}
     </section>
   );
