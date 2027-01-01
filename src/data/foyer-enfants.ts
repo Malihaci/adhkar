@@ -1356,57 +1356,193 @@ export const FICHES_ENFANTS: Fiche[] = [
   {
     "id": "enfants-16-18",
     "titre": "16 à 18 ans",
-    "pourquoi": "Selon la source, il a besoin d'appartenance, d'amour, de sécurité et de respect.",
-    "chapitre": "Les enfants de 16 à 18 ans",
-    "preuves": [
+    "pourquoi": "L'âge des amitiés et des modèles : il cherche à appartenir, à être respecté et à exister.",
+    "chapitre": "Les enfants de 16 à 18 ans (sermons sur cet âge, 1 à 3)",
+    "resume": [
+      "Comprendre son besoin d'amis et l'orienter, sans le brutaliser ni l'enfermer.",
+      "L'entourer de bonnes compagnies et accueillir ses amis à la maison.",
+      "Parler clairement des limites entre garçons et filles, y compris sur le téléphone.",
+      "Lui donner à la maison l'affection et l'écoute qu'il irait chercher dehors.",
+      "Le traiter avec confiance, suivre de loin, intervenir avant que cela s'aggrave.",
+      "Être soi-même un modèle et lui faire connaître de bons modèles."
+    ],
+    "sections": [
       {
-        "type": "hadith",
-        "fr": "Un jeune demande la permission de commettre la fornication. Le Prophète ﷺ le fait approcher, lui demande s'il l'accepterait pour sa mère, sa fille, sa sœur, puis pose la main sur lui et prie pour la purification de son cœur (récit résumé).",
-        "ref": "Aḥmad 22211",
-        "grade": "degré non revérifié"
+        "titre": "Ses amis",
+        "points": [
+          {
+            "t": "Un besoin normal",
+            "detail": "Appartenir à un groupe, être aimé, respecté, s'affirmer, se distraire. S'y opposer durement le pousse à s'écarter ou l'étouffe.",
+            "page": "p. 131-132"
+          },
+          {
+            "t": "Le compagnon façonne",
+            "detail": "Pour le sermon, c'est la clé : les bons s'entraînent au bien, les mauvais au mal.",
+            "page": "p. 132-133"
+          },
+          {
+            "t": "Choisir le quartier et l'école",
+            "detail": "Ses amis viendront souvent des voisins et des camarades.",
+            "page": "p. 134"
+          },
+          {
+            "t": "L'emmener avec vous",
+            "detail": "Cours de Coran et de religion, visites à des gens de bien et de savoir.",
+            "page": "p. 134"
+          },
+          {
+            "t": "Accueillir ses amis",
+            "detail": "Les inviter, les connaître, montrer devant eux votre respect pour votre enfant et pour eux.",
+            "page": "p. 134"
+          },
+          {
+            "t": "S'il choisit mal",
+            "detail": "Suivre sans surveiller ouvertement, parler calmement dans les bons moments, l'amener à voir lui-même les défauts et à décider. Orienter plutôt que forcer.",
+            "page": "p. 134"
+          }
+        ]
+      },
+      {
+        "titre": "Les relations entre garçons et filles",
+        "points": [
+          {
+            "t": "Poser la limite et l'expliquer",
+            "detail": "Le sermon range l'amitié mixte parmi les plus grands dangers, en face à face comme en ligne : regard, plaisanteries, confidences, tête-à-tête, contact.",
+            "page": "p. 136-137"
+          },
+          {
+            "t": "La prévention commence à la maison",
+            "detail": "Une fille entourée de l'amour de sa mère et de la tendresse de son père ne va pas les chercher ailleurs ; s'asseoir avec les enfants, les écouter, plaisanter avec eux.",
+            "page": "p. 138"
+          },
+          {
+            "t": "Remplir le cœur et l'esprit",
+            "detail": "L'amour d'Allah et de Son Messager, des buts élevés.",
+            "page": "p. 138"
+          },
+          {
+            "t": "La confiance, pas le soupçon",
+            "detail": "Suivre et observer de loin ; intervenir quand c'est nécessaire.",
+            "page": "p. 139"
+          },
+          {
+            "t": "Le téléphone et les photos",
+            "detail": "Ne pas donner son numéro à la légère, n'envoyer ses photos à personne, ne pas répondre à un inconnu, se méfier des offres de carte ou de téléphone. Ces conseils valent aussi pour les garçons.",
+            "page": "p. 139"
+          },
+          {
+            "t": "Celui qui veut l'épouser",
+            "detail": "S'il est sincère, il passe d'abord par son père.",
+            "page": "p. 139"
+          }
+        ]
+      },
+      {
+        "titre": "Choisir ses modèles",
+        "points": [
+          {
+            "t": "Il imite ce qu'il admire",
+            "detail": "Les manières, les habits, la façon de parler, puis les idées : l'aider à regarder les valeurs, pas l'apparence.",
+            "page": "p. 142-143"
+          },
+          {
+            "t": "Les Prophètes d'abord",
+            "detail": "Et la vie du Prophète ﷺ, des Compagnons et des savants, à lire ensemble.",
+            "page": "p. 143, 145"
+          },
+          {
+            "t": "Être soi-même un modèle",
+            "detail": "On apprend par les yeux plus que par les oreilles.",
+            "page": "p. 142, 145"
+          },
+          {
+            "t": "Limiter les mauvaises influences",
+            "detail": "Fréquentations, films et médias qui installent de mauvais exemples.",
+            "page": "p. 145"
+          }
+        ]
+      },
+      {
+        "titre": "Comment le Prophète ﷺ faisait",
+        "points": [
+          {
+            "t": "L'image du bon et du mauvais compagnon",
+            "detail": "Le porteur de musc et le souffleur de forge : on repart toujours avec quelque chose.",
+            "ar": "مَثَلُ الْجَلِيسِ الصَّالِحِ وَالسَّوْءِ كَحَامِلِ الْمِسْكِ وَنَافِخِ الْكِيرِ، فَحَامِلُ الْمِسْكِ إِمَّا أَنْ يُحْذِيَكَ، وَإِمَّا أَنْ تَبْتَاعَ مِنْهُ، وَإِمَّا أَنْ تَجِدَ مِنْهُ رِيحًا طَيِّبَةً، وَنَافِخُ الْكِيرِ إِمَّا أَنْ يُحْرِقَ ثِيَابَكَ، وَإِمَّا أَنْ تَجِدَ رِيحًا خَبِيثَةً",
+            "ref": "al-Bukhārī 5534"
+          },
+          {
+            "t": "Faire attention à qui l'on prend pour ami",
+            "detail": "Une règle simple à dire à son enfant.",
+            "ar": "الرَّجُلُ عَلَى دِينِ خَلِيلِهِ فَلْيَنْظُرْ أَحَدُكُمْ مَنْ يُخَالِلُ",
+            "ref": "Abū Dāwūd 4833 (ḥasan, al-Albānī)"
+          },
+          {
+            "t": "On sera avec ceux qu'on aime",
+            "detail": "Pour le choix des modèles.",
+            "ar": "الْمَرْءُ مَعَ مَنْ أَحَبَّ",
+            "ref": "al-Bukhārī 6168"
+          },
+          {
+            "t": "Pas de tête-à-tête",
+            "detail": "Un homme et une femme qui ne sont pas proches parents ne restent pas seuls.",
+            "ar": "لاَ يَخْلُوَنَّ رَجُلٌ بِامْرَأَةٍ إِلاَّ كَانَ ثَالِثَهُمَا الشَّيْطَانُ",
+            "ref": "Tirmidhī 2165 (ṣaḥīḥ, al-Albānī)"
+          },
+          {
+            "t": "La jeunesse dans l'adoration",
+            "detail": "Parmi les sept qu'Allah couvrira de Son ombre : un jeune qui a grandi dans l'adoration de son Seigneur.",
+            "ar": "سَبْعَةٌ يُظِلُّهُمُ اللَّهُ فِي ظِلِّهِ يَوْمَ لاَ ظِلَّ إِلاَّ ظِلُّهُ الإِمَامُ الْعَادِلُ، وَشَابٌّ نَشَأَ فِي عِبَادَةِ رَبِّهِ",
+            "page": "p. 99",
+            "ref": "al-Bukhārī 660"
+          }
+        ]
       }
     ],
-    "faire": [
+    "eviter": [
       {
-        "t": "L'écouter jusqu'au bout et raisonner avec lui",
-        "detail": "Calme, dialogue, proximité, invocation.",
-        "ref": "Aḥmad 22211"
+        "t": "Couper toutes ses amitiés",
+        "detail": "La dureté comme l'enfermement sont dangereux.",
+        "page": "p. 132"
       },
       {
-        "t": "L'aider à choisir ses modèles et ses amis",
-        "detail": "",
-        "page": "p. 131-145"
+        "t": "Vivre dans le soupçon",
+        "detail": "La base est la confiance, avec un suivi discret.",
+        "page": "p. 139"
       },
       {
-        "t": "Dire : « Aimerais-tu qu'on te fasse cela ? »",
-        "detail": "Phrase proposée."
-      },
-      {
-        "t": "Situation (proposition)",
-        "detail": "Il pose une question gênante : ne pas crier, le faire réfléchir et prier pour lui."
+        "t": "Laisser la maison sans tendresse ni écoute",
+        "detail": "Il les cherchera ailleurs.",
+        "page": "p. 138"
       }
+    ],
+    "preuves": [
+      {
+        "type": "coran",
+        "key": "24:30",
+        "ar": "قُل لِّلْمُؤْمِنِينَ يَغُضُّوا۟ مِنْ أَبْصَـٰرِهِمْ وَيَحْفَظُوا۟ فُرُوجَهُمْ ۚ ذَٰلِكَ أَزْكَىٰ لَهُمْ ۗ إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا يَصْنَعُونَ",
+        "fr": "Dis aux croyants de baisser leurs regards et de garder leur chasteté. C'est plus pur pour eux. Allah est parfaitement informé de ce qu'ils font. (La suite, 24:31, s'adresse aux croyantes.)"
+      },
+      {
+        "type": "coran",
+        "key": "33:21",
+        "ar": "لَّقَدْ كَانَ لَكُمْ فِى رَسُولِ ٱللَّهِ أُسْوَةٌ حَسَنَةٌ لِّمَن كَانَ يَرْجُوا۟ ٱللَّهَ وَٱلْيَوْمَ ٱلْـَٔاخِرَ وَذَكَرَ ٱللَّهَ كَثِيرًا",
+        "fr": "Vous avez dans le Messager d'Allah un excellent modèle, pour quiconque espère en Allah et au Jour dernier et invoque Allah fréquemment."
+      }
+    ],
+    "action": "Demander à connaître un de ses amis et l'inviter à la maison ; lui demander qui il admire et pourquoi, sans juger.",
+    "notes": [
+      "Si un enfant est menacé ou victime de chantage avec une photo : ne pas le punir, le rassurer, garder les messages et porter plainte (en France : 3018 ou 17)."
+    ],
+    "provenance": [
+      "Les points avec une page viennent des sermons sur les 16-18 ans (p. 131-145), résumés et traduits."
     ],
     "sources": [
       {
         "livre": "SH",
         "pages": "p. 131-145"
       }
-    ],
-    "provenance": [
-      "Les phrases à dire et les situations sont des propositions de l'application, pas des textes du livre ni des hadiths."
-    ],
-    "eviter": [
-      {
-        "t": "Couper la parole ou humilier",
-        "detail": "Proposition."
-      },
-      {
-        "t": "Espionner sans raison",
-        "detail": "",
-        "ref": "Coran 49:12"
-      }
-    ],
-    "action": "Écouter vingt minutes sans interrompre."
+    ]
   },
   {
     "id": "enfants-19-21",
