@@ -37,25 +37,86 @@ export type MosqueCorrection = Pick<MosqueCalc, "adjust" | "ishaFixed" | "shared
   calibratedOn: string;
 };
 
-/** Angles officiels des méthodes proposées dans les réglages (`CALC_METHODS`). */
-const METHOD_ANGLES: Record<
-  number,
-  Pick<MosqueCalc, "fajrAngle" | "ishaAngle" | "ishaInterval">
-> = {
-  1: { fajrAngle: 18, ishaAngle: 18 },
-  2: { fajrAngle: 15, ishaAngle: 15 },
-  3: { fajrAngle: 18, ishaAngle: 17 },
-  4: { fajrAngle: 18.5, ishaAngle: 0, ishaInterval: 90 },
-  5: { fajrAngle: 19.5, ishaAngle: 17.5 },
-  12: { fajrAngle: 12, ishaAngle: 12 },
-};
+type Method = Pick<MosqueCalc, "fajrAngle" | "ishaAngle" | "ishaInterval" | "adjust">;
 
+const method = (
+  fajrAngle: number,
+  ishaAngle: number,
+  adjust: Method["adjust"] = { Dhuhr: 1 },
+  ishaInterval?: number,
+): Method => ({ fajrAngle, ishaAngle, adjust, ishaInterval });
+
+/**
+ * France : aucune méthode commune, chaque mosquée choisit ses angles. Valeurs
+ * mesurées sur les calendriers 2026 des trois mosquées de l'app (Dhuhr +5 et
+ * Maghrib +3 chez les trois) ; la méthode UOIF (12°) annonçait le Fajr 15 à
+ * 39 min plus tard que ces mosquées. Île-de-France : réglages de la mosquée
+ * d'Orly, confirmés à 1 min près pour le Fajr par une mosquée voisine.
+ */
+const FRANCE = method(16, 15, { Dhuhr: 5, Maghrib: 3 });
+const FRENCH_REGIONS = [
+  { latitude: 48.748, longitude: 2.393, method: method(18, 17, { Dhuhr: 5, Maghrib: 4 }) },
+  { latitude: 45.766, longitude: 4.88, method: method(14, 14, { Dhuhr: 6, Maghrib: 3 }) },
+];
+const REGION_KM = 60;
+
+/** Méthodes officielles par pays (Al Adhan /v1/methods et bibliothèque `adhan`). */
+const EGYPT = method(19.5, 17.5);
+const KARACHI = method(18, 18);
+const SAUDI = method(18.5, 0, {}, 90);
+const COUNTRY_METHODS: Record<string, Method> = {
+  "Africa/Tunis": method(18, 18),
+  "Africa/Algiers": method(18, 17),
+  "Africa/Casablanca": method(19, 17, { Dhuhr: 5, Maghrib: 5 }),
+  "Africa/Cairo": EGYPT,
+  "Africa/Tripoli": EGYPT,
+  "Africa/Khartoum": EGYPT,
+  "Europe/Istanbul": method(18, 17, { Sunrise: -7, Dhuhr: 5, Asr: 4, Maghrib: 7 }),
+  "Europe/Moscow": method(16, 15),
+  "Asia/Riyadh": SAUDI,
+  "Asia/Aden": SAUDI,
+  "Asia/Dubai": method(18.2, 18.2, { Sunrise: -3, Dhuhr: 3, Asr: 3, Maghrib: 3 }),
+  "Asia/Kuwait": method(18, 17.5, {}),
+  "Asia/Qatar": method(18, 0, {}, 90),
+  "Asia/Amman": method(18, 18, { Maghrib: 5 }),
+  "Asia/Karachi": KARACHI,
+  "Asia/Kolkata": KARACHI,
+  "Asia/Dhaka": KARACHI,
+  "Asia/Kabul": KARACHI,
+  "Asia/Jakarta": method(20, 18),
+  "Asia/Singapore": method(20, 18),
+};
+/** Ligue islamique mondiale : usage le plus courant ailleurs. */
+const WORLD = method(18, 17);
+const NORTH_AMERICA = method(15, 15);
+
+function regionalMethod(place: { latitude: number; longitude: number; timeZone: string }): Method {
+  if (place.timeZone === "Europe/Paris") {
+    const near = (r: { latitude: number; longitude: number }) =>
+      Math.hypot(
+        (place.latitude - r.latitude) * 111,
+        (place.longitude - r.longitude) * 111 * Math.cos((r.latitude * Math.PI) / 180),
+      ) <= REGION_KM;
+    return FRENCH_REGIONS.find(near)?.method ?? FRANCE;
+  }
+  if (place.timeZone.startsWith("America/") && place.latitude > 32.5) return NORTH_AMERICA;
+  return COUNTRY_METHODS[place.timeZone] ?? WORLD;
+}
+
+/** Calcul d'une mosquée dont on n'a pas encore les horaires : celui de sa région. */
 export function defaultMosqueCalc(
   place: Pick<MosqueCalc, "latitude" | "longitude" | "timeZone" | "place">,
-  methodId: number,
   school: 0 | 1,
 ): MosqueCalc {
-  return { ...place, ...(METHOD_ANGLES[methodId] ?? METHOD_ANGLES[12]), school, adjust: {} };
+  const { latitude, longitude, timeZone } = place;
+  return {
+    latitude,
+    longitude,
+    timeZone,
+    place: place.place,
+    ...regionalMethod(place),
+    school,
+  };
 }
 
 const KEYS: PrayerKey[] = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];

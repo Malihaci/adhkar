@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Navigation, Search } from "lucide-react";
 import { defaultMosqueCalc, searchPlaces, type FoundPlace } from "@/lib/mosqueCalc";
 import { nearbyMosques, type Position, type SavedMosque } from "@/lib/myMosques";
@@ -20,9 +20,12 @@ const distance = (km: number) =>
 /** Mosquées autour de soi ou d'une ville : on touche la sienne pour l'ajouter. */
 export function NearbyMosques({
   settings,
+  around,
   onPick,
 }: {
   settings: PrayerSettings;
+  /** Position qui vient d'être obtenue : la recherche part aussitôt. */
+  around?: Position | null;
   onPick: (mosque: SavedMosque) => void;
 }) {
   const [city, setCity] = useState("");
@@ -63,6 +66,16 @@ export function NearbyMosques({
     }
   };
 
+  const showAround = (pos: Position) =>
+    show(pos, "Autour de vous", Intl.DateTimeFormat().resolvedOptions().timeZone);
+  const latestShowAround = useRef(showAround);
+  latestShowAround.current = showAround;
+  useEffect(() => {
+    if (!around) return;
+    setCities([]);
+    void latestShowAround.current(around);
+  }, [around]);
+
   const aroundMe = () => {
     setCities([]);
     if (!navigator.geolocation) {
@@ -72,12 +85,7 @@ export function NearbyMosques({
     setBusy(true);
     setMessage(null);
     navigator.geolocation.getCurrentPosition(
-      ({ coords }) =>
-        void show(
-          { latitude: coords.latitude, longitude: coords.longitude },
-          "Autour de vous",
-          Intl.DateTimeFormat().resolvedOptions().timeZone,
-        ),
+      ({ coords }) => void showAround({ latitude: coords.latitude, longitude: coords.longitude }),
       () => {
         setBusy(false);
         setMessage("Position indisponible : autorisez la localisation, ou cherchez par ville.");
@@ -144,7 +152,11 @@ export function NearbyMosques({
         </button>
       </form>
 
-      {busy && <p className="text-xs text-muted-foreground">Recherche…</p>}
+      {busy && (
+        <p role="status" className="text-xs text-muted-foreground">
+          Recherche des mosquées…
+        </p>
+      )}
       {message && (
         <p role="status" className="text-xs text-foreground">
           {message}
@@ -170,7 +182,9 @@ export function NearbyMosques({
 
       {result && (
         <>
-          <p className="text-xs font-semibold text-foreground">{result.title}</p>
+          <p className="text-xs font-semibold text-foreground">
+            {result.title} : touchez votre mosquée
+          </p>
           <div className="max-h-80 space-y-1.5 overflow-y-auto">
             {result.ready
               .filter(({ mosque }) => isPresetMosque(mosque.id))
@@ -201,7 +215,6 @@ export function NearbyMosques({
                           timeZone: result.timeZone,
                           place: [m.street, mosqueCity].filter(Boolean).join(", ") || m.name,
                         },
-                        settings.methodId,
                         settings.school,
                       ),
                     })

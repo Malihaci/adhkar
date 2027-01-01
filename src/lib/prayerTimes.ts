@@ -14,6 +14,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   applyCorrection,
   computeMosqueTimings,
+  defaultMosqueCalc,
   shiftToDate,
   type MosqueCalc,
   type MosqueCorrection,
@@ -196,7 +197,7 @@ export const MOSQUE_KIND_LABELS: Record<MosqueKind, string> = {
   corrected: "calendrier de la mosquée, ajusté sur ses horaires récents",
   shared: "horaires recopiés par d'autres utilisateurs, à vérifier",
   calibrated: "calcul réglé sur les horaires de la mosquée",
-  calc: "calcul automatique, pas encore réglé sur la mosquée",
+  calc: "calcul habituel de la région, pas encore réglé sur la mosquée",
 };
 
 /**
@@ -258,7 +259,13 @@ export function resolveBaseTimings(
   const published = getMosqueTimingsForDate(calendar, settings.mosqueId, dateISO);
   if (published) return { timings: published, kind: "calendar" };
   if (settings.mosqueCalc) {
-    const timings = computeMosqueTimings(settings.mosqueCalc, dateISO);
+    // Pas encore réglée : toujours le calcul régional à jour, même si la mosquée
+    // a été enregistrée avec une ancienne version.
+    const { mosqueCalc } = settings;
+    const calc = mosqueCalc.calibratedOn
+      ? mosqueCalc
+      : defaultMosqueCalc(mosqueCalc, mosqueCalc.school);
+    const timings = computeMosqueTimings(calc, dateISO);
     if (timings) {
       return { timings, kind: settings.mosqueCalc.calibratedOn ? "calibrated" : "calc" };
     }

@@ -51,6 +51,7 @@ import {
   removeMyMosque,
   switchToMosque,
   useMyMosques,
+  type Position,
   type SavedMosque,
 } from "@/lib/myMosques";
 import { MOSQUE_PRESETS } from "@/data/mosque-calendars-preset";
@@ -272,6 +273,7 @@ function ParametresPage() {
   const { settings, setSettings, mosqueKind } = usePrayerTimings();
   const [places, setPlaces] = useState<FoundPlace[]>([]);
   const [placeStatus, setPlaceStatus] = useState<"idle" | "loading" | "notfound" | "offline">("idle");
+  const [around, setAround] = useState<Position | null>(null);
   const [geoError, setGeoError] = useState<string | null>(null);
   const [mosqueDraft, setMosqueDraft] = useState({
     name: settings.mosqueName ?? "",
@@ -325,7 +327,7 @@ function ParametresPage() {
       // `prev` : la mosquée a pu changer pendant la recherche.
       setSettings((prev) =>
         prev.mosqueId === mosqueId && !prev.mosqueCalc
-          ? { ...prev, mosqueCalc: defaultMosqueCalc(found[0], prev.methodId, prev.school) }
+          ? { ...prev, mosqueCalc: defaultMosqueCalc(found[0], prev.school) }
           : prev,
       );
     } catch {
@@ -401,6 +403,8 @@ function ParametresPage() {
     }
     navigator.geolocation.getCurrentPosition(
       (pos) => {
+        // Propose aussitôt les mosquées autour (liste juste en dessous).
+        setAround({ latitude: pos.coords.latitude, longitude: pos.coords.longitude });
         updatePrayerSettings({
           mode: "auto",
           latitude: pos.coords.latitude,
@@ -1056,6 +1060,12 @@ function ParametresPage() {
             </button>
           </div>
           {geoError && <p className="mt-1 text-xs text-destructive">{geoError}</p>}
+
+          {settings.source === "auto" && settings.mode === "auto" && (
+            <div className="mt-3 rounded-2xl border border-primary/30 bg-primary/5 p-3">
+              <NearbyMosques settings={settings} around={around} onPick={pickMosque} />
+            </div>
+          )}
 
           {settings.mode === "manual" && (
             <div className="mt-2 grid grid-cols-2 gap-2">
