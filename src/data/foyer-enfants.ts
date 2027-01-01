@@ -1547,62 +1547,161 @@ export const FICHES_ENFANTS: Fiche[] = [
   {
     "id": "enfants-19-21",
     "titre": "19 à 21 ans",
-    "pourquoi": "Selon la source, le mariage est un besoin majeur ; l'encourager à transmettre le bien.",
-    "chapitre": "Les enfants de 19 à 21 ans",
-    "preuves": [
+    "pourquoi": "Un adulte qui a encore besoin d'éducation : mariage, temps libre, mission.",
+    "chapitre": "Les enfants de 19 à 21 ans (sermons sur cet âge, 1 à 3)",
+    "resume": [
+      "Continuer à apprendre : l'éducation ne s'arrête pas à la majorité.",
+      "Parler du mariage et l'aider au lieu de le retarder sans raison.",
+      "Vérifier qu'il est prêt : un logement, un revenu, une préparation à la vie de couple.",
+      "L'aider à bien remplir son temps libre et à faire un programme.",
+      "Laisser de la place au jeu et au repos, sans excès.",
+      "Lui donner le souci des autres : famille, amis, communauté, appel au bien avec douceur."
+    ],
+    "sections": [
       {
-        "type": "hadith",
-        "ar": "يَا مَعْشَرَ الشَّبَابِ مَنِ اسْتَطَاعَ مِنْكُمُ الْبَاءَةَ فَلْيَتَزَوَّجْ",
-        "fr": "Jeunes gens, que celui d'entre vous qui en a les moyens se marie.",
-        "ref": "al-Bukhārī 5066"
+        "titre": "Il a encore besoin d'apprendre",
+        "points": [
+          {
+            "t": "Tant qu'on vit, on s'éduque",
+            "detail": "Savoir, bon caractère, bonnes manières : le leur dire, et le vivre soi-même.",
+            "page": "p. 146-147"
+          }
+        ]
       },
       {
-        "type": "hadith",
-        "ar": "ارْجِعُوا إِلَى أَهْلِيكُمْ",
-        "fr": "À des jeunes venus apprendre : « Retournez auprès de vos familles et enseignez-leur. »",
-        "ref": "al-Bukhārī 631"
+        "titre": "Le mariage",
+        "points": [
+          {
+            "t": "Ne pas retarder sans raison",
+            "detail": "Surtout quand un prétendant convenable se présente.",
+            "page": "p. 147"
+          },
+          {
+            "t": "Soutenir concrètement",
+            "detail": "Beaucoup sont bloqués par le logement, le coût du mariage et le travail : aider selon ses moyens.",
+            "page": "p. 148, 150"
+          },
+          {
+            "t": "Préparer depuis l'enfance",
+            "detail": "La responsabilité s'apprend surtout vers 10-12 ans ; celui qui l'a apprise peut assumer un foyer.",
+            "page": "p. 147"
+          },
+          {
+            "t": "Trois choses à réunir",
+            "detail": "Un logement même modeste, un revenu même simple, et une formation à la vie conjugale.",
+            "page": "p. 149"
+          },
+          {
+            "t": "Peser le pour et le contre",
+            "detail": "Le mariage tôt protège et rapproche les générations ; mais il demande une maturité que tous n'ont pas encore.",
+            "page": "p. 148-149"
+          }
+        ]
+      },
+      {
+        "titre": "Le temps libre",
+        "points": [
+          {
+            "t": "Le grand danger de cet âge, selon le sermon",
+            "detail": "Un temps qui n'est pas rempli de bien se remplit d'autre chose.",
+            "page": "p. 152"
+          },
+          {
+            "t": "Une heure par jour",
+            "detail": "Sur un an : un diplôme, une langue, ou des progrès dans la mémorisation du Coran.",
+            "page": "p. 154"
+          },
+          {
+            "t": "Quatre règles",
+            "detail": "Rien de nuisible ; de l'utile pour cette vie ou l'autre ; un repos et des jeux mesurés ; un programme par jour, semaine, mois et année, puis faire ses comptes.",
+            "page": "p. 156"
+          }
+        ]
+      },
+      {
+        "titre": "Le souci des autres",
+        "points": [
+          {
+            "t": "Penser plus large que soi",
+            "detail": "Son conjoint, ses parents, ses amis, sa communauté, les gens.",
+            "page": "p. 157-158"
+          },
+          {
+            "t": "Le préparer à appeler au bien",
+            "detail": "L'informer, nourrir sa foi (Coran, Sīra), lui donner le savoir, puis le faire accompagner par quelqu'un d'expérience.",
+            "page": "p. 158-159"
+          },
+          {
+            "t": "Avec savoir et douceur",
+            "detail": "Savoir, bienveillance, progressivité et patience ; ni violence ni précipitation.",
+            "page": "p. 159"
+          }
+        ]
+      },
+      {
+        "titre": "Comment le Prophète ﷺ faisait",
+        "points": [
+          {
+            "t": "Il parlait du mariage aux jeunes",
+            "detail": "Se marier si on le peut ; sinon, jeûner.",
+            "ar": "يَا مَعْشَرَ الشَّبَابِ مَنِ اسْتَطَاعَ الْبَاءَةَ فَلْيَتَزَوَّجْ، فَإِنَّهُ أَغَضُّ لِلْبَصَرِ، وَأَحْصَنُ لِلْفَرْجِ، وَمَنْ لَمْ يَسْتَطِعْ فَعَلَيْهِ بِالصَّوْمِ، فَإِنَّهُ لَهُ وِجَاءٌ",
+            "page": "p. 149",
+            "ref": "al-Bukhārī 5066"
+          },
+          {
+            "t": "L'accord de la personne est exigé",
+            "detail": "Ni la femme déjà mariée auparavant ni la jeune fille ne sont mariées sans leur consentement.",
+            "ar": "لاَ تُنْكَحُ الأَيِّمُ حَتَّى تُسْتَأْمَرَ وَلاَ تُنْكَحُ الْبِكْرُ حَتَّى تُسْتَأْذَنَ",
+            "ref": "al-Bukhārī 5136"
+          },
+          {
+            "t": "Il rappelait la valeur du temps",
+            "detail": "La santé et le temps libre : deux bienfaits que beaucoup gaspillent.",
+            "ar": "نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ، الصِّحَّةُ وَالْفَرَاغُ",
+            "page": "p. 153",
+            "ref": "al-Bukhārī 6412"
+          }
+        ]
       }
     ],
-    "faire": [
+    "eviter": [
       {
-        "t": "Parler du mariage sans tabou",
-        "detail": "Et aider selon ses moyens.",
-        "ref": "al-Bukhārī 5066"
+        "t": "Croire son éducation terminée",
+        "detail": "Ou la sienne propre.",
+        "page": "p. 146"
       },
       {
-        "t": "L'envoyer transmettre",
-        "detail": "Ce qu'il a appris, d'abord aux siens.",
-        "ref": "al-Bukhārī 631"
+        "t": "Marier par pression",
+        "detail": "Le consentement est une condition.",
+        "ref": "al-Bukhārī 5136"
       },
       {
-        "t": "Dire : « Qu'attends-tu d'un conjoint ? Comment puis-je t'aider ? »",
-        "detail": "Phrase proposée."
-      },
-      {
-        "t": "Situation (proposition)",
-        "detail": "Il parle de mariage : écouter, poser des questions, préparer ensemble."
+        "t": "Laisser des journées vides",
+        "detail": "Écrans et rue remplissent la place.",
+        "page": "p. 155"
       }
+    ],
+    "preuves": [
+      {
+        "type": "coran",
+        "key": "103:1",
+        "ar": " وَٱلْعَصْرِ",
+        "fr": "Par le temps ! (L'être humain est en perdition, sauf ceux qui croient, font de bonnes œuvres, se recommandent la vérité et la patience : 103:2-3.)"
+      }
+    ],
+    "action": "Faire avec lui le programme d'une semaine, et parler calmement de son projet de vie, mariage compris.",
+    "notes": [
+      "En France, le mariage exige 18 ans et le consentement des deux époux, et le mariage civil précède le mariage religieux."
+    ],
+    "provenance": [
+      "Les points avec une page viennent des sermons sur les 19-21 ans (p. 146-161), résumés et traduits."
     ],
     "sources": [
       {
         "livre": "SH",
-        "pages": "p. 146-162"
+        "pages": "p. 146-161"
       }
-    ],
-    "provenance": [
-      "Les phrases à dire et les situations sont des propositions de l'application, pas des textes du livre ni des hadiths."
-    ],
-    "eviter": [
-      {
-        "t": "Imposer un conjoint",
-        "detail": "Proposition."
-      },
-      {
-        "t": "Exiger des conditions impossibles",
-        "detail": "Proposition."
-      }
-    ],
-    "action": "Aborder une fois le sujet avec bienveillance."
+    ]
   },
   {
     "id": "enfants-22-24",
