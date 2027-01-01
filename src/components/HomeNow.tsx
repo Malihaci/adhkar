@@ -83,6 +83,9 @@ export function HomeNow({
   // Lecture du jour (Wird) : toujours sur sa propre carte, à côté des adhkār.
   const reading = today ?? overdue;
   const totalDays = wird ? effectiveSchedule(wird).length : 0;
+  // Reprise dans la portion du jour : la dernière page ouverte, si elle y est.
+  const resumePage = reading ? (lastPage > reading.startPage && lastPage <= reading.endPage ? lastPage : reading.startPage) : 1;
+  const pagesLeft = reading ? reading.endPage - resumePage + 1 : 0;
 
   // « Continuer » : seulement si le Coran a été lu récemment et que la Lecture
   // du jour ne propose pas déjà la même chose.
@@ -134,67 +137,76 @@ export function HomeNow({
           )}
         </div>
       )}
-      {reading && wird && (
-        <Link
-          to="/quran/page/$page"
-          params={{ page: String(reading.startPage) }}
-          search={{ end: reading.endPage, shared: "wird" } as never}
-          className="surface-card block rounded-[24px] p-4 transition active:scale-[0.99]"
-        >
-          <div className="flex items-center gap-2.5">
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
-              <BookOpen className="size-[22px]" aria-hidden />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                {today ? "Lecture du jour · Wird" : "En attente · Wird"}
+      {/* Carte « Coran » : la lecture du jour puis le marque-page (ou la reprise). */}
+      {(reading && wird) || hasBookmark || showResume ? (
+        <div className="surface-card divide-y divide-border/70 overflow-hidden rounded-[24px]">
+          {reading && wird && (
+            <Link
+              to="/quran/page/$page"
+              params={{ page: String(resumePage) }}
+              search={{ end: reading.endPage, shared: "wird" } as never}
+              className="flex items-center gap-2.5 px-4 py-3 transition active:bg-primary/5"
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
+                <BookOpen className="size-[22px]" aria-hidden />
               </span>
-              <span className="block text-[17px] font-bold leading-tight text-foreground">
-                Pages {reading.startPage} → {reading.endPage}
+              <span className="min-w-0 flex-1">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  {today ? "Wird" : "En attente"} · jour {reading.day} sur {totalDays}
+                </span>
+                <span className="block text-[17px] font-bold leading-tight text-foreground">
+                  Pages {reading.startPage} → {reading.endPage}
+                </span>
+                <span className="block text-[13px] text-muted-foreground">
+                  {resumePage > reading.startPage ? "Reste " : ""}
+                  {pagesLeft} page{pagesLeft > 1 ? "s" : ""}
+                  {resumePage > reading.startPage ? `, reprendre page ${resumePage}` : " à lire"}
+                </span>
+                <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-primary/15" aria-hidden>
+                  <span
+                    className="block h-full rounded-full bg-primary"
+                    style={{ width: `${(wird.lastCompletedDay / totalDays) * 100}%` }}
+                  />
+                </span>
               </span>
-              <span className="block text-[13px] text-muted-foreground">
-                Jour {reading.day} sur {totalDays}
+              <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+            </Link>
+          )}
+          {hasBookmark ? (
+            <Link
+              to="/quran/page/$page"
+              params={{ page: String(bookmark!.page) }}
+              aria-label="Mon marque-page"
+              className="flex items-center gap-2.5 px-4 py-3 transition active:bg-primary/5"
+            >
+              <span className="grid w-11 shrink-0 place-items-center">
+                <Bookmark className="size-5 fill-current text-[var(--gold)]" aria-hidden />
               </span>
-            </span>
-            <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-          </div>
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-primary/15" aria-hidden>
-            <div
-              className="h-full rounded-full bg-primary"
-              style={{ width: `${(wird.lastCompletedDay / totalDays) * 100}%` }}
-            />
-          </div>
-        </Link>
-      )}
-      {hasBookmark ? (
-        <Link
-          to="/quran/page/$page"
-          params={{ page: String(bookmark!.page) }}
-          aria-label="Mon marque-page"
-          className="surface-card flex min-h-[3.25rem] items-center gap-3 rounded-[20px] px-4 py-2 transition duration-150 active:scale-[0.99]"
-        >
-          <Bookmark className="size-5 shrink-0 fill-current text-[var(--gold)]" aria-hidden />
-          <span className="min-w-0 flex-1 truncate text-[15px] text-muted-foreground">
-            <b className="font-semibold text-foreground">{SURAH_NAMES[bmSurah - 1]} {bmAyah}</b> · page {bookmark!.page}
-          </span>
-          <ChevronRight className="size-5 shrink-0 text-primary" aria-hidden />
-        </Link>
-      ) : (
-        showResume && (
-          <Link
-            to="/quran/page/$page"
-            params={{ page: String(lastPage) }}
-            aria-label="Continuer ma lecture"
-            className="surface-card flex min-h-[3.25rem] items-center gap-3 rounded-[20px] px-4 py-2 transition duration-150 active:scale-[0.99]"
-          >
-            <BookOpen className="size-5 shrink-0 text-primary" aria-hidden />
-            <span className="min-w-0 flex-1 truncate text-[15px] font-semibold text-foreground">
-              {surahName ? `${surahName} · page ${lastPage}` : `Page ${lastPage} du Mushaf`}
-            </span>
-            <ChevronRight className="size-5 shrink-0 text-primary" aria-hidden />
-          </Link>
-        )
-      )}
+              <span className="min-w-0 flex-1 truncate text-[15px] text-muted-foreground">
+                <b className="font-semibold text-foreground">{SURAH_NAMES[bmSurah - 1]} {bmAyah}</b> · page {bookmark!.page}
+              </span>
+              <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+            </Link>
+          ) : (
+            showResume && (
+              <Link
+                to="/quran/page/$page"
+                params={{ page: String(lastPage) }}
+                aria-label="Continuer ma lecture"
+                className="flex items-center gap-2.5 px-4 py-3 transition active:bg-primary/5"
+              >
+                <span className="grid w-11 shrink-0 place-items-center">
+                  <BookOpen className="size-5 text-primary" aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1 truncate text-[15px] font-semibold text-foreground">
+                  {surahName ? `${surahName} · page ${lastPage}` : `Page ${lastPage} du Mushaf`}
+                </span>
+                <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+              </Link>
+            )
+          )}
+        </div>
+      ) : null}
     </section>
   );
 }

@@ -49,7 +49,7 @@ export function DhikrChallengeCard() {
         color={ACTION_COLORS.doux}
         icon={<Target />}
         title="La prière sur le Prophète ﷺ"
-        sub={`${count} sur ${friday.goal} · défi du vendredi`}
+        sub={`${count} sur ${friday.goal}`}
         pct={Math.min(100, (count / friday.goal) * 100)}
       />
     );
