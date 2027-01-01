@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bookmark, BookOpen, ChevronRight, Headphones } from "lucide-react";
+import { Bookmark, BookOpen, ChevronRight, Headphones, MoreHorizontal } from "lucide-react";
 import { morningAdhkar, eveningAdhkar } from "@/data/adhkar";
 import { coucherAdhkar } from "@/data/adhkar-occasions";
 import { SURAH_NAMES } from "@/data/surah-names";
@@ -11,11 +11,11 @@ import {
   getWirdResumeTarget,
   isUpcoming,
   prayersStillOpen,
-  redistributeLate,
   splitLabel,
   type WirdState,
 } from "@/lib/khatma";
 import { PRAYER_LABELS, usePrayerTimings } from "@/lib/prayerTimes";
+import { HomeWirdSheet } from "@/components/HomeWirdSheet";
 import { adhkarStatus } from "@/lib/todayState";
 import type { AdhkarMoment } from "@/lib/dayPeriod";
 
@@ -26,6 +26,8 @@ const DHIKR_META = {
   evening: { label: "Adhkār du soir", sub: "Pour bien finir la journée", to: "/soir" },
   sleep: { label: "Adhkār avant de dormir", sub: "Avant le coucher", to: "/coucher" },
 } as const;
+
+const WIRD_ROW = "flex items-center gap-2.5 px-4 py-3 transition active:bg-primary/5";
 
 interface Hero {
   title: string;
@@ -55,8 +57,8 @@ export function HomeNow({
 }) {
   const [wird, setWird] = useLocalState<WirdState | null>("adhkar:wird", null);
   const { timings } = usePrayerTimings();
-  // « Déjà lu » (Mushaf papier) : choix des jours, puis possibilité d'annuler.
-  const [asking, setAsking] = useState(false);
+  // Volet « Ma lecture » ; « Déjà lu » (Mushaf papier) peut être annulé.
+  const [sheet, setSheet] = useState(false);
   const [undo, setUndo] = useState<WirdState | null>(null);
   const [lastPage] = useLocalState<number>("quran-last-page", 1);
   const [lastAt] = useLocalState<number>("quran-last-read-at", 0);
@@ -127,10 +129,42 @@ export function HomeNow({
   const markRead = (day: number) => {
     if (!wird) return;
     setUndo(wird);
-    setAsking(false);
+    setSheet(false);
     setWird({ ...wird, lastCompletedDay: Math.min(totalDays, day) });
   };
-  const choice = "min-h-11 rounded-full border border-primary/25 px-4 text-[13px] font-semibold text-primary active:scale-95";
+  // Jours non lus jusqu'à aujourd'hui, le plus ancien d'abord.
+  const pending =
+    reading && wird
+      ? effectiveSchedule(wird).filter((d) => d.day >= reading!.day && d.day <= reading!.day + lateDays)
+      : [];
+
+  const body = reading && wird && (
+    <>
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
+                <BookOpen className="size-[22px]" aria-hidden />
+              </span>
+              <span className="min-w-0 flex-1 pr-9">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  {lateDays > 0 ? `Retard : ${lateDays} jour${lateDays > 1 ? "s" : ""}` : "Wird"} · jour {reading.day}/{totalDays}
+                </span>
+                <span className="block text-[17px] font-bold leading-tight text-foreground">
+                  Pages {reading.startPage} → {reading.endPage}
+                </span>
+                <span className="block text-[13px] text-muted-foreground">
+                  {resumePage > reading.startPage ? "Reste " : ""}
+                  {pagesLeft} page{pagesLeft > 1 ? "s" : ""}
+                  {resumePage > reading.startPage ? `, reprendre page ${resumePage}` : " à lire"}
+                </span>
+                {afterPrayer && <span className="block text-[13px] font-semibold text-primary">{afterPrayer}</span>}
+                <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-primary/15" aria-hidden>
+                  <span
+                    className="anim-grow block h-full rounded-full bg-primary"
+                    style={{ width: `${readPct}%` }}
+                  />
+                </span>
+              </span>
+    </>
+  );
 
   if (!hero && !reading && !showResume && !hasBookmark && !undo) return null;
 
@@ -175,73 +209,30 @@ export function HomeNow({
       {(reading && wird) || hasBookmark || showResume ? (
         <div className="surface-card divide-y divide-border/70 overflow-hidden rounded-[24px]">
           {reading && wird && (
-            <Link
-              to="/quran/page/$page"
-              params={{ page: String(resumePage) }}
-              search={{ end: reading.endPage, shared: "wird" } as never}
-              className="flex items-center gap-2.5 px-4 py-3 transition active:bg-primary/5"
-            >
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
-                <BookOpen className="size-[22px]" aria-hidden />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                  {lateDays > 0 ? `En retard de ${lateDays} jour${lateDays > 1 ? "s" : ""}` : "Wird"} · jour {reading.day} sur {totalDays}
-                </span>
-                <span className="block text-[17px] font-bold leading-tight text-foreground">
-                  Pages {reading.startPage} → {reading.endPage}
-                </span>
-                <span className="block text-[13px] text-muted-foreground">
-                  {resumePage > reading.startPage ? "Reste " : ""}
-                  {pagesLeft} page{pagesLeft > 1 ? "s" : ""}
-                  {resumePage > reading.startPage ? `, reprendre page ${resumePage}` : " à lire"}
-                </span>
-                {afterPrayer && <span className="block text-[13px] font-semibold text-primary">{afterPrayer}</span>}
-                <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-primary/15" aria-hidden>
-                  <span
-                    className="anim-grow block h-full rounded-full bg-primary"
-                    style={{ width: `${readPct}%` }}
-                  />
-                </span>
-              </span>
-              <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-            </Link>
-          )}
-          {reading && wird && (
-            <div className="flex flex-wrap items-center gap-2 px-4 py-2.5">
-              {asking ? (
-                <>
-                  <span className="w-full text-[13px] text-muted-foreground">J'ai lu sur mon Mushaf :</span>
-                  <button type="button" className={choice} onClick={() => markRead(reading.day + lateDays - 1)}>
-                    jusqu'à hier
-                  </button>
-                  <button type="button" className={choice} onClick={() => markRead(reading.day + lateDays)}>
-                    aujourd'hui aussi
-                  </button>
-                  <button
-                    type="button"
-                    className="min-h-11 px-2 text-[13px] text-muted-foreground underline"
-                    onClick={() => setAsking(false)}
-                  >
-                    Fermer
-                  </button>
-                </>
+            <div className="relative">
+              {lateDays > 0 ? (
+                // En retard : on montre d'abord ce qu'il reste à lire, le plus ancien en tête.
+                <button type="button" onClick={() => setSheet(true)} className={`w-full text-left ${WIRD_ROW}`}>
+                  {body}
+                </button>
               ) : (
-                <>
-                  <button
-                    type="button"
-                    className={choice}
-                    onClick={() => (lateDays > 0 ? setAsking(true) : markRead(reading.day))}
-                  >
-                    ✓ Déjà lu
-                  </button>
-                  {lateDays > 0 && (
-                    <button type="button" className={choice} onClick={() => setWird(redistributeLate(wird))}>
-                      Répartir le retard
-                    </button>
-                  )}
-                </>
+                <Link
+                  to="/quran/page/$page"
+                  params={{ page: String(resumePage) }}
+                  search={{ end: reading.endPage, shared: "wird" } as never}
+                  className={WIRD_ROW}
+                >
+                  {body}
+                </Link>
               )}
+              <button
+                type="button"
+                aria-label="Autres choix pour ma lecture"
+                onClick={() => setSheet(true)}
+                className="absolute right-2 top-2 grid size-11 place-items-center rounded-full text-primary active:bg-primary/10"
+              >
+                <MoreHorizontal className="size-5" aria-hidden />
+              </button>
             </div>
           )}
           {hasBookmark ? (
@@ -279,9 +270,23 @@ export function HomeNow({
           )}
         </div>
       ) : null}
+      {sheet && wird && pending.length > 0 && (
+        <HomeWirdSheet
+          wird={wird}
+          days={pending}
+          resumePage={resumePage}
+          onClose={() => setSheet(false)}
+          onMarkRead={markRead}
+          onRedistribute={(next) => {
+            setUndo(wird);
+            setSheet(false);
+            setWird(next);
+          }}
+        />
+      )}
       {undo && (
         <p role="status" className="flex items-center justify-between gap-2 px-2 text-[13px] text-muted-foreground">
-          Lecture enregistrée.
+          Programme mis à jour.
           <button
             type="button"
             className="min-h-11 px-2 font-semibold text-primary underline"
