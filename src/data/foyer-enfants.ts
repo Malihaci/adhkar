@@ -703,126 +703,455 @@ export const FICHES_ENFANTS: Fiche[] = [
   {
     "id": "enfants-7-9",
     "titre": "7 à 9 ans",
-    "pourquoi": "Selon la source, il a besoin d'autonomie et de responsabilités ; il apprend vite et aime la mosquée.",
-    "chapitre": "Les enfants de 7 à 9 ans",
-    "preuves": [
+    "pourquoi": "L'âge de la confiance en soi, des responsabilités et de la prière.",
+    "chapitre": "Les enfants de 7 à 9 ans (sermons sur cet âge, 1 à 3)",
+    "resume": [
+      "Lui apprendre la prière à sept ans, avec douceur, en priant devant lui.",
+      "Lui parler de la miséricorde d'Allah et du Paradis bien plus que de la punition.",
+      "Féliciter et récompenser chaque effort.",
+      "Lui confier de vraies responsabilités à la maison.",
+      "Ne jamais l'humilier : ni coups qui rabaissent, ni moqueries.",
+      "Fixer un temps d'écran que toute la famille respecte."
+    ],
+    "sections": [
       {
-        "type": "hadith",
-        "ar": "مُرُوا أَوْلاَدَكُمْ بِالصَّلاَةِ وَهُمْ أَبْنَاءُ سَبْعِ سِنِينَ وَاضْرِبُوهُمْ عَلَيْهَا وَهُمْ أَبْنَاءُ عَشْرِ سِنِينَ وَفَرِّقُوا بَيْنَهُمْ فِي الْمَضَاجِعِ",
-        "fr": "Ordonnez la prière à vos enfants à sept ans ; (…) à dix ans, et séparez-les dans les lits.",
-        "ref": "Abū Dāwūd 495",
-        "grade": "ḥasan ṣaḥīḥ (al-Albānī)"
+        "titre": "Comprendre cet âge",
+        "points": [
+          {
+            "t": "Il veut être autonome",
+            "detail": "Il aime avoir ses affaires à lui (lit, cartable, cahier), compter sur lui-même et aider à la maison.",
+            "page": "p. 62"
+          },
+          {
+            "t": "Il discute et donne son avis",
+            "detail": "Il comprend mieux, argumente avec ses parents et ses maîtres : c'est le bon âge pour dialoguer.",
+            "page": "p. 62, 66"
+          },
+          {
+            "t": "Son sentiment religieux grandit",
+            "detail": "Il aime les invocations, les chants religieux et aller à la mosquée.",
+            "page": "p. 62"
+          },
+          {
+            "t": "Il observe et réfléchit",
+            "detail": "L'emmener marcher, regarder une feuille qui tombe, un oiseau qui nourrit ses petits, et parler d'Allah qui sait tout.",
+            "page": "p. 63"
+          }
+        ]
       },
       {
-        "type": "hadith",
-        "ar": "يَا غُلاَمُ سَمِّ اللَّهَ",
-        "fr": "« Mon garçon, dis le nom d'Allah, mange de la main droite et mange devant toi. »",
-        "ref": "al-Bukhārī 5376"
+        "titre": "Six règles pour lui faire aimer la religion",
+        "points": [
+          {
+            "t": "La tendresse",
+            "detail": "Parler de la miséricorde d'Allah, de Sa générosité, du Paradis. Peu parler de l'enfer et des punitions.",
+            "page": "p. 64"
+          },
+          {
+            "t": "La félicitation",
+            "detail": "Le féliciter devant ses frères ou ses grands-parents quand il a prié, fini une partie du Coran ou tenu ses invocations une semaine.",
+            "page": "p. 64"
+          },
+          {
+            "t": "Les bons souvenirs",
+            "detail": "Quand les grands jeûnent, ne pas lui imposer la faim ni l'attente.",
+            "page": "p. 64"
+          },
+          {
+            "t": "La récompense",
+            "detail": "Un sucre d'orge après un cours, une sortie qu'il aime après les tarāwīḥ. S'il vient annoncer qu'il a prié, récompenser sans tarder.",
+            "page": "p. 64"
+          },
+          {
+            "t": "Pas de pression",
+            "detail": "À cet âge, inviter avec douceur ; s'il manque quelque chose, ne pas le blâmer : il n'est pas encore responsable devant Allah.",
+            "page": "p. 64"
+          },
+          {
+            "t": "L'exemple",
+            "detail": "Priez, lisez le Coran et invoquez devant lui ; reliez-le à un cercle de Coran.",
+            "page": "p. 65"
+          }
+        ]
+      },
+      {
+        "titre": "Quand il fait une bêtise",
+        "points": [
+          {
+            "t": "Le regard",
+            "detail": "D'abord beaucoup de complicité au quotidien ; alors un regard sérieux et bref suffit souvent.",
+            "page": "p. 67"
+          },
+          {
+            "t": "Priver un moment d'un plaisir",
+            "detail": "Jeu ou sortie, puis lever la punition et oublier quand il s'engage à ne pas recommencer.",
+            "page": "p. 67"
+          },
+          {
+            "t": "Raconter une histoire",
+            "detail": "Qui montre pourquoi l'acte est mauvais, sans viser l'enfant de front.",
+            "page": "p. 67"
+          },
+          {
+            "t": "Le temps calme",
+            "detail": "Une minute par année d'âge, dix au plus, dans un lieu ni sombre ni effrayant, après lui avoir expliqué pourquoi. Pas pour la timidité, le pipi au lit ou le repli.",
+            "page": "p. 68"
+          }
+        ]
+      },
+      {
+        "titre": "Ce qui abîme ses dons",
+        "points": [
+          {
+            "t": "Les coups et l'humiliation",
+            "detail": "Ils détruisent au lieu de construire. Ibn Khaldūn, cité par le sermon, dit que la violence pousse au mensonge et à la paresse.",
+            "page": "p. 67-68"
+          },
+          {
+            "t": "Les écrans sans limite",
+            "detail": "Retarder les appareils, fixer un horaire que tous respectent, choisir des contenus utiles et propres.",
+            "page": "p. 69-70"
+          },
+          {
+            "t": "La moquerie",
+            "detail": "Entre parents, ou sur ses idées et ses essais : il se replie et n'ose plus.",
+            "page": "p. 70"
+          }
+        ]
+      },
+      {
+        "titre": "Ce qu'il faut semer",
+        "points": [
+          {
+            "t": "Bien choisir l'entourage",
+            "detail": "L'école, la mosquée et les amis : il en prendra ses habitudes.",
+            "page": "p. 73"
+          },
+          {
+            "t": "La responsabilité et les bonnes manières",
+            "detail": "L'entraîner à compter sur lui, à maîtriser ses émotions, à bien se comporter avec les autres.",
+            "page": "p. 74"
+          },
+          {
+            "t": "Un grand hadith à apprendre",
+            "detail": "« Le licite est clair et l'illicite est clair » : an-Nuʿmān ibn Bashīr, qui le rapporte, avait environ neuf ans à la mort du Prophète ﷺ.",
+            "page": "p. 74-75",
+            "ref": "al-Bukhārī 52"
+          },
+          {
+            "t": "Les manières du réveil",
+            "detail": "Se lever tôt, dire l'invocation, se laver les dents, faire les ablutions, ranger son lit, ne pas déranger les autres.",
+            "page": "p. 77-79",
+            "ref": "al-Bukhārī 6312"
+          }
+        ]
+      },
+      {
+        "titre": "Comment le Prophète ﷺ faisait",
+        "points": [
+          {
+            "t": "Il corrigeait à table, simplement",
+            "detail": "À un petit garçon dont la main courait dans le plat : trois consignes courtes, sans reproche ni colère.",
+            "ar": "يَا غُلاَمُ سَمِّ اللَّهَ، وَكُلْ بِيَمِينِكَ وَكُلْ مِمَّا يَلِيكَ",
+            "ref": "al-Bukhārī 5376"
+          },
+          {
+            "t": "Il enseignait de grandes choses à un jeune",
+            "detail": "À Ibn ʿAbbās, derrière lui sur sa monture : « Préserve Allah, Il te préservera. » Profiter d'un trajet pour transmettre.",
+            "ar": "يَا غُلاَمُ إِنِّي أُعَلِّمُكَ كَلِمَاتٍ احْفَظِ اللَّهَ يَحْفَظْكَ احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ",
+            "ref": "Tirmidhī 2516"
+          },
+          {
+            "t": "Dix ans sans un « ouf »",
+            "detail": "Anas l'a servi dix ans : il ne lui a jamais dit « ouf », ni « pourquoi as-tu fait cela ? ».",
+            "ar": "خَدَمْتُ النَّبِيَّ صلى الله عليه وسلم عَشْرَ سِنِينَ، فَمَا قَالَ لِي أُفٍّ. وَلاَ لِمَ صَنَعْتَ",
+            "ref": "al-Bukhārī 6038"
+          },
+          {
+            "t": "Il n'a pas levé la main",
+            "detail": "ʿĀʾisha dit qu'il n'a jamais rien frappé de sa main, ni femme ni serviteur, hors du combat dans le sentier d'Allah.",
+            "ar": "مَا ضَرَبَ رَسُولُ اللَّهِ صلى الله عليه وسلم شَيْئًا قَطُّ بِيَدِهِ وَلاَ امْرَأَةً وَلاَ خَادِمًا إِلاَّ أَنْ يُجَاهِدَ فِي سَبِيلِ اللَّهِ",
+            "ref": "Muslim 2328"
+          }
+        ]
+      },
+      {
+        "titre": "Ce qu'en dit Ibn al-Qayyim",
+        "points": [
+          {
+            "t": "Combattre la paresse",
+            "detail": "L'habituer à l'effort, avec le repos qu'il faut pour repartir.",
+            "ar": "ويجنبه الكسل والبطالة والدعة والراحة بل يَأْخُذهُ بأضدادها وَلَا يريحه إِلَّا بِمَا يجم نَفسه وبدنه للشغل",
+            "ref": "Ibn al-Qayyim, Tuḥfat al-mawdūd, p. 241"
+          },
+          {
+            "t": "La responsabilité des parents",
+            "detail": "Quand des enfants se gâtent, la cause vient le plus souvent des pères : regarder d'abord ce que nous faisons.",
+            "ar": "وَإِذا اعْتبرت الْفساد فِي الْأَوْلَاد رَأَيْت عامته من قبل الْآبَاء",
+            "ref": "Ibn al-Qayyim, Tuḥfat al-mawdūd, p. 242"
+          }
+        ]
       }
     ],
-    "faire": [
+    "eviter": [
       {
-        "t": "Lui apprendre les ablutions et la prière",
-        "detail": "Dès sept ans.",
-        "ref": "Abū Dāwūd 495"
+        "t": "L'humilier ou le frapper",
+        "detail": "Surtout le visage, devant les autres ou sous la colère.",
+        "page": "p. 67-68"
       },
       {
-        "t": "Corriger calmement et précisément",
-        "detail": "Comme à table avec ʿUmar ibn Abī Salama.",
-        "ref": "al-Bukhārī 5376"
+        "t": "Ne parler que de l'enfer",
+        "detail": "Il associerait la religion à la peur.",
+        "page": "p. 64"
       },
       {
-        "t": "Lui confier une tâche fixe",
-        "detail": "Et compter sur lui.",
-        "page": "p. 61-78"
-      },
-      {
-        "t": "Dire : « Je compte sur toi. Prions ensemble. »",
-        "detail": "Phrase proposée."
-      },
-      {
-        "t": "Situation (proposition)",
-        "detail": "Il mange n'importe comment : une consigne courte et calme, sans humilier."
+        "t": "L'obliger à jeûner",
+        "detail": "Il en garderait un mauvais souvenir du jeûne.",
+        "page": "p. 64"
       }
+    ],
+    "preuves": [
+      {
+        "type": "coran",
+        "key": "20:132",
+        "ar": "وَأْمُرْ أَهْلَكَ بِٱلصَّلَوٰةِ وَٱصْطَبِرْ عَلَيْهَا ۖ لَا نَسْـَٔلُكَ رِزْقًا ۖ نَّحْنُ نَرْزُقُكَ ۗ وَٱلْعَـٰقِبَةُ لِلتَّقْوَىٰ",
+        "fr": "Ordonne à ta famille la prière et fais-la avec persévérance."
+      },
+      {
+        "type": "coran",
+        "key": "31:17",
+        "ar": "يَـٰبُنَىَّ أَقِمِ ٱلصَّلَوٰةَ وَأْمُرْ بِٱلْمَعْرُوفِ وَٱنْهَ عَنِ ٱلْمُنكَرِ وَٱصْبِرْ عَلَىٰ مَآ أَصَابَكَ ۖ إِنَّ ذَٰلِكَ مِنْ عَزْمِ ٱلْأُمُورِ",
+        "fr": "Ô mon fils, accomplis la prière, ordonne le bien, interdis le mal et endure ce qui t'atteint. (Conseil de Luqmān à son fils.)"
+      }
+    ],
+    "action": "Prier ensemble une prière chaque jour et le féliciter.",
+    "notes": [
+      "Abū Dāwūd 495 demande d'ordonner la prière à sept ans et mentionne une correction à dix ans. Le sermon évoque une correction physique en dernier recours, sous conditions strictes ; elle n'est pas reprise ici comme conseil. En France, la loi interdit toute violence éducative."
+    ],
+    "provenance": [
+      "Les points avec une page viennent des trois sermons sur les 7-9 ans (p. 61-79), résumés et traduits."
     ],
     "sources": [
       {
         "livre": "SH",
-        "pages": "p. 61-78"
-      }
-    ],
-    "provenance": [
-      "Les phrases à dire et les situations sont des propositions de l'application, pas des textes du livre ni des hadiths."
-    ],
-    "eviter": [
-      {
-        "t": "Faire à sa place",
-        "detail": "Proposition."
+        "pages": "p. 61-79"
       },
       {
-        "t": "Se moquer de ses erreurs",
-        "detail": "Proposition."
+        "livre": "TM",
+        "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
       }
-    ],
-    "action": "Prier une prière ensemble chaque jour.",
-    "notes": [
-      "Le hadith mentionne une correction à dix ans. Les savants la limitent fortement : jamais le visage (Muslim 2612), sans blesser. En France, la loi interdit toute violence éducative."
     ]
   },
   {
     "id": "enfants-10-12",
     "titre": "10 à 12 ans",
-    "pourquoi": "Selon la source, il a besoin de confiance et de reconnaissance ; attention aux influences.",
-    "chapitre": "Les enfants de 10 à 12 ans",
-    "preuves": [
+    "pourquoi": "Juste avant la puberté : il a soif de confiance, d'estime et d'une vraie place dans la famille.",
+    "chapitre": "Les enfants de 10 à 12 ans (sermons sur cet âge, 1 à 3)",
+    "resume": [
+      "Lui montrer confiance et estime : remercier, féliciter devant les autres.",
+      "Demander son avis, l'écouter, et s'excuser quand on a tort.",
+      "Lui confier de vraies responsabilités, sans tout faire à sa place.",
+      "Ne jamais le comparer ni l'étiqueter.",
+      "Le préparer aux obligations (prière, jeûne, pudeur, voile) avec amour, sans contrainte."
+    ],
+    "sections": [
       {
-        "type": "hadith",
-        "ar": "يَا غُلاَمُ إِنِّي أُعَلِّمُكَ كَلِمَاتٍ احْفَظِ اللَّهَ يَحْفَظْكَ احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ",
-        "fr": "« Mon garçon, je vais t'apprendre des paroles : préserve Allah, Il te préservera ; préserve Allah, tu Le trouveras devant toi. »",
-        "ref": "at-Tirmidhī 2516",
-        "grade": "ṣaḥīḥ (al-Albānī)"
+        "titre": "Comprendre cet âge",
+        "points": [
+          {
+            "t": "Il cherche sa place",
+            "detail": "Il veut la confiance et l'estime de ses parents ; votre parole a pour lui force de loi, même sur l'image qu'il a de lui.",
+            "page": "p. 80-81"
+          },
+          {
+            "t": "Garçon et fille",
+            "detail": "Le garçon a besoin qu'on reconnaisse sa capacité à protéger et à assumer ; la fille, qu'on lui répète qu'elle est aimée telle qu'elle est.",
+            "page": "p. 80"
+          },
+          {
+            "t": "Si on ne répond pas à ce besoin",
+            "detail": "Il devient nerveux, jaloux, dénonce ses frères, puis va chercher sa place dehors, parfois auprès d'une mauvaise bande.",
+            "page": "p. 81"
+          }
+        ]
+      },
+      {
+        "titre": "Dix gestes pour bâtir sa confiance",
+        "points": [
+          {
+            "t": "Remercier et féliciter",
+            "detail": "Devant les autres, pour un acte ou une qualité précise : ce qu'on remarque se répète.",
+            "page": "p. 81-82"
+          },
+          {
+            "t": "Lui apprendre des savoir-faire",
+            "detail": "Nager, cuisiner, lire, dessiner, réparer, faire des courses.",
+            "page": "p. 82"
+          },
+          {
+            "t": "Demander son avis",
+            "detail": "Dire « s'il te plaît », l'écouter avec intérêt, s'excuser quand on s'est trompé.",
+            "page": "p. 82"
+          },
+          {
+            "t": "Un coin pour ses réussites",
+            "detail": "Diplôme, dessin, ouvrage, avec son nom.",
+            "page": "p. 82"
+          },
+          {
+            "t": "Tenir ses promesses et respecter ses affaires",
+            "detail": "Ne pas ouvrir son tiroir ni prendre ses stylos sans le lui demander.",
+            "page": "p. 82"
+          },
+          {
+            "t": "Le mettre à l'honneur",
+            "detail": "Lui faire dire quelques mots devant la famille ; lui apprendre à exposer son avis.",
+            "page": "p. 83"
+          },
+          {
+            "t": "Un argent de poche",
+            "detail": "Assez pour ses besoins ; lui apprendre à le gérer et à donner.",
+            "page": "p. 83"
+          },
+          {
+            "t": "Garçon et fille selon le Coran",
+            "detail": "Lui expliquer la différence entre les deux.",
+            "page": "p. 83"
+          },
+          {
+            "t": "Assumer et réparer",
+            "detail": "Reconnaître sa faute, s'excuser, corriger ; accepter son excuse.",
+            "page": "p. 83"
+          },
+          {
+            "t": "Lui dire qu'on l'aime",
+            "detail": "Et le serrer dans ses bras, sans condition.",
+            "page": "p. 83"
+          }
+        ]
+      },
+      {
+        "titre": "Lui apprendre la responsabilité",
+        "points": [
+          {
+            "t": "Quand commencer",
+            "detail": "Dès qu'il montre l'envie de faire une tâche, quel que soit son âge.",
+            "page": "p. 88"
+          },
+          {
+            "t": "En cinq étapes",
+            "detail": "Dire quoi faire ; montrer ; le laisser essayer ; observer et encourager ; ne pas le blâmer s'il se trompe.",
+            "page": "p. 88-89"
+          },
+          {
+            "t": "L'équilibre",
+            "detail": "Ni surprotéger ni rejeter, ni tout permettre ni tout interdire : de la tendresse avec de la fermeté.",
+            "page": "p. 88"
+          },
+          {
+            "t": "Faites le point",
+            "detail": "S'habille-t-il seul ? Se réveille-t-il avec un réveil ? Fait-il ses devoirs et sa prière sans qu'on le rappelle ? Rangez-vous sa chambre à sa place ?",
+            "page": "p. 86-87"
+          }
+        ]
+      },
+      {
+        "titre": "Le préparer aux obligations",
+        "points": [
+          {
+            "t": "Encourager et avertir",
+            "detail": "Bientôt il sera responsable devant Allah : l'aider à réussir, entre tendresse et fermeté. Prière, jeûne, baisser le regard, bonté envers les parents.",
+            "page": "p. 91, 94"
+          },
+          {
+            "t": "Le voile de la fille : par l'amour",
+            "detail": "Faire aimer Allah, donner l'exemple, lui laisser choisir couleur et tissu, la complimenter, faire de ce jour une fête.",
+            "page": "p. 92-94"
+          },
+          {
+            "t": "Sans contrainte",
+            "detail": "Le sermon cite cheikh ʿAlī aṭ-Ṭanṭāwī : il voulait que sa fille le porte convaincue et heureuse, pas forcée au point de vouloir l'enlever.",
+            "page": "p. 94"
+          }
+        ]
+      },
+      {
+        "titre": "Comment le Prophète ﷺ faisait",
+        "points": [
+          {
+            "t": "Il demandait la permission à un enfant",
+            "detail": "Un garçon était à sa droite et les anciens à sa gauche : le Prophète ﷺ demanda au garçon s'il acceptait de céder son tour, et respecta son refus.",
+            "ar": "أَتَأْذَنُ لِي أَنْ أُعْطِيَ هَؤُلاَءِ",
+            "ref": "al-Bukhārī 2451"
+          },
+          {
+            "t": "Il accueillait sa fille avec honneur",
+            "detail": "Quand Fāṭima entrait, il se levait, lui prenait la main, l'embrassait et la faisait asseoir à sa place.",
+            "ar": "كَانَتْ إِذَا دَخَلَتْ عَلَيْهِ قَامَ إِلَيْهَا فَأَخَذَ بِيَدِهَا وَقَبَّلَهَا وَأَجْلَسَهَا فِي مَجْلِسِهِ",
+            "ref": "Abū Dāwūd 5217"
+          }
+        ]
+      },
+      {
+        "titre": "Ce qu'en dit Ibn al-Qayyim",
+        "points": [
+          {
+            "t": "Suivre ses aptitudes",
+            "detail": "Observer ce pour quoi il est doué et ne pas le forcer vers autre chose de permis : il n'y réussirait pas et perdrait son don.",
+            "ar": "وَمِمَّا يَنْبَغِي أَن يعْتَمد حَال الصَّبِي وَمَا هُوَ مستعد لَهُ من الْأَعْمَال ومهيأ لَهُ",
+            "ref": "Ibn al-Qayyim, Tuḥfat al-mawdūd, p. 243"
+          },
+          {
+            "t": "D'abord sa religion, puis son métier",
+            "detail": "Quand il montre une disposition pour un métier licite et utile, le lui permettre, après lui avoir appris ce qu'il faut de sa religion.",
+            "ar": "هَذَا كُله بعد تَعْلِيمه لَهُ مَا يحْتَاج إِلَيْهِ فِي دينه فَإِن ذَلِك ميسر على كل أحد",
+            "ref": "Ibn al-Qayyim, Tuḥfat al-mawdūd, p. 244"
+          }
+        ]
       }
     ],
-    "faire": [
+    "eviter": [
       {
-        "t": "Un moment seul avec lui chaque semaine",
-        "detail": "Pour lui transmettre, comme à Ibn ʿAbbās.",
-        "ref": "at-Tirmidhī 2516"
+        "t": "Les phrases qui cassent",
+        "detail": "« Pourquoi tu n'es pas comme untel ? », « Ton frère est meilleur », « Regarde ta chambre sale », « Je ne t'aime pas ».",
+        "page": "p. 83"
       },
       {
-        "t": "Connaître ses amis et ses écrans",
-        "detail": "",
-        "page": "autour des p. 80-94"
+        "t": "Tout faire à sa place",
+        "detail": "Il devient dépendant et sans confiance.",
+        "page": "p. 85, 89"
       },
       {
-        "t": "Dire : « Qu'en penses-tu ? Tu peux tout me dire. »",
-        "detail": "Phrase proposée."
-      },
-      {
-        "t": "Situation (proposition)",
-        "detail": "Mauvaise note : « Qu'est-ce qui a été difficile ? Que fait-on ensemble ? »"
+        "t": "Forcer sans expliquer",
+        "detail": "Il rejette ce qu'on lui impose.",
+        "page": "p. 94"
       }
+    ],
+    "preuves": [
+      {
+        "type": "coran",
+        "key": "12:4",
+        "ar": "إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَـٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَٱلشَّمْسَ وَٱلْقَمَرَ رَأَيْتُهُمْ لِى سَـٰجِدِينَ",
+        "fr": "Quand Yūsuf dit à son père : « Père, j'ai vu en rêve onze étoiles, le soleil et la lune ; je les ai vus se prosterner devant moi. » (Un enfant qui ose se confier à son père.)"
+      }
+    ],
+    "action": "Lui confier une responsabilité réelle et le remercier devant les autres.",
+    "notes": [
+      "Le voile : les sermons le présentent comme une obligation à préparer tôt. La prière, elle, est demandée dès sept ans (Abū Dāwūd 495)."
+    ],
+    "provenance": [
+      "Les points avec une page viennent des trois sermons sur les 10-12 ans (p. 80-94), résumés et traduits."
     ],
     "sources": [
       {
         "livre": "SH",
-        "pages": "autour des p. 80-94"
-      }
-    ],
-    "provenance": [
-      "Les phrases à dire et les situations sont des propositions de l'application, pas des textes du livre ni des hadiths."
-    ],
-    "eviter": [
-      {
-        "t": "Le comparer",
-        "detail": "Proposition."
+        "pages": "p. 80-94"
       },
       {
-        "t": "Le gronder devant les autres",
-        "detail": "Proposition."
+        "livre": "TM",
+        "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
       }
-    ],
-    "action": "Lui enseigner une phrase du hadith."
+    ]
   },
   {
     "id": "enfants-13-15",
