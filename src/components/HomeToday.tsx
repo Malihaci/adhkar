@@ -63,7 +63,6 @@ export function HomeToday({
               ? `${status.completed} / ${status.total} faits · ${meta.sub.toLowerCase()}`
               : meta.sub
           }
-          cta={status.started ? "Continuer" : "Commencer"}
           pct={status.pct}
         />
       )}
@@ -76,7 +75,6 @@ export function HomeToday({
           icon={<BookOpen />}
           title="Lecture du jour"
           sub={`Pages ${today.startPage} → ${today.endPage}`}
-          cta="Lire"
         />
       )}
       {overdue && (
@@ -88,7 +86,6 @@ export function HomeToday({
           icon={<BookOpen />}
           title={overdue.yesterday ? "Lecture d'hier · non lue" : `Lecture restée en attente · jour ${overdue.day}`}
           sub={`Pages ${overdue.startPage} → ${overdue.endPage}`}
-          cta="Lire"
         />
       )}
     </>

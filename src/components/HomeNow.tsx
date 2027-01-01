@@ -16,10 +16,6 @@ const DHIKR_META = {
   sleep: { label: "Adhkār avant de dormir", sub: "Avant le coucher", to: "/coucher" },
 } as const;
 
-/** Bouton principal : or un peu plus soutenu que la carte. */
-const CTA =
-  "flex h-12 shrink-0 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--gold)_85%,transparent)] bg-[color-mix(in_srgb,var(--gold)_75%,var(--card))] px-4 text-[15px] font-semibold text-[var(--gold-foreground)] transition duration-150 active:scale-[0.99]";
-
 interface Hero {
   title: string;
   sub: string;
@@ -104,7 +100,13 @@ export function HomeNow({
   return (
     <section aria-label="À faire maintenant" className="space-y-3">
       {hero && (
-        <div className="rounded-[24px] border border-[color-mix(in_srgb,var(--gold)_45%,transparent)] bg-[color-mix(in_srgb,var(--gold)_20%,var(--card))] p-4 shadow-[var(--shadow-elevated)]">
+        <div className="relative rounded-[24px] border border-[color-mix(in_srgb,var(--gold)_45%,transparent)] bg-[color-mix(in_srgb,var(--gold)_20%,var(--card))] p-4 shadow-[var(--shadow-elevated)] transition active:scale-[0.99]">
+          <Link
+            to={hero.to}
+            search={hero.search as never}
+            aria-label={`${hero.cta} : ${hero.title}`}
+            className="absolute inset-0 rounded-[24px]"
+          />
           <div className="flex items-center gap-2.5">
             <div className="min-w-0 flex-1">
               <h2 className="font-display text-[1.35rem] font-semibold leading-tight text-foreground">{hero.title}</h2>
@@ -115,14 +117,12 @@ export function HomeNow({
                 to="/ecoute"
                 search={{ m: hero.listen }}
                 aria-label={`Écouter les ${hero.title}`}
-                className="grid size-12 shrink-0 place-items-center rounded-full border border-[color-mix(in_srgb,var(--gold)_85%,transparent)] bg-card text-[var(--gold-foreground)] dark:text-gold transition duration-150 active:scale-95"
+                className="relative z-10 grid size-12 shrink-0 place-items-center rounded-full border border-[color-mix(in_srgb,var(--gold)_85%,transparent)] bg-card text-[var(--gold-foreground)] dark:text-gold transition duration-150 active:scale-95"
               >
                 <Headphones className="size-[22px]" aria-hidden />
               </Link>
             )}
-            <Link to={hero.to} search={hero.search as never} className={CTA}>
-              {hero.cta}
-            </Link>
+            <ChevronRight className="size-5 shrink-0 text-[var(--gold-foreground)] dark:text-gold" aria-hidden />
           </div>
           {hero.pct !== undefined && (
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--gold)_30%,transparent)]" aria-hidden>
@@ -135,12 +135,17 @@ export function HomeNow({
         </div>
       )}
       {reading && wird && (
-        <div className="surface-card rounded-[24px] p-4">
+        <Link
+          to="/quran/page/$page"
+          params={{ page: String(reading.startPage) }}
+          search={{ end: reading.endPage, shared: "wird" } as never}
+          className="surface-card block rounded-[24px] p-4 transition active:scale-[0.99]"
+        >
           <div className="flex items-center gap-2.5">
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
               <BookOpen className="size-[22px]" aria-hidden />
             </span>
-            <Link to="/wird" className="min-w-0 flex-1">
+            <span className="min-w-0 flex-1">
               <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                 {today ? "Lecture du jour · Wird" : "En attente · Wird"}
               </span>
@@ -150,15 +155,8 @@ export function HomeNow({
               <span className="block text-[13px] text-muted-foreground">
                 Jour {reading.day} sur {totalDays}
               </span>
-            </Link>
-            <Link
-              to="/quran/page/$page"
-              params={{ page: String(reading.startPage) }}
-              search={{ end: reading.endPage, shared: "wird" } as never}
-              className="flex h-12 shrink-0 items-center rounded-full bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition active:scale-95"
-            >
-              Lire
-            </Link>
+            </span>
+            <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
           </div>
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-primary/15" aria-hidden>
             <div
@@ -166,7 +164,7 @@ export function HomeNow({
               style={{ width: `${(wird.lastCompletedDay / totalDays) * 100}%` }}
             />
           </div>
-        </div>
+        </Link>
       )}
       {hasBookmark ? (
         <Link

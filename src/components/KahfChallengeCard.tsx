@@ -21,7 +21,6 @@ export function KahfChallengeCard() {
           ? `${pagesRead} sur ${totalPages} pages · reprendre page ${resumePage}`
           : "À lire aujourd'hui"
       }
-      cta={pagesRead > 0 ? "Continuer" : "Lire"}
       pct={pagesRead > 0 ? Math.min(100, (pagesRead / totalPages) * 100) : undefined}
     />
   );

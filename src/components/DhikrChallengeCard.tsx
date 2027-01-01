@@ -34,7 +34,6 @@ export function DhikrChallengeCard() {
         icon={<Target />}
         title={active.title}
         sub={`${value.toLocaleString("fr-FR")} sur ${active.target.toLocaleString("fr-FR")}`}
-        cta="Continuer"
         pct={Math.min(100, (value / active.target) * 100)}
       />
     );
@@ -51,7 +50,6 @@ export function DhikrChallengeCard() {
         icon={<Target />}
         title="La prière sur le Prophète ﷺ"
         sub={`${count} sur ${friday.goal} · défi du vendredi`}
-        cta={count > 0 ? "Continuer" : "Commencer"}
         pct={Math.min(100, (count / friday.goal) * 100)}
       />
     );

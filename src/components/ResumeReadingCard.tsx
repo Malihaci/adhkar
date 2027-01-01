@@ -21,7 +21,6 @@ export function ResumeReadingCard() {
       icon={<BookOpen />}
       title="Reprendre ma lecture"
       sub={`Page ${lastPage} du Mushaf`}
-      cta="Reprendre"
     />
   );
 }
