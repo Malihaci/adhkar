@@ -1706,59 +1706,162 @@ export const FICHES_ENFANTS: Fiche[] = [
   {
     "id": "enfants-22-24",
     "titre": "22 à 24 ans",
-    "pourquoi": "Selon la source : un travail adapté, éviter l'insouciance envers Allah.",
-    "chapitre": "Les enfants de 22 à 24 ans",
-    "preuves": [
+    "pourquoi": "Il est adulte et indépendant : l'aider à trouver un travail juste, sans oublier Allah.",
+    "chapitre": "Les enfants de 22 à 24 ans (sermons sur cet âge, 1 à 3)",
+    "resume": [
+      "Le soutenir pour trouver un travail licite, qui lui convient et le fait vivre.",
+      "L'encourager à développer ses compétences (métier, langue, travail en équipe).",
+      "Veiller à ce que la réussite ne le rende pas insouciant envers Allah.",
+      "L'inviter au rappel d'Allah chaque jour, et à un cercle de rappel chaque semaine.",
+      "Lui parler de la préparation à la mort : régler les droits des gens, se repentir, être bon avec ses parents.",
+      "Pour toute la suite : recourir à Allah, aimer, donner l'exemple, choisir de bonnes compagnies."
+    ],
+    "sections": [
       {
-        "type": "hadith",
-        "ar": "قَامَ إِلَيْهَا فَأَخَذَ بِيَدِهَا وَقَبَّلَهَا وَأَجْلَسَهَا فِي مَجْلِسِهِ",
-        "fr": "Quand Fāṭima entrait, il se levait vers elle, lui prenait la main, l'embrassait et la faisait asseoir à sa place.",
-        "ref": "Abū Dāwūd 5217",
-        "grade": "ṣaḥīḥ (al-Albānī)"
+        "titre": "Un travail convenable",
+        "points": [
+          {
+            "t": "Trois qualités",
+            "detail": "Licite, adapté à sa formation ou à son goût, et qui suffit pour vivre.",
+            "page": "p. 162"
+          },
+          {
+            "t": "Se former",
+            "detail": "Compétences du métier, langue étrangère, communication, résolution de problèmes, travail en équipe, informatique.",
+            "page": "p. 163-164"
+          },
+          {
+            "t": "Chercher sérieusement",
+            "detail": "Préparer un bon CV ; et quand on a un travail, le faire avec excellence et remercier Allah.",
+            "page": "p. 165"
+          },
+          {
+            "t": "Aider si on le peut",
+            "detail": "Accompagner son projet, le soutenir au début.",
+            "page": "p. 165"
+          }
+        ]
       },
       {
-        "type": "hadith",
-        "ar": "أَلاَ تُصَلِّيَانِ",
-        "fr": "Il frappa la nuit chez ʿAlī et Fāṭima : « Ne priez-vous pas ? »",
-        "ref": "al-Bukhārī 1127"
+        "titre": "Le danger : oublier Allah",
+        "points": [
+          {
+            "t": "La force, l'argent, les relations",
+            "detail": "Autrefois il dépendait de ses parents ; maintenant qu'il se suffit, le risque est de se croire indépendant d'Allah.",
+            "page": "p. 167-168"
+          },
+          {
+            "t": "Le remède : le rappel",
+            "detail": "Les invocations quotidiennes, le Coran, et une assise de rappel chaque semaine.",
+            "page": "p. 169-171"
+          }
+        ]
+      },
+      {
+        "titre": "Se préparer à rencontrer Allah",
+        "points": [
+          {
+            "t": "Ce n'est pas quitter la vie",
+            "detail": "Le rappel de la mort pousse à construire le bien, comme pour les Prophètes et les Compagnons.",
+            "page": "p. 173-174"
+          },
+          {
+            "t": "Concrètement",
+            "detail": "Sincérité, repentir, rendre les droits et réparer les torts, faire les obligations, quitter l'interdit, bonté envers les parents et liens de famille.",
+            "page": "p. 175"
+          }
+        ]
+      },
+      {
+        "titre": "Le mot de la fin de la série",
+        "points": [
+          {
+            "t": "Quatre clés pour l'éducation des enfants",
+            "detail": "Se tourner vers Allah, l'amour, le bon exemple et la bonne compagnie.",
+            "page": "p. 177"
+          }
+        ]
+      },
+      {
+        "titre": "Comment le Prophète ﷺ faisait",
+        "points": [
+          {
+            "t": "Il honorait le travail de ses mains",
+            "detail": "Le meilleur repas est celui qu'on a gagné soi-même ; le prophète Dāwūd vivait du travail de sa main.",
+            "ar": "مَا أَكَلَ أَحَدٌ طَعَامًا قَطُّ خَيْرًا مِنْ أَنْ يَأْكُلَ مِنْ عَمَلِ يَدِهِ",
+            "page": "p. 164",
+            "ref": "al-Bukhārī 2072"
+          },
+          {
+            "t": "Travailler plutôt que demander",
+            "detail": "Même ramasser du bois vaut mieux que tendre la main.",
+            "ar": "لأَنْ يَأْخُذَ أَحَدُكُمْ حَبْلَهُ فَيَأْتِيَ بِحُزْمَةِ الْحَطَبِ عَلَى ظَهْرِهِ فَيَبِيعَهَا فَيَكُفَّ اللَّهُ بِهَا وَجْهَهُ، خَيْرٌ لَهُ مِنْ أَنْ يَسْأَلَ النَّاسَ أَعْطَوْهُ أَوْ مَنَعُوهُ",
+            "page": "p. 164",
+            "ref": "al-Bukhārī 1471"
+          },
+          {
+            "t": "Le vivant et le mort",
+            "detail": "Celui qui rappelle son Seigneur et celui qui ne Le rappelle pas.",
+            "ar": "مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لاَ يَذْكُرُ مَثَلُ الْحَىِّ وَالْمَيِّتِ",
+            "page": "p. 170",
+            "ref": "al-Bukhārī 6407"
+          },
+          {
+            "t": "La meilleure demande de pardon",
+            "detail": "Sayyid al-istighfār, à apprendre et à dire matin et soir.",
+            "ar": "سَيِّدُ الاِسْتِغْفَارِ أَنْ تَقُولَ اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ",
+            "page": "p. 168",
+            "ref": "al-Bukhārī 6306"
+          },
+          {
+            "t": "Se souvenir de la mort",
+            "detail": "Rappelez souvent ce qui met fin aux plaisirs.",
+            "ar": "أَكْثِرُوا ذِكْرَ هَاذِمِ اللَّذَّاتِ",
+            "page": "p. 173",
+            "ref": "Tirmidhī 2307 (ḥasan ṣaḥīḥ)"
+          }
+        ]
       }
     ],
-    "faire": [
+    "eviter": [
       {
-        "t": "L'accueillir avec honneur",
-        "detail": "Même adulte.",
-        "ref": "Abū Dāwūd 5217"
+        "t": "Continuer à le diriger comme un enfant",
+        "detail": "Il est adulte : conseiller, proposer, invoquer.",
+        "page": "p. 162"
       },
       {
-        "t": "Continuer à rappeler la prière",
-        "detail": "Avec douceur.",
-        "ref": "al-Bukhārī 1127"
-      },
-      {
-        "t": "Dire : « C'est ta décision. Voici mon avis. Je prie pour toi. »",
-        "detail": "Phrase proposée."
-      },
-      {
-        "t": "Situation (proposition)",
-        "detail": "Il choisit un métier que vous n'auriez pas choisi : donner votre avis une fois, puis soutenir le choix licite."
+        "t": "Ne parler que d'argent et de carrière",
+        "detail": "La foi passe au second plan.",
+        "page": "p. 167"
       }
+    ],
+    "preuves": [
+      {
+        "type": "coran",
+        "key": "59:18",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ ۖ وَٱتَّقُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا تَعْمَلُونَ",
+        "fr": "Ô vous qui croyez ! Craignez Allah, et que chaque âme regarde ce qu'elle a préparé pour demain."
+      },
+      {
+        "type": "coran",
+        "key": "59:19",
+        "ar": "وَلَا تَكُونُوا۟ كَٱلَّذِينَ نَسُوا۟ ٱللَّهَ فَأَنسَىٰهُمْ أَنفُسَهُمْ ۚ أُو۟لَـٰٓئِكَ هُمُ ٱلْفَـٰسِقُونَ",
+        "fr": "Et ne soyez pas comme ceux qui ont oublié Allah : Il leur a fait oublier leurs propres âmes."
+      }
+    ],
+    "action": "Lui offrir votre aide concrète pour un projet (CV, contact, formation), et lire ensemble les invocations du matin.",
+    "notes": [
+      "Le sermon cite aussi des chiffres sur l'emploi en Syrie et une invocation qu'il signale lui-même comme faible : ils ne sont pas repris ici."
+    ],
+    "provenance": [
+      "Les points avec une page viennent des sermons sur les 22-24 ans (p. 162-177), résumés et traduits."
     ],
     "sources": [
       {
         "livre": "SH",
-        "pages": "autour des p. 163-177"
+        "pages": "p. 162-177"
       }
-    ],
-    "provenance": [
-      "Les phrases à dire et les situations sont des propositions de l'application, pas des textes du livre ni des hadiths."
-    ],
-    "eviter": [
-      {
-        "t": "Contrôler chaque choix",
-        "detail": "Proposition."
-      }
-    ],
-    "action": "Prendre de ses nouvelles sans conseiller."
+    ]
   },
   {
     "id": "enfants-compagnons",
