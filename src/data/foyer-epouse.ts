@@ -4,19 +4,20 @@
  * tels quels des recueils numérisés (fawazahmed0/hadith-api).
  * Généré une première fois par script ; se modifie ensuite à la main.
  */
-export type LivreId = "SZ" | "TK" | "HJ" | "MM" | "ME" | "SH" | "GH";
+export type LivreId = "SZ" | "TK" | "HJ" | "MM" | "ME" | "SH" | "GH" | "TM";
 
-export const LIVRES: Record<LivreId, { fr: string; court: string; titre: string; auteur: string; lien?: { label: string; href: string } }> = {
+export const LIVRES: Record<LivreId, { fr: string; court: string; titre: string; auteur: string; liens?: { label: string; href: string }[] }> = {
   SZ: {
     fr: "Les qualités de l'épouse vertueuse", court: "al-Badr", titre: "Ṣifāt az-zawja aṣ-ṣāliḥa (من صفات الزوجة الصالحة)",
     auteur: "cheikh ʿAbd ar-Razzāq al-Badr",
-    lien: { label: "Voir sur le site du cheikh", href: "https://www.al-badr.net/ebook/124" },
+    liens: [{ label: "Voir sur le site du cheikh", href: "https://www.al-badr.net/ebook/124" }],
   },
   TK: { fr: "L'honneur que l'islam accorde à la femme", court: "al-Badr", titre: "Takrīm al-Islām li-l-marʾa (تكريم الإسلام للمرأة), 1430/2009", auteur: "cheikh ʿAbd ar-Razzāq al-Badr" },
   HJ: { fr: "Le ḥijāb dans la charia et la nature", court: "aṭ-Ṭarīfī", titre: "Al-Ḥijāb fī ash-sharʿ wa-l-fiṭra (الحجاب في الشرع والفطرة), Dār al-Minhāj, 1436/2015", auteur: "ʿAbd al-ʿAzīz aṭ-Ṭarīfī" },
-  MM: { fr: "J'aime mon mari", court: "J'aime mon mari", titre: "J'aime mon mari. 57 procédés, trad. Mohammed Karimi, éd. Almadina, 3ᵉ éd. 2008", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh" },
-  ME: { fr: "J'aime mon épouse", court: "J'aime mon épouse", titre: "J'aime mon épouse. 51 procédés, éd. Almadina", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh" },
-  SH: { fr: "L'éducation des enfants (sermons)", court: "ash-Shaʿʿāl", titre: "Tarbiyat al-abnāʾ (تربية الأبناء), série de sermons, Damas, 2016", auteur: "cheikh Muḥammad Khayr ash-Shaʿʿāl" },
+  MM: { fr: "J'aime mon mari", court: "J'aime mon mari", titre: "J'aime mon mari. 57 procédés, trad. Mohammed Karimi, éd. Almadina, 3ᵉ éd. 2008", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh", liens: [{ label: "Lire le PDF", href: "https://islamicbulletin.org/fr/ebooks/women/mon_mari.pdf" }] },
+  ME: { fr: "J'aime mon épouse", court: "J'aime mon épouse", titre: "J'aime mon épouse. 51 procédés, éd. Almadina", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh", liens: [{ label: "Lire le PDF", href: "https://islamicbulletin.org/fr/ebooks/women/mon_epouse.pdf" }] },
+  SH: { fr: "L'éducation des enfants (sermons)", court: "ash-Shaʿʿāl", titre: "Tarbiyat al-abnāʾ (تربية الأبناء), série de sermons, Damas, 2016", auteur: "cheikh Muḥammad Khayr ash-Shaʿʿāl", liens: [{ label: "Chaîne YouTube du cheikh", href: "https://www.youtube.com/DrShaalTube" }, { label: "Site du cheikh", href: "https://dr-shaal.com" }] },
+  TM: { fr: "Le présent sur les règles du nouveau-né", court: "Ibn al-Qayyim", titre: "Tuḥfat al-mawdūd bi-aḥkām al-mawlūd (تحفة المودود)", auteur: "Ibn Qayyim al-Jawziyya (m. 751 H)", liens: [{ label: "Lire le livre (al-Maktaba ash-Shāmila)", href: "https://shamela.ws/book/6266" }] },
   GH: { fr: "Éduquer par la vie des Compagnons", court: "al-Ghānim", titre: "Tarbiyat aṭfāl al-muslimīn bi-sīrat aṣḥāb sayyid al-anbiyāʾ", auteur: "Yazan al-Ghānim" },
 };
 
@@ -29,6 +30,8 @@ export interface Point {
   page?: string;
   /** Explication simple du point. */
   detail: string;
+  /** Texte arabe exact, quand le point cite un savant. */
+  ar?: string;
   /** Texte sur lequel le point s'appuie. */
   ref?: string;
 }

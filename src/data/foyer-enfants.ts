@@ -178,58 +178,237 @@ export const FICHES_ENFANTS: Fiche[] = [
   {
     "id": "enfants-0-3",
     "titre": "0 à 3 ans",
-    "pourquoi": "Selon la source, l'essentiel est l'amour et le langage.",
-    "chapitre": "Les enfants de 0 à 3 ans",
-    "preuves": [
+    "pourquoi": "Les premières années posent la base : amour, sécurité et premiers mots.",
+    "chapitre": "De la naissance à 3 ans (sermons 5, 6 et 7)",
+    "resume": [
+      "Être présent : le porter, jouer, parler avec lui ; dire qu'on l'aime ne suffit pas.",
+      "Allaiter si possible jusqu'à deux ans, et sevrer petit à petit.",
+      "Éviter ce qui l'effraie et le rassurer aussitôt.",
+      "Quand un bébé arrive, donner encore plus d'attention à l'aîné et être juste.",
+      "Lui parler correctement, l'écouter, et lui faire entendre le Coran et le dhikr.",
+      "Très peu d'écran, et jamais des heures seul devant la télévision."
+    ],
+    "sections": [
       {
-        "type": "hadith",
-        "ar": "وَهْوَ حَامِلٌ أُمَامَةَ",
-        "fr": "Le Prophète ﷺ priait en portant Umāma, sa petite-fille.",
-        "ref": "al-Bukhārī 516"
+        "titre": "À la naissance",
+        "points": [
+          {
+            "t": "Se réjouir et féliciter",
+            "detail": "Fille ou garçon, l'arrivée est une bonne nouvelle.",
+            "page": "p. 26"
+          },
+          {
+            "t": "Le taḥnīk, le nom, l'invocation",
+            "detail": "Abū Mūsā apporta son nouveau-né au Prophète ﷺ, qui le nomma Ibrāhīm, lui mit un peu de datte mâchée dans la bouche et invoqua la bénédiction pour lui.",
+            "page": "p. 26",
+            "ref": "al-Bukhārī 5467"
+          },
+          {
+            "t": "La ʿaqīqa",
+            "detail": "Un sacrifice de remerciement, recommandé le septième jour, sinon quand on le peut.",
+            "page": "p. 26-27"
+          },
+          {
+            "t": "Un beau nom",
+            "detail": "Les plus aimés d'Allah : ʿAbdullāh et ʿAbd ar-Raḥmān.",
+            "page": "p. 27",
+            "ref": "Muslim 2132"
+          }
+        ]
       },
       {
-        "type": "hadith",
-        "ar": "فَأَسْمَعُ بُكَاءَ الصَّبِيِّ",
-        "fr": "Il abrégeait la prière en entendant un enfant pleurer.",
-        "ref": "al-Bukhārī 707"
+        "titre": "Le nourrir et le rassurer",
+        "points": [
+          {
+            "t": "L'allaitement",
+            "detail": "Le Coran indique deux années complètes pour qui veut achever l'allaitement. Le père assure la dépense.",
+            "page": "p. 23",
+            "ref": "Coran 2:233"
+          },
+          {
+            "t": "Allaiter avec tendresse",
+            "detail": "Le serrer, caresser sa tête, lui sourire, réciter doucement. La dureté pendant la tétée le prive de sécurité.",
+            "page": "p. 24-25"
+          },
+          {
+            "t": "Sevrer petit à petit",
+            "detail": "Garder les câlins et la même douceur avec le biberon, puis la cuillère, puis les aliments légers quand les dents sortent.",
+            "page": "p. 30"
+          },
+          {
+            "t": "S'il mange mal",
+            "detail": "Manger en famille ou avec d'autres enfants, sans surveiller chaque bouchée avec inquiétude. Un enfant qui a perdu un parent a besoin de plus d'affection.",
+            "page": "p. 30"
+          }
+        ]
+      },
+      {
+        "titre": "Difficultés fréquentes",
+        "points": [
+          {
+            "t": "Pipi au lit : voir d'abord le médecin",
+            "detail": "S'il n'y a pas de cause physique : beaucoup d'affection, moins de boisson l'après-midi, aller aux toilettes avant de dormir, féliciter les nuits sèches. Ne jamais punir ni faire peur.",
+            "page": "p. 31-32"
+          },
+          {
+            "t": "Jalousie du nouveau bébé : préparer",
+            "detail": "L'avertir avant, raconter des histoires de frères qui s'entraident, lui dire que votre amour ne change pas et qu'il est « le grand ».",
+            "page": "p. 33"
+          },
+          {
+            "t": "Jalousie : l'impliquer",
+            "detail": "Le laisser aider pour le bébé, sous vos yeux, et lui donner encore plus d'attention qu'avant.",
+            "page": "p. 33"
+          },
+          {
+            "t": "S'habituer aux autres",
+            "detail": "Laisser les proches jouer avec lui ; s'absenter un court moment, revenir vite et le serrer. S'il tape un autre enfant, corriger avec douceur.",
+            "page": "p. 26"
+          }
+        ]
+      },
+      {
+        "titre": "L'aimer",
+        "points": [
+          {
+            "t": "Passer du temps avec lui",
+            "detail": "Le bercer, jouer, parler, le nourrir. C'est ce temps qui lui fait sentir sa valeur et la sécurité.",
+            "page": "p. 35-36"
+          },
+          {
+            "t": "Ne pas le délaisser",
+            "detail": "Ni pour le travail, ni pour le ménage, le téléphone ou les amis.",
+            "page": "p. 26"
+          }
+        ]
+      },
+      {
+        "titre": "Lui apprendre à parler",
+        "points": [
+          {
+            "t": "Nommer ce qui l'entoure",
+            "detail": "Nez, œil, soleil, livre : montrer et dire le mot.",
+            "page": "p. 37"
+          },
+          {
+            "t": "Parler correctement",
+            "detail": "Lui parler sans déformer les mots. S'il se trompe, répéter le mot juste sans insister.",
+            "page": "p. 37-38"
+          },
+          {
+            "t": "Répondre et écouter",
+            "detail": "Répondre largement à ses questions, reformuler ce qu'il dit pour montrer qu'on a compris : notre écoute est un cadeau.",
+            "page": "p. 37-38"
+          },
+          {
+            "t": "Coran et dhikr à la maison",
+            "detail": "Réciter « bismi-llāh », « subḥāna-llāh », les petites sourates ; enregistrer la voix du père ou de la mère et la faire écouter.",
+            "page": "p. 38"
+          }
+        ]
+      },
+      {
+        "titre": "Comment le Prophète ﷺ faisait",
+        "points": [
+          {
+            "t": "Il portait l'enfant, même en priant",
+            "detail": "Il priait en portant sa petite-fille Umāma : il la posait en se prosternant et la reprenait en se relevant.",
+            "ar": "كَانَ يُصَلِّي وَهْوَ حَامِلٌ أُمَامَةَ بِنْتَ زَيْنَبَ بِنْتِ رَسُولِ اللَّهِ صلى الله عليه وسلم وَلأَبِي الْعَاصِ بْنِ رَبِيعَةَ بْنِ عَبْدِ شَمْسٍ، فَإِذَا سَجَدَ وَضَعَهَا، وَإِذَا قَامَ حَمَلَهَا",
+            "ref": "al-Bukhārī 516"
+          },
+          {
+            "t": "Il abrégeait la prière pour un bébé qui pleure",
+            "detail": "Il pensait à l'inquiétude de la mère : les pleurs d'un petit passent avant l'envie de prolonger.",
+            "ar": "إِنِّي لأَقُومُ فِي الصَّلاَةِ أُرِيدُ أَنْ أُطَوِّلَ فِيهَا، فَأَسْمَعُ بُكَاءَ الصَّبِيِّ، فَأَتَجَوَّزُ فِي صَلاَتِي كَرَاهِيَةَ أَنْ أَشُقَّ عَلَى أُمِّهِ",
+            "ref": "al-Bukhārī 707"
+          },
+          {
+            "t": "Il invoquait pour lui à voix haute",
+            "detail": "Pour al-Ḥasan, porté sur son épaule. L'enfant entend qu'on l'aime et qu'on prie pour lui.",
+            "ar": "اللَّهُمَّ إِنِّي أُحِبُّهُ فَأَحِبَّهُ",
+            "ref": "al-Bukhārī 3749"
+          },
+          {
+            "t": "Il exigeait la justice entre les enfants",
+            "detail": "Il refusa d'être témoin d'un don fait à un seul fils.",
+            "ar": "فَاتَّقُوا اللَّهَ، وَاعْدِلُوا بَيْنَ أَوْلاَدِكُمْ",
+            "ref": "al-Bukhārī 2587"
+          }
+        ]
+      },
+      {
+        "titre": "Ce qu'en dit Ibn al-Qayyim",
+        "points": [
+          {
+            "t": "Les premiers mots",
+            "detail": "Quand il commence à parler : lui faire répéter « lā ilāha illa-llāh, Muḥammadun rasūlu-llāh », et que la première chose qu'il entende soit la connaissance d'Allah.",
+            "ar": "فَإِذا كَانَ وَقت نطقهم فليلقنوا لَا إِلَه إِلَّا الله مُحَمَّد رَسُول الله وَليكن أول مَا يقرع مسامعهم معرفَة الله سُبْحَانَهُ وتوحيده",
+            "ref": "Ibn al-Qayyim, Tuḥfat al-mawdūd, p. 231"
+          },
+          {
+            "t": "Le protéger de la frayeur",
+            "detail": "Bruits violents, images affreuses, gestes brusques. S'il a eu peur : le rassurer tout de suite et lui faire oublier.",
+            "ar": "وَيَنْبَغِي أَن يوقى الطِّفْل كل أَمر يفزعه من الْأَصْوَات الشَّدِيدَة الشنيعة والمناظر الفظيعة والحركات المزعجة",
+            "ref": "Ibn al-Qayyim, Tuḥfat al-mawdūd, p. 233"
+          },
+          {
+            "t": "Sevrer progressivement",
+            "detail": "Ne pas le sevrer d'un coup : l'habituer peu à peu.",
+            "ar": "وَيَنْبَغِي للمرضع إِذا أَرَادَت فطامه أَن تفطمه على التدريج وَلَا تفاجئه بالفطام وهلة وَاحِدَة بل تعوده إِيَّاه وتمرنه عَلَيْهِ لمضرة الِانْتِقَال عَن الإلف وَالْعَادَة مرّة وَاحِدَة",
+            "ref": "Ibn al-Qayyim, Tuḥfat al-mawdūd, p. 235"
+          }
+        ]
       }
     ],
-    "faire": [
+    "eviter": [
       {
-        "t": "Jouer, parler, porter",
-        "detail": "Passer du temps avec lui chaque jour.",
-        "ref": "al-Bukhārī 516",
-        "page": "p. 23-46"
+        "t": "Dire qu'on l'aime sans s'asseoir avec lui",
+        "detail": "L'amour se sent par le temps passé.",
+        "page": "p. 35"
       },
       {
-        "t": "Dire : « Bismillāh, al-ḥamdu lillāh, je t'aime. »",
-        "detail": "Phrase proposée."
+        "t": "Le brusquer ou le rudoyer",
+        "detail": "Surtout pendant la tétée et le repas.",
+        "page": "p. 24"
       },
       {
-        "t": "Situation (proposition)",
-        "detail": "Bébé pleure pendant que vous êtes occupé : s'interrompre et le rassurer."
+        "t": "Des heures devant la télévision",
+        "detail": "Selon les études citées : moins d'éveil que par le jeu, et plus d'agressivité ensuite.",
+        "page": "p. 38-39"
+      },
+      {
+        "t": "Préférer un enfant à un autre",
+        "detail": "Même dans un baiser ou un cadeau.",
+        "page": "p. 32-33",
+        "ref": "al-Bukhārī 2587"
       }
+    ],
+    "preuves": [
+      {
+        "type": "coran",
+        "key": "2:233",
+        "ar": "۞ وَٱلْوَٰلِدَٰتُ يُرْضِعْنَ أَوْلَـٰدَهُنَّ حَوْلَيْنِ كَامِلَيْنِ ۖ لِمَنْ أَرَادَ أَن يُتِمَّ ٱلرَّضَاعَةَ ۚ وَعَلَى ٱلْمَوْلُودِ لَهُۥ رِزْقُهُنَّ وَكِسْوَتُهُنَّ بِٱلْمَعْرُوفِ ۚ لَا تُكَلَّفُ نَفْسٌ إِلَّا وُسْعَهَا ۚ لَا تُضَآرَّ وَٰلِدَةٌۢ بِوَلَدِهَا وَلَا مَوْلُودٌ لَّهُۥ بِوَلَدِهِۦ ۚ وَعَلَى ٱلْوَارِثِ مِثْلُ ذَٰلِكَ ۗ فَإِنْ أَرَادَا فِصَالًا عَن تَرَاضٍ مِّنْهُمَا وَتَشَاوُرٍ فَلَا جُنَاحَ عَلَيْهِمَا ۗ وَإِنْ أَرَدتُّمْ أَن تَسْتَرْضِعُوٓا۟ أَوْلَـٰدَكُمْ فَلَا جُنَاحَ عَلَيْكُمْ إِذَا سَلَّمْتُم مَّآ ءَاتَيْتُم بِٱلْمَعْرُوفِ ۗ وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ بِمَا تَعْمَلُونَ بَصِيرٌ",
+        "fr": "Les mères allaiteront leurs enfants deux années complètes, pour qui veut achever l'allaitement ; au père de les nourrir et vêtir convenablement. (Début du verset.)"
+      }
+    ],
+    "action": "Chaque jour, quinze minutes avec lui sans téléphone : jouer, parler, réciter.",
+    "notes": [
+      "Santé (allaitement, sevrage, pipi au lit) : les sermons et Ibn al-Qayyim donnent des conseils d'éducation, pas un avis médical. Suivre le pédiatre.",
+      "L'adhān à l'oreille du nouveau-né, cité par le sermon : les savants divergent sur l'authenticité du hadith ; il n'est pas repris comme preuve."
+    ],
+    "provenance": [
+      "Les points avec une page viennent des sermons 5 (p. 23-27), 6 (p. 28-34) et 7 (p. 35-40), résumés et traduits."
     ],
     "sources": [
       {
         "livre": "SH",
-        "pages": "p. 23-46"
-      }
-    ],
-    "provenance": [
-      "Les phrases à dire et les situations sont des propositions de l'application, pas des textes du livre ni des hadiths."
-    ],
-    "eviter": [
-      {
-        "t": "Crier",
-        "detail": "Proposition."
+        "pages": "p. 23-40"
       },
       {
-        "t": "Le laisser longtemps devant un écran",
-        "detail": "Proposition."
+        "livre": "TM",
+        "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
       }
-    ],
-    "action": "Un quart d'heure de jeu sans téléphone chaque jour."
+    ]
   },
   {
     "id": "enfants-4-6",
@@ -400,6 +579,58 @@ export const FICHES_ENFANTS: Fiche[] = [
             "page": "p. 59"
           }
         ]
+      },
+      {
+        "titre": "Comment le Prophète ﷺ faisait",
+        "points": [
+          {
+            "t": "Il s'intéressait à leur petit monde",
+            "detail": "Un petit garçon avait un oiseau : le Prophète ﷺ lui en demandait des nouvelles en l'appelant par un surnom affectueux. Faites parler l'enfant de ce qui compte pour lui.",
+            "ar": "يَا أَبَا عُمَيْرٍ مَا فَعَلَ النُّغَيْرُ",
+            "ref": "al-Bukhārī 6203"
+          },
+          {
+            "t": "Il embrassait et le disait",
+            "detail": "À un homme qui n'embrassait jamais ses enfants, il répondit que la miséricorde avait été retirée de son cœur. La tendresse se montre.",
+            "ar": "أَوَ أَمْلِكُ لَكَ أَنْ نَزَعَ اللَّهُ مِنْ قَلْبِكَ الرَّحْمَةَ",
+            "ref": "al-Bukhārī 5998"
+          },
+          {
+            "t": "Il saluait les enfants",
+            "detail": "Il passait près d'enfants et les saluait le premier : l'enfant apprend qu'il compte.",
+            "ar": "أَنَّهُ مَرَّ عَلَى صِبْيَانٍ فَسَلَّمَ عَلَيْهِمْ وَقَالَ كَانَ النَّبِيُّ صلى الله عليه وسلم يَفْعَلُهُ",
+            "ref": "al-Bukhārī 6247"
+          },
+          {
+            "t": "Il laissait les petites jouer",
+            "detail": "ʿĀʾisha jouait à la poupée avec des amies, et le Prophète ﷺ les laissait venir jouer avec elle.",
+            "ar": "كُنْتُ أَلْعَبُ بِالْبَنَاتِ عِنْدَ النَّبِيِّ صلى الله عليه وسلم وَكَانَ لِي صَوَاحِبُ يَلْعَبْنَ مَعِي",
+            "ref": "al-Bukhārī 6130"
+          }
+        ]
+      },
+      {
+        "titre": "Ce qu'en dit Ibn al-Qayyim",
+        "points": [
+          {
+            "t": "Le caractère se forme maintenant",
+            "detail": "L'enfant grandit sur ce à quoi on l'habitue (colère, précipitation, avidité) ; le corriger plus tard est très difficile.",
+            "ar": "وَمِمَّا يحْتَاج إِلَيْهِ الطِّفْل غَايَة الِاحْتِيَاج الاعتناء بِأَمْر خلقه فَإِنَّهُ ينشأ على مَا عوده المربي فِي صغره من حرد وَغَضب ولجاج وعجلة",
+            "ref": "Ibn al-Qayyim, Tuḥfat al-mawdūd, p. 240"
+          },
+          {
+            "t": "L'habituer à donner",
+            "detail": "Ne pas l'habituer à toujours prendre. Faites passer l'aumône par sa main pour qu'il goûte la joie de donner.",
+            "ar": "ويعوده الْبَذْل والإعطاء وَإِذا أَرَادَ الْوَلِيّ أَن يُعْطي شَيْئا أعطَاهُ إِيَّاه على يَده ليذوق حلاوة الْإِعْطَاء",
+            "ref": "Ibn al-Qayyim, Tuḥfat al-mawdūd, p. 241"
+          },
+          {
+            "t": "Le protéger du mensonge",
+            "detail": "Ibn al-Qayyim demande de l'écarter du mensonge et de la trahison plus encore que d'un poison.",
+            "ar": "ويجنبه الْكَذِب والخيانة أعظم مِمَّا يجنبه السم الناقع",
+            "ref": "Ibn al-Qayyim, Tuḥfat al-mawdūd, p. 241"
+          }
+        ]
       }
     ],
     "eviter": [
@@ -462,6 +693,10 @@ export const FICHES_ENFANTS: Fiche[] = [
       {
         "livre": "SH",
         "pages": "p. 42-60"
+      },
+      {
+        "livre": "TM",
+        "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
       }
     ]
   },

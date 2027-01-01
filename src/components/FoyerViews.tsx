@@ -66,7 +66,7 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
         {f.pourquoi && <p className="px-1 font-display text-lg leading-snug">{f.pourquoi}</p>}
 
         {f.resume && (
-          <Bloc titre="Résumé : à appliquer">
+          <Bloc titre="Résumé : à appliquer" action={<Sources fiche={f} />}>
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
               {f.resume.map((r) => (
                 <li key={r}>{r}</li>
@@ -77,9 +77,6 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
 
         {f.sections && (
           <>
-            <Bloc titre={f.chapitre} livre={LIVRES[f.sources[0].livre].fr} action={<Sources fiche={f} />}>
-              <p className="text-xs text-muted-foreground">Les points détaillés, avec la page.</p>
-            </Bloc>
             {f.sections.map((s) => (
               <Liste key={s.titre} titre={s.titre} points={s.points} />
             ))}
@@ -122,7 +119,7 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
         {f.faire && <Liste titre="À faire" points={f.faire} />}
         {f.eviter && <Liste titre="À éviter" points={f.eviter} eviter />}
 
-        {f.sections && (
+        {f.sections && f.preuves.length > 0 && (
           <Bloc titre="Preuves">
             <ul className="space-y-4">
               {f.preuves.map((p) => (
@@ -186,10 +183,11 @@ function Sources({ fiche }: { fiche: Fiche }) {
             sourceTitle={livre.titre}
             sourceAuthor={livre.auteur}
             sourceReference={s.pages}
-            link={livre.lien}
+            links={livre.liens}
             notes={[
               "Traductions françaises : brouillon à relire.",
               "« À faire » et « À éviter » : la page indique le passage du livre, la référence indique le hadith ou le verset. Le français est une reformulation, pas une citation mot à mot.",
+              `Chapitre : ${fiche.chapitre}.`,
               ...(fiche.provenance ?? []),
             ].map((n) => (
               <p key={n}>{n}</p>
@@ -234,6 +232,11 @@ function Liste({ titre, points, eviter }: { titre: string; points: Point[]; evit
         {points.map((p) => (
           <li key={p.t} className="leading-relaxed">
             <p className="text-sm font-semibold">{p.t}</p>
+            {p.ar && (
+              <p lang="ar" dir="rtl" className="font-arabic text-xl leading-[2.2]">
+                {p.ar}
+              </p>
+            )}
             <p className="text-sm text-foreground/80">{p.detail}</p>
             {(p.ref || p.page) && (
               <p className="text-xs text-muted-foreground">{[p.ref, p.page].filter(Boolean).join(" · ")}</p>
