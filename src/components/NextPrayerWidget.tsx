@@ -47,10 +47,14 @@ export function NextPrayerWidget() {
           dans {formatCountdown(next.time.getTime() - now.getTime())}
         </span>
       </span>
-      <span className="text-[11px] text-muted-foreground">
+      {/* Nom de la mosquée et ville ; sans mosquée, la ville du calcul. */}
+      <span className="text-sm font-semibold text-foreground">
         {mosqueKind
-          ? `${settings.mosqueName} · ${MOSQUE_KIND_LABELS[mosqueKind]}`
-          : `${place ?? "Ville non définie"} · calcul automatique`}
+          ? [settings.mosqueName, settings.mosqueCity].filter(Boolean).join(" · ")
+          : (place ?? "Ville non définie")}
+      </span>
+      <span className="text-[11px] text-muted-foreground">
+        {mosqueKind ? MOSQUE_KIND_LABELS[mosqueKind] : "calcul automatique, aucune mosquée"}
       </span>
     </Link>
   );
