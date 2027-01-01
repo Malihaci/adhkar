@@ -1,17 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  formatCountdown,
-  getNextPrayer,
-  MOSQUE_KIND_LABELS,
-  PRAYER_LABELS,
-  usePrayerTimings,
-} from "@/lib/prayerTimes";
+import { formatCountdown, getNextPrayer, PRAYER_LABELS, usePrayerTimings } from "@/lib/prayerTimes";
 
 /**
  * « Prochaine prière » de l'accueil — même source que la page Horaires et les
- * rappels (`usePrayerTimings`). La provenance est toujours écrite dessous : un
- * calcul n'est jamais présenté comme l'horaire publié par la mosquée.
+ * rappels (`usePrayerTimings`). La provenance détaillée est sur la page
+ * Horaires ; ici, seule une mosquée pas encore réglée porte « horaires estimés ».
  */
 export function NextPrayerWidget() {
   const { timings, settings, mosqueKind } = usePrayerTimings();
@@ -53,9 +47,9 @@ export function NextPrayerWidget() {
           ? [settings.mosqueName, settings.mosqueCity].filter(Boolean).join(" · ")
           : (place ?? "Ville non définie")}
       </span>
-      <span className="text-[11px] text-muted-foreground">
-        {mosqueKind ? MOSQUE_KIND_LABELS[mosqueKind] : "calcul automatique, aucune mosquée"}
-      </span>
+      {mosqueKind === "calc" && (
+        <span className="text-[11px] text-muted-foreground">horaires estimés</span>
+      )}
     </Link>
   );
 }

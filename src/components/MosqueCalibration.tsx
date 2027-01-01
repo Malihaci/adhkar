@@ -163,9 +163,7 @@ export function MosqueCalibration({
             {places.map((p) => (
               <button
                 key={`${p.latitude},${p.longitude}`}
-                onClick={() =>
-                  onChange({ mosqueCalc: defaultMosqueCalc(p, settings.methodId, settings.school) })
-                }
+                onClick={() => onChange({ mosqueCalc: defaultMosqueCalc(p, settings.school) })}
                 className={cn(
                   "block min-h-9 w-full rounded-lg border px-3 py-2 text-left text-xs",
                   p.latitude === calc.latitude && p.longitude === calc.longitude
@@ -223,8 +221,8 @@ export function MosqueCalibration({
         )}
 
         <p className="text-xs leading-relaxed text-foreground">
-          Pour avoir les mêmes horaires que votre mosquée, recopiez ceux d'aujourd'hui (l'adhān, pas
-          l'iqāma).
+          Pour avoir exactement les horaires de votre mosquée, recopiez ceux d'aujourd'hui (l'adhān,
+          pas l'iqāma).
         </p>
         <div className="grid grid-cols-2 gap-2">
           {INPUT_KEYS.map((k) => (

@@ -100,7 +100,7 @@ export function pickReport(
   const oldest = Date.now() - MAX_AGE_DAYS * 86_400_000;
   const usable = reports.flatMap((r) => {
     if (new Date(r.date + "T00:00:00").getTime() < oldest) return [];
-    const result = calibrateMosque(defaultMosqueCalc(place, 12, 0), r.date, r.times, r.ishaFixed);
+    const result = calibrateMosque(defaultMosqueCalc(place, 0), r.date, r.times, r.ishaFixed);
     const timings = "calc" in result ? computeMosqueTimings(result.calc, today) : null;
     return timings ? [{ ...r, today: timings }] : [];
   });

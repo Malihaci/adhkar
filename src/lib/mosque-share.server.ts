@@ -140,7 +140,7 @@ export async function handleShare(request: Request): Promise<Response> {
   const ageDays = (Date.now() - new Date(`${date}T12:00:00Z`).getTime()) / 86_400_000;
   if (!(Math.abs(ageDays) <= 1.6)) return json({ error: "Date invalide." }, 400);
   // Heures impossibles pour ce lieu : refusées.
-  const check = calibrateMosque(defaultMosqueCalc(data, 12, 0), date, times, ishaFixed);
+  const check = calibrateMosque(defaultMosqueCalc(data, 0), date, times, ishaFixed);
   if ("error" in check) return json({ error: check.error }, 422);
 
   try {
