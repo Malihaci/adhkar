@@ -206,6 +206,13 @@ export const FICHES_EPOUSE: Fiche[] = [
         "ref": "Ibn Ḥibbān 4163",
         "grade": "ḥasan li-ghayrih (al-Albānī, cité dans le livret, p. 10)",
         "ar": "إِذَا صَلَّتِ المَرْأَةُ خَمْسَهَا، وَصَامَتْ شَهْرَهَا، وَحَصَّنَتْ فَرْجَهَا، وَأَطَاعَتْ بَعْلَهَا، دَخَلَتْ مِنْ أَيِّ أَبْوَابِ الجَنَّةِ شَاءَتْ"
+      },
+      {
+        "type": "hadith",
+        "ar": "إِذَا صَلَّتِ المَرْأَةُ خَمْسَهَا، وَصَامَتْ شَهْرَهَا، وَحَفِظَتْ فَرْجَهَا، وَأَطَاعَتْ زَوْجَهَا، قِيلَ لَهَا: ادْخُلِي الجَنَّةَ مِنْ أَيِّ أَبْوَابِ الجَنَّةِ شِئْتِ",
+        "fr": "Si la femme prie ses cinq prières, jeûne son mois, préserve sa chasteté et obéit à son mari, il lui sera dit : « Entre au Paradis par la porte du Paradis que tu veux. »",
+        "ref": "ʿAbd ar-Raḥmān ibn ʿAwf, Aḥmad 1661 (livret, p. 10)",
+        "grade": "ḥasan li-ghayrih (al-Albānī, Ṣaḥīḥ at-Targhīb 1932)"
       }
     ],
     "faire": [
@@ -233,9 +240,27 @@ export const FICHES_EPOUSE: Fiche[] = [
         "page": "p. 9"
       },
       {
-        "t": "Garder la prière, le jeûne et sa chasteté",
-        "detail": "Quatre œuvres, avec l'obéissance au mari, pour lesquelles le hadith promet le Paradis.",
-        "ref": "Ibn Ḥibbān 4163",
+        "t": "Prier les cinq prières",
+        "detail": "La première des quatre œuvres du hadith.",
+        "ref": "Aḥmad 1661",
+        "page": "p. 10-11"
+      },
+      {
+        "t": "Jeûner le mois de Ramadan",
+        "detail": "La deuxième œuvre.",
+        "ref": "Aḥmad 1661",
+        "page": "p. 10-11"
+      },
+      {
+        "t": "Préserver sa chasteté",
+        "detail": "La troisième œuvre ; le livret demande de fermer les accès à la tentation.",
+        "ref": "Aḥmad 1661",
+        "page": "p. 12"
+      },
+      {
+        "t": "Obéir à son mari dans le convenable",
+        "detail": "La quatrième œuvre. On n'obéit pas dans un péché.",
+        "ref": "Aḥmad 1661, al-Bukhārī 7257",
         "page": "p. 10-11"
       },
       {
@@ -440,6 +465,13 @@ export const FICHES_EPOUSE: Fiche[] = [
     "preuves": [
       {
         "type": "hadith",
+        "ar": "خَيْرُ النِّسَاءِ امْرَأَةٌ إِذَا نَظَرْتَ إِلَيْهَا سَرَّتْكَ، وَإِذَا أَمَرْتَهَا أَطَاعَتْكَ، وَإِذَا غِبْتَ عَنْهَا حَفِظَتْكَ فِي نَفْسِهَا وَمَالِكَ",
+        "fr": "La meilleure des femmes est celle qui te réjouit quand tu la regardes, t'obéit quand tu lui demandes (dans le convenable) et qui, en ton absence, préserve sa personne et tes biens.",
+        "ref": "Abū Hurayra, rapporté par Ibn Jarīr et Ibn Abī Ḥātim (Tafsīr Ibn Kathīr, 4:34), qui ajoute que le Prophète ﷺ récita alors le verset",
+        "grade": "degré non vérifié ; sens proche chez an-Nasāʾī 3231 (ḥasan ṣaḥīḥ)"
+      },
+      {
+        "type": "hadith",
         "ar": "الَّتِي تَسُرُّهُ إِذَا نَظَرَ وَتُطِيعُهُ إِذَا أَمَرَ وَلاَ تُخَالِفُهُ فِي نَفْسِهَا وَمَالِهَا بِمَا يَكْرَهُ",
         "fr": "La meilleure femme est celle qui le réjouit quand il la regarde, lui obéit quand il demande et ne le contrarie pas, ni dans sa personne ni dans son bien, par ce qu'il déteste.",
         "ref": "an-Nasāʾī 3231",
@@ -470,6 +502,11 @@ export const FICHES_EPOUSE: Fiche[] = [
         "detail": "S'habituer à lui obéir dans le bien, sans arrogance.",
         "ref": "an-Nasāʾī 3231",
         "page": "p. 16-17"
+      },
+      {
+        "t": "Préserver sa personne et ses biens en son absence",
+        "detail": "C'est la troisième qualité du hadith, et celle que nomme le verset.",
+        "ref": "Coran 4:34, Tafsīr Ibn Kathīr"
       },
       {
         "t": "Être propre et bien préparée à son retour",
