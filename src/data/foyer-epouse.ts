@@ -6,15 +6,15 @@
  */
 export type LivreId = "SZ" | "TK" | "HJ" | "MM";
 
-export const LIVRES: Record<LivreId, { titre: string; auteur: string; lien?: { label: string; href: string } }> = {
+export const LIVRES: Record<LivreId, { fr: string; court: string; titre: string; auteur: string; lien?: { label: string; href: string } }> = {
   SZ: {
-    titre: "Ṣifāt az-zawja aṣ-ṣāliḥa (من صفات الزوجة الصالحة)",
+    fr: "Les qualités de l'épouse vertueuse", court: "al-Badr", titre: "Ṣifāt az-zawja aṣ-ṣāliḥa (من صفات الزوجة الصالحة)",
     auteur: "cheikh ʿAbd ar-Razzāq al-Badr",
     lien: { label: "Voir sur le site du cheikh", href: "https://www.al-badr.net/ebook/124" },
   },
-  TK: { titre: "Takrīm al-Islām li-l-marʾa (تكريم الإسلام للمرأة), 1430/2009", auteur: "cheikh ʿAbd ar-Razzāq al-Badr" },
-  HJ: { titre: "Al-Ḥijāb fī ash-sharʿ wa-l-fiṭra (الحجاب في الشرع والفطرة), Dār al-Minhāj, 1436/2015", auteur: "ʿAbd al-ʿAzīz aṭ-Ṭarīfī" },
-  MM: { titre: "J'aime mon mari. 57 procédés, trad. Mohammed Karimi, éd. Almadina, 3ᵉ éd. 2008", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh" },
+  TK: { fr: "L'honneur que l'islam accorde à la femme", court: "al-Badr", titre: "Takrīm al-Islām li-l-marʾa (تكريم الإسلام للمرأة), 1430/2009", auteur: "cheikh ʿAbd ar-Razzāq al-Badr" },
+  HJ: { fr: "Le ḥijāb dans la charia et la nature", court: "aṭ-Ṭarīfī", titre: "Al-Ḥijāb fī ash-sharʿ wa-l-fiṭra (الحجاب في الشرع والفطرة), Dār al-Minhāj, 1436/2015", auteur: "ʿAbd al-ʿAzīz aṭ-Ṭarīfī" },
+  MM: { fr: "J'aime mon mari", court: "J'aime mon mari", titre: "J'aime mon mari. 57 procédés, trad. Mohammed Karimi, éd. Almadina, 3ᵉ éd. 2008", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh" },
 };
 
 export type Preuve =
@@ -23,21 +23,25 @@ export type Preuve =
 
 export interface Point {
   t: string;
-  /** Exemple proposé par l'application, pas tiré d'un livre. */
-  proposition?: boolean;
   page?: string;
+  /** Explication simple du point. */
+  detail: string;
+  /** Texte sur lequel le point s'appuie. */
+  ref?: string;
 }
 
 export interface Fiche {
   id: string;
   titre: string;
   pourquoi?: string;
+  /** Chapitre du livre d'où vient la fiche (titre traduit). */
+  chapitre: string;
+  /** Précisions sur la provenance, affichées dans la fenêtre ⓘ. */
+  provenance?: string[];
   paroles?: { texte: string; page: string }[];
   preuves: Preuve[];
   faire?: Point[];
   eviter?: Point[];
-  /** Toujours une proposition de l'application. */
-  exemple?: string;
   action?: string;
   divergence?: string;
   notes?: string[];
@@ -105,7 +109,65 @@ export const FICHES_EPOUSE: Fiche[] = [
         "livre": "TK",
         "pages": "p. 12, 26-30, 36, 38, 40-42"
       }
-    ]
+    ],
+    "faire": [
+      {
+        "t": "Connaître son droit à un bon traitement",
+        "detail": "Son mari doit vivre avec elle convenablement, bien la traiter pour la nourriture, la boisson et le vêtement, être doux, l'honorer et patienter avec elle.",
+        "ref": "Coran 4:19",
+        "page": "p. 40"
+      },
+      {
+        "t": "Apprendre sa religion",
+        "detail": "Parmi ses droits : que son mari lui enseigne sa religion.",
+        "page": "p. 40"
+      },
+      {
+        "t": "Garder sa dot",
+        "detail": "Le mari doit la lui donner ; il n'en profite que si elle la lui abandonne de bon cœur.",
+        "ref": "Coran 4:4",
+        "page": "p. 28"
+      },
+      {
+        "t": "Recevoir sa part d'héritage",
+        "detail": "Les femmes ont une part de ce que laissent les parents et les proches, peu ou beaucoup.",
+        "ref": "Coran 4:7",
+        "page": "p. 28-29"
+      },
+      {
+        "t": "Élever ses filles avec bonté",
+        "detail": "Les éduquer, les instruire et ne pas leur préférer les garçons.",
+        "ref": "Muslim 2631",
+        "page": "p. 34-36"
+      },
+      {
+        "t": "Être honorée comme mère, sœur, tante",
+        "detail": "Bonté envers la mère, et liens de parenté maintenus avec les sœurs et les tantes.",
+        "ref": "al-Bukhārī 5971",
+        "page": "p. 37-43"
+      }
+    ],
+    "eviter": [
+      {
+        "t": "La haïr pour un défaut",
+        "detail": "« Qu'un croyant ne déteste pas une croyante : si un trait lui déplaît, un autre lui plaira. »",
+        "ref": "Muslim 1469",
+        "page": "p. 42"
+      },
+      {
+        "t": "La retenir pour lui nuire ou lui reprendre ses biens",
+        "detail": "Le Coran interdit de la contraindre et de l'accabler pour récupérer ce qu'on lui a donné.",
+        "ref": "Coran 4:19",
+        "page": "p. 29"
+      },
+      {
+        "t": "Se désoler d'avoir une fille",
+        "detail": "Le Coran blâme ceux que l'annonce d'une fille assombrit.",
+        "ref": "Coran 16:58-59",
+        "page": "p. 34"
+      }
+    ],
+    "chapitre": "La place et l'honneur de la femme"
   },
   {
     "id": "lien-avec-allah",
@@ -132,35 +194,74 @@ export const FICHES_EPOUSE: Fiche[] = [
       },
       {
         "type": "hadith",
-        "fr": "Si la femme prie ses cinq prières, jeûne son mois, préserve sa chasteté et obéit à son mari, on lui dira : entre au Paradis par la porte que tu veux.",
+        "fr": "Si la femme prie ses cinq prières, jeûne son mois, préserve sa chasteté et obéit à son mari, elle entre par la porte du Paradis qu'elle veut.",
         "ref": "Ibn Ḥibbān 4163",
-        "grade": "ḥasan li-ghayrih (degré rapporté, non vérifié)"
+        "grade": "ḥasan li-ghayrih (al-Albānī, cité dans le livret, p. 10)",
+        "ar": "إِذَا صَلَّتِ المَرْأَةُ خَمْسَهَا، وَصَامَتْ شَهْرَهَا، وَحَصَّنَتْ فَرْجَهَا، وَأَطَاعَتْ بَعْلَهَا، دَخَلَتْ مِنْ أَيِّ أَبْوَابِ الجَنَّةِ شَاءَتْ"
       }
     ],
     "faire": [
       {
-        "t": "Prier à l'heure, jeûner Ramadan"
+        "t": "Prendre les moyens de la droiture",
+        "detail": "Rechercher ce qui est utile et demander l'aide d'Allah : « Tiens à ce qui t'est utile et demande l'aide d'Allah. »",
+        "ref": "Muslim 2664",
+        "page": "p. 7"
       },
       {
-        "t": "Demander à Allah la droiture"
+        "t": "Puiser dans le Coran et la Sunna",
+        "detail": "C'est la source de la droiture et le chemin pour la connaître.",
+        "ref": "Coran 17:9",
+        "page": "p. 7"
+      },
+      {
+        "t": "Craindre Allah",
+        "detail": "C'est le fondement de toutes les obéissances et de toutes les qualités.",
+        "page": "p. 8"
+      },
+      {
+        "t": "Persévérer dans l'obéissance (qunūt)",
+        "detail": "Tenir aux obligations de l'islam, sans les négliger.",
+        "ref": "Coran 4:34",
+        "page": "p. 9"
+      },
+      {
+        "t": "Garder la prière, le jeûne et sa chasteté",
+        "detail": "Quatre œuvres, avec l'obéissance au mari, pour lesquelles le hadith promet le Paradis.",
+        "ref": "Ibn Ḥibbān 4163",
+        "page": "p. 10-11"
+      },
+      {
+        "t": "Élever ses filles sur la prière et le jeûne",
+        "detail": "Les tuteurs doivent leur apprendre les obligations et les éloigner de ce qui touche leur pudeur.",
+        "page": "p. 11"
       }
     ],
     "eviter": [
       {
-        "t": "Négliger une obligation à cause des tâches"
+        "t": "Compter sur sa propre habileté",
+        "detail": "Sa préservation ne vient pas de son intelligence mais de l'aide d'Allah.",
+        "ref": "Coran 4:34",
+        "page": "p. 10"
       },
       {
-        "t": "Compter seulement sur soi"
+        "t": "Négliger les obligations",
+        "detail": "Plus elle en néglige, plus elle perd de la récompense de ces qualités.",
+        "page": "p. 8"
+      },
+      {
+        "t": "Laisser ouvertes les portes de la tentation",
+        "detail": "Préserver sa chasteté demande de fermer les accès et les moyens qui mènent au mal, notamment par les écrans.",
+        "page": "p. 5, 12"
       }
     ],
-    "exemple": "Préparer le repas après la prière si l'heure risque de passer.",
     "action": "Faire chaque prière à son heure, et demander la droiture après l'une d'elles.",
     "sources": [
       {
         "livre": "SZ",
         "pages": "p. 6-11"
       }
-    ]
+    ],
+    "chapitre": "Son lien avec son Seigneur"
   },
   {
     "id": "mariage-simple",
@@ -186,18 +287,42 @@ export const FICHES_EPOUSE: Fiche[] = [
     ],
     "faire": [
       {
-        "t": "Fixer un budget raisonnable"
+        "t": "Viser la facilité",
+        "detail": "Facilité et non difficulté, modestie et non orgueil, douceur et pondération.",
+        "page": "p. 13"
       },
       {
-        "t": "Refuser ce qui est interdit"
+        "t": "Garder la dépense légère",
+        "detail": "Une dépense sans charge excessive, ni gaspillage : c'est alors que vient la bénédiction.",
+        "ref": "Abū Dāwūd 2117",
+        "page": "p. 13"
+      },
+      {
+        "t": "Impliquer les parents dans ce but",
+        "detail": "La fille, le père et la mère doivent viser ensemble la simplicité.",
+        "page": "p. 13"
+      },
+      {
+        "t": "Commencer le mariage sans interdit",
+        "detail": "Ce début influence toute la vie conjugale, en bien ou en mal.",
+        "page": "p. 13"
       }
     ],
     "eviter": [
       {
-        "t": "S'endetter pour la fête"
+        "t": "Se soucier des apparences",
+        "detail": "Vouloir ressembler aux autres : « Une telle a fait ceci, à tel mariage on a fait cela. »",
+        "page": "p. 12"
       },
       {
-        "t": "Imiter le mariage d'une autre"
+        "t": "Le faste et le gaspillage",
+        "detail": "L'argent perdu et l'excès dans les dépenses de la fête.",
+        "page": "p. 12"
+      },
+      {
+        "t": "Mêler des interdits à la fête",
+        "detail": "Selon le cheikh, cela fait partir la bénédiction.",
+        "page": "p. 12-14"
       }
     ],
     "action": "Noter ce qui est nécessaire et ce qui n'est que pour paraître.",
@@ -206,7 +331,8 @@ export const FICHES_EPOUSE: Fiche[] = [
         "livre": "SZ",
         "pages": "p. 12-13"
       }
-    ]
+    ],
+    "chapitre": "Éviter le faste au mariage"
   },
   {
     "id": "proteger-le-foyer",
@@ -231,28 +357,60 @@ export const FICHES_EPOUSE: Fiche[] = [
     ],
     "faire": [
       {
-        "t": "Dire les invocations en entrant, au repas, dans l'intimité, en colère"
+        "t": "Savoir qu'il y a un ennemi caché",
+        "detail": "Les deux époux doivent comprendre qu'il te voit sans que tu le voies et qu'il sème le doute.",
+        "page": "p. 15"
       },
       {
-        "t": "Dire « aʿūdhu billāhi mina sh-shayṭāni r-rajīm »"
+        "t": "Se protéger en entrant à la maison",
+        "detail": "Par les invocations rapportées.",
+        "ref": "Muslim 2018",
+        "page": "p. 15"
+      },
+      {
+        "t": "Se protéger au repas et dans l'intimité",
+        "detail": "Pour que le diable n'ait pas de part dans la famille et les enfants.",
+        "ref": "al-Bukhārī 141",
+        "page": "p. 15"
+      },
+      {
+        "t": "Chercher refuge auprès d'Allah dans la colère",
+        "detail": "La colère est l'une de ses portes.",
+        "ref": "al-Bukhārī 6115",
+        "page": "p. 15"
+      },
+      {
+        "t": "Réciter le Coran et garder les adhkār",
+        "detail": "Le Coran, les invocations rapportées et l'obéissance à Allah protègent la maison.",
+        "ref": "Muslim 780",
+        "page": "p. 15"
       }
     ],
     "eviter": [
       {
-        "t": "Nourrir les soupçons"
+        "t": "Écouter ses insinuations",
+        "detail": "Les suivre abîme l'entente et détruit le foyer.",
+        "page": "p. 15"
       },
       {
-        "t": "Répondre à chaud"
+        "t": "Croire que son expérience suffit",
+        "detail": "Le diable a des milliers d'années d'expérience pour semer l'hostilité.",
+        "page": "p. 16"
+      },
+      {
+        "t": "Laisser un désaccord aller jusqu'à la séparation",
+        "detail": "Combien de foyers, dit le cheikh, se sont séparés sans retour pour lui avoir obéi.",
+        "page": "p. 15-16"
       }
     ],
-    "exemple": "« Je suis en colère, reparlons-en dans une heure. »",
     "action": "Dire l'invocation en entrant à la maison.",
     "sources": [
       {
         "livre": "SZ",
         "pages": "p. 15"
       }
-    ]
+    ],
+    "chapitre": "Se méfier du diable"
   },
   {
     "id": "rejouir-son-mari",
@@ -294,36 +452,73 @@ export const FICHES_EPOUSE: Fiche[] = [
     ],
     "faire": [
       {
-        "t": "Se faire belle à la maison"
+        "t": "Soigner son allure et son vêtement",
+        "detail": "Faire sa joie quand il la regarde : dans son apparence, sa tenue et son habillement.",
+        "ref": "an-Nasāʾī 3231",
+        "page": "p. 16-17"
       },
       {
-        "t": "Accueillir avec le sourire"
+        "t": "Répondre à ses demandes convenables",
+        "detail": "S'habituer à lui obéir dans le bien, sans arrogance.",
+        "ref": "an-Nasāʾī 3231",
+        "page": "p. 16-17"
       },
       {
-        "t": "Après une dispute, chercher à se réconcilier"
+        "t": "Être propre et bien préparée à son retour",
+        "detail": "Surtout après une absence ou un voyage.",
+        "ref": "Muslim 715",
+        "page": "p. 18"
+      },
+      {
+        "t": "Préparer et ranger la maison",
+        "detail": "ʿĀʾisha avait embelli la maison pour le retour du Prophète ﷺ ; il refusa seulement les images sur le rideau, et elle en fit des coussins.",
+        "ref": "al-Bukhārī 5954",
+        "page": "p. 18"
+      },
+      {
+        "t": "Se réconcilier avant de dormir",
+        "detail": "La femme du Paradis dit : « Voici ma main dans la tienne, je ne fermerai pas l'œil avant que tu sois satisfait. »",
+        "ref": "aṭ-Ṭabarānī, al-Awsaṭ 1743",
+        "page": "p. 19"
       }
     ],
     "eviter": [
       {
-        "t": "Ne s'apprêter que pour sortir"
+        "t": "Ne se parer que pour sortir",
+        "detail": "Recevoir son mari en vêtements usés, avec une mauvaise odeur et les cheveux en désordre.",
+        "page": "p. 17"
       },
       {
-        "t": "Accueillir par des plaintes"
+        "t": "Se plaindre sans cesse",
+        "detail": "La mauvaise humeur et les récriminations rendent la vie du foyer pénible.",
+        "page": "p. 17"
       },
       {
-        "t": "Le laisser s'endormir fâché pendant des jours"
+        "t": "Le laisser dormir fâché",
+        "detail": "Une nuit, deux, dix, un mois, sans s'en soucier.",
+        "page": "p. 19"
+      },
+      {
+        "t": "Mettre des images sur les tentures",
+        "detail": "Le Prophète ﷺ arracha le rideau à images.",
+        "ref": "al-Bukhārī 5954",
+        "page": "p. 18"
       }
     ],
     "action": "Se préparer une fois pour l'accueillir.",
     "notes": [
-      "On n'obéit pas dans un péché. Précision ajoutée (pas dans le livret) : rien ici ne demande de subir des violences ; il faut alors chercher de l'aide."
+      "On n'obéit pas dans un péché. Rien ici ne demande de subir des violences ; il faut alors chercher de l'aide."
     ],
     "sources": [
       {
         "livre": "SZ",
         "pages": "p. 17-19"
       }
-    ]
+    ],
+    "provenance": [
+      "La précision sur les violences est ajoutée par l'application, elle ne vient pas du livret."
+    ],
+    "chapitre": "Faire la joie de son mari"
   },
   {
     "id": "affection-soutien",
@@ -344,6 +539,13 @@ export const FICHES_EPOUSE: Fiche[] = [
     ],
     "preuves": [
       {
+        "type": "hadith",
+        "ar": "خَيْرُ نِسَائِكُمُ الوَدُودُ الوَلُودُ المُوَاتِيَةُ المُوَاسِيَةُ، إِذَا اتَّقَيْنَ اللهَ",
+        "fr": "La meilleure de vos femmes est l'affectueuse, féconde, conciliante, qui soutient, si elle craint Allah.",
+        "ref": "al-Bayhaqī 7/82",
+        "grade": "ṣaḥīḥ (al-Albānī, cité dans le livret, p. 19)"
+      },
+      {
         "type": "coran",
         "key": "30:21",
         "fr": "Il a mis entre les époux affection et miséricorde."
@@ -351,28 +553,73 @@ export const FICHES_EPOUSE: Fiche[] = [
     ],
     "faire": [
       {
-        "t": "Des mots doux, un geste"
+        "t": "Être affectueuse (wadūd)",
+        "detail": "Gagner ses sentiments par des paroles douces et agréables.",
+        "page": "p. 20"
       },
       {
-        "t": "Le soutenir dans l'épreuve et dans le bien"
+        "t": "Montrer l'affection de cinq façons",
+        "detail": "Par la parole, l'attitude, l'apparence, les actes et le caractère.",
+        "page": "p. 20"
+      },
+      {
+        "t": "Désirer des enfants et bien les élever (walūd)",
+        "detail": "Avec l'intention qu'ils soient vertueux. La stérilité due à une maladie n'est pas un manquement.",
+        "page": "p. 20-21"
+      },
+      {
+        "t": "Être conciliante (muwātiya)",
+        "detail": "Ni rude ni dure : elle écoute, répond, sans orgueil ni rébellion.",
+        "page": "p. 21"
+      },
+      {
+        "t": "Soutenir son mari (muwāsiya)",
+        "detail": "Le consoler, se tenir à ses côtés, l'aider dans le bien et l'obéissance à Allah.",
+        "page": "p. 21"
+      },
+      {
+        "t": "Le faire par crainte d'Allah",
+        "detail": "Ces qualités ne profitent que si elle craint Allah et cherche Son agrément.",
+        "page": "p. 21"
       }
     ],
     "eviter": [
       {
-        "t": "La dureté, le mépris"
+        "t": "Le tabarruj",
+        "detail": "Sortir parée et parfumée pour se montrer, ce qui sert le diable.",
+        "page": "p. 21-22"
       },
       {
-        "t": "L'orgueil"
+        "t": "L'orgueil et l'admiration de soi",
+        "detail": "Le cheikh le lie au tabarruj, et la pudeur à la modestie.",
+        "page": "p. 22"
+      },
+      {
+        "t": "Couper la procréation",
+        "detail": "Selon le cheikh, empêcher d'avoir des enfants alors qu'elle le peut lui porte préjudice.",
+        "page": "p. 20"
+      },
+      {
+        "t": "Les faux cheveux et le tatouage",
+        "detail": "Le Prophète ﷺ a maudit cela.",
+        "ref": "al-Bukhārī 5947",
+        "page": "p. 23"
+      },
+      {
+        "t": "Imiter les hommes",
+        "detail": "Le Prophète ﷺ a maudit les femmes qui les imitent.",
+        "ref": "al-Bukhārī 5885",
+        "page": "p. 23-24"
       }
     ],
-    "exemple": "« Je vois que ta journée a été lourde. Qu'Allah te récompense. »",
     "action": "Dire un mot d'affection chaque jour.",
     "sources": [
       {
         "livre": "SZ",
         "pages": "p. 20-21"
       }
-    ]
+    ],
+    "chapitre": "Affectueuse, conciliante et présente"
   },
   {
     "id": "ses-droits",
@@ -386,6 +633,13 @@ export const FICHES_EPOUSE: Fiche[] = [
     "preuves": [
       {
         "type": "hadith",
+        "ar": "انْظُرِي أَيْنَ أَنْتِ مِنْهُ؛ فَإِنَّهُ جَنَّتُكِ وَنَارُكِ",
+        "fr": "Regarde où tu en es avec lui : il est ton Paradis et ton Feu.",
+        "ref": "an-Nasāʾī (al-Kubrā) 8913, Aḥmad 19003",
+        "grade": "ṣaḥīḥ (al-Albānī, cité dans le livret, p. 25)"
+      },
+      {
+        "type": "hadith",
         "ar": "لَوْ كُنْتُ آمِرًا أَحَدًا أَنْ يَسْجُدَ لأَحَدٍ لأَمَرْتُ الْمَرْأَةَ أَنْ تَسْجُدَ لِزَوْجِهَا",
         "fr": "Si j'avais à ordonner à quelqu'un de se prosterner devant un autre, j'aurais ordonné à la femme de se prosterner devant son mari.",
         "ref": "at-Tirmidhī 1159",
@@ -394,22 +648,64 @@ export const FICHES_EPOUSE: Fiche[] = [
     ],
     "faire": [
       {
-        "t": "Faire de son mieux, demander de l'aide quand on ne peut pas"
+        "t": "Faire tout son possible pour le servir",
+        "detail": "La femme interrogée répondit : « Je ne néglige rien, sauf ce que je ne peux pas faire. »",
+        "ref": "Ḥuṣayn ibn Miḥṣan",
+        "page": "p. 25"
+      },
+      {
+        "t": "Se demander « où en suis-je avec lui ? »",
+        "detail": "Le Prophète ﷺ dit : « Regarde où tu en es avec lui : il est ton Paradis et ton Feu. »",
+        "ref": "Aḥmad 19003",
+        "page": "p. 25"
+      },
+      {
+        "t": "S'acquitter de ses droits pour Allah",
+        "detail": "Les remplir le mieux possible, en cherchant Son agrément.",
+        "page": "p. 25"
+      },
+      {
+        "t": "Donner ce qu'elle doit, demander à Allah ce qui lui revient",
+        "detail": "« Fais ce qui t'incombe et demande à Allah ce qui est pour toi. »",
+        "page": "p. 25"
+      },
+      {
+        "t": "Demander son accord pour un jeûne surérogatoire",
+        "detail": "Quand il est présent. Et ne faire entrer personne chez lui sans son accord.",
+        "ref": "al-Bukhārī 5195"
+      },
+      {
+        "t": "Répondre à son désir sauf empêchement réel",
+        "detail": "Maladie, menstrues ou jeûne obligatoire se disent avec douceur.",
+        "ref": "al-Bukhārī 5193"
       }
     ],
     "eviter": [
       {
-        "t": "Négliger volontairement"
+        "t": "Négliger ses droits",
+        "detail": "Le hadith les lie au Paradis et au Feu.",
+        "ref": "Aḥmad 19003",
+        "page": "p. 25"
+      },
+      {
+        "t": "Demander le divorce sans raison sérieuse",
+        "detail": "Le hadith le lui interdit sévèrement.",
+        "ref": "Abū Dāwūd 2226"
+      },
+      {
+        "t": "Lui obéir dans un péché",
+        "detail": "On n'obéit que dans le convenable.",
+        "ref": "al-Bukhārī 7257"
       }
     ],
-    "exemple": "Chaque soir, se demander : « Comment ai-je été avec lui ? »",
     "action": "Faire ce bilan le soir, pendant une semaine.",
     "sources": [
       {
         "livre": "SZ",
         "pages": "p. 25"
       }
-    ]
+    ],
+    "chapitre": "Ne pas manquer aux droits du mari"
   },
   {
     "id": "les-depenses",
@@ -429,22 +725,54 @@ export const FICHES_EPOUSE: Fiche[] = [
     ],
     "faire": [
       {
-        "t": "Distinguer besoin et envie"
+        "t": "Rester dans la juste mesure",
+        "detail": "Ni gaspillage ni avarice.",
+        "ref": "Coran 25:67",
+        "page": "p. 25"
+      },
+      {
+        "t": "Préserver l'argent du mari",
+        "detail": "Ne pas être au foyer un instrument de faste et de perte d'argent.",
+        "page": "p. 25"
+      },
+      {
+        "t": "Se contenter de ce qu'Allah a donné",
+        "detail": "Le cheikh cite le manque de contentement parmi les causes de ruine.",
+        "page": "p. 26"
+      },
+      {
+        "t": "Donner de la nourriture du foyer sans abus",
+        "detail": "Elle en a la récompense, et le mari aussi.",
+        "ref": "al-Bukhārī 1425"
       }
     ],
     "eviter": [
       {
-        "t": "Réclamer ce que d'autres possèdent"
+        "t": "Réclamer plus que ses moyens",
+        "detail": "Le hadith dit que la perte des Banū Isrāʾīl commença quand la femme du pauvre imposait les dépenses de la femme du riche.",
+        "ref": "Ibn Khuzayma, at-Tawḥīd 487",
+        "page": "p. 26"
+      },
+      {
+        "t": "Tromper sur son apparence",
+        "detail": "Une femme petite mit des sandales de bois pour paraître grande. Une fatwa citée dans le livret juge de même les hauts talons non permis (risque de chute et tromperie).",
+        "ref": "Muslim 2252",
+        "page": "p. 26-27"
+      },
+      {
+        "t": "Gaspiller pour la parure",
+        "detail": "Bijoux et vêtements au-delà du besoin.",
+        "page": "p. 26"
       }
     ],
-    "exemple": "Attendre trois jours avant un achat non nécessaire.",
     "action": "Reporter un achat non nécessaire.",
     "sources": [
       {
         "livre": "SZ",
         "pages": "p. 25"
       }
-    ]
+    ],
+    "chapitre": "Ne pas accabler le mari de dépenses"
   },
   {
     "id": "la-reconnaissance",
@@ -472,12 +800,40 @@ export const FICHES_EPOUSE: Fiche[] = [
     ],
     "faire": [
       {
-        "t": "Dire « qu'Allah te récompense » pour les courses, le loyer, un service"
+        "t": "Reconnaître le bienfait d'Allah à travers son mari",
+        "detail": "Ne pas nier ce qu'Allah lui a facilité par lui.",
+        "page": "p. 27"
+      },
+      {
+        "t": "Remercier les gens",
+        "detail": "« N'est pas reconnaissant envers Allah celui qui ne l'est pas envers les gens. »",
+        "ref": "Abū Dāwūd 4811",
+        "page": "p. 27"
+      },
+      {
+        "t": "Demander souvent pardon et faire l'aumône",
+        "detail": "Le Prophète ﷺ l'a recommandé aux femmes.",
+        "ref": "al-Bukhārī 304",
+        "page": "p. 23"
       }
     ],
     "eviter": [
       {
-        "t": "Dire « je n'ai jamais rien vu de bon de toi »"
+        "t": "Dire « je n'ai jamais rien vu de bon de toi »",
+        "detail": "Le Prophète ﷺ a mis en garde : sous l'effet de la colère, une femme renie tout ce qu'elle a reçu.",
+        "ref": "al-Adab al-mufrad 1048",
+        "page": "p. 27"
+      },
+      {
+        "t": "Ne pas remercier son mari",
+        "detail": "« Allah ne regarde pas une femme qui ne remercie pas son mari alors qu'elle ne peut se passer de lui. »",
+        "ref": "an-Nasāʾī, al-Kubrā 9135",
+        "page": "p. 28"
+      },
+      {
+        "t": "Renier le bien pour une seule déception",
+        "detail": "Des années de bonté ne s'effacent pas pour un moment.",
+        "ref": "al-Bukhārī 29"
       }
     ],
     "action": "Remercier pour une chose précise chaque jour.",
@@ -486,7 +842,8 @@ export const FICHES_EPOUSE: Fiche[] = [
         "livre": "SZ",
         "pages": "p. 27"
       }
-    ]
+    ],
+    "chapitre": "Ne pas renier les bienfaits"
   },
   {
     "id": "respect",
@@ -508,12 +865,44 @@ export const FICHES_EPOUSE: Fiche[] = [
     ],
     "faire": [
       {
-        "t": "Parler de lui avec respect devant les enfants"
+        "t": "Connaître sa valeur et son droit",
+        "detail": "Le respecter et lui reconnaître sa place.",
+        "page": "p. 28"
+      },
+      {
+        "t": "Redoubler d'égards s'il est pieux",
+        "detail": "Le droit du mari est plus grand s'il veille à l'adoration et à l'obéissance d'Allah.",
+        "page": "p. 28"
+      },
+      {
+        "t": "Acquitter son droit",
+        "detail": "Le même hadith dit qu'elle n'a pas rempli le droit de son mari si elle ne répond pas à sa demande, même installée sur une selle de monture.",
+        "ref": "aṭ-Ṭabarānī, al-Kabīr (ṣaḥīḥ selon al-Albānī)",
+        "page": "p. 28"
+      },
+      {
+        "t": "Se souvenir qu'il n'est que de passage",
+        "detail": "Les épouses du Paradis disent : « Il n'est chez toi qu'un hôte. »",
+        "ref": "at-Tirmidhī 1174",
+        "page": "p. 29"
       }
     ],
     "eviter": [
       {
-        "t": "L'humilier, l'insulter, le rabaisser"
+        "t": "Lui faire du tort",
+        "detail": "Le cheikh y voit un avertissement sévère pour les femmes qui nuisent à leur mari.",
+        "ref": "at-Tirmidhī 1174",
+        "page": "p. 28-29"
+      },
+      {
+        "t": "L'insulter ou se moquer de lui",
+        "detail": "Le Coran interdit la moquerie et les surnoms blessants.",
+        "ref": "Coran 49:11"
+      },
+      {
+        "t": "Dire ses défauts aux autres",
+        "detail": "C'est de la médisance, même si c'est vrai.",
+        "ref": "Muslim 2589"
       }
     ],
     "action": "Dire du bien de lui devant les enfants.",
@@ -522,7 +911,8 @@ export const FICHES_EPOUSE: Fiche[] = [
         "livre": "SZ",
         "pages": "p. 28"
       }
-    ]
+    ],
+    "chapitre": "Respecter son mari et connaître son rang"
   },
   {
     "id": "enfants-pudeur-secret",
@@ -558,18 +948,46 @@ export const FICHES_EPOUSE: Fiche[] = [
     ],
     "faire": [
       {
-        "t": "Traiter les enfants avec justice"
+        "t": "Être juste entre les enfants",
+        "detail": "« Soyez justes entre vos enfants » (répété deux fois).",
+        "ref": "Abū Dāwūd 3544",
+        "page": "p. 29"
       },
       {
-        "t": "Garder l'intimité privée"
+        "t": "Sortir pour un besoin",
+        "detail": "Rester chez elle et ne pas multiplier les allées et venues.",
+        "ref": "Coran 33:33",
+        "page": "p. 29"
+      },
+      {
+        "t": "Baisser le regard et préserver sa chasteté",
+        "detail": "Et sortir sans s'exhiber.",
+        "ref": "Coran 24:31",
+        "page": "p. 29"
+      },
+      {
+        "t": "Garder le secret du couple, même après une séparation",
+        "detail": "Chacun des deux doit craindre Allah à ce sujet.",
+        "page": "p. 30-31"
       }
     ],
     "eviter": [
       {
-        "t": "Préférer l'un ouvertement"
+        "t": "Préférer un enfant",
+        "detail": "Cela va contre l'ordre de justice.",
+        "ref": "al-Bukhārī 2587",
+        "page": "p. 29"
       },
       {
-        "t": "Raconter l'intimité aux amies ou à la famille"
+        "t": "Raconter l'intimité aux amies et collègues",
+        "detail": "Le Prophète ﷺ l'a comparé à un démon qui rencontre une démone sur la route sous les yeux des gens.",
+        "ref": "Aḥmad 27583",
+        "page": "p. 30-31"
+      },
+      {
+        "t": "Sortir parée (tabarruj)",
+        "detail": "Le cheikh le met parmi les qualités contraires à la femme vertueuse.",
+        "page": "p. 29"
       }
     ],
     "action": "Accorder à chaque enfant un moment à lui.",
@@ -578,7 +996,8 @@ export const FICHES_EPOUSE: Fiche[] = [
         "livre": "SZ",
         "pages": "p. 29-30"
       }
-    ]
+    ],
+    "chapitre": "Les enfants, la maison et le secret"
   },
   {
     "id": "pudeur-tenue",
@@ -644,35 +1063,84 @@ export const FICHES_EPOUSE: Fiche[] = [
     ],
     "faire": [
       {
-        "t": "Un vêtement ample et épais"
+        "t": "Se voiler devant les hommes étrangers",
+        "detail": "Couvrir le corps et la parure (voir la divergence sur le visage).",
+        "ref": "Coran 33:59",
+        "page": "p. TK 55"
       },
       {
-        "t": "Sortir sans parfum"
+        "t": "Porter un vêtement ample et épais",
+        "detail": "Ni moulant ni transparent.",
+        "ref": "Muslim 2128",
+        "page": "p. HJ 75-77"
       },
       {
-        "t": "Une tenue de femme, propre aux musulmanes"
+        "t": "Parler dignement",
+        "detail": "Sans voix langoureuse, quand elle a un besoin de parler.",
+        "ref": "Coran 33:32",
+        "page": "p. TK 56"
       },
       {
-        "t": "Devant les femmes et les maḥārim, ne découvrir que ce qui apparaît d'habitude à la maison"
+        "t": "Sortir pour un besoin",
+        "detail": "« Restez dans vos maisons » : parole adressée d'abord aux épouses du Prophète ﷺ, que le cheikh étend aux croyantes.",
+        "ref": "Coran 33:33",
+        "page": "p. TK 56"
       },
       {
-        "t": "Vérifier à la lumière du jour que la tenue n'est pas transparente",
-        "proposition": true
+        "t": "Voyager avec un maḥram",
+        "detail": "",
+        "ref": "Muslim 1339",
+        "page": "p. TK 57"
       },
       {
-        "t": "Expliquer à sa fille le sens avant la règle, en commençant par la prière",
-        "proposition": true
+        "t": "Baisser le regard",
+        "detail": "",
+        "ref": "Coran 24:31",
+        "page": "p. TK 58"
+      },
+      {
+        "t": "Garder ses prières et l'obéissance à Allah",
+        "detail": "",
+        "ref": "Coran 33:33",
+        "page": "p. TK 59"
       }
     ],
     "eviter": [
       {
-        "t": "Un vêtement moulant ou transparent"
+        "t": "Rester seule avec un homme étranger",
+        "detail": "",
+        "ref": "al-Bukhārī 5233",
+        "page": "p. TK 57"
       },
       {
-        "t": "Des décorations ou inscriptions qui attirent le regard"
+        "t": "Se mêler aux hommes",
+        "detail": "",
+        "ref": "Muslim 440",
+        "page": "p. TK 57"
       },
       {
-        "t": "Imiter la tenue des hommes, ou un vêtement propre aux non-musulmans"
+        "t": "Se parfumer pour sortir",
+        "detail": "Même pour aller à la mosquée.",
+        "ref": "Muslim 443",
+        "page": "p. TK 58"
+      },
+      {
+        "t": "Attirer l'attention",
+        "detail": "Comme frapper des pieds pour faire connaître ses parures cachées.",
+        "ref": "Coran 24:31",
+        "page": "p. TK 58"
+      },
+      {
+        "t": "Imiter la tenue des hommes",
+        "detail": "",
+        "ref": "al-Bukhārī 5885",
+        "page": "p. HJ 77"
+      },
+      {
+        "t": "Porter un vêtement propre aux non-musulmans",
+        "detail": "",
+        "ref": "Muslim 2077",
+        "page": "p. HJ 77"
       }
     ],
     "action": "Vérifier une de ses tenues avec ces conditions.",
@@ -686,112 +1154,164 @@ export const FICHES_EPOUSE: Fiche[] = [
         "livre": "TK",
         "pages": "p. 55-59, 66-72"
       }
-    ]
+    ],
+    "chapitre": "La protection de la femme : voile et convenances"
   },
   {
     "id": "petits-gestes",
     "titre": "Les petits gestes du quotidien",
     "faire": [
       {
-        "t": "Accueillir avec le sourire",
+        "t": "Sourire",
+        "detail": "Organiser son temps selon son retour et se préparer à l'accueillir avec un visage rayonnant.",
+        "ref": "procédé 1",
         "page": "p. 9"
       },
       {
-        "t": "Corriger avec tact, féliciter avant de conseiller",
-        "page": "p. 11-12, 19"
+        "t": "Corriger avec finesse",
+        "detail": "Éviter « tu fais n'importe quoi ! » ; parfois le silence vaut mieux que la parole.",
+        "ref": "procédé 3",
+        "page": "p. 11-12"
       },
       {
-        "t": "Offrir des cadeaux, même simples",
+        "t": "Offrir des cadeaux",
+        "detail": "Même sans occasion et même peu chers : ils effacent la rancune.",
+        "ref": "procédé 4",
         "page": "p. 13"
       },
       {
-        "t": "Tenir une maison reposante",
+        "t": "Prendre soin de la maison",
+        "detail": "Un intérieur propre et un climat de repos, pour qu'il n'aille pas chercher ailleurs.",
+        "ref": "procédé 5",
         "page": "p. 14"
       },
       {
-        "t": "Dire son amour",
+        "t": "Lui citer ses qualités",
+        "detail": "Féliciter d'abord pour ce qu'il fait de bien, puis demander le changement.",
+        "ref": "procédé 9",
+        "page": "p. 19"
+      },
+      {
+        "t": "Exprimer son amour",
+        "detail": "Même s'il le sait, le lui redire entretient l'amour.",
+        "ref": "procédé 11",
         "page": "p. 22"
       },
       {
         "t": "Faire le premier pas après une dispute",
+        "detail": "Aller vers lui et mettre sa main dans la sienne avant de dormir.",
+        "ref": "procédé 16",
         "page": "p. 29-30"
       },
       {
-        "t": "Parler calmement",
-        "page": "p. 33"
+        "t": "Être reconnaissante",
+        "detail": "Remercier par la parole et par les actes, même pour ce qu'il doit.",
+        "ref": "procédé 22",
+        "page": "p. 38-39"
       },
       {
-        "t": "Garder les différends dans le couple ; au besoin, un proche de confiance",
-        "page": "p. 36"
+        "t": "Aider à son travail si c'est possible",
+        "detail": "Partager un projet rapproche les époux.",
+        "ref": "procédé 29",
+        "page": "p. 51"
       },
       {
-        "t": "Dire merci",
-        "page": "p. 38-39, 71"
+        "t": "Être économe",
+        "detail": "Ni avare ni prodigue.",
+        "ref": "procédé 33",
+        "page": "p. 55"
       },
       {
-        "t": "Demander selon ses moyens et se soucier que l'argent soit licite",
-        "page": "p. 49-50"
+        "t": "Le réconforter dans l'épreuve",
+        "detail": "Comme Khadīja : l'apaiser et lui rappeler l'espoir.",
+        "ref": "procédé 34",
+        "page": "p. 56-57"
       },
       {
-        "t": "Pardonner, accepter des excuses même indirectes",
-        "page": "p. 52"
+        "t": "Honorer sa famille et ses invités",
+        "detail": "Les accueillir avec le sourire ; répondre au mal de la belle-mère par le bien.",
+        "ref": "procédés 36-37",
+        "page": "p. 59-62"
       },
       {
-        "t": "Régler les conflits loin des enfants",
-        "page": "p. 53"
-      },
-      {
-        "t": "Éduquer les enfants : salut, table, sommeil, sourates",
-        "page": "p. 54, 76"
-      },
-      {
-        "t": "L'aider dans l'adoration, se lever la nuit",
+        "t": "L'aider à adorer Allah",
+        "detail": "Lui rappeler le Coran, la prière à la mosquée, la prière de nuit.",
+        "ref": "procédé 38",
         "page": "p. 63"
       },
       {
-        "t": "Respecter ses loisirs, l'écouter à son retour",
-        "page": "p. 67, 77, 79"
+        "t": "L'écouter quand il rentre",
+        "detail": "Le laisser parler de sa journée avant de lui parler de ses soucis.",
+        "ref": "procédé 51",
+        "page": "p. 79"
       },
       {
-        "t": "Bien traiter belle-famille, invités et voisins",
-        "page": "p. 59-62, 78"
-      },
-      {
-        "t": "Confier ses fatigues à Allah (le dhikr de Fāṭima avant de dormir)",
-        "page": "p. 80-81"
-      },
-      {
-        "t": "Répondre à son désir sauf empêchement légitime",
-        "page": "p. 31-32"
+        "t": "Confier ses fatigues à Allah",
+        "detail": "Le dhikr appris à Fāṭima avant de dormir.",
+        "ref": "procédé 52",
+        "page": "p. 80-82"
       }
     ],
     "eviter": [
       {
-        "t": "L'accueillir par des plaintes"
+        "t": "L'accueillir par des réclamations",
+        "detail": "Cela le pousse à fuir la maison.",
+        "ref": "procédé 5",
+        "page": "p. 14"
       },
       {
-        "t": "Dire « tu as tort ! », « tu fais toujours la même erreur »"
+        "t": "Le soupçonner sans preuve",
+        "detail": "La jalousie née du doute détruit les foyers.",
+        "ref": "procédé 25",
+        "page": "p. 44-45"
       },
       {
-        "t": "Hausser la voix sur lui"
+        "t": "Insister pour des dépenses",
+        "detail": "Cela peut le pousser vers l'argent illicite.",
+        "ref": "procédé 28",
+        "page": "p. 49-50"
       },
       {
-        "t": "Le dénigrer auprès de sa famille ou des voisins"
+        "t": "Ressasser et refuser ses excuses",
+        "detail": "Accepter même une excuse indirecte.",
+        "ref": "procédé 30",
+        "page": "p. 52"
       },
       {
-        "t": "Insister pour des dépenses qui le poussent à la faute"
+        "t": "Se disputer devant les enfants",
+        "detail": "Cela les déchire entre leurs deux parents.",
+        "ref": "procédé 31",
+        "page": "p. 53"
       },
       {
-        "t": "Ressasser"
+        "t": "Hausser la voix sur lui",
+        "detail": "",
+        "ref": "procédé 18",
+        "page": "p. 33-34"
       },
       {
-        "t": "Prendre les enfants à témoin"
+        "t": "Étaler les conflits à sa famille",
+        "detail": "Au besoin, un seul proche honnête et discret.",
+        "ref": "procédé 20",
+        "page": "p. 36"
       },
       {
-        "t": "Le comparer à son père ou à d'autres maris"
+        "t": "Divulguer ses secrets",
+        "detail": "",
+        "ref": "procédé 45",
+        "page": "p. 72-73"
       },
       {
-        "t": "Se refuser pour faire pression"
+        "t": "Le comparer à son père",
+        "detail": "Chacun a sa personnalité.",
+        "ref": "procédé 49",
+        "page": "p. 77"
+      },
+      {
+        "t": "Se refuser pour faire pression",
+        "detail": "",
+        "ref": "procédé 17",
+        "page": "p. 31-32"
       }
     ],
     "preuves": [
@@ -817,8 +1337,7 @@ export const FICHES_EPOUSE: Fiche[] = [
       }
     ],
     "notes": [
-      "Service à la maison : le livre rapporte, d'après Ibn Taymiyya (citation relayée, p. 47-48), que l'épouse assure le service habituel pour une femme de sa condition et de sa santé. Il ajoute que le mari doit aider quand cela dépasse ses capacités (p. 83).",
-      "Résumés avec mes mots, pas le texte du livre."
+      "Service à la maison : le livre rapporte, d'après Ibn Taymiyya (citation relayée, p. 47-48), que l'épouse assure le service habituel pour une femme de sa condition et de sa santé. Il ajoute que le mari doit aider quand cela dépasse ses capacités (p. 83)."
     ],
     "action": "Choisir un de ces gestes et le faire chaque jour.",
     "sources": [
@@ -826,6 +1345,10 @@ export const FICHES_EPOUSE: Fiche[] = [
         "livre": "MM",
         "pages": "p. 9-83"
       }
-    ]
+    ],
+    "provenance": [
+      "Chaque point renvoie au procédé et à la page du livre, résumé avec d'autres mots."
+    ],
+    "chapitre": "Les procédés pour raffermir l'amour"
   }
 ];
