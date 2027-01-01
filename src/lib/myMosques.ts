@@ -154,7 +154,7 @@ export function referencePosition(s: PrayerSettings): Position | null {
   if (s.mode === "auto" && s.latitude != null && s.longitude != null) {
     return { latitude: s.latitude, longitude: s.longitude };
   }
-  return null;
+  return s.cityPlace ?? null;
 }
 
 /** Mosquées connues proches d'une position, de la plus proche à la plus loin. */

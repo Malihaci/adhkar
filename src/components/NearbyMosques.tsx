@@ -21,11 +21,14 @@ const distance = (km: number) =>
 export function NearbyMosques({
   settings,
   around,
+  listOnly = false,
   onPick,
 }: {
   settings: PrayerSettings;
   /** Position qui vient d'être obtenue : la recherche part aussitôt. */
-  around?: Position | null;
+  around?: (Position & { city?: string; timeZone?: string }) | null;
+  /** Sans les champs de recherche : la ville est déjà choisie au-dessus. */
+  listOnly?: boolean;
   onPick: (mosque: SavedMosque) => void;
 }) {
   const [city, setCity] = useState("");
@@ -66,8 +69,13 @@ export function NearbyMosques({
     }
   };
 
-  const showAround = (pos: Position) =>
-    show(pos, "Autour de vous", Intl.DateTimeFormat().resolvedOptions().timeZone);
+  const showAround = (pos: NonNullable<typeof around>) =>
+    show(
+      pos,
+      pos.city ?? "Autour de vous",
+      pos.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
+      pos.city,
+    );
   const latestShowAround = useRef(showAround);
   latestShowAround.current = showAround;
   useEffect(() => {
@@ -117,40 +125,46 @@ export function NearbyMosques({
   const row =
     "flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-border bg-background px-3 py-2.5 text-left text-xs";
 
+  if (listOnly && !busy && !message && !result) return null;
+
   return (
     <div className="space-y-2">
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-        Trouver ma mosquée
-      </p>
-      <button
-        onClick={aroundMe}
-        disabled={busy}
-        className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground disabled:opacity-50"
-      >
-        <Navigation className="size-4" /> Autour de moi
-      </button>
-      <form
-        className="flex gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (city.trim()) void searchCity();
-        }}
-      >
-        <input
-          value={city}
-          onChange={(e) => setCity(e.target.value)}
-          placeholder="Ou dans une ville"
-          aria-label="Chercher les mosquées d'une ville"
-          className="h-11 min-w-0 flex-1 rounded-xl border border-border bg-background px-3 text-sm"
-        />
-        <button
-          disabled={busy || !city.trim()}
-          aria-label="Chercher"
-          className="grid size-11 shrink-0 place-items-center rounded-xl border border-primary/40 text-primary disabled:opacity-40"
-        >
-          <Search className="size-4" />
-        </button>
-      </form>
+      {!listOnly && (
+        <>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            Trouver ma mosquée
+          </p>
+          <button
+            onClick={aroundMe}
+            disabled={busy}
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground disabled:opacity-50"
+          >
+            <Navigation className="size-4" /> Autour de moi
+          </button>
+          <form
+            className="flex gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (city.trim()) void searchCity();
+            }}
+          >
+            <input
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              placeholder="Ou dans une ville"
+              aria-label="Chercher les mosquées d'une ville"
+              className="h-11 min-w-0 flex-1 rounded-xl border border-border bg-background px-3 text-sm"
+            />
+            <button
+              disabled={busy || !city.trim()}
+              aria-label="Chercher"
+              className="grid size-11 shrink-0 place-items-center rounded-xl border border-primary/40 text-primary disabled:opacity-40"
+            >
+              <Search className="size-4" />
+            </button>
+          </form>
+        </>
+      )}
 
       {busy && (
         <p role="status" className="text-xs text-muted-foreground">

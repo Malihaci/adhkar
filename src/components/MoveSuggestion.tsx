@@ -8,7 +8,6 @@ import {
   AlertDialogDescription,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { searchPlaces } from "@/lib/mosqueCalc";
 import {
   FAR_KM,
   MOVE_PREFS_KEY,
@@ -21,7 +20,7 @@ import {
   type MovePrefs,
   type Position,
 } from "@/lib/myMosques";
-import { getPrayerSettings } from "@/lib/prayerTimes";
+import { autoPlace, getPrayerSettings } from "@/lib/prayerTimes";
 import { readJSON, useLocalState } from "@/lib/storage";
 
 const NO_PREFS: MovePrefs = {};
@@ -31,11 +30,9 @@ let lastCheck = 0;
 async function currentReference(): Promise<Position | null> {
   const s = getPrayerSettings();
   const known = referencePosition(s);
-  if (known || s.source === "mosque" || !s.city) return known;
+  if (known || s.source === "mosque") return known;
   try {
-    const found = await searchPlaces(s.city);
-    const country = s.country?.trim().toLowerCase() ?? "";
-    return found.find((p) => p.place.toLowerCase().endsWith(country)) ?? null;
+    return await autoPlace(s);
   } catch {
     return null;
   }

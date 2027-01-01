@@ -119,6 +119,27 @@ export function defaultMosqueCalc(
   };
 }
 
+/** Méthodes proposées dans les réglages (`CALC_METHODS`), par identifiant. */
+const METHODS: Record<number, Method> = {
+  1: KARACHI,
+  2: NORTH_AMERICA,
+  3: WORLD,
+  4: SAUDI,
+  5: EGYPT,
+  12: method(12, 12),
+};
+
+/** Calcul pour une ville ou une position ; sans `methodId`, celui de la région. */
+export function placeCalc(
+  place: Pick<MosqueCalc, "latitude" | "longitude" | "timeZone" | "place">,
+  school: 0 | 1,
+  methodId?: number,
+): MosqueCalc {
+  const calc = defaultMosqueCalc(place, school);
+  const chosen = methodId === undefined ? undefined : METHODS[methodId];
+  return chosen ? { ...calc, ...chosen } : calc;
+}
+
 const KEYS: PrayerKey[] = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
 
 const pad = (n: number) => String(n).padStart(2, "0");
