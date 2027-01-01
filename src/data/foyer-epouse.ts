@@ -41,6 +41,8 @@ export interface Fiche {
   chapitre: string;
   /** Précisions sur la provenance, affichées dans la fenêtre ⓘ. */
   provenance?: string[];
+  resume?: string[];
+  sections?: { titre: string; points: Point[] }[];
   paroles?: { texte: string; page: string }[];
   preuves: Preuve[];
   faire?: Point[];

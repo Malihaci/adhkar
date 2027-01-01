@@ -65,6 +65,27 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
       <div key={f.id} className="space-y-3">
         {f.pourquoi && <p className="px-1 font-display text-lg leading-snug">{f.pourquoi}</p>}
 
+        {f.resume && (
+          <Bloc titre="Résumé : à appliquer">
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
+              {f.resume.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+          </Bloc>
+        )}
+
+        {f.sections && (
+          <>
+            <Bloc titre={f.chapitre} livre={LIVRES[f.sources[0].livre].fr} action={<Sources fiche={f} />}>
+              <p className="text-xs text-muted-foreground">Les points détaillés, avec la page.</p>
+            </Bloc>
+            {f.sections.map((s) => (
+              <Liste key={s.titre} titre={s.titre} points={s.points} />
+            ))}
+          </>
+        )}
+
         {f.paroles && (
           <Bloc titre={f.chapitre} livre={LIVRES[f.sources[0].livre].fr} action={<Sources fiche={f} />}>
             {f.paroles.map((p) => (
@@ -76,7 +97,7 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
           </Bloc>
         )}
 
-        {f.preuves.length > 0 && (
+        {!f.sections && f.preuves.length > 0 && (
           <Bloc
             titre={f.paroles ? "Preuves" : f.chapitre}
             livre={f.paroles ? undefined : LIVRES[f.sources[0].livre].fr}
@@ -100,6 +121,18 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
 
         {f.faire && <Liste titre="À faire" points={f.faire} />}
         {f.eviter && <Liste titre="À éviter" points={f.eviter} eviter />}
+
+        {f.sections && (
+          <Bloc titre="Preuves">
+            <ul className="space-y-4">
+              {f.preuves.map((p) => (
+                <li key={p.type === "coran" ? p.key : p.ref}>
+                  <PreuveTexte preuve={p} />
+                </li>
+              ))}
+            </ul>
+          </Bloc>
+        )}
 
         {f.divergence && (
           <Bloc titre="Divergence entre savants">

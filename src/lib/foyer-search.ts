@@ -23,7 +23,8 @@ function passages(f: Fiche): string[] {
       p.ar ?? "",
     ]),
     ...(f.paroles ?? []).map((p) => p.texte),
-    ...[...(f.faire ?? []), ...(f.eviter ?? [])].map((p) =>
+    ...(f.resume ?? []),
+    ...[...(f.sections ?? []).flatMap((s) => s.points), ...(f.faire ?? []), ...(f.eviter ?? [])].map((p) =>
       [p.t, p.detail, p.ref].filter(Boolean).join(" · "),
     ),
     ...(f.notes ?? []),

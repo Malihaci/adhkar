@@ -234,58 +234,236 @@ export const FICHES_ENFANTS: Fiche[] = [
   {
     "id": "enfants-4-6",
     "titre": "4 à 6 ans",
-    "pourquoi": "Selon la source, il a un besoin fort de bouger et d'explorer.",
-    "chapitre": "Les enfants de 4 à 6 ans",
+    "pourquoi": "L'âge du jeu, de la parole et de l'imitation : les bases de sa personnalité se posent.",
+    "chapitre": "Les enfants de 4 à 6 ans (sermons 8, 9 et 10)",
+    "resume": [
+      "Le laisser bouger et jouer, et sortir avec lui au moins une fois par semaine.",
+      "Parler avec lui : répondre vrai à ses questions, et lui en poser.",
+      "Être soi-même ce qu'on lui demande : il imite ce qu'il voit.",
+      "Ne jamais lui mentir ni lui promettre sans tenir.",
+      "Lui faire aimer le Coran : un peu chaque jour, par le jeu et la douceur, jamais par la peur."
+    ],
+    "sections": [
+      {
+        "titre": "Comment le voir et le traiter",
+        "points": [
+          {
+            "t": "Un enfant qui bouge est un enfant en bonne santé",
+            "detail": "Le jeu est pour lui ce que le travail est pour l'adulte. Ne pas le traiter de « méchant » parce qu'il remue ; un calme inhabituel peut au contraire signaler un souci ou une maladie.",
+            "page": "p. 48"
+          },
+          {
+            "t": "Être doux",
+            "detail": "La douceur vaut dans toute chose.",
+            "ref": "al-Bukhārī 6024"
+          }
+        ]
+      },
+      {
+        "titre": "Jouer",
+        "points": [
+          {
+            "t": "Guider le mouvement, ne pas le brider",
+            "detail": "Transformer son agitation en jeux organisés : c'est ainsi qu'il grandit.",
+            "page": "p. 49"
+          },
+          {
+            "t": "Sortir au moins une fois par semaine",
+            "detail": "Un grand espace pour courir, sauter, grimper, se rouler dans l'herbe, lancer le ballon.",
+            "page": "p. 49"
+          },
+          {
+            "t": "Accepter le même jeu, encore et encore",
+            "detail": "La répétition montre que ce jeu répond à un besoin.",
+            "page": "p. 49"
+          },
+          {
+            "t": "L'observer pendant qu'il joue",
+            "detail": "Son jeu dit ce qu'il a en lui. Une fillette qui gronde et frappe sa poupée peut montrer ce qu'elle subit.",
+            "page": "p. 49"
+          },
+          {
+            "t": "Enseigner en jouant",
+            "detail": "Au ballon : coopérer, s'arrêter pour aider l'ami tombé, reconnaître sa faute.",
+            "page": "p. 49"
+          },
+          {
+            "t": "Bien choisir les jouets",
+            "detail": "Le fait-il bouger ? découvrir ? démonter et construire ? imiter les grands ? apprend-il les bonnes manières ?",
+            "page": "p. 50"
+          }
+        ]
+      },
+      {
+        "titre": "Discuter avec lui",
+        "points": [
+          {
+            "t": "Répondre vrai, même à « je ne sais pas »",
+            "detail": "Il pose de grandes questions (la création, l'univers). Dire : « Ta question est intelligente. Je ne sais pas encore, on demandera et je te répondrai. » Ne rien inventer.",
+            "page": "p. 51"
+          },
+          {
+            "t": "De sa question à un livre",
+            "detail": "« Comment vole l'avion ? » : acheter ensemble un livre, le prendre sur ses genoux, le laisser tourner les pages et lui lire simplement.",
+            "page": "p. 51"
+          },
+          {
+            "t": "S'il ne parle pas, commencer soi-même",
+            "detail": "« Pourquoi le poisson ne se noie pas ? », « Que fait cet oiseau ? », « Qui fait descendre la pluie ? », « Que penses-tu de cette chemise ? »",
+            "page": "p. 52"
+          },
+          {
+            "t": "Éviter les questions à un seul mot",
+            "detail": "« Ça va ? » « al-ḥamdu li-llāh » ; « Tu as mangé ? » « oui » : la conversation s'arrête là. Demander plutôt de raconter.",
+            "page": "p. 52"
+          },
+          {
+            "t": "L'appeler quand on est loin",
+            "detail": "Pour le parent pris par son travail : le téléphone maintient le dialogue et lui apprend la politesse de la conversation.",
+            "page": "p. 52"
+          }
+        ]
+      },
+      {
+        "titre": "Montrer l'exemple",
+        "points": [
+          {
+            "t": "Il fait ce que vous faites, pas ce que vous dites",
+            "detail": "Il met les chaussures de son père, porte le sac de sa mère, prie à côté d'eux et grimpe sur leur dos.",
+            "page": "p. 42"
+          },
+          {
+            "t": "Pour l'éduquer, changer soi-même",
+            "detail": "Ne pas interdire le mensonge puis dire au téléphone « réponds que je ne suis pas là ». Ne pas l'envoyer à la mosquée sans jamais y aller. Ne pas exiger l'ordre dans une maison en désordre.",
+            "page": "p. 45"
+          },
+          {
+            "t": "Tenir toute promesse",
+            "detail": "Même « viens, je te donne quelque chose » : ne rien donner ensuite est compté comme un mensonge.",
+            "page": "p. 44",
+            "ref": "Abū Dāwūd 4991"
+          },
+          {
+            "t": "Qu'il vous voie invoquer",
+            "detail": "Un fils entendait son père redire une invocation matin et soir, et l'a apprise de lui.",
+            "page": "p. 44",
+            "ref": "Abū Dāwūd 5090"
+          }
+        ]
+      },
+      {
+        "titre": "L'école maternelle",
+        "points": [
+          {
+            "t": "Ne pas se presser",
+            "detail": "Aucune école ne remplace les soins, la tendresse et l'éducation des parents. Selon la source, l'âge le plus favorable est cinq ans et plus.",
+            "page": "p. 45-46"
+          },
+          {
+            "t": "Bien choisir",
+            "detail": "Le décor et le prix ne suffisent pas. Regarder la sécurité, la propreté, l'aération, les jeux, et surtout les valeurs et le comportement des adultes : il les imitera.",
+            "page": "p. 46"
+          }
+        ]
+      },
+      {
+        "titre": "Le relier au Coran",
+        "points": [
+          {
+            "t": "Le lui faire aimer",
+            "detail": "Le lui lire, raconter les histoires du Coran, expliquer simplement, chanter, colorier, jouer.",
+            "page": "p. 55-58"
+          },
+          {
+            "t": "Un moment et un endroit fixes",
+            "detail": "Chaque jour, même très peu : peu mais régulier.",
+            "page": "p. 58"
+          },
+          {
+            "t": "Le laisser bouger en apprenant",
+            "detail": "Il ne peut pas rester assis longtemps. S'appuyer sur ce qu'il aime : cubes, histoires, écran éducatif.",
+            "page": "p. 58"
+          },
+          {
+            "t": "Commencer par les petites sourates",
+            "detail": "Celles de la dernière partie (juz' 30), en répétant souvent et avec une explication simple.",
+            "page": "p. 58-59"
+          },
+          {
+            "t": "Encourager, ne pas forcer",
+            "detail": "Lier le Coran à l'amour, aux sorties, aux cadeaux, à une saine émulation. S'il n'avance pas : douceur et patience.",
+            "page": "p. 58-59"
+          },
+          {
+            "t": "Son propre muṣḥaf",
+            "detail": "Le lui offrir et lui apprendre à en prendre soin.",
+            "page": "p. 59"
+          }
+        ]
+      }
+    ],
+    "eviter": [
+      {
+        "t": "L'obliger à rester tranquille",
+        "detail": "Poser des règles pour réduire ses mouvements au lieu de les guider.",
+        "page": "p. 49"
+      },
+      {
+        "t": "Inventer une réponse",
+        "detail": "Il vérifiera, et ne vous croira plus.",
+        "page": "p. 51"
+      },
+      {
+        "t": "Lui mentir, ou mentir devant lui",
+        "detail": "Il l'apprend par imitation.",
+        "page": "p. 44-45"
+      },
+      {
+        "t": "La peur et la contrainte pour le Coran",
+        "detail": "Elles l'en éloignent.",
+        "page": "p. 58"
+      }
+    ],
     "preuves": [
       {
         "type": "hadith",
-        "ar": "مَا فَعَلَ النُّغَيْرُ",
-        "fr": "« Abū ʿUmayr, qu'a fait le petit oiseau ? » : le Prophète ﷺ prend des nouvelles d'un petit garçon.",
-        "ref": "al-Bukhārī 6203"
+        "ar": "مَا مِنْ مَوْلُودٍ إِلاَّ يُولَدُ عَلَى الْفِطْرَةِ، فَأَبَوَاهُ يُهَوِّدَانِهِ أَوْ يُنَصِّرَانِهِ أَوْ يُمَجِّسَانِهِ",
+        "fr": "Tout enfant naît sur la saine nature ; ce sont ses parents qui font de lui un juif, un chrétien ou un mazdéen.",
+        "ref": "al-Bukhārī 1358"
       },
       {
         "type": "hadith",
-        "ar": "كِخٍ كِخٍ",
-        "fr": "Al-Ḥasan porte à sa bouche une datte de l'aumône : le Prophète ﷺ la lui fait rejeter et lui explique.",
-        "ref": "al-Bukhārī 1491"
+        "ar": "أَمَا إِنَّكِ لَوْ لَمْ تُعْطِيهِ شَيْئًا كُتِبَتْ عَلَيْكِ كِذْبَةٌ",
+        "fr": "(À une mère qui appelait son enfant pour lui donner quelque chose) Si tu ne lui avais rien donné, un mensonge aurait été inscrit contre toi.",
+        "ref": "Abū Dāwūd 4991",
+        "grade": "ḥasan (al-Albānī)"
+      },
+      {
+        "type": "hadith",
+        "ar": "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
+        "fr": "Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne.",
+        "ref": "al-Bukhārī 5027"
+      },
+      {
+        "type": "hadith",
+        "ar": "يَا أَبَا عُمَيْرٍ مَا فَعَلَ النُّغَيْرُ",
+        "fr": "« Abū ʿUmayr, qu'a fait le petit oiseau ? » : le Prophète ﷺ s'intéresse au petit monde d'un enfant.",
+        "ref": "al-Bukhārī 6203"
       }
     ],
-    "faire": [
-      {
-        "t": "S'intéresser à son petit monde",
-        "detail": "Comme avec l'oiseau d'Abū ʿUmayr.",
-        "ref": "al-Bukhārī 6203"
-      },
-      {
-        "t": "Jouer dehors et faire ensemble",
-        "detail": "Petites courses à la maison, montrer l'exemple.",
-        "page": "à partir de la p. 47"
-      },
-      {
-        "t": "Dire : « Viens, on le fait ensemble. »",
-        "detail": "Phrase proposée."
-      },
-      {
-        "t": "Situation (proposition)",
-        "detail": "Il prend ce qui n'est pas à lui : l'arrêter, dire « ce n'est pas à nous », rendre ensemble."
-      }
+    "action": "Cette semaine : une sortie avec lui, et cinq minutes de Coran par jour à heure fixe.",
+    "notes": [
+      "Le sermon cite aussi d'autres récits (jeux du Prophète ﷺ avec les enfants, récompense de celui qui enseigne le Coran à son fils) dont je n'ai pas pu établir le degré : ils ne sont pas repris ici."
+    ],
+    "provenance": [
+      "Les points viennent des sermons 8 (p. 47-53), 9 (p. 42-46) et 10 (p. 54-60), résumés et traduits : ce ne sont pas des citations mot à mot."
     ],
     "sources": [
       {
         "livre": "SH",
-        "pages": "à partir de la p. 47"
+        "pages": "p. 42-60"
       }
-    ],
-    "provenance": [
-      "Les phrases à dire et les situations sont des propositions de l'application, pas des textes du livre ni des hadiths."
-    ],
-    "eviter": [
-      {
-        "t": "« Reste tranquille » toute la journée",
-        "detail": "Proposition."
-      }
-    ],
-    "action": "Lui confier une petite aide et le remercier."
+    ]
   },
   {
     "id": "enfants-7-9",
