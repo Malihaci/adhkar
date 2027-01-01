@@ -15,13 +15,12 @@ export function KahfChallengeCard() {
       params={{ page: String(resumePage) }}
       color={ACTION_COLORS.doux}
       icon={<BookOpen />}
-      title="Défi du vendredi · Sourate Al-Kahf"
+      title="Sourate Al-Kahf"
       sub={
         pagesRead > 0
           ? `${pagesRead} sur ${totalPages} pages · reprendre page ${resumePage}`
           : "À lire aujourd'hui"
       }
-      cta={pagesRead > 0 ? "Continuer" : "Lire"}
       pct={pagesRead > 0 ? Math.min(100, (pagesRead / totalPages) * 100) : undefined}
     />
   );

@@ -12,8 +12,7 @@ import { HomeAfterPrayer } from "@/components/HomeAfterPrayer";
 import { HomeNow } from "@/components/HomeNow";
 import { useDayPeriod } from "@/lib/dayPeriod";
 import { HomeAyah } from "@/components/HomeAyah";
-import { DhikrChallengeCard } from "@/components/DhikrChallengeCard";
-import { KahfChallengeCard } from "@/components/KahfChallengeCard";
+import { HomeChallenges } from "@/components/HomeChallenges";
 import { OnboardingModal } from "@/components/OnboardingModal";
 import { usePreferences } from "@/lib/preferences";
 import { usePrayerTimings } from "@/lib/prayerTimes";
@@ -57,7 +56,7 @@ function Index() {
     <AppShell title="Accueil" homeHeader>
       {hydrated && !prefs.onboarded && <OnboardingModal />}
       <HomeHero />
-      <div className="relative -mt-12 space-y-3">
+      <div className="home-cards relative -mt-12 flex flex-col gap-3">
         <InstallBanner />
         <HomeFasting now={period.now} />
         <HomeIftar />
@@ -65,14 +64,15 @@ function Index() {
             (Kahf du vendredi, dhikr) restent dessous quand ils existent. */}
         <HomeAfterPrayer now={period.now} timings={timings} />
         <HomeNow counts={progress.counts} moment={period.adhkar} />
-        <div className="space-y-2 empty:hidden">
-          <KahfChallengeCard />
-          <DhikrChallengeCard />
-        </div>
+        <HomeChallenges />
 
         <HomeAyah now={period.now} />
-        <HomeHadith now={period.now} />
-        <HomeDua now={period.now} />
+        <div className="order-2 empty:hidden">
+          <HomeHadith now={period.now} />
+        </div>
+        <div className="order-2 empty:hidden">
+          <HomeDua now={period.now} />
+        </div>
       </div>
 
     </AppShell>

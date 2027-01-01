@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Palette fonctionnelle des cartes d'action : Coran vert, Adhkār doré, Lecture du jour violet, Horaires bleu, accent doux pour le contextuel. */
@@ -25,7 +26,6 @@ export function ActionCard({
   icon,
   title,
   sub,
-  cta,
   pct,
   className,
 }: {
@@ -36,7 +36,6 @@ export function ActionCard({
   icon: ReactNode;
   title: string;
   sub?: string;
-  cta: string;
   /** Progression 0–100 : barre fine sous le texte. */
   pct?: number;
   className?: string;
@@ -55,7 +54,7 @@ export function ActionCard({
       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--c)_16%,transparent)] text-[var(--c)] [&_svg]:size-5">
         {icon}
       </span>
-      <span className="min-w-0 flex-1 text-center">
+      <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-semibold leading-tight text-foreground">{title}</span>
         {sub && <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{sub}</span>}
         {pct !== undefined && (
@@ -67,9 +66,7 @@ export function ActionCard({
           </span>
         )}
       </span>
-      <span className="inline-flex h-8 shrink-0 items-center rounded-full bg-[color-mix(in_srgb,var(--c)_16%,transparent)] px-3 text-[13px] font-semibold text-[color-mix(in_srgb,var(--c)_70%,var(--foreground))]">
-        {cta}
-      </span>
+      <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
     </Link>
   );
 }

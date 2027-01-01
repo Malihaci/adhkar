@@ -1,10 +1,21 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bookmark, BookOpen, ChevronRight, Headphones } from "lucide-react";
+import { Bookmark, BookOpen, ChevronRight, Headphones, MoreHorizontal } from "lucide-react";
 import { morningAdhkar, eveningAdhkar } from "@/data/adhkar";
 import { coucherAdhkar } from "@/data/adhkar-occasions";
 import { SURAH_NAMES } from "@/data/surah-names";
 import { useLocalState } from "@/lib/storage";
-import { daysElapsedSince, effectiveSchedule, isUpcoming, getWirdResumeTarget, type WirdState } from "@/lib/khatma";
+import {
+  daysElapsedSince,
+  effectiveSchedule,
+  getWirdResumeTarget,
+  isUpcoming,
+  prayersStillOpen,
+  splitLabel,
+  type WirdState,
+} from "@/lib/khatma";
+import { PRAYER_LABELS, usePrayerTimings } from "@/lib/prayerTimes";
+import { HomeWirdSheet } from "@/components/HomeWirdSheet";
 import { adhkarStatus } from "@/lib/todayState";
 import type { AdhkarMoment } from "@/lib/dayPeriod";
 
@@ -16,9 +27,7 @@ const DHIKR_META = {
   sleep: { label: "Adhkār avant de dormir", sub: "Avant le coucher", to: "/coucher" },
 } as const;
 
-/** Bouton principal : or un peu plus soutenu que la carte. */
-const CTA =
-  "flex h-12 shrink-0 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--gold)_85%,transparent)] bg-[color-mix(in_srgb,var(--gold)_75%,var(--card))] px-4 text-[15px] font-semibold text-[var(--gold-foreground)] transition duration-150 active:scale-[0.99]";
+const WIRD_ROW = "flex items-center gap-2.5 px-4 py-3 transition active:bg-primary/5";
 
 interface Hero {
   title: string;
@@ -46,7 +55,11 @@ export function HomeNow({
   counts: Record<string, number>;
   moment: AdhkarMoment;
 }) {
-  const [wird] = useLocalState<WirdState | null>("adhkar:wird", null);
+  const [wird, setWird] = useLocalState<WirdState | null>("adhkar:wird", null);
+  const { timings } = usePrayerTimings();
+  // Volet « Ma lecture » ; « Déjà lu » (Mushaf papier) peut être annulé.
+  const [sheet, setSheet] = useState(false);
+  const [undo, setUndo] = useState<WirdState | null>(null);
   const [lastPage] = useLocalState<number>("quran-last-page", 1);
   const [lastAt] = useLocalState<number>("quran-last-read-at", 0);
   const [lastSurah] = useLocalState<{ page: number; surah: number } | null>("quran-last-surah", null);
@@ -56,18 +69,20 @@ export function HomeNow({
   const status = dhikrList ? adhkarStatus(dhikrList, counts) : null;
   const meta = moment ? DHIKR_META[moment] : null;
 
-  let overdue: { day: number; startPage: number; endPage: number; yesterday: boolean } | null = null;
-  let today: { day: number; startPage: number; endPage: number } | null = null;
+  // Wird : toujours le plus ancien jour non lu (on lit le Coran dans l'ordre, et
+  // c'est ce jour que la lecture valide). Rien si l'on est à jour.
+  let reading: { day: number; startPage: number; endPage: number } | null = null;
+  let lateDays = 0;
+  let totalDays = 0;
   if (wird && !isUpcoming(wird)) {
     const schedule = effectiveSchedule(wird);
+    totalDays = schedule.length;
     const next = wird.lastCompletedDay + 1;
     const elapsed = daysElapsedSince(wird.startDateISO);
-    const expected = Number.isFinite(elapsed) ? Math.min(elapsed + 1, schedule.length) : next;
-    if (next <= schedule.length) {
-      const late = next < expected ? schedule.find((d) => d.day === next) : undefined;
-      if (late) overdue = { ...late, yesterday: next === expected - 1 };
-      const cur = schedule.find((d) => d.day === expected);
-      if (cur && wird.lastCompletedDay < expected) today = cur;
+    const expected = Number.isFinite(elapsed) ? Math.min(elapsed + 1, totalDays) : next;
+    if (next <= expected) {
+      reading = schedule.find((d) => d.day === next) ?? null;
+      lateDays = expected - next;
     }
   }
 
@@ -84,9 +99,20 @@ export function HomeNow({
         }
       : null;
 
-  // Lecture du jour (Wird) : toujours sur sa propre carte, à côté des adhkār.
-  const reading = today ?? overdue;
-  const totalDays = wird ? effectiveSchedule(wird).length : 0;
+  // Reprise dans la portion du jour : la dernière page ouverte, si elle y est.
+  const resumePage = reading ? (lastPage > reading.startPage && lastPage <= reading.endPage ? lastPage : reading.startPage) : 1;
+  const pagesLeft = reading ? reading.endPage - resumePage + 1 : 0;
+  // Répartition sur les prières qui restent aujourd'hui.
+  const openPrayers = timings ? prayersStillOpen(timings) : [];
+  const afterPrayer =
+    reading && openPrayers.length > 0 && pagesLeft > 1
+      ? `Après ${PRAYER_LABELS[openPrayers[0]!]} : environ ${splitLabel(pagesLeft, openPrayers.length)} page${
+          Math.ceil(pagesLeft / openPrayers.length) > 1 ? "s" : ""
+        }`
+      : null;
+  // Avancement en pages (les jours répartis ne comptent pas comme lus).
+  const firstPage = wird?.startPage ?? 1;
+  const readPct = reading ? ((reading.startPage - firstPage) / (605 - firstPage)) * 100 : 0;
 
   // « Continuer » : seulement si le Coran a été lu récemment et que la Lecture
   // du jour ne propose pas déjà la même chose.
@@ -99,12 +125,59 @@ export function HomeNow({
   const surahName =
     lastSurah && lastSurah.page === lastPage ? SURAH_NAMES[lastSurah.surah - 1] : undefined;
 
-  if (!hero && !reading && !showResume && !hasBookmark) return null;
+  /** Marque comme lus tous les jours jusqu'à `day`, sans ouvrir le Mushaf. */
+  const markRead = (day: number) => {
+    if (!wird) return;
+    setUndo(wird);
+    setSheet(false);
+    setWird({ ...wird, lastCompletedDay: Math.min(totalDays, day) });
+  };
+  // Jours non lus jusqu'à aujourd'hui, le plus ancien d'abord.
+  const pending =
+    reading && wird
+      ? effectiveSchedule(wird).filter((d) => d.day >= reading!.day && d.day <= reading!.day + lateDays)
+      : [];
+
+  const body = reading && wird && (
+    <>
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
+                <BookOpen className="size-[22px]" aria-hidden />
+              </span>
+              <span className="min-w-0 flex-1 pr-9">
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  {lateDays > 0 ? `Retard : ${lateDays} jour${lateDays > 1 ? "s" : ""}` : "Wird"} · jour {reading.day}/{totalDays}
+                </span>
+                <span className="block text-[17px] font-bold leading-tight text-foreground">
+                  Pages {reading.startPage} → {reading.endPage}
+                </span>
+                <span className="block text-[13px] text-muted-foreground">
+                  {resumePage > reading.startPage ? "Reste " : ""}
+                  {pagesLeft} page{pagesLeft > 1 ? "s" : ""}
+                  {resumePage > reading.startPage ? `, reprendre page ${resumePage}` : " à lire"}
+                </span>
+                {afterPrayer && <span className="block text-[13px] font-semibold text-primary">{afterPrayer}</span>}
+                <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-primary/15" aria-hidden>
+                  <span
+                    className="anim-grow block h-full rounded-full bg-primary"
+                    style={{ width: `${readPct}%` }}
+                  />
+                </span>
+              </span>
+    </>
+  );
+
+  if (!hero && !reading && !showResume && !hasBookmark && !undo) return null;
 
   return (
-    <section aria-label="À faire maintenant" className="space-y-3">
+    <section aria-label="À faire maintenant" className={`space-y-3 ${!hero && !reading ? "order-1" : ""}`}>
       {hero && (
-        <div className="rounded-[24px] border border-[color-mix(in_srgb,var(--gold)_45%,transparent)] bg-[color-mix(in_srgb,var(--gold)_20%,var(--card))] p-4 shadow-[var(--shadow-elevated)]">
+        <div className="relative rounded-[24px] border border-[color-mix(in_srgb,var(--gold)_45%,transparent)] bg-[color-mix(in_srgb,var(--gold)_20%,var(--card))] p-4 shadow-[var(--shadow-elevated)] transition active:scale-[0.99]">
+          <Link
+            to={hero.to}
+            search={hero.search as never}
+            aria-label={`${hero.cta} : ${hero.title}`}
+            className="absolute inset-0 rounded-[24px]"
+          />
           <div className="flex items-center gap-2.5">
             <div className="min-w-0 flex-1">
               <h2 className="font-display text-[1.35rem] font-semibold leading-tight text-foreground">{hero.title}</h2>
@@ -115,87 +188,116 @@ export function HomeNow({
                 to="/ecoute"
                 search={{ m: hero.listen }}
                 aria-label={`Écouter les ${hero.title}`}
-                className="grid size-12 shrink-0 place-items-center rounded-full border border-[color-mix(in_srgb,var(--gold)_85%,transparent)] bg-card text-[var(--gold-foreground)] dark:text-gold transition duration-150 active:scale-95"
+                className="relative z-10 grid size-12 shrink-0 place-items-center rounded-full border border-[color-mix(in_srgb,var(--gold)_85%,transparent)] bg-card text-[var(--gold-foreground)] dark:text-gold transition duration-150 active:scale-95"
               >
                 <Headphones className="size-[22px]" aria-hidden />
               </Link>
             )}
-            <Link to={hero.to} search={hero.search as never} className={CTA}>
-              {hero.cta}
-            </Link>
+            <ChevronRight className="size-5 shrink-0 text-[var(--gold-foreground)] dark:text-gold" aria-hidden />
           </div>
           {hero.pct !== undefined && (
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--gold)_30%,transparent)]" aria-hidden>
               <div
-                className="h-full rounded-full bg-[var(--gold)] transition-[width] duration-300"
+                className="anim-grow h-full rounded-full bg-[var(--gold)] transition-[width] duration-300"
                 style={{ width: `${Math.max(hero.pct, 4)}%` }}
               />
             </div>
           )}
         </div>
       )}
-      {reading && wird && (
-        <div className="surface-card rounded-[24px] p-4">
-          <div className="flex items-center gap-2.5">
-            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
-              <BookOpen className="size-[22px]" aria-hidden />
-            </span>
-            <Link to="/wird" className="min-w-0 flex-1">
-              <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                {today ? "Lecture du jour · Wird" : "En attente · Wird"}
-              </span>
-              <span className="block text-[17px] font-bold leading-tight text-foreground">
-                Pages {reading.startPage} → {reading.endPage}
-              </span>
-              <span className="block text-[13px] text-muted-foreground">
-                Jour {reading.day} sur {totalDays}
-              </span>
-            </Link>
+      {/* Carte « Coran » : la lecture du jour puis le marque-page (ou la reprise). */}
+      {(reading && wird) || hasBookmark || showResume ? (
+        <div className="surface-card divide-y divide-border/70 overflow-hidden rounded-[24px]">
+          {reading && wird && (
+            <div className="relative">
+              {lateDays > 0 ? (
+                // En retard : on montre d'abord ce qu'il reste à lire, le plus ancien en tête.
+                <button type="button" onClick={() => setSheet(true)} className={`w-full text-left ${WIRD_ROW}`}>
+                  {body}
+                </button>
+              ) : (
+                <Link
+                  to="/quran/page/$page"
+                  params={{ page: String(resumePage) }}
+                  search={{ end: reading.endPage, shared: "wird" } as never}
+                  className={WIRD_ROW}
+                >
+                  {body}
+                </Link>
+              )}
+              <button
+                type="button"
+                aria-label="Autres choix pour ma lecture"
+                onClick={() => setSheet(true)}
+                className="absolute right-2 top-2 grid size-11 place-items-center rounded-full text-primary active:bg-primary/10"
+              >
+                <MoreHorizontal className="size-5" aria-hidden />
+              </button>
+            </div>
+          )}
+          {hasBookmark ? (
             <Link
               to="/quran/page/$page"
-              params={{ page: String(reading.startPage) }}
-              search={{ end: reading.endPage, shared: "wird" } as never}
-              className="flex h-12 shrink-0 items-center rounded-full bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition active:scale-95"
+              params={{ page: String(bookmark!.page) }}
+              aria-label="Mon marque-page"
+              className="flex items-center gap-2.5 px-4 py-3 transition active:bg-primary/5"
             >
-              Lire
+              <span className="grid w-11 shrink-0 place-items-center">
+                <Bookmark className="size-5 fill-current text-[var(--gold)]" aria-hidden />
+              </span>
+              <span className="min-w-0 flex-1 truncate text-[15px] text-muted-foreground">
+                <b className="font-semibold text-foreground">{SURAH_NAMES[bmSurah - 1]} {bmAyah}</b> · page {bookmark!.page}
+              </span>
+              <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
             </Link>
-          </div>
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-primary/15" aria-hidden>
-            <div
-              className="h-full rounded-full bg-primary"
-              style={{ width: `${(wird.lastCompletedDay / totalDays) * 100}%` }}
-            />
-          </div>
+          ) : (
+            showResume && (
+              <Link
+                to="/quran/page/$page"
+                params={{ page: String(lastPage) }}
+                aria-label="Continuer ma lecture"
+                className="flex items-center gap-2.5 px-4 py-3 transition active:bg-primary/5"
+              >
+                <span className="grid w-11 shrink-0 place-items-center">
+                  <BookOpen className="size-5 text-primary" aria-hidden />
+                </span>
+                <span className="min-w-0 flex-1 truncate text-[15px] font-semibold text-foreground">
+                  {surahName ? `${surahName} · page ${lastPage}` : `Page ${lastPage} du Mushaf`}
+                </span>
+                <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
+              </Link>
+            )
+          )}
         </div>
+      ) : null}
+      {sheet && wird && pending.length > 0 && (
+        <HomeWirdSheet
+          wird={wird}
+          days={pending}
+          resumePage={resumePage}
+          onClose={() => setSheet(false)}
+          onMarkRead={markRead}
+          onRedistribute={(next) => {
+            setUndo(wird);
+            setSheet(false);
+            setWird(next);
+          }}
+        />
       )}
-      {hasBookmark ? (
-        <Link
-          to="/quran/page/$page"
-          params={{ page: String(bookmark!.page) }}
-          aria-label="Mon marque-page"
-          className="surface-card flex min-h-[3.25rem] items-center gap-3 rounded-[20px] px-4 py-2 transition duration-150 active:scale-[0.99]"
-        >
-          <Bookmark className="size-5 shrink-0 fill-current text-[var(--gold)]" aria-hidden />
-          <span className="min-w-0 flex-1 truncate text-[15px] text-muted-foreground">
-            <b className="font-semibold text-foreground">{SURAH_NAMES[bmSurah - 1]} {bmAyah}</b> · page {bookmark!.page}
-          </span>
-          <ChevronRight className="size-5 shrink-0 text-primary" aria-hidden />
-        </Link>
-      ) : (
-        showResume && (
-          <Link
-            to="/quran/page/$page"
-            params={{ page: String(lastPage) }}
-            aria-label="Continuer ma lecture"
-            className="surface-card flex min-h-[3.25rem] items-center gap-3 rounded-[20px] px-4 py-2 transition duration-150 active:scale-[0.99]"
+      {undo && (
+        <p role="status" className="flex items-center justify-between gap-2 px-2 text-[13px] text-muted-foreground">
+          Programme mis à jour.
+          <button
+            type="button"
+            className="min-h-11 px-2 font-semibold text-primary underline"
+            onClick={() => {
+              setWird(undo);
+              setUndo(null);
+            }}
           >
-            <BookOpen className="size-5 shrink-0 text-primary" aria-hidden />
-            <span className="min-w-0 flex-1 truncate text-[15px] font-semibold text-foreground">
-              {surahName ? `${surahName} · page ${lastPage}` : `Page ${lastPage} du Mushaf`}
-            </span>
-            <ChevronRight className="size-5 shrink-0 text-primary" aria-hidden />
-          </Link>
-        )
+            Annuler
+          </button>
+        </p>
       )}
     </section>
   );

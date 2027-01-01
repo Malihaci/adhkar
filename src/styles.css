@@ -158,3 +158,33 @@ body[data-immersive] [data-global-nav] { display: none; }
   box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-primary, #2d6a4f) 12%, transparent);
   transition: background 0.2s;
 }
+
+/* Accueil : apparition douce des cartes et remplissage des barres. Le mode de
+   remplissage « backwards » ne laisse aucune transformation ensuite (les volets
+   en position fixe restent calés sur l'écran). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes bar-grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .home-cards > * {
+    animation: card-in 0.4s ease-out backwards;
+  }
+  .home-cards > :nth-child(3n + 2) {
+    animation-delay: 0.06s;
+  }
+  .home-cards > :nth-child(3n) {
+    animation-delay: 0.12s;
+  }
+  .anim-grow {
+    transform-origin: left;
+    animation: bar-grow 0.7s ease-out backwards;
+  }
+}
