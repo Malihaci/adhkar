@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 const CHAPITRES = {
   epouse: { nom: "L'épouse", liste: "/foyer/epouse", fiche: "/foyer/epouse/$fiche" },
   epoux: { nom: "Le mari", liste: "/foyer/epoux", fiche: "/foyer/epoux/$fiche" },
+  enfants: { nom: "Les enfants", liste: "/foyer/enfants", fiche: "/foyer/enfants/$fiche" },
 } as const;
 type Cle = keyof typeof CHAPITRES;
 
@@ -88,6 +89,12 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
                 </li>
               ))}
             </ul>
+          </Bloc>
+        )}
+
+        {!f.paroles && f.preuves.length === 0 && (
+          <Bloc titre={f.chapitre} livre={LIVRES[f.sources[0].livre].fr} action={<Sources fiche={f} />}>
+            <p className="text-xs text-muted-foreground">Pages {f.sources[0].pages.replace("p. ", "")}</p>
           </Bloc>
         )}
 
@@ -228,7 +235,9 @@ function PreuveTexte({ preuve }: { preuve: Preuve }) {
           {preuve.ar}
         </p>
       )}
-      <p className="mt-1 text-sm leading-relaxed">« {preuve.fr} »</p>
+      <p className="mt-1 text-sm leading-relaxed">
+        {preuve.fr.startsWith("«") ? preuve.fr : `« ${preuve.fr} »`}
+      </p>
       <p className="mt-1 text-xs text-muted-foreground">
         {preuve.ref}
         {preuve.grade ? ` · ${preuve.grade}` : ""}

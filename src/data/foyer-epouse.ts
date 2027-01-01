@@ -4,7 +4,7 @@
  * tels quels des recueils numérisés (fawazahmed0/hadith-api).
  * Généré une première fois par script ; se modifie ensuite à la main.
  */
-export type LivreId = "SZ" | "TK" | "HJ" | "MM" | "ME";
+export type LivreId = "SZ" | "TK" | "HJ" | "MM" | "ME" | "SH" | "GH";
 
 export const LIVRES: Record<LivreId, { fr: string; court: string; titre: string; auteur: string; lien?: { label: string; href: string } }> = {
   SZ: {
@@ -16,6 +16,8 @@ export const LIVRES: Record<LivreId, { fr: string; court: string; titre: string;
   HJ: { fr: "Le ḥijāb dans la charia et la nature", court: "aṭ-Ṭarīfī", titre: "Al-Ḥijāb fī ash-sharʿ wa-l-fiṭra (الحجاب في الشرع والفطرة), Dār al-Minhāj, 1436/2015", auteur: "ʿAbd al-ʿAzīz aṭ-Ṭarīfī" },
   MM: { fr: "J'aime mon mari", court: "J'aime mon mari", titre: "J'aime mon mari. 57 procédés, trad. Mohammed Karimi, éd. Almadina, 3ᵉ éd. 2008", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh" },
   ME: { fr: "J'aime mon épouse", court: "J'aime mon épouse", titre: "J'aime mon épouse. 51 procédés, éd. Almadina", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh" },
+  SH: { fr: "L'éducation des enfants (sermons)", court: "ash-Shaʿʿāl", titre: "Tarbiyat al-abnāʾ (تربية الأبناء), série de sermons, Damas, 2016", auteur: "cheikh Muḥammad Khayr ash-Shaʿʿāl" },
+  GH: { fr: "Éduquer par la vie des Compagnons", court: "al-Ghānim", titre: "Tarbiyat aṭfāl al-muslimīn bi-sīrat aṣḥāb sayyid al-anbiyāʾ", auteur: "Yazan al-Ghānim" },
 };
 
 export type Preuve =
@@ -241,25 +243,25 @@ export const FICHES_EPOUSE: Fiche[] = [
       },
       {
         "t": "Prier les cinq prières",
-        "detail": "La première des quatre œuvres du hadith.",
+        "detail": "Accomplir assidûment les cinq prières obligatoires de chaque jour.",
         "ref": "Aḥmad 1661",
         "page": "p. 10-11"
       },
       {
         "t": "Jeûner le mois de Ramadan",
-        "detail": "La deuxième œuvre.",
-        "ref": "Aḥmad 1661",
+        "detail": "Jeûner le mois de Ramadan, et rattraper les jours manqués à cause des menstrues.",
+        "ref": "Aḥmad 1661, Muslim 335",
         "page": "p. 10-11"
       },
       {
         "t": "Préserver sa chasteté",
-        "detail": "La troisième œuvre ; le livret demande de fermer les accès à la tentation.",
+        "detail": "S'éloigner de toute relation illicite (fornication, adultère…).",
         "ref": "Aḥmad 1661",
         "page": "p. 12"
       },
       {
         "t": "Obéir à son mari dans le convenable",
-        "detail": "La quatrième œuvre. On n'obéit pas dans un péché.",
+        "detail": "Le respecter et lui obéir dans le convenable (al-maʿrūf), tant que cela n'implique pas de désobéir à Allah.",
         "ref": "Aḥmad 1661, al-Bukhārī 7257",
         "page": "p. 10-11"
       },
@@ -294,7 +296,10 @@ export const FICHES_EPOUSE: Fiche[] = [
         "pages": "p. 6-11"
       }
     ],
-    "chapitre": "Son lien avec son Seigneur"
+    "chapitre": "Son lien avec son Seigneur",
+    "notes": [
+      "Les quatre conditions du hadith pour entrer au Paradis : les cinq prières, le jeûne de Ramadan, la chasteté et l'obéissance au mari dans le convenable."
+    ]
   },
   {
     "id": "mariage-simple",
