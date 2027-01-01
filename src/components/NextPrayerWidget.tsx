@@ -1,35 +1,35 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { formatCountdown, getNextPrayer, PRAYER_LABELS, usePrayerTimings } from "@/lib/prayerTimes";
+import {
+  formatCountdown,
+  getNextPrayer,
+  MOSQUE_KIND_LABELS,
+  PRAYER_LABELS,
+  usePrayerTimings,
+} from "@/lib/prayerTimes";
 
 /**
- * Affiché uniquement quand un calendrier de mosquée (publié par la mosquée,
- * voir `mosque-calendars-preset.ts`) couvre le jour : jamais d'horaire calculé
- * présenté sur l'accueil tant que l'exactitude n'est pas garantie.
- */
-
-/**
- * Zone "Prochaine prière" de l'accueil — réutilise EXACTEMENT la même
- * source que la page Horaires et le moteur de rappels (`usePrayerTimings`,
- * src/lib/prayerTimes.ts) : jamais un second calcul indépendant.
+ * « Prochaine prière » de l'accueil — même source que la page Horaires et les
+ * rappels (`usePrayerTimings`). La provenance est toujours écrite dessous : un
+ * calcul n'est jamais présenté comme l'horaire publié par la mosquée.
  */
 export function NextPrayerWidget() {
-  const { timings, settings, mosqueActive } = usePrayerTimings();
+  const { timings, settings, mosqueKind } = usePrayerTimings();
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
-    if (!mosqueActive) return;
     const id = window.setInterval(() => setNow(new Date()), 15_000);
     return () => window.clearInterval(id);
-  }, [mosqueActive]);
+  }, []);
 
-  if (!mosqueActive) return null;
   if (!timings) return null;
   const next = getNextPrayer(timings, now);
   if (!next) return null;
 
   const hh = next.time.getHours().toString().padStart(2, "0");
   const mm = next.time.getMinutes().toString().padStart(2, "0");
+  const place =
+    settings.mode === "auto" && settings.latitude != null ? "Ma position" : settings.city;
 
   return (
     <Link
@@ -47,8 +47,14 @@ export function NextPrayerWidget() {
           dans {formatCountdown(next.time.getTime() - now.getTime())}
         </span>
       </span>
+      {/* Nom de la mosquée et ville ; sans mosquée, la ville du calcul. */}
+      <span className="text-sm font-semibold text-foreground">
+        {mosqueKind
+          ? [settings.mosqueName, settings.mosqueCity].filter(Boolean).join(" · ")
+          : (place ?? "Ville non définie")}
+      </span>
       <span className="text-[11px] text-muted-foreground">
-        Horaires : {settings.mosqueName} (via Mawaqit)
+        {mosqueKind ? MOSQUE_KIND_LABELS[mosqueKind] : "calcul automatique, aucune mosquée"}
       </span>
     </Link>
   );

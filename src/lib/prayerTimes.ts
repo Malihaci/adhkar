@@ -11,6 +11,13 @@
  */
 
 import { useQuery } from "@tanstack/react-query";
+import {
+  applyCorrection,
+  computeMosqueTimings,
+  shiftToDate,
+  type MosqueCalc,
+  type MosqueCorrection,
+} from "@/lib/mosqueCalc";
 import { readJSON, writeJSON, useLocalState } from "@/lib/storage";
 
 const API = "https://api.aladhan.com/v1";
@@ -58,10 +65,9 @@ export type LocationMode = "auto" | "manual";
  * autorisée de calendriers par mosquée n'est disponible dans ce projet.
  * `mosqueName`/`mosqueCity` ne sont donc que des champs D'IDENTIFICATION
  * (saisis manuellement par l'utilisateur) — ils ne déclenchent AUCUNE
- * récupération d'horaires réels. Tant qu'aucune source autorisée n'existe,
- * `fetchTodayTimings` continue d'utiliser le moteur de calcul dans tous
- * les cas, et l'interface l'indique clairement (jamais substitué en
- * silence) plutôt que de fabriquer des horaires de mosquée.
+ * récupération d'horaires réels. Ordre des sources d'une mosquée, toujours
+ * indiqué à l'écran (`MosqueKind`) : calendrier publié, puis calendrier 2026
+ * reporté sur 2027, puis calcul propre à la mosquée (`mosqueCalc`).
  */
 export type TimeSource = "mosque" | "auto";
 
@@ -75,6 +81,10 @@ export interface PrayerSettings {
    * pour ne jamais réutiliser par erreur le calendrier d'une autre
    * mosquée après un renommage (§10 chantier "horaires réels mosquées"). */
   mosqueId?: string;
+  /** Calcul propre à cette mosquée (mosquée ajoutée sans calendrier). */
+  mosqueCalc?: MosqueCalc;
+  /** Correction du calendrier, d'après des horaires récents de la mosquée. */
+  mosqueCorrection?: MosqueCorrection;
   mode: LocationMode;
   city?: string;
   country?: string;
@@ -148,6 +158,120 @@ export function getMosqueTimingsForDate(
   };
 }
 
+/** Mosquées pré-remplies avec l'année 2026 (voir `mosque-calendars-preset.ts`). */
+const PRESET_2026_IDS = new Set([
+  "masjid errahma villeurbanne|villeurbanne",
+  "mosquee d'orly|orly",
+  "grande mosquée de paris|paris",
+]);
+
+export const isPresetMosque = (id: string) => PRESET_2026_IDS.has(id);
+
+/** Calendrier pré-rempli de 2026 : 2027 en est déduite. Un vrai calendrier
+ * importé à partir de 2027 n'est jamais concerné. */
+export function isPreset2026(calendar: MosqueCalendar): boolean {
+  return PRESET_2026_IDS.has(calendar.mosqueId) && calendar.importedAt < "2027";
+}
+
+/** Dernier jour couvert, report 2027 compris. */
+export function getCalendarEnd(calendar: MosqueCalendar): string | null {
+  if (isPreset2026(calendar)) return "2027-12-31";
+  return Object.keys(calendar.days).sort().pop() ?? null;
+}
+
+/**
+ * - "calendar" : horaires publiés par la mosquée ;
+ * - "derived" : calendrier 2026 reporté sur 2027, à vérifier ;
+ * - "corrected" : calendrier ajusté sur un jour récent de la mosquée ;
+ * - "shared" : réglé sur des horaires recopiés par d'autres utilisateurs ;
+ * - "calibrated" : calcul réglé sur un jour réel de la mosquée ;
+ * - "calc" : calcul pour la ville de la mosquée, non réglé.
+ */
+export type MosqueKind = 
+  "calendar" | "derived" | "corrected" | "shared" | "calibrated" | "calc";
+
+export const MOSQUE_KIND_LABELS: Record<MosqueKind, string> = {
+  calendar: "calendrier de la mosquée",
+  derived: "d'après le calendrier 2026 de la mosquée, à vérifier",
+  corrected: "calendrier de la mosquée, ajusté sur ses horaires récents",
+  shared: "horaires recopiés par d'autres utilisateurs, à vérifier",
+  calibrated: "calcul réglé sur les horaires de la mosquée",
+  calc: "calcul automatique, pas encore réglé sur la mosquée",
+};
+
+/**
+ * Relevés plus récents que le calendrier de 2026, utilisés tant que la personne
+ * n'a pas fait son propre réglage.
+ * Orly : écran Mawaqit fourni par l'utilisateur le 01/01/2027 (Maghrib 17:10,
+ * ʿIshāʾ 19:00 ; les autres heures étaient identiques au calendrier).
+ */
+const PRESET_CORRECTIONS: Record<string, MosqueCorrection> = {
+  "mosquee d'orly|orly": {
+    adjust: { Maghrib: 2 },
+    ishaFixed: "19:00",
+    calibratedOn: "2027-01-01",
+  },
+};
+
+export function getCorrection(s: PrayerSettings, kind: MosqueKind): MosqueCorrection | undefined {
+  return (
+    s.mosqueCorrection ??
+    (kind === "derived" && s.mosqueId ? PRESET_CORRECTIONS[s.mosqueId] : undefined)
+  );
+}
+
+/** Horaires de la mosquée choisie pour un jour, avec leur provenance. */
+export function resolveMosqueTimings(
+  settings: PrayerSettings,
+  calendar: MosqueCalendar | null,
+  dateISO: string,
+): { timings: PrayerTimings; kind: MosqueKind } | null {
+  const base = resolveBaseTimings(settings, calendar, dateISO);
+  if (!base || base.kind === "calc" || base.kind === "calibrated") {
+    return base && settings.mosqueCalc?.shared ? { ...base, kind: "shared" } : base;
+  }
+  const correction = getCorrection(settings, base.kind);
+  if (!correction) return base;
+  return {
+    timings: applyCorrection(base.timings, correction),
+    kind: correction.shared ? "shared" : "corrected",
+  };
+}
+
+/** Avant correction : calendrier publié ou reporté, sinon calcul. */
+export function resolveBaseTimings(
+  settings: PrayerSettings,
+  calendar: MosqueCalendar | null,
+  dateISO: string,
+): { timings: PrayerTimings; kind: MosqueKind } | null {
+  if (settings.source !== "mosque" || !settings.mosqueId) return null;
+  const derive =
+    !!calendar &&
+    calendar.mosqueId === settings.mosqueId &&
+    isPreset2026(calendar) &&
+    dateISO.startsWith("2027-");
+  if (derive) {
+    const from = `2026${dateISO.slice(4)}`;
+    const t = getMosqueTimingsForDate(calendar, settings.mosqueId, from);
+    if (t) return { timings: shiftToDate(t, from, dateISO, "Europe/Paris"), kind: "derived" };
+  }
+  const published = getMosqueTimingsForDate(calendar, settings.mosqueId, dateISO);
+  if (published) return { timings: published, kind: "calendar" };
+  if (settings.mosqueCalc) {
+    const timings = computeMosqueTimings(settings.mosqueCalc, dateISO);
+    if (timings) {
+      return { timings, kind: settings.mosqueCalc.calibratedOn ? "calibrated" : "calc" };
+    }
+  }
+  return null;
+}
+
+/** Réglage de plus de 30 jours : la précision baisse, surtout l'été. */
+export function isCalibrationOld(c: { calibratedOn?: string } | undefined): boolean {
+  if (!c?.calibratedOn) return false;
+  return Date.now() - new Date(c.calibratedOn + "T00:00:00").getTime() > 30 * 86_400_000;
+}
+
 /**
  * Expiration du calendrier importé — jamais de renouvellement automatique
  * (ça supposerait de rescraper MAWAQIT sans supervision, explicitement
@@ -159,9 +283,8 @@ export function getMosqueCalendarStatus(
   mosqueId: string | undefined,
 ): { lastDate: string; daysRemaining: number } | null {
   if (!calendar || !mosqueId || calendar.mosqueId !== mosqueId) return null;
-  const dates = Object.keys(calendar.days).sort();
-  if (!dates.length) return null;
-  const lastDate = dates[dates.length - 1];
+  const lastDate = getCalendarEnd(calendar);
+  if (!lastDate) return null;
   const daysRemaining = Math.round(
     (new Date(lastDate + "T00:00:00").getTime() - new Date(todayISO() + "T00:00:00").getTime()) /
       86_400_000,
@@ -271,7 +394,7 @@ export function setPrayerSettings(s: PrayerSettings) {
   writeJSON(SETTINGS_KEY, s);
 }
 
-function todayISO(): string {
+export function todayISO(): string {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
@@ -300,14 +423,8 @@ export async function fetchTodayTimings(settings: PrayerSettings): Promise<Praye
   // Calendrier mosquée importé (chantier "horaires réels des mosquées") :
   // priorité absolue, zéro appel réseau — ce sont les VRAIS horaires
   // publiés, jamais remplacés par un calcul tant qu'ils couvrent le jour.
-  if (settings.source === "mosque" && settings.mosqueId) {
-    const mosqueTimings = getMosqueTimingsForDate(
-      getMosqueCalendar(),
-      settings.mosqueId,
-      todayISO(),
-    );
-    if (mosqueTimings) return mosqueTimings;
-  }
+  const mosque = resolveMosqueTimings(settings, getMosqueCalendar(), todayISO());
+  if (mosque) return mosque.timings;
   const key = settingsCacheKey(settings);
   const cached = readJSON<CachedTimings | null>(CACHE_KEY, null);
   if (cached && cached.dateISO === todayISO() && cached.settingsKey === key) {
@@ -373,10 +490,8 @@ export async function fetchTimingsForDate(
 ): Promise<PrayerTimings | null> {
   const iso = isoOf(date);
   if (iso === todayISO()) return fetchTodayTimings(settings);
-  if (settings.source === "mosque" && settings.mosqueId) {
-    const m = getMosqueTimingsForDate(getMosqueCalendar(), settings.mosqueId, iso);
-    if (m) return m;
-  }
+  const mosque = resolveMosqueTimings(settings, getMosqueCalendar(), iso);
+  if (mosque) return mosque.timings;
   const key = `${settingsCacheKey(settings)}|${iso}`;
   const cache = readJSON<Record<string, PrayerTimings>>(DAYS_CACHE_KEY, {});
   if (cache[key]) return cache[key];
@@ -482,9 +597,10 @@ export function usePrayerTimings() {
     queryFn: () => fetchTodayTimings(settings),
     staleTime: 30 * 60_000,
   });
-  const mosqueActive =
-    settings.source === "mosque" &&
-    !!getMosqueTimingsForDate(getMosqueCalendar(), settings.mosqueId, todayISO());
+  const mosqueKind =
+    resolveMosqueTimings(settings, getMosqueCalendar(), todayISO())?.kind ?? null;
+  // Un calcul non réglé n'est jamais présenté comme l'horaire de la mosquée.
+  const mosqueActive = mosqueKind !== null && mosqueKind !== "calc";
   return {
     settings,
     setSettings,
@@ -492,5 +608,6 @@ export function usePrayerTimings() {
     isPending: query.isPending,
     isError: query.isError,
     mosqueActive,
+    mosqueKind,
   };
 }

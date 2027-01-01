@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { Clock } from "lucide-react";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { Building2, ChevronRight, Clock, MapPin } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import { MoveSuggestion } from "@/components/MoveSuggestion";
 import {
+  MOSQUE_KIND_LABELS,
   PRAYER_KEYS,
   PRAYER_LABELS,
   formatCountdown,
+  getCorrection,
   getNextPrayer,
+  isCalibrationOld,
   usePrayerTimings,
 } from "@/lib/prayerTimes";
 import { cn } from "@/lib/utils";
@@ -30,7 +34,7 @@ export const Route = createFileRoute("/horaires")({
  * directement (settingsSearch), jamais un détour par un autre menu.
  */
 function HorairesPage() {
-  const { settings, timings, isPending, isError, mosqueActive } = usePrayerTimings();
+  const { settings, timings, isPending, isError, mosqueKind } = usePrayerTimings();
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -42,6 +46,23 @@ function HorairesPage() {
 
   const next = timings ? getNextPrayer(timings, now) : null;
 
+  // La provenance exacte est toujours écrite (ligne « Source » et carte) :
+  // un calcul n'est jamais présenté comme l'horaire publié par la mosquée.
+  const showMosque = mosqueKind !== null && !!settings.mosqueName;
+  const mosqueMissing = settings.source === "mosque" && !!settings.mosqueName && !mosqueKind;
+  const needsCalibration =
+    mosqueKind === "calc" ||
+    mosqueKind === "derived" ||
+    (!!mosqueKind &&
+      mosqueKind !== "calendar" &&
+      isCalibrationOld(
+        mosqueKind === "calibrated" || (mosqueKind === "shared" && !settings.mosqueCorrection)
+          ? settings.mosqueCalc
+          : getCorrection(settings, "derived"),
+      ));
+  const place =
+    settings.mode === "auto" && settings.latitude != null ? "Ma position" : settings.city;
+
   return (
     <AppShell
       title="Horaires de prière"
@@ -49,6 +70,36 @@ function HorairesPage() {
       settingsSearch={{ section: "horaires" }}
     >
       <div className="space-y-4">
+        <Link
+          to="/parametres"
+          search={{ section: "horaires" }}
+          className="surface-card flex items-center gap-3 px-5 py-4 transition active:scale-[0.99]"
+        >
+          {showMosque ? (
+            <Building2 className="size-5 shrink-0 text-primary" />
+          ) : (
+            <MapPin className="size-5 shrink-0 text-muted-foreground" />
+          )}
+          <span className="min-w-0 flex-1">
+            <span className="block text-base font-semibold text-foreground">
+              {showMosque ? settings.mosqueName : place || "Ville non définie"}
+            </span>
+            <span className="block text-sm text-muted-foreground">
+              {showMosque
+                ? settings.mosqueCity
+                : mosqueMissing
+                  ? `Horaires calculés : pas de calendrier à jour pour ${settings.mosqueName}`
+                  : "Horaires calculés · Choisir ma mosquée"}
+            </span>
+            {needsCalibration && (
+              <span className="mt-1 block text-sm font-medium text-primary">
+                Régler sur les horaires de la mosquée
+              </span>
+            )}
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+        </Link>
+
         {isPending ? (
           <div className="surface-card p-8 text-center text-sm text-muted-foreground">
             Chargement des horaires…
@@ -100,8 +151,10 @@ function HorairesPage() {
           </>
         )}
 
+        <MoveSuggestion invite />
+
         <p className="text-center text-xs text-muted-foreground">
-          Source : {settings.source === "mosque" && mosqueActive ? "ma mosquée" : "calcul automatique"}
+          Source : {mosqueKind ? MOSQUE_KIND_LABELS[mosqueKind] : "calcul automatique"}
         </p>
       </div>
     </AppShell>

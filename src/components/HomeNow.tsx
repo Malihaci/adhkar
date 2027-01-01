@@ -45,8 +45,8 @@ interface Hero {
  * Haut de l'accueil v2 : UNE seule action prioritaire (« À faire maintenant »)
  * puis « Continuer ma lecture ». Mêmes règles que l'ancien HomeToday et que les
  * notifications (src/lib/todayState.ts) : dhikr du moment tant qu'il n'est pas
- * terminé, sinon Lecture du jour, sinon lecture restée en attente. Aucune
- * heure de prière n'est affichée ici (décision de l'utilisateur).
+ * terminé, sinon Lecture du jour, sinon lecture restée en attente. La prochaine
+ * prière est affichée au-dessus, par `NextPrayerWidget`.
  */
 export function HomeNow({
   counts,
