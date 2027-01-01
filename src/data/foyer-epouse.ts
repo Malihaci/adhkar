@@ -30,8 +30,10 @@ export interface Point {
   page?: string;
   /** Explication simple du point. */
   detail: string;
-  /** Texte arabe exact, quand le point cite un savant. */
+  /** Texte arabe exact (hadith en entier, ou parole d'un savant). */
   ar?: string;
+  /** Traduction du texte arabe. */
+  trad?: string;
   /** Texte sur lequel le point s'appuie. */
   ref?: string;
 }
@@ -78,8 +80,8 @@ export const FICHES_EPOUSE: Fiche[] = [
       },
       {
         "type": "hadith",
-        "ar": "نَعَمْ إِنَّمَا النِّسَاءُ شَقَائِقُ الرِّجَالِ",
-        "fr": "Les femmes sont les sœurs (shaqāʾiq) des hommes.",
+        "ar": "سُئِلَ رَسُولُ اللَّهِ صلى الله عليه وسلم عَنِ الرَّجُلِ يَجِدُ الْبَلَلَ وَلاَ يَذْكُرُ احْتِلاَمًا قَالَ يَغْتَسِلُ. وَعَنِ الرَّجُلِ يَرَى أَنَّهُ قَدِ احْتَلَمَ وَلاَ يَجِدُ الْبَلَلَ قَالَ لاَ غُسْلَ عَلَيْهِ. فَقَالَتْ أُمُّ سُلَيْمٍ الْمَرْأَةُ تَرَى ذَلِكَ أَعَلَيْهَا غُسْلٌ قَالَ نَعَمْ إِنَّمَا النِّسَاءُ شَقَائِقُ الرِّجَالِ",
+        "fr": "ʿĀʾisha : on interrogea le Messager d'Allah ﷺ sur l'homme qui trouve une humidité sans se souvenir d'un rêve ; il dit : « Il se lave. » Et sur l'homme qui pense avoir rêvé mais ne trouve pas d'humidité ; il dit : « Il n'a pas à se laver. » Umm Sulaym demanda : « La femme qui voit cela doit-elle se laver ? » Il dit : « Oui. Les femmes sont les sœurs des hommes.",
         "ref": "Abū Dāwūd 236",
         "grade": "ḥasan (al-Albānī)"
       },
@@ -109,14 +111,14 @@ export const FICHES_EPOUSE: Fiche[] = [
       },
       {
         "type": "hadith",
-        "ar": "مَنْ عَالَ جَارِيَتَيْنِ حَتَّى تَبْلُغَا جَاءَ يَوْمَ الْقِيَامَةِ أَنَا وَهُوَ",
-        "fr": "Fille : « Celui qui élève deux filles jusqu'à leur maturité viendra au Jour de la résurrection avec moi… » et il joignit ses doigts.",
+        "ar": "مَنْ عَالَ جَارِيَتَيْنِ حَتَّى تَبْلُغَا جَاءَ يَوْمَ الْقِيَامَةِ أَنَا وَهُوَ. وَضَمَّ أَصَابِعَهُ",
+        "fr": "Celui qui prend en charge deux filles jusqu'à leur maturité, lui et moi viendrons ainsi au Jour de la résurrection. » Et il serra ses doigts.",
         "ref": "Muslim 2631"
       },
       {
         "type": "hadith",
-        "ar": "رَسُولَ اللَّهِ مَنْ أَحَقُّ بِحُسْنِ صَحَابَتِي قَالَ  أُمُّكَ . قَالَ ثُمَّ مَنْ قَالَ أُمُّكَ . قَالَ ثُمَّ مَنْ قَالَ أُمُّكَ . قَالَ ثُمَّ مَنْ قَالَ ثُمَّ أَبُوكَ",
-        "fr": "Mère : « Qui mérite le plus ma bonne compagnie ? — Ta mère » (trois fois), puis ton père.",
+        "ar": "جَاءَ رَجُلٌ إِلَى رَسُولِ اللَّهِ صلى الله عليه وسلم فَقَالَ يَا رَسُولَ اللَّهِ مَنْ أَحَقُّ بِحُسْنِ صَحَابَتِي قَالَ أُمُّكَ. قَالَ ثُمَّ مَنْ قَالَ أُمُّكَ. قَالَ ثُمَّ مَنْ قَالَ أُمُّكَ. قَالَ ثُمَّ مَنْ قَالَ ثُمَّ أَبُوكَ",
+        "fr": "Un homme vint voir le Messager d'Allah ﷺ et dit : « Ô Messager d'Allah, qui a le plus droit à ma bonne compagnie ? » Il dit : « Ta mère. » — « Puis qui ? » — « Ta mère. » — « Puis qui ? » — « Ta mère. » — « Puis qui ? » — « Puis ton père.",
         "ref": "al-Bukhārī 5971"
       }
     ],
@@ -396,7 +398,7 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "hadith",
         "ar": "إِنَّ إِبْلِيسَ يَضَعُ عَرْشَهُ عَلَى الْمَاءِ ثُمَّ يَبْعَثُ سَرَايَاهُ فَأَدْنَاهُمْ مِنْهُ مَنْزِلَةً أَعْظَمُهُمْ فِتْنَةً يَجِيءُ أَحَدُهُمْ فَيَقُولُ فَعَلْتُ كَذَا وَكَذَا فَيَقُولُ مَا صَنَعْتَ شَيْئًا قَالَ ثُمَّ يَجِيءُ أَحَدُهُمْ فَيَقُولُ مَا تَرَكْتُهُ حَتَّى فَرَّقْتُ بَيْنَهُ وَبَيْنَ امْرَأَتِهِ - قَالَ - فَيُدْنِيهِ مِنْهُ وَيَقُولُ نِعْمَ أَنْتَ",
-        "fr": "Le diable envoie ses troupes ; il rapproche de lui celui qui dit : « Je ne l'ai pas quitté avant de l'avoir séparé de sa femme. »",
+        "fr": "Iblīs pose son trône sur l'eau puis envoie ses troupes. Le plus proche de lui en rang est celui qui cause le plus grand trouble. L'un d'eux vient et dit : « J'ai fait telle et telle chose. » Il répond : « Tu n'as rien fait. » Puis un autre vient et dit : « Je ne l'ai pas quitté avant de l'avoir séparé de sa femme. » Alors il le rapproche de lui et dit : « Toi, tu es excellent !",
         "ref": "Muslim 2813"
       }
     ],
@@ -484,21 +486,21 @@ export const FICHES_EPOUSE: Fiche[] = [
       },
       {
         "type": "hadith",
-        "ar": "الَّتِي تَسُرُّهُ إِذَا نَظَرَ وَتُطِيعُهُ إِذَا أَمَرَ وَلاَ تُخَالِفُهُ فِي نَفْسِهَا وَمَالِهَا بِمَا يَكْرَهُ",
-        "fr": "La meilleure femme est celle qui le réjouit quand il la regarde, lui obéit quand il demande et ne le contrarie pas, ni dans sa personne ni dans son bien, par ce qu'il déteste.",
+        "ar": "قِيلَ لِرَسُولِ اللَّهِ صلى الله عليه وسلم أَىُّ النِّسَاءِ خَيْرٌ قَالَ الَّتِي تَسُرُّهُ إِذَا نَظَرَ وَتُطِيعُهُ إِذَا أَمَرَ وَلاَ تُخَالِفُهُ فِي نَفْسِهَا وَمَالِهَا بِمَا يَكْرَهُ",
+        "fr": "On demanda au Messager d'Allah ﷺ : « Quelle est la meilleure des femmes ? » Il dit : « Celle qui réjouit son mari quand il la regarde, lui obéit quand il demande et ne le contrarie pas, ni dans sa personne ni dans son bien, par ce qu'il déteste.",
         "ref": "an-Nasāʾī 3231",
         "grade": "ḥasan ṣaḥīḥ (al-Albānī)"
       },
       {
         "type": "hadith",
-        "ar": "أَمْهِلُوا حَتَّى تَدْخُلُوا لَيْلاً ـ أَىْ عِشَاءً ـ لِكَىْ تَمْتَشِطَ الشَّعِثَةُ وَتَسْتَحِدَّ الْمُغِيبَةُ",
-        "fr": "Attendez d'entrer le soir, pour que celle qui est décoiffée se coiffe et que celle dont le mari était absent se prépare.",
+        "ar": "قَفَلْنَا مَعَ النَّبِيِّ صلى الله عليه وسلم مِنْ غَزْوَةٍ فَتَعَجَّلْتُ عَلَى بَعِيرٍ لِي قَطُوفٍ، فَلَحِقَنِي رَاكِبٌ مِنْ خَلْفِي، فَنَخَسَ بَعِيرِي بِعَنَزَةٍ كَانَتْ مَعَهُ، فَانْطَلَقَ بَعِيرِي كَأَجْوَدِ مَا أَنْتَ رَاءٍ مِنَ الإِبِلِ، فَإِذَا النَّبِيُّ صلى الله عليه وسلم فَقَالَ مَا يُعْجِلُكَ. قُلْتُ كُنْتُ حَدِيثَ عَهْدٍ بِعُرُسٍ. قَالَ بِكْرًا أَمْ ثَيِّبًا. قُلْتُ ثَيِّبٌ. قَالَ فَهَلاَّ جَارِيَةً تُلاَعِبُهَا وَتُلاَعِبُكَ. قَالَ فَلَمَّا ذَهَبْنَا لِنَدْخُلَ قَالَ أَمْهِلُوا حَتَّى تَدْخُلُوا لَيْلاً ـ أَىْ عِشَاءً ـ لِكَىْ تَمْتَشِطَ الشَّعِثَةُ وَتَسْتَحِدَّ الْمُغِيبَةُ",
+        "fr": "Jābir dit : « Nous revenions d'une expédition avec le Prophète ﷺ et je me hâtais sur un chameau lent. Un cavalier me rejoignit par derrière et piqua mon chameau de sa lance courte : il partit comme le meilleur chameau que tu puisses voir. C'était le Prophète ﷺ. Il dit : “Qu'est-ce qui te presse ?” Je dis : “Je suis jeune marié.” Il dit : “Une vierge ou une femme déjà mariée ?” — “Une femme déjà mariée.” Il dit : “Pourquoi pas une jeune fille, avec qui tu jouerais et qui jouerait avec toi ?” Quand nous allions entrer, il dit : “Attendez d'entrer de nuit — c'est-à-dire le soir —, pour que la femme décoiffée se coiffe et que celle dont le mari était absent se prépare.” »",
         "ref": "al-Bukhārī 5079"
       },
       {
         "type": "hadith",
-        "ar": "لاَ طَاعَةَ فِي مَعْصِيَةٍ، إِنَّمَا الطَّاعَةُ فِي الْمَعْرُوفِ",
-        "fr": "Pas d'obéissance dans un péché : on n'obéit que dans le convenable.",
+        "ar": "بَعَثَ جَيْشًا وَأَمَّرَ عَلَيْهِمْ رَجُلاً، فَأَوْقَدَ نَارًا وَقَالَ ادْخُلُوهَا. فَأَرَادُوا أَنْ يَدْخُلُوهَا، وَقَالَ آخَرُونَ إِنَّمَا فَرَرْنَا مِنْهَا، فَذَكَرُوا لِلنَّبِيِّ صلى الله عليه وسلم فَقَالَ لِلَّذِينَ أَرَادُوا أَنْ يَدْخُلُوهَا لَوْ دَخَلُوهَا لَمْ يَزَالُوا فِيهَا إِلَى يَوْمِ الْقِيَامَةِ. وَقَالَ لِلآخَرِينَ لاَ طَاعَةَ فِي مَعْصِيَةٍ، إِنَّمَا الطَّاعَةُ فِي الْمَعْرُوفِ",
+        "fr": "ʿAlī : le Prophète ﷺ envoya une troupe et lui donna pour chef un homme. Celui-ci alluma un feu et dit : « Entrez-y ! » Certains voulurent y entrer ; d'autres dirent : « C'est justement le feu que nous avons fui. » On le rapporta au Prophète ﷺ, qui dit à ceux qui avaient voulu y entrer : « S'ils y étaient entrés, ils n'en seraient pas sortis jusqu'au Jour de la résurrection. » Et il dit aux autres : « Pas d'obéissance dans un péché : on n'obéit que dans le convenable.",
         "ref": "al-Bukhārī 7257"
       }
     ],
@@ -597,8 +599,8 @@ export const FICHES_EPOUSE: Fiche[] = [
     "preuves": [
       {
         "type": "hadith",
-        "ar": "خَيْرُ نِسَائِكُمُ الوَدُودُ الوَلُودُ المُوَاتِيَةُ المُوَاسِيَةُ، إِذَا اتَّقَيْنَ اللهَ",
-        "fr": "La meilleure de vos femmes est l'affectueuse, féconde, conciliante, qui soutient, si elle craint Allah.",
+        "ar": "خَيْرُ نِسَائِكُمُ الوَدُودُ الوَلُودُ المُوَاتِيَةُ المُوَاسِيَةُ، إِذَا اتَّقَيْنَ اللهَ، وَشَرُّ نِسَائِكُمُ المُتَبَرِّجَاتُ المُتَخَيِّلَاتُ، وَهُنَّ المُنَافِقَاتُ، لَا يَدْخُلُ الجَنَّةَ مِنْهُنَّ إِلَّا مِثْلُ الغُرَابِ الأَعْصَمِ",
+        "fr": "La meilleure de vos femmes est l'affectueuse, féconde, conciliante, qui soutient, si elles craignent Allah. Et les pires de vos femmes sont celles qui exhibent leurs parures, les orgueilleuses : ce sont les hypocrites, et il n'entre au Paradis parmi elles qu'aussi peu qu'il y a de corbeaux à patte blanche.",
         "ref": "al-Bayhaqī 7/82",
         "grade": "ṣaḥīḥ (al-Albānī, cité dans le livret, p. 19)"
       },
@@ -691,8 +693,8 @@ export const FICHES_EPOUSE: Fiche[] = [
     "preuves": [
       {
         "type": "hadith",
-        "ar": "انْظُرِي أَيْنَ أَنْتِ مِنْهُ؛ فَإِنَّهُ جَنَّتُكِ وَنَارُكِ",
-        "fr": "Regarde où tu en es avec lui : il est ton Paradis et ton Feu.",
+        "ar": "أَنَّ عَمَّةً لَهُ أَتَتِ النَّبِيَّ صلى الله عليه وسلم فِي حَاجَةٍ، فَفَرَغَتْ مِنْ حَاجَتِهَا، فَقَالَ لَهَا النَّبِيُّ صلى الله عليه وسلم: أَذَاتُ زَوْجٍ أَنْتِ؟ قَالَتْ: نَعَمْ، قَالَ: كَيْفَ أَنْتِ لَهُ؟ قَالَتْ: مَا آلُوهُ إِلَّا مَا عَجَزْتُ عَنْهُ، قَالَ: فَانْظُرِي أَيْنَ أَنْتِ مِنْهُ، فَإِنَّمَا هُوَ جَنَّتُكِ وَنَارُكِ",
+        "fr": "Ḥuṣayn ibn Miḥṣan rapporte qu'une de ses tantes vint voir le Prophète ﷺ pour une affaire. Quand elle eut fini, il lui demanda : « As-tu un mari ? » — « Oui. » — « Comment es-tu avec lui ? » — « Je ne néglige rien envers lui, sauf ce que je ne peux pas faire. » Il dit : « Regarde où tu en es avec lui, car il est ton Paradis et ton Feu.",
         "ref": "an-Nasāʾī (al-Kubrā) 8913, Aḥmad 19003",
         "grade": "ṣaḥīḥ (al-Albānī, cité dans le livret, p. 25)"
       },
@@ -852,8 +854,8 @@ export const FICHES_EPOUSE: Fiche[] = [
       },
       {
         "type": "hadith",
-        "ar": "يَكْفُرْنَ الْعَشِيرَ، وَيَكْفُرْنَ الإِحْسَانَ، لَوْ أَحْسَنْتَ إِلَى إِحْدَاهُنَّ الدَّهْرَ ثُمَّ رَأَتْ مِنْكَ شَيْئًا قَالَتْ مَا رَأَيْتُ مِنْكَ خَيْرًا قَطُّ",
-        "fr": "On m'a montré le Feu, et la plupart de ses habitants étaient des femmes qui renient : elles renient le compagnon et renient le bienfait. Si tu fais du bien à l'une d'elles toute une vie puis qu'elle voit de toi une chose, elle dit : je n'ai jamais vu de bien de toi.",
+        "ar": "أُرِيتُ النَّارَ فَإِذَا أَكْثَرُ أَهْلِهَا النِّسَاءُ يَكْفُرْنَ. قِيلَ أَيَكْفُرْنَ بِاللَّهِ قَالَ يَكْفُرْنَ الْعَشِيرَ، وَيَكْفُرْنَ الإِحْسَانَ، لَوْ أَحْسَنْتَ إِلَى إِحْدَاهُنَّ الدَّهْرَ ثُمَّ رَأَتْ مِنْكَ شَيْئًا قَالَتْ مَا رَأَيْتُ مِنْكَ خَيْرًا قَطُّ",
+        "fr": "On m'a montré le Feu, et la plupart de ses habitants étaient des femmes qui renient. » On demanda : « Renient-elles Allah ? » Il dit : « Elles renient le mari et renient le bienfait. Si tu fais du bien à l'une d'elles toute une vie, puis qu'elle voit de toi une chose, elle dit : je n'ai jamais vu de toi aucun bien.",
         "ref": "al-Bukhārī 29"
       }
     ],
@@ -1001,7 +1003,7 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "hadith",
         "ar": "إِنَّ مِنْ أَشَرِّ النَّاسِ عِنْدَ اللَّهِ مَنْزِلَةً يَوْمَ الْقِيَامَةِ الرَّجُلَ يُفْضِي إِلَى امْرَأَتِهِ وَتُفْضِي إِلَيْهِ ثُمَّ يَنْشُرُ سِرَّهَا",
-        "fr": "Parmi les pires des gens auprès d'Allah au Jour de la résurrection : l'homme qui a des rapports avec sa femme, elle avec lui, puis qui divulgue son secret.",
+        "fr": "Parmi les gens qui auront la pire place auprès d'Allah au Jour de la résurrection : l'homme qui s'unit à sa femme et elle à lui, puis qui divulgue son secret.",
         "ref": "Muslim 1437"
       }
     ],
@@ -1090,7 +1092,7 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "hadith",
         "ar": "صِنْفَانِ مِنْ أَهْلِ النَّارِ لَمْ أَرَهُمَا قَوْمٌ مَعَهُمْ سِيَاطٌ كَأَذْنَابِ الْبَقَرِ يَضْرِبُونَ بِهَا النَّاسَ وَنِسَاءٌ كَاسِيَاتٌ عَارِيَاتٌ مُمِيلاَتٌ مَائِلاَتٌ رُءُوسُهُنَّ كَأَسْنِمَةِ الْبُخْتِ الْمَائِلَةِ لاَ يَدْخُلْنَ الْجَنَّةَ وَلاَ يَجِدْنَ رِيحَهَا وَإِنَّ رِيحَهَا لَيُوجَدُ مِنْ مَسِيرَةِ كَذَا وَكَذَا",
-        "fr": "Deux sortes de gens du Feu que je n'ai pas vus : (…) et des femmes vêtues et pourtant nues…",
+        "fr": "Il y a deux sortes de gens du Feu que je n'ai pas vues : des gens avec des fouets semblables à des queues de vaches, avec lesquels ils frappent les gens ; et des femmes vêtues et pourtant nues, qui font pencher et qui penchent, la tête comme la bosse inclinée d'un chameau. Elles n'entreront pas au Paradis et n'en sentiront pas l'odeur, alors que son odeur se sent à telle et telle distance.",
         "ref": "Muslim 2128"
       },
       {
@@ -1113,8 +1115,8 @@ export const FICHES_EPOUSE: Fiche[] = [
       },
       {
         "type": "hadith",
-        "ar": "لاَ يَخْلُوَنَّ رَجُلٌ بِامْرَأَةٍ إِلاَّ مَعَ ذِي مَحْرَمٍ",
-        "fr": "Qu'aucun homme ne reste seul avec une femme, sauf en présence d'un maḥram.",
+        "ar": "لاَ يَخْلُوَنَّ رَجُلٌ بِامْرَأَةٍ إِلاَّ مَعَ ذِي مَحْرَمٍ. فَقَامَ رَجُلٌ فَقَالَ يَا رَسُولَ اللَّهِ امْرَأَتِي خَرَجَتْ حَاجَّةً وَاكْتُتِبْتُ فِي غَزْوَةِ كَذَا وَكَذَا. قَالَ ارْجِعْ فَحُجَّ مَعَ امْرَأَتِكَ",
+        "fr": "Qu'aucun homme ne reste seul avec une femme, sauf en présence d'un maḥram. » Un homme se leva et dit : « Ô Messager d'Allah, ma femme est partie pour le pèlerinage et je suis inscrit pour telle expédition. » Il dit : « Retourne et fais le pèlerinage avec ta femme.",
         "ref": "al-Bukhārī 5233"
       },
       {
@@ -1381,14 +1383,14 @@ export const FICHES_EPOUSE: Fiche[] = [
       {
         "type": "hadith",
         "ar": "رَحِمَ اللَّهُ رَجُلاً قَامَ مِنَ اللَّيْلِ فَصَلَّى وَأَيْقَظَ امْرَأَتَهُ فَإِنْ أَبَتْ نَضَحَ فِي وَجْهِهَا الْمَاءَ رَحِمَ اللَّهُ امْرَأَةً قَامَتْ مِنَ اللَّيْلِ فَصَلَّتْ وَأَيْقَظَتْ زَوْجَهَا فَإِنْ أَبَى نَضَحَتْ فِي وَجْهِهِ الْمَاءَ",
-        "fr": "Qu'Allah fasse miséricorde à l'homme qui prie la nuit et réveille sa femme (…), et à la femme qui prie la nuit et réveille son mari…",
+        "fr": "Qu'Allah fasse miséricorde à un homme qui se lève la nuit, prie et réveille sa femme, et qui, si elle refuse, lui asperge le visage d'eau. Qu'Allah fasse miséricorde à une femme qui se lève la nuit, prie et réveille son mari, et qui, s'il refuse, lui asperge le visage d'eau.",
         "ref": "Abū Dāwūd 1308",
         "grade": "ḥasan ṣaḥīḥ (al-Albānī)"
       },
       {
         "type": "hadith",
-        "ar": "أَلاَ أَدُلُّكُمَا عَلَى خَيْرٍ مِمَّا سَأَلْتُمَا، إِذَا أَخَذْتُمَا مَضَاجِعَكُمَا ـ أَوْ أَوَيْتُمَا إِلَى فِرَاشِكُمَا ـ فَسَبِّحَا ثَلاَثًا وَثَلاَثِينَ، وَاحْمَدَا ثَلاَثًا وَثَلاَثِينَ، وَكَبِّرَا أَرْبَعًا وَثَلاَثِينَ، فَهْوَ خَيْرٌ لَكُمَا مِنْ خَادِمٍ",
-        "fr": "En vous couchant, dites trente-trois fois « subḥān Allāh », trente-trois fois « al-ḥamdu lillāh » et trente-quatre fois « Allāhu akbar » : c'est meilleur pour vous qu'un serviteur.",
+        "ar": "أَنَّ فَاطِمَةَ ـ عَلَيْهِمَا السَّلاَمُ ـ أَتَتِ النَّبِيَّ صلى الله عليه وسلم تَشْكُو إِلَيْهِ مَا تَلْقَى فِي يَدِهَا مِنَ الرَّحَى، وَبَلَغَهَا أَنَّهُ جَاءَهُ رَقِيقٌ فَلَمْ تُصَادِفْهُ، فَذَكَرَتْ ذَلِكَ لِعَائِشَةَ، فَلَمَّا جَاءَ أَخْبَرَتْهُ عَائِشَةُ ـ قَالَ ـ فَجَاءَنَا وَقَدْ أَخَذْنَا مَضَاجِعَنَا، فَذَهَبْنَا نَقُومُ فَقَالَ عَلَى مَكَانِكُمَا. فَجَاءَ فَقَعَدَ بَيْنِي وَبَيْنَهَا حَتَّى وَجَدْتُ بَرْدَ قَدَمَيْهِ عَلَى بَطْنِي فَقَالَ أَلاَ أَدُلُّكُمَا عَلَى خَيْرٍ مِمَّا سَأَلْتُمَا، إِذَا أَخَذْتُمَا مَضَاجِعَكُمَا ـ أَوْ أَوَيْتُمَا إِلَى فِرَاشِكُمَا ـ فَسَبِّحَا ثَلاَثًا وَثَلاَثِينَ، وَاحْمَدَا ثَلاَثًا وَثَلاَثِينَ، وَكَبِّرَا أَرْبَعًا وَثَلاَثِينَ، فَهْوَ خَيْرٌ لَكُمَا مِنْ خَادِمٍ",
+        "fr": "ʿAlī : Fāṭima — que la paix soit sur eux — vint voir le Prophète ﷺ pour se plaindre de ce que la meule faisait à ses mains ; elle avait appris qu'il lui était arrivé des serviteurs, mais elle ne le trouva pas et en parla à ʿĀʾisha. Quand il rentra, ʿĀʾisha l'informa. Il vint chez nous alors que nous étions couchés ; nous voulûmes nous lever, mais il dit : « Restez à votre place. » Il s'assit entre elle et moi, au point que je sentis la fraîcheur de ses pieds sur mon ventre, et dit : « Voulez-vous que je vous indique mieux que ce que vous avez demandé ? Quand vous vous couchez, dites trente-trois fois “subḥān Allāh”, trente-trois fois “al-ḥamdu lillāh” et trente-quatre fois “Allāhu akbar” : c'est meilleur pour vous qu'un serviteur.",
         "ref": "al-Bukhārī 5361"
       },
       {

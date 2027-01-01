@@ -270,6 +270,7 @@ function Liste({ titre, points, eviter }: { titre: string; points: Point[]; evit
                 {p.ar}
               </p>
             )}
+            {p.trad && <p className="mb-1 text-sm">{entreGuillemets(p.trad)}</p>}
             <p className="text-sm text-foreground/80">{p.detail}</p>
             {(p.ref || p.page) && (
               <p className="text-xs text-muted-foreground">{[p.ref, p.page].filter(Boolean).join(" · ")}</p>
@@ -279,6 +280,15 @@ function Liste({ titre, points, eviter }: { titre: string; points: Point[]; evit
       </ul>
     </section>
   );
+}
+
+/** Complète les « » d'une traduction : le récit qui cite déjà les paroles reste tel quel. */
+function entreGuillemets(texte: string) {
+  const marques = texte.match(/[«»]/g);
+  if (!marques) return `« ${texte} »`;
+  const debut = marques[0] === "»" ? "« " : "";
+  const fin = marques[marques.length - 1] === "«" ? " »" : "";
+  return debut + texte + fin;
 }
 
 function PreuveTexte({ preuve }: { preuve: Preuve }) {
@@ -305,7 +315,7 @@ function PreuveTexte({ preuve }: { preuve: Preuve }) {
         </p>
       )}
       <p className="mt-1 text-sm leading-relaxed">
-        {preuve.fr.startsWith("«") ? preuve.fr : `« ${preuve.fr} »`}
+        {entreGuillemets(preuve.fr)}
       </p>
       <p className="mt-1 text-xs text-muted-foreground">
         {preuve.ref}

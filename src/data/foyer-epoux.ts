@@ -26,15 +26,15 @@ export const FICHES_EPOUX: Fiche[] = [
       },
       {
         "type": "hadith",
-        "ar": "أَنْ تُطْعِمَهَا إِذَا طَعِمْتَ وَتَكْسُوَهَا إِذَا اكْتَسَيْتَ - أَوِ اكْتَسَبْتَ - وَلاَ تَضْرِبِ الْوَجْهَ وَلاَ تُقَبِّحْ وَلاَ تَهْجُرْ إِلاَّ فِي الْبَيْتِ",
-        "fr": "Que tu la nourrisses quand tu te nourris, que tu l'habilles quand tu t'habilles, que tu ne frappes pas le visage, que tu ne l'enlaidisses pas, et que tu ne t'écartes d'elle qu'à l'intérieur de la maison.",
+        "ar": "قُلْتُ يَا رَسُولَ اللَّهِ مَا حَقُّ زَوْجَةِ أَحَدِنَا عَلَيْهِ قَالَ أَنْ تُطْعِمَهَا إِذَا طَعِمْتَ وَتَكْسُوَهَا إِذَا اكْتَسَيْتَ - أَوِ اكْتَسَبْتَ - وَلاَ تَضْرِبِ الْوَجْهَ وَلاَ تُقَبِّحْ وَلاَ تَهْجُرْ إِلاَّ فِي الْبَيْتِ",
+        "fr": "Muʿāwiya al-Qushayrī dit : « Ô Messager d'Allah, quel est le droit de l'épouse de l'un de nous sur lui ? » Il dit : « Que tu la nourrisses quand tu te nourris, que tu l'habilles quand tu t'habilles (ou : quand tu gagnes), que tu ne frappes pas le visage, que tu ne l'insultes pas, et que tu ne t'écartes d'elle qu'à l'intérieur de la maison.",
         "ref": "Abū Dāwūd 2142",
         "grade": "ḥasan ṣaḥīḥ (al-Albānī)"
       },
       {
         "type": "hadith",
-        "ar": "وَلَهُنَّ عَلَيْكُمْ رِزْقُهُنَّ وَكِسْوَتُهُنَّ بِالْمَعْرُوفِ",
-        "fr": "Elles ont sur vous le droit d'être nourries et vêtues convenablement.",
+        "ar": "فَاتَّقُوا اللَّهَ فِي النِّسَاءِ فَإِنَّكُمْ أَخَذْتُمُوهُنَّ بِأَمَانِ اللَّهِ وَاسْتَحْلَلْتُمْ فُرُوجَهُنَّ بِكَلِمَةِ اللَّهِ وَلَكُمْ عَلَيْهِنَّ أَنْ لاَ يُوطِئْنَ فُرُشَكُمْ أَحَدًا تَكْرَهُونَهُ. فَإِنْ فَعَلْنَ ذَلِكَ فَاضْرِبُوهُنَّ ضَرْبًا غَيْرَ مُبَرِّحٍ وَلَهُنَّ عَلَيْكُمْ رِزْقُهُنَّ وَكِسْوَتُهُنَّ بِالْمَعْرُوفِ",
+        "fr": "« Craignez Allah au sujet des femmes : vous les avez prises comme un dépôt confié par Allah, et l'intimité avec elles vous est devenue licite par la parole d'Allah. Vous avez sur elles le droit qu'elles ne laissent entrer chez vous personne que vous détestez ; si elles le font, corrigez-les sans violence. Et elles ont sur vous le droit d'être nourries et vêtues convenablement. » (Extrait du sermon d'adieu. En France, frapper son conjoint est un délit.)",
         "ref": "Muslim 1218"
       }
     ],
@@ -105,28 +105,28 @@ export const FICHES_EPOUX: Fiche[] = [
     "preuves": [
       {
         "type": "hadith",
-        "ar": "خَيْرُكُمْ خَيْرُكُمْ لأَهْلِهِ وَأَنَا خَيْرُكُمْ لأَهْلِي",
-        "fr": "Le meilleur d'entre vous est le meilleur envers sa famille, et je suis le meilleur d'entre vous envers ma famille.",
+        "ar": "خَيْرُكُمْ خَيْرُكُمْ لأَهْلِهِ وَأَنَا خَيْرُكُمْ لأَهْلِي وَإِذَا مَاتَ صَاحِبُكُمْ فَدَعُوهُ",
+        "fr": "Le meilleur d'entre vous est le meilleur envers sa famille, et je suis le meilleur d'entre vous envers ma famille. Et quand votre compagnon meurt, laissez-le (ne dites pas de mal de lui).",
         "ref": "at-Tirmidhī 3895",
         "grade": "ṣaḥīḥ (al-Albānī)"
       },
       {
         "type": "hadith",
         "ar": "أَكْمَلُ الْمُؤْمِنِينَ إِيمَانًا أَحْسَنُهُمْ خُلُقًا وَخِيَارُكُمْ خِيَارُكُمْ لِنِسَائِهِمْ خُلُقًا",
-        "fr": "Les croyants à la foi la plus complète sont ceux qui ont le meilleur caractère, et les meilleurs d'entre vous sont les meilleurs envers leurs femmes.",
+        "fr": "Les croyants à la foi la plus complète sont ceux qui ont le meilleur caractère, et les meilleurs d'entre vous sont ceux qui ont le meilleur caractère envers leurs femmes.",
         "ref": "at-Tirmidhī 1162",
         "grade": "ḥasan ṣaḥīḥ (al-Albānī)"
       },
       {
         "type": "hadith",
-        "ar": "اسْتَوْصُوا بِالنِّسَاءِ خَيْرًا",
-        "fr": "Recommandez-vous de bien traiter les femmes.",
+        "ar": "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلاَ يُؤْذِي جَارَهُ. وَاسْتَوْصُوا بِالنِّسَاءِ خَيْرًا فَإِنَّهُنَّ خُلِقْنَ مِنْ ضِلَعٍ وَإِنَّ أَعْوَجَ شَيْءٍ فِي الضِّلَعِ أَعْلَاهُ فَإِنْ ذَهَبْتَ تُقِيمُهُ كَسَرْتَهُ وَإِنْ تَرَكْتَهُ لَمْ يَزَلْ أَعْوَجَ فَاسْتَوْصُوا بِالنِّسَاءِ خَيْرًا",
+        "fr": "Que celui qui croit en Allah et au Jour dernier ne fasse pas de tort à son voisin. Et recommandez-vous de bien traiter les femmes : elles ont été créées d'une côte, et la partie la plus courbe de la côte est son sommet. Si tu veux la redresser, tu la brises ; si tu la laisses, elle reste courbe. Recommandez-vous donc de bien traiter les femmes.",
         "ref": "al-Bukhārī 5186"
       },
       {
         "type": "hadith",
-        "ar": "فَاتَّقُوا اللَّهَ فِي النِّسَاءِ فَإِنَّكُمْ أَخَذْتُمُوهُنَّ بِأَمَانِ اللَّهِ وَاسْتَحْلَلْتُمْ فُرُوجَهُنَّ بِكَلِمَةِ اللَّهِ",
-        "fr": "Craignez Allah au sujet des femmes : vous les avez prises comme un dépôt confié par Allah.",
+        "ar": "فَاتَّقُوا اللَّهَ فِي النِّسَاءِ فَإِنَّكُمْ أَخَذْتُمُوهُنَّ بِأَمَانِ اللَّهِ وَاسْتَحْلَلْتُمْ فُرُوجَهُنَّ بِكَلِمَةِ اللَّهِ وَلَكُمْ عَلَيْهِنَّ أَنْ لاَ يُوطِئْنَ فُرُشَكُمْ أَحَدًا تَكْرَهُونَهُ. فَإِنْ فَعَلْنَ ذَلِكَ فَاضْرِبُوهُنَّ ضَرْبًا غَيْرَ مُبَرِّحٍ وَلَهُنَّ عَلَيْكُمْ رِزْقُهُنَّ وَكِسْوَتُهُنَّ بِالْمَعْرُوفِ",
+        "fr": "« Craignez Allah au sujet des femmes : vous les avez prises comme un dépôt confié par Allah, et l'intimité avec elles vous est devenue licite par la parole d'Allah. Vous avez sur elles le droit qu'elles ne laissent entrer chez vous personne que vous détestez ; si elles le font, corrigez-les sans violence. Et elles ont sur vous le droit d'être nourries et vêtues convenablement. » (Extrait du sermon d'adieu. En France, frapper son conjoint est un délit.)",
         "ref": "Muslim 1218"
       }
     ],
@@ -185,8 +185,8 @@ export const FICHES_EPOUX: Fiche[] = [
       },
       {
         "type": "hadith",
-        "ar": "لاَ تَغْضَبُ",
-        "fr": "Ne te mets pas en colère.",
+        "ar": "أَنَّ رَجُلاً، قَالَ لِلنَّبِيِّ صلى الله عليه وسلم أَوْصِنِي. قَالَ لاَ تَغْضَبْ. فَرَدَّدَ مِرَارًا، قَالَ لاَ تَغْضَبْ",
+        "fr": "Un homme dit au Prophète ﷺ : « Conseille-moi. » Il dit : « Ne te mets pas en colère. » L'homme répéta sa demande plusieurs fois, et il disait : « Ne te mets pas en colère.",
         "ref": "al-Bukhārī 6116"
       },
       {
@@ -197,20 +197,20 @@ export const FICHES_EPOUX: Fiche[] = [
       },
       {
         "type": "hadith",
-        "ar": "مَا ضَرَبَ رَسُولُ اللَّهِ صلى الله عليه وسلم شَيْئًا قَطُّ بِيَدِهِ وَلاَ امْرَأَةً وَلاَ خَادِمًا",
-        "fr": "Le Messager d'Allah ﷺ n'a jamais rien frappé de sa main, ni femme ni serviteur (sauf au combat dans la voie d'Allah, ajoute le hadith).",
+        "ar": "مَا ضَرَبَ رَسُولُ اللَّهِ صلى الله عليه وسلم شَيْئًا قَطُّ بِيَدِهِ وَلاَ امْرَأَةً وَلاَ خَادِمًا إِلاَّ أَنْ يُجَاهِدَ فِي سَبِيلِ اللَّهِ وَمَا نِيلَ مِنْهُ شَىْءٌ قَطُّ فَيَنْتَقِمَ مِنْ صَاحِبِهِ إِلاَّ أَنْ يُنْتَهَكَ شَىْءٌ مِنْ مَحَارِمِ اللَّهِ فَيَنْتَقِمَ لِلَّهِ عَزَّ وَجَلَّ",
+        "fr": "ʿĀʾisha dit : « Le Messager d'Allah ﷺ n'a jamais rien frappé de sa main, ni femme ni serviteur, sauf en combattant dans le sentier d'Allah. Et jamais, ayant subi un tort, il ne s'est vengé de son auteur, sauf si un interdit d'Allah était violé : il punissait alors pour Allah, Puissant et Majestueux. »",
         "ref": "Muslim 2328"
       },
       {
         "type": "hadith",
-        "ar": "لاَ يَجْلِدُ أَحَدُكُمُ امْرَأَتَهُ",
-        "fr": "Que nul d'entre vous ne fouette sa femme comme on fouette un esclave.",
+        "ar": "لاَ يَجْلِدُ أَحَدُكُمُ امْرَأَتَهُ جَلْدَ الْعَبْدِ، ثُمَّ يُجَامِعُهَا فِي آخِرِ الْيَوْمِ",
+        "fr": "Que nul d'entre vous ne fouette sa femme comme on fouette un esclave, pour ensuite s'unir à elle à la fin de la journée.",
         "ref": "al-Bukhārī 5204"
       },
       {
         "type": "hadith",
-        "ar": "لَيْسَ أُولَئِكَ بِخِيَارِكُمْ",
-        "fr": "Ceux-là (qui frappent leurs femmes) ne sont pas les meilleurs d'entre vous.",
+        "ar": "لاَ تَضْرِبُوا إِمَاءَ اللَّهِ. فَجَاءَ عُمَرُ إِلَى رَسُولِ اللَّهِ صلى الله عليه وسلم فَقَالَ ذَئِرْنَ النِّسَاءُ عَلَى أَزْوَاجِهِنَّ. فَرَخَّصَ فِي ضَرْبِهِنَّ فَأَطَافَ بِآلِ رَسُولِ اللَّهِ صلى الله عليه وسلم نِسَاءٌ كَثِيرٌ يَشْكُونَ أَزْوَاجَهُنَّ فَقَالَ النَّبِيُّ صلى الله عليه وسلم لَقَدْ طَافَ بِآلِ مُحَمَّدٍ نِسَاءٌ كَثِيرٌ يَشْكُونَ أَزْوَاجَهُنَّ لَيْسَ أُولَئِكَ بِخِيَارِكُمْ",
+        "fr": "Le Messager d'Allah ﷺ dit : « Ne frappez pas les servantes d'Allah. » ʿUmar vint lui dire : « Les femmes sont devenues hardies envers leurs maris. » Il permit alors de les frapper, et beaucoup de femmes vinrent autour de la famille du Messager d'Allah ﷺ se plaindre de leurs maris. Le Prophète ﷺ dit : « Beaucoup de femmes sont venues autour de la famille de Muḥammad se plaindre de leurs maris : ceux-là ne sont pas les meilleurs d'entre vous.",
         "ref": "Abū Dāwūd 2146",
         "grade": "ṣaḥīḥ (al-Albānī)"
       }
@@ -267,7 +267,7 @@ export const FICHES_EPOUX: Fiche[] = [
       {
         "type": "hadith",
         "ar": "أَكْمَلُ الْمُؤْمِنِينَ إِيمَانًا أَحْسَنُهُمْ خُلُقًا وَخِيَارُكُمْ خِيَارُكُمْ لِنِسَائِهِمْ خُلُقًا",
-        "fr": "Les croyants à la foi la plus complète sont ceux qui ont le meilleur caractère, et les meilleurs d'entre vous sont les meilleurs envers leurs femmes.",
+        "fr": "Les croyants à la foi la plus complète sont ceux qui ont le meilleur caractère, et les meilleurs d'entre vous sont ceux qui ont le meilleur caractère envers leurs femmes.",
         "ref": "at-Tirmidhī 1162",
         "grade": "ḥasan ṣaḥīḥ (al-Albānī)"
       },
@@ -334,21 +334,21 @@ export const FICHES_EPOUX: Fiche[] = [
     "preuves": [
       {
         "type": "hadith",
-        "ar": "هَذِهِ بِتِلْكَ السَّبْقَةِ",
-        "fr": "Cette course-ci compense la précédente.",
+        "ar": "أَنَّهَا كَانَتْ مَعَ النَّبِيِّ صلى الله عليه وسلم فِي سَفَرٍ قَالَتْ فَسَابَقْتُهُ فَسَبَقْتُهُ عَلَى رِجْلَىَّ فَلَمَّا حَمَلْتُ اللَّحْمَ سَابَقْتُهُ فَسَبَقَنِي فَقَالَ هَذِهِ بِتِلْكَ السَّبْقَةِ",
+        "fr": "ʿĀʾisha était avec le Prophète ﷺ en voyage. Elle dit : « Je fis la course avec lui à pied et je le devançai. Plus tard, quand j'eus pris du poids, je refis la course avec lui et il me devança. Il dit : “Celle-ci compense la précédente.” »",
         "ref": "Abū Dāwūd 2578",
         "grade": "ṣaḥīḥ (al-Albānī)"
       },
       {
         "type": "hadith",
-        "ar": "يَسْتُرُنِي بِرِدَائِهِ، وَأَنَا أَنْظُرُ إِلَى الْحَبَشَةِ يَلْعَبُونَ فِي الْمَسْجِدِ، حَتَّى أَكُونَ أَنَا الَّذِي أَسْأَمُ، فَاقْدُرُوا قَدْرَ الْجَارِيَةِ الْحَدِيثَةِ السِّنِّ الْحَرِيصَةِ عَلَى اللَّهْوِ‏",
-        "fr": "ʿĀʾisha : le Prophète ﷺ me couvrait de son vêtement pendant que je regardais les Abyssins jouer dans la mosquée, jusqu'à ce que je me lasse.",
+        "ar": "رَأَيْتُ النَّبِيَّ صلى الله عليه وسلم يَسْتُرُنِي بِرِدَائِهِ، وَأَنَا أَنْظُرُ إِلَى الْحَبَشَةِ يَلْعَبُونَ فِي الْمَسْجِدِ، حَتَّى أَكُونَ أَنَا الَّذِي أَسْأَمُ، فَاقْدُرُوا قَدْرَ الْجَارِيَةِ الْحَدِيثَةِ السِّنِّ الْحَرِيصَةِ عَلَى اللَّهْوِ",
+        "fr": "ʿĀʾisha dit : « J'ai vu le Prophète ﷺ me cacher avec son vêtement pendant que je regardais les Abyssins jouer dans la mosquée, jusqu'à ce que ce soit moi qui me lasse. Mesurez donc ce qu'il faut de temps à une toute jeune femme qui aime le jeu. »",
         "ref": "al-Bukhārī 5236"
       },
       {
         "type": "hadith",
         "ar": "كُنْتُ لَكِ كَأَبِي زَرْعٍ لأُمِّ زَرْعٍ",
-        "fr": "Je suis pour toi comme Abū Zarʿ fut pour Umm Zarʿ.",
+        "fr": "« Je suis pour toi comme Abū Zarʿ fut pour Umm Zarʿ. » (Parole dite à ʿĀʾisha, à la fin du long récit des onze femmes.)",
         "ref": "al-Bukhārī 5189"
       }
     ],
@@ -415,19 +415,19 @@ export const FICHES_EPOUX: Fiche[] = [
       {
         "type": "hadith",
         "ar": "كُنْتُ لَكِ كَأَبِي زَرْعٍ لأُمِّ زَرْعٍ",
-        "fr": "Après avoir écouté le long récit de ʿĀʾisha, le Prophète ﷺ dit : « Je suis pour toi comme Abū Zarʿ fut pour Umm Zarʿ. »",
+        "fr": "« Je suis pour toi comme Abū Zarʿ fut pour Umm Zarʿ. » (Parole dite à ʿĀʾisha, à la fin du long récit des onze femmes.)",
         "ref": "al-Bukhārī 5189"
       },
       {
         "type": "hadith",
-        "ar": "اخْرُجْ ثُمَّ لاَ تُكَلِّمْ أَحَدًا مِنْهُمْ كَلِمَةً حَتَّى تَنْحَرَ بُدْنَكَ، وَتَدْعُوَ حَالِقَكَ فَيَحْلِقَكَ‏",
-        "fr": "Conseil d'Umm Salama à al-Ḥudaybiya : « Sors et ne dis un mot à personne avant d'avoir sacrifié et fait raser ta tête. » Le Prophète ﷺ le suivit.",
+        "ar": "فَلَمَّا فَرَغَ مِنْ قَضِيَّةِ الْكِتَابِ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم لأَصْحَابِهِ قُومُوا فَانْحَرُوا، ثُمَّ احْلِقُوا. قَالَ فَوَاللَّهِ مَا قَامَ مِنْهُمْ رَجُلٌ حَتَّى قَالَ ذَلِكَ ثَلاَثَ مَرَّاتٍ، فَلَمَّا لَمْ يَقُمْ مِنْهُمْ أَحَدٌ دَخَلَ عَلَى أُمِّ سَلَمَةَ، فَذَكَرَ لَهَا مَا لَقِيَ مِنَ النَّاسِ. فَقَالَتْ أُمُّ سَلَمَةَ يَا نَبِيَّ اللَّهِ، أَتُحِبُّ ذَلِكَ اخْرُجْ ثُمَّ لاَ تُكَلِّمْ أَحَدًا مِنْهُمْ كَلِمَةً حَتَّى تَنْحَرَ بُدْنَكَ، وَتَدْعُوَ حَالِقَكَ فَيَحْلِقَكَ. فَخَرَجَ فَلَمْ يُكَلِّمْ أَحَدًا مِنْهُمْ، حَتَّى فَعَلَ ذَلِكَ نَحَرَ بُدْنَهُ، وَدَعَا حَالِقَهُ فَحَلَقَهُ. فَلَمَّا رَأَوْا ذَلِكَ، قَامُوا فَنَحَرُوا، وَجَعَلَ بَعْضُهُمْ يَحْلِقُ بَعْضًا، حَتَّى كَادَ بَعْضُهُمْ يَقْتُلُ بَعْضًا غَمًّا",
+        "fr": "Quand le traité (d'al-Ḥudaybiya) fut rédigé, le Messager d'Allah ﷺ dit à ses Compagnons : « Levez-vous, sacrifiez puis rasez-vous. » Par Allah, aucun ne se leva, bien qu'il l'eût dit trois fois. Comme personne ne se levait, il entra chez Umm Salama et lui raconta ce qu'il rencontrait chez les gens. Umm Salama dit : « Prophète d'Allah, le souhaites-tu ? Sors, ne dis un mot à aucun d'eux avant d'avoir égorgé tes bêtes et appelé ton barbier pour qu'il te rase. » Il sortit, ne parla à personne jusqu'à ce qu'il l'eût fait : il égorgea ses bêtes et appela son barbier, qui le rasa. Voyant cela, ils se levèrent, sacrifièrent et se rasèrent les uns les autres, au point de presque se bousculer à mort de chagrin.",
         "ref": "al-Bukhārī 2731"
       },
       {
         "type": "hadith",
-        "ar": "إِذَا تَكَلَّمَ بِكَلِمَةٍ أَعَادَهَا ثَلاَثًا حَتَّى تُفْهَمَ عَنْهُ",
-        "fr": "Quand il disait une parole, il la répétait trois fois pour qu'on la comprenne.",
+        "ar": "أَنَّهُ كَانَ إِذَا تَكَلَّمَ بِكَلِمَةٍ أَعَادَهَا ثَلاَثًا حَتَّى تُفْهَمَ عَنْهُ، وَإِذَا أَتَى عَلَى قَوْمٍ فَسَلَّمَ عَلَيْهِمْ سَلَّمَ عَلَيْهِمْ ثَلاَثًا",
+        "fr": "Anas rapporte que le Prophète ﷺ, quand il disait une parole, la répétait trois fois pour qu'on la comprenne ; et quand il arrivait auprès de gens et les saluait, il les saluait trois fois.",
         "ref": "al-Bukhārī 95"
       }
     ],
@@ -489,14 +489,14 @@ export const FICHES_EPOUX: Fiche[] = [
     "preuves": [
       {
         "type": "hadith",
-        "ar": "كَانَ يَكُونُ فِي مِهْنَةِ أَهْلِهِ ـ تَعْنِي خِدْمَةَ أَهْلِهِ ـ فَإِذَا حَضَرَتِ الصَّلاَةُ خَرَجَ إِلَى الصَّلاَةِ‏",
-        "fr": "ʿĀʾisha : il était au service de sa famille, et quand venait la prière, il sortait prier.",
+        "ar": "سَأَلْتُ عَائِشَةَ مَا كَانَ النَّبِيُّ صلى الله عليه وسلم يَصْنَعُ فِي بَيْتِهِ قَالَتْ كَانَ يَكُونُ فِي مِهْنَةِ أَهْلِهِ ـ تَعْنِي خِدْمَةَ أَهْلِهِ ـ فَإِذَا حَضَرَتِ الصَّلاَةُ خَرَجَ إِلَى الصَّلاَةِ",
+        "fr": "Al-Aswad dit : « J'ai demandé à ʿĀʾisha ce que le Prophète ﷺ faisait chez lui. Elle dit : “Il était au service de sa famille, et quand venait l'heure de la prière, il sortait prier.” »",
         "ref": "al-Bukhārī 676"
       },
       {
         "type": "hadith",
-        "ar": "وَالرَّجُلُ رَاعٍ فِي أَهْلِهِ وَهْوَ مَسْئُولٌ عَنْ رَعِيَّتِهِ",
-        "fr": "L'homme est un berger pour sa famille et il est responsable de son troupeau.",
+        "ar": "كُلُّكُمْ رَاعٍ، وَكُلُّكُمْ مَسْئُولٌ عَنْ رَعِيَّتِهِ، الإِمَامُ رَاعٍ وَمَسْئُولٌ عَنْ رَعِيَّتِهِ، وَالرَّجُلُ رَاعٍ فِي أَهْلِهِ وَهْوَ مَسْئُولٌ عَنْ رَعِيَّتِهِ، وَالْمَرْأَةُ رَاعِيَةٌ فِي بَيْتِ زَوْجِهَا وَمَسْئُولَةٌ عَنْ رَعِيَّتِهَا، وَالْخَادِمُ رَاعٍ فِي مَالِ سَيِّدِهِ وَمَسْئُولٌ عَنْ رَعِيَّتِهِ ـ قَالَ وَحَسِبْتُ أَنْ قَدْ قَالَ ـ وَالرَّجُلُ رَاعٍ فِي مَالِ أَبِيهِ وَمَسْئُولٌ عَنْ رَعِيَّتِهِ وَكُلُّكُمْ رَاعٍ وَمَسْئُولٌ عَنْ رَعِيَّتِهِ",
+        "fr": "Chacun de vous est un berger et chacun est responsable de son troupeau. Le dirigeant est un berger et il est responsable de ses administrés. L'homme est un berger pour sa famille et il en est responsable. La femme est une bergère dans la maison de son mari et elle en est responsable. Le serviteur est un berger pour les biens de son maître et il en est responsable. L'homme est un berger pour les biens de son père et il en est responsable. Chacun de vous est un berger et responsable de son troupeau.",
         "ref": "al-Bukhārī 893"
       },
       {
@@ -567,26 +567,26 @@ export const FICHES_EPOUX: Fiche[] = [
       {
         "type": "hadith",
         "ar": "دِينَارٌ أَنْفَقْتَهُ فِي سَبِيلِ اللَّهِ وَدِينَارٌ أَنْفَقْتَهُ فِي رَقَبَةٍ وَدِينَارٌ تَصَدَّقْتَ بِهِ عَلَى مِسْكِينٍ وَدِينَارٌ أَنْفَقْتَهُ عَلَى أَهْلِكَ أَعْظَمُهَا أَجْرًا الَّذِي أَنْفَقْتَهُ عَلَى أَهْلِكَ",
-        "fr": "Un dinar dépensé dans le sentier d'Allah, un pour libérer un esclave, un en aumône à un pauvre, un pour ta famille : le plus grand en récompense est celui dépensé pour ta famille.",
+        "fr": "Un dinar que tu as dépensé dans le sentier d'Allah, un dinar pour affranchir un esclave, un dinar donné en aumône à un pauvre et un dinar dépensé pour ta famille : le plus grand en récompense est celui que tu as dépensé pour ta famille.",
         "ref": "Muslim 995"
       },
       {
         "type": "hadith",
         "ar": "إِذَا أَنْفَقَ الرَّجُلُ عَلَى أَهْلِهِ يَحْتَسِبُهَا فَهُوَ لَهُ صَدَقَةٌ",
-        "fr": "Quand l'homme dépense pour sa famille en espérant la récompense, c'est pour lui une aumône.",
+        "fr": "Quand l'homme dépense pour sa famille en en espérant la récompense, cela lui est compté comme une aumône.",
         "ref": "al-Bukhārī 55"
       },
       {
         "type": "hadith",
         "ar": "كَفَى بِالْمَرْءِ إِثْمًا أَنْ يُضَيِّعَ مَنْ يَقُوتُ",
-        "fr": "Il suffit comme péché à quelqu'un de négliger ceux qu'il doit nourrir.",
+        "fr": "Il suffit à l'homme, comme péché, de négliger ceux qu'il doit nourrir.",
         "ref": "Abū Dāwūd 1692",
         "grade": "ḥasan (al-Albānī)"
       },
       {
         "type": "hadith",
-        "ar": "خُذِي مَا يَكْفِيكِ وَوَلَدَكِ بِالْمَعْرُوفِ",
-        "fr": "Prends (dit à Hind, dont le mari était avare) ce qui te suffit, à toi et à ton enfant, dans la mesure convenable.",
+        "ar": "أَنَّ هِنْدَ بِنْتَ عُتْبَةَ، قَالَتْ يَا رَسُولَ اللَّهِ إِنَّ أَبَا سُفْيَانَ رَجُلٌ شَحِيحٌ، وَلَيْسَ يُعْطِينِي مَا يَكْفِينِي وَوَلَدِي، إِلاَّ مَا أَخَذْتُ مِنْهُ وَهْوَ لاَ يَعْلَمُ فَقَالَ خُذِي مَا يَكْفِيكِ وَوَلَدَكِ بِالْمَعْرُوفِ",
+        "fr": "Hind bint ʿUtba dit : « Ô Messager d'Allah, Abū Sufyān est un homme avare : il ne me donne pas ce qui suffit à moi et à mon enfant, sauf ce que je lui prends à son insu. » Il dit : « Prends ce qui te suffit, à toi et à ton enfant, dans la mesure convenable.",
         "ref": "al-Bukhārī 5364"
       }
     ],
@@ -638,20 +638,20 @@ export const FICHES_EPOUX: Fiche[] = [
     "preuves": [
       {
         "type": "hadith",
-        "ar": "وَإِنَّ لِزَوْجِكَ عَلَيْكَ حَقًّا",
-        "fr": "Ton épouse a sur toi un droit.",
+        "ar": "يَا عَبْدَ اللَّهِ أَلَمْ أُخْبَرْ أَنَّكَ تَصُومُ النَّهَارَ وَتَقُومُ اللَّيْلَ. قُلْتُ بَلَى يَا رَسُولَ اللَّهِ. قَالَ فَلاَ تَفْعَلْ، صُمْ وَأَفْطِرْ، وَقُمْ وَنَمْ، فَإِنَّ لِجَسَدِكَ عَلَيْكَ حَقًّا، وَإِنَّ لِعَيْنِكَ عَلَيْكَ حَقًّا، وَإِنَّ لِزَوْجِكَ عَلَيْكَ حَقًّا",
+        "fr": "Ô ʿAbd Allāh, m'a-t-on bien dit que tu jeûnes le jour et pries la nuit ? » — « Oui, ô Messager d'Allah. » Il dit : « Ne fais pas cela : jeûne et romps le jeûne, prie la nuit et dors. Ton corps a un droit sur toi, ton œil a un droit sur toi et ton épouse a un droit sur toi.",
         "ref": "al-Bukhārī 5199"
       },
       {
         "type": "hadith",
-        "ar": "لَوْ أَنَّ أَحَدَكُمْ إِذَا أَتَى أَهْلَهُ",
-        "fr": "L'invocation avant le rapport : « Au nom d'Allah. Ô Allah, écarte de nous le diable et écarte le diable de ce que Tu nous accordes. »",
+        "ar": "لَوْ أَنَّ أَحَدَكُمْ إِذَا أَتَى أَهْلَهُ قَالَ بِسْمِ اللَّهِ اللَّهُمَّ جَنِّبْنَا الشَّيْطَانَ وَجَنِّبِ الشَّيْطَانَ مَا رَزَقْتَنَا. فَقُضِيَ بَيْنَهُمَا وَلَدٌ، لَمْ يَضُرَّهُ",
+        "fr": "Si l'un de vous, quand il s'approche de son épouse, dit : « Au nom d'Allah. Ô Allah, écarte de nous le diable et écarte le diable de ce que Tu nous accordes », et qu'un enfant leur est destiné, le diable ne lui nuira pas.",
         "ref": "al-Bukhārī 141"
       },
       {
         "type": "hadith",
-        "ar": "اصْنَعُوا كُلَّ شَىْءٍ إِلاَّ النِّكَاحَ",
-        "fr": "Pendant les menstrues : faites tout, sauf le rapport.",
+        "ar": "أَنَّ الْيَهُودَ، كَانُوا إِذَا حَاضَتِ الْمَرْأَةُ فِيهِمْ لَمْ يُؤَاكِلُوهَا وَلَمْ يُجَامِعُوهُنَّ فِي الْبُيُوتِ فَسَأَلَ أَصْحَابُ النَّبِيِّ صلى الله عليه وسلم النَّبِيَّ صلى الله عليه وسلم فَأَنْزَلَ اللَّهُ تَعَالَى { وَيَسْأَلُونَكَ عَنِ الْمَحِيضِ قُلْ هُوَ أَذًى فَاعْتَزِلُوا النِّسَاءَ فِي الْمَحِيضِ} إِلَى آخِرِ الآيَةِ فَقَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم اصْنَعُوا كُلَّ شَىْءٍ إِلاَّ النِّكَاحَ. فَبَلَغَ ذَلِكَ الْيَهُودَ فَقَالُوا مَا يُرِيدُ هَذَا الرَّجُلُ أَنْ يَدَعَ مِنْ أَمْرِنَا شَيْئًا إِلاَّ خَالَفَنَا فِيهِ فَجَاءَ أُسَيْدُ بْنُ حُضَيْرٍ وَعَبَّادُ بْنُ بِشْرٍ فَقَالاَ يَا رَسُولَ اللَّهِ إِنَّ الْيَهُودَ تَقُولُ كَذَا وَكَذَا. فَلاَ نُجَامِعُهُنَّ فَتَغَيَّرَ وَجْهُ رَسُولِ اللَّهِ صلى الله عليه وسلم حَتَّى ظَنَنَّا أَنْ قَدْ وَجَدَ عَلَيْهِمَا فَخَرَجَا فَاسْتَقْبَلَهُمَا هَدِيَّةٌ مِنْ لَبَنٍ إِلَى النَّبِيِّ صلى الله عليه وسلم فَأَرْسَلَ فِي آثَارِهِمَا فَسَقَاهُمَا فَعَرَفَا أَنْ لَمْ يَجِدْ عَلَيْهِمَا",
+        "fr": "Anas : chez les juifs, quand une femme avait ses règles, ils ne mangeaient pas avec elle et ne restaient pas avec elle dans la maison. Les Compagnons interrogèrent le Prophète ﷺ, et Allah fit descendre : « Ils t'interrogent sur les menstrues. Dis : c'est un mal. Éloignez-vous des femmes pendant les menstrues » jusqu'à la fin du verset. Le Messager d'Allah ﷺ dit : « Faites tout, sauf le rapport. » Les juifs, l'apprenant, dirent : « Cet homme ne veut rien laisser de nos usages sans nous contredire. » Usayd ibn Ḥuḍayr et ʿAbbād ibn Bishr vinrent rapporter cela et demandèrent : « Ne devrions-nous donc pas avoir de rapports ? » Le visage du Messager d'Allah ﷺ changea, au point que nous crûmes qu'il était fâché contre eux. Ils sortirent ; un présent de lait arriva alors pour le Prophète ﷺ : il l'envoya à leur suite et leur en donna à boire, et ils surent qu'il n'était pas fâché contre eux.",
         "ref": "Muslim 302"
       },
       {
@@ -663,7 +663,7 @@ export const FICHES_EPOUX: Fiche[] = [
       {
         "type": "hadith",
         "ar": "إِنَّ مِنْ أَشَرِّ النَّاسِ عِنْدَ اللَّهِ مَنْزِلَةً يَوْمَ الْقِيَامَةِ الرَّجُلَ يُفْضِي إِلَى امْرَأَتِهِ وَتُفْضِي إِلَيْهِ ثُمَّ يَنْشُرُ سِرَّهَا",
-        "fr": "Parmi les pires gens auprès d'Allah au Jour de la résurrection : l'homme qui s'unit à sa femme et elle à lui, puis qui divulgue son secret.",
+        "fr": "Parmi les gens qui auront la pire place auprès d'Allah au Jour de la résurrection : l'homme qui s'unit à sa femme et elle à lui, puis qui divulgue son secret.",
         "ref": "Muslim 1437"
       }
     ],
@@ -738,22 +738,22 @@ export const FICHES_EPOUX: Fiche[] = [
       },
       {
         "type": "hadith",
-        "ar": "رَحِمَ اللَّهُ رَجُلاً قَامَ مِنَ اللَّيْلِ فَصَلَّى وَأَيْقَظَ امْرَأَتَهُ فَإِنْ أَبَتْ نَضَحَ فِي وَجْهِهَا الْمَاءَ",
-        "fr": "Qu'Allah fasse miséricorde à l'homme qui se lève la nuit, prie et réveille sa femme ; si elle refuse, il lui asperge le visage d'eau.",
+        "ar": "رَحِمَ اللَّهُ رَجُلاً قَامَ مِنَ اللَّيْلِ فَصَلَّى وَأَيْقَظَ امْرَأَتَهُ فَإِنْ أَبَتْ نَضَحَ فِي وَجْهِهَا الْمَاءَ رَحِمَ اللَّهُ امْرَأَةً قَامَتْ مِنَ اللَّيْلِ فَصَلَّتْ وَأَيْقَظَتْ زَوْجَهَا فَإِنْ أَبَى نَضَحَتْ فِي وَجْهِهِ الْمَاءَ",
+        "fr": "Qu'Allah fasse miséricorde à un homme qui se lève la nuit, prie et réveille sa femme, et qui, si elle refuse, lui asperge le visage d'eau. Qu'Allah fasse miséricorde à une femme qui se lève la nuit, prie et réveille son mari, et qui, s'il refuse, lui asperge le visage d'eau.",
         "ref": "Abū Dāwūd 1308",
         "grade": "ḥasan ṣaḥīḥ (al-Albānī)"
       },
       {
         "type": "hadith",
         "ar": "إِذَا أَيْقَظَ الرَّجُلُ أَهْلَهُ مِنَ اللَّيْلِ فَصَلَّيَا أَوْ صَلَّى رَكْعَتَيْنِ جَمِيعًا كُتِبَا فِي الذَّاكِرِينَ وَالذَّاكِرَاتِ",
-        "fr": "Quand l'homme réveille sa famille la nuit et qu'ils prient deux rakʿa ensemble, ils sont inscrits parmi ceux qui évoquent beaucoup Allah.",
+        "fr": "Quand l'homme réveille sa famille la nuit et qu'ils prient — ou : qu'il prie — deux rakʿa ensemble, ils sont inscrits parmi les hommes et les femmes qui évoquent beaucoup Allah.",
         "ref": "Abū Dāwūd 1309",
         "grade": "ṣaḥīḥ (al-Albānī)"
       },
       {
         "type": "hadith",
-        "ar": "أَلاَ تُصَلِّيَانِ",
-        "fr": "Le Prophète ﷺ frappa la nuit chez ʿAlī et Fāṭima : « Ne priez-vous pas ? »",
+        "ar": "أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم طَرَقَهُ وَفَاطِمَةَ بِنْتَ النَّبِيِّ ـ عَلَيْهِ السَّلاَمُ ـ لَيْلَةً فَقَالَ أَلاَ تُصَلِّيَانِ. فَقُلْتُ يَا رَسُولَ اللَّهِ، أَنْفُسُنَا بِيَدِ اللَّهِ، فَإِذَا شَاءَ أَنْ يَبْعَثَنَا بَعَثَنَا. فَانْصَرَفَ حِينَ قُلْنَا ذَلِكَ وَلَمْ يَرْجِعْ إِلَىَّ شَيْئًا. ثُمَّ سَمِعْتُهُ وَهْوَ مُوَلٍّ يَضْرِبُ فَخِذَهُ وَهْوَ يَقُولُ وَكَانَ الإِنْسَانُ أَكْثَرَ شَىْءٍ جَدَلاً",
+        "fr": "ʿAlī : le Messager d'Allah ﷺ frappa une nuit à sa porte et à celle de Fāṭima, la fille du Prophète, et dit : « Ne priez-vous pas ? » Je répondis : « Ô Messager d'Allah, nos âmes sont dans la main d'Allah : s'Il veut nous faire lever, Il nous fait lever. » À ces mots il s'en alla sans rien me répondre. Puis je l'entendis, en s'éloignant, dire en frappant sa cuisse : « L'homme est de tous les êtres le plus disputeur. » (Coran 18:54)",
         "ref": "al-Bukhārī 1127"
       }
     ],
@@ -806,21 +806,21 @@ export const FICHES_EPOUX: Fiche[] = [
       },
       {
         "type": "hadith",
-        "ar": "مِنَ الْغَيْرَةِ مَا يُحِبُّ اللَّهُ وَمِنْهَا مَا يُبْغِضُ اللَّهُ فَأَمَّا الَّتِي يُحِبُّهَا اللَّهُ فَالْغَيْرَةُ فِي الرِّيبَةِ",
-        "fr": "Il y a une jalousie qu'Allah aime et une qu'Il déteste : celle qu'Il aime est quand il y a un motif de doute.",
+        "ar": "مِنَ الْغَيْرَةِ مَا يُحِبُّ اللَّهُ وَمِنْهَا مَا يُبْغِضُ اللَّهُ فَأَمَّا الَّتِي يُحِبُّهَا اللَّهُ فَالْغَيْرَةُ فِي الرِّيبَةِ وَأَمَّا الْغَيْرَةُ الَّتِي يُبْغِضُهَا اللَّهُ فَالْغَيْرَةُ فِي غَيْرِ رِيبَةٍ وَإِنَّ مِنَ الْخُيَلاَءِ مَا يُبْغِضُ اللَّهُ وَمِنْهَا مَا يُحِبُّ اللَّهُ فَأَمَّا الْخُيَلاَءُ الَّتِي يُحِبُّ اللَّهُ فَاخْتِيَالُ الرَّجُلِ نَفْسَهُ عِنْدَ الْقِتَالِ وَاخْتِيَالُهُ عِنْدَ الصَّدَقَةِ وَأَمَّا الَّتِي يُبْغِضُ اللَّهُ فَاخْتِيَالُهُ فِي الْبَغْىِ",
+        "fr": "Il y a une jalousie qu'Allah aime et une qu'Il déteste. Celle qu'Il aime est la jalousie quand il y a un motif de doute ; celle qu'Il déteste est la jalousie sans motif de doute. Il y a aussi une fierté qu'Allah déteste et une qu'Il aime. Celle qu'Il aime est la fierté de l'homme au combat et lorsqu'il donne l'aumône ; celle qu'Il déteste est sa fierté dans l'injustice.",
         "ref": "Abū Dāwūd 2659",
         "grade": "ḥasan (al-Albānī)"
       },
       {
         "type": "hadith",
-        "ar": "إِيَّاكُمْ وَالظَّنَّ",
-        "fr": "Méfiez-vous du soupçon.",
+        "ar": "إِيَّاكُمْ وَالظَّنَّ، فَإِنَّ الظَّنَّ أَكْذَبُ الْحَدِيثِ، وَلاَ تَجَسَّسُوا، وَلاَ تَحَسَّسُوا، وَلاَ تَبَاغَضُوا، وَكُونُوا إِخْوَانًا. وَلَا يَخْطُبُ الرَّجُلُ عَلَى خِطْبَةِ أَخِيهِ حَتَّى يَنْكِحَ أَوْ يَتْرُكَ",
+        "fr": "Gardez-vous du soupçon, car le soupçon est la parole la plus mensongère. N'espionnez pas, ne cherchez pas à découvrir, ne vous haïssez pas, et soyez frères. Et qu'un homme ne demande pas en mariage celle que son frère a déjà demandée, jusqu'à ce qu'il l'épouse ou renonce.",
         "ref": "al-Bukhārī 5143"
       },
       {
         "type": "hadith",
-        "ar": "يَتَخَوَّنُهُمْ أَوْ يَلْتَمِسُ عَثَرَاتِهِمْ",
-        "fr": "Il a interdit qu'un homme arrive chez les siens la nuit à l'improviste pour les soupçonner ou chercher leurs fautes.",
+        "ar": "نَهَى رَسُولُ اللَّهِ صلى الله عليه وسلم أَنْ يَطْرُقَ الرَّجُلُ أَهْلَهُ لَيْلاً يَتَخَوَّنُهُمْ أَوْ يَلْتَمِسُ عَثَرَاتِهِمْ",
+        "fr": "Jābir dit : « Le Messager d'Allah ﷺ a interdit qu'un homme arrive chez les siens la nuit à l'improviste pour les prendre en défaut ou chercher leurs fautes. »",
         "ref": "Muslim 715"
       }
     ],
@@ -878,13 +878,13 @@ export const FICHES_EPOUX: Fiche[] = [
       {
         "type": "hadith",
         "ar": "لاَ يَفْرَكْ مُؤْمِنٌ مُؤْمِنَةً إِنْ كَرِهَ مِنْهَا خُلُقًا رَضِيَ مِنْهَا آخَرَ",
-        "fr": "Qu'un croyant ne déteste pas une croyante : si un trait lui déplaît, un autre lui plaira.",
+        "fr": "Qu'un croyant ne prenne pas en haine une croyante : si un trait de caractère lui déplaît, un autre lui plaira.",
         "ref": "Muslim 1469"
       },
       {
         "type": "hadith",
-        "ar": "غَارَتْ أُمُّكُمْ",
-        "fr": "Une épouse jalouse fit tomber un plat ; le Prophète ﷺ ramassa et dit : « Votre mère a été jalouse. »",
+        "ar": "كَانَ النَّبِيُّ صلى الله عليه وسلم عِنْدَ بَعْضِ نِسَائِهِ فَأَرْسَلَتْ إِحْدَى أُمَّهَاتِ الْمُؤْمِنِينَ بِصَحْفَةٍ فِيهَا طَعَامٌ، فَضَرَبَتِ الَّتِي النَّبِيُّ صلى الله عليه وسلم فِي بَيْتِهَا يَدَ الْخَادِمِ فَسَقَطَتِ الصَّحْفَةُ فَانْفَلَقَتْ، فَجَمَعَ النَّبِيُّ صلى الله عليه وسلم فِلَقَ الصَّحْفَةِ، ثُمَّ جَعَلَ يَجْمَعُ فِيهَا الطَّعَامَ الَّذِي كَانَ فِي الصَّحْفَةِ وَيَقُولُ غَارَتْ أُمُّكُمْ، ثُمَّ حَبَسَ الْخَادِمَ حَتَّى أُتِيَ بِصَحْفَةٍ مِنْ عِنْدِ الَّتِي هُوَ فِي بَيْتِهَا، فَدَفَعَ الصَّحْفَةَ الصَّحِيحَةَ إِلَى الَّتِي كُسِرَتْ صَحْفَتُهَا، وَأَمْسَكَ الْمَكْسُورَةَ فِي بَيْتِ الَّتِي كَسَرَتْ فِيه",
+        "fr": "Anas : le Prophète ﷺ était chez l'une de ses épouses quand une autre mère des croyants envoya un plat de nourriture. Celle chez qui il se trouvait frappa la main du serviteur : le plat tomba et se brisa. Le Prophète ﷺ rassembla les morceaux, puis y remit la nourriture en disant : « Votre mère a été jalouse. » Il retint le serviteur jusqu'à ce qu'on apporte un plat de chez celle où il était ; il donna le plat intact à celle dont le plat avait été cassé et garda le plat cassé chez celle qui l'avait cassé.",
         "ref": "al-Bukhārī 5225"
       },
       {
@@ -953,8 +953,8 @@ export const FICHES_EPOUX: Fiche[] = [
     "preuves": [
       {
         "type": "hadith",
-        "ar": "إِنَّمَا الصَّبْرُ عِنْدَ الصَّدْمَةِ الأُولَى",
-        "fr": "La vraie patience est au premier choc.",
+        "ar": "مَرَّ النَّبِيُّ صلى الله عليه وسلم بِامْرَأَةٍ تَبْكِي عِنْدَ قَبْرٍ فَقَالَ اتَّقِي اللَّهَ وَاصْبِرِي. قَالَتْ إِلَيْكَ عَنِّي، فَإِنَّكَ لَمْ تُصَبْ بِمُصِيبَتِي، وَلَمْ تَعْرِفْهُ. فَقِيلَ لَهَا إِنَّهُ النَّبِيُّ صلى الله عليه وسلم. فَأَتَتْ باب النَّبِيِّ صلى الله عليه وسلم فَلَمْ تَجِدْ عِنْدَهُ بَوَّابِينَ فَقَالَتْ لَمْ أَعْرِفْكَ. فَقَالَ إِنَّمَا الصَّبْرُ عِنْدَ الصَّدْمَةِ الأُولَى",
+        "fr": "Anas : le Prophète ﷺ passa près d'une femme qui pleurait auprès d'une tombe. Il dit : « Crains Allah et patiente. » Elle répondit : « Laisse-moi ! Tu n'as pas été frappé par mon malheur. » Elle ne l'avait pas reconnu. On lui dit que c'était le Prophète ﷺ. Elle vint à sa porte, n'y trouva pas de portiers et dit : « Je ne t'avais pas reconnu. » Il dit : « La patience est au premier choc.",
         "ref": "al-Bukhārī 1283"
       },
       {
@@ -1016,8 +1016,8 @@ export const FICHES_EPOUX: Fiche[] = [
       },
       {
         "type": "hadith",
-        "ar": "وَرُبَّمَا ذَبَحَ الشَّاةَ، ثُمَّ يُقَطِّعُهَا أَعْضَاءً، ثُمَّ يَبْعَثُهَا فِي صَدَائِقِ خَدِيجَةَ",
-        "fr": "ʿĀʾisha : il arrivait qu'il égorge un mouton, le découpe et l'envoie aux amies de Khadīja.",
+        "ar": "مَا غِرْتُ عَلَى أَحَدٍ مِنْ نِسَاءِ النَّبِيِّ صلى الله عليه وسلم مَا غِرْتُ عَلَى خَدِيجَةَ، وَمَا رَأَيْتُهَا، وَلَكِنْ كَانَ النَّبِيُّ صلى الله عليه وسلم يُكْثِرُ ذِكْرَهَا، وَرُبَّمَا ذَبَحَ الشَّاةَ، ثُمَّ يُقَطِّعُهَا أَعْضَاءً، ثُمَّ يَبْعَثُهَا فِي صَدَائِقِ خَدِيجَةَ، فَرُبَّمَا قُلْتُ لَهُ كَأَنَّهُ لَمْ يَكُنْ فِي الدُّنْيَا امْرَأَةٌ إِلاَّ خَدِيجَةُ. فَيَقُولُ إِنَّهَا كَانَتْ وَكَانَتْ، وَكَانَ لِي مِنْهَا وَلَدٌ",
+        "fr": "ʿĀʾisha dit : « Je n'ai été jalouse d'aucune épouse du Prophète ﷺ autant que de Khadīja, que je n'avais pas vue. Mais le Prophète ﷺ parlait souvent d'elle ; parfois il égorgeait un mouton, le découpait en morceaux et les envoyait aux amies de Khadīja. Je lui disais parfois : “On dirait qu'il n'y a jamais eu au monde d'autre femme que Khadīja !” Il répondait : “Elle était ceci, elle était cela, et c'est d'elle que j'ai eu des enfants.” »",
         "ref": "al-Bukhārī 3818"
       }
     ],
@@ -1159,7 +1159,7 @@ export const FICHES_EPOUX: Fiche[] = [
       {
         "type": "hadith",
         "ar": "مَنْ كَانَتْ لَهُ امْرَأَتَانِ فَمَالَ إِلَى إِحْدَاهُمَا جَاءَ يَوْمَ الْقِيَامَةِ وَشِقُّهُ مَائِلٌ",
-        "fr": "Celui qui a deux femmes et penche vers l'une d'elles viendra au Jour de la résurrection avec un côté penché.",
+        "fr": "Celui qui a deux épouses et penche vers l'une d'elles viendra au Jour de la résurrection avec un côté penché.",
         "ref": "Abū Dāwūd 2133",
         "grade": "ṣaḥīḥ (al-Albānī)"
       }

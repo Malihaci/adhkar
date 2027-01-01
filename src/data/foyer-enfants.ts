@@ -14,27 +14,27 @@ export const FICHES_ENFANTS: Fiche[] = [
     "preuves": [
       {
         "type": "hadith",
-        "ar": "مَنْ لاَ يَرْحَمُ لاَ يُرْحَمُ",
-        "fr": "Qui ne fait pas miséricorde ne reçoit pas miséricorde.",
+        "ar": "قَبَّلَ رَسُولُ اللَّهِ صلى الله عليه وسلم الْحَسَنَ بْنَ عَلِيٍّ وَعِنْدَهُ الأَقْرَعُ بْنُ حَابِسٍ التَّمِيمِيُّ جَالِسًا. فَقَالَ الأَقْرَعُ إِنَّ لِي عَشَرَةً مِنَ الْوَلَدِ مَا قَبَّلْتُ مِنْهُمْ أَحَدًا. فَنَظَرَ إِلَيْهِ رَسُولُ اللَّهِ صلى الله عليه وسلم ثُمَّ قَالَ مَنْ لاَ يَرْحَمُ لاَ يُرْحَمُ",
+        "fr": "Le Messager d'Allah ﷺ embrassa al-Ḥasan ibn ʿAlī alors qu'al-Aqraʿ ibn Ḥābis at-Tamīmī était assis auprès de lui. Al-Aqraʿ dit : « J'ai dix enfants et je n'en ai jamais embrassé un seul. » Le Messager d'Allah ﷺ le regarda puis dit : « Qui ne fait pas miséricorde ne reçoit pas miséricorde. »",
         "ref": "al-Bukhārī 5997"
       },
       {
         "type": "hadith",
-        "ar": "لاَ تَدْعُوا عَلَى أَنْفُسِكُمْ وَلاَ تَدْعُوا عَلَى أَوْلاَدِكُمْ وَلاَ تَدْعُوا عَلَى أَمْوَالِكُمْ",
-        "fr": "N'invoquez pas contre vous-mêmes, ni contre vos enfants, ni contre vos biens.",
+        "ar": "لاَ تَدْعُوا عَلَى أَنْفُسِكُمْ وَلاَ تَدْعُوا عَلَى أَوْلاَدِكُمْ وَلاَ تَدْعُوا عَلَى أَمْوَالِكُمْ لاَ تُوَافِقُوا مِنَ اللَّهِ سَاعَةً يُسْأَلُ فِيهَا عَطَاءٌ فَيَسْتَجِيبُ لَكُمْ",
+        "fr": "N'invoquez pas contre vous-mêmes, ni contre vos enfants, ni contre vos biens, de peur de tomber sur une heure où Allah accorde ce qu'on Lui demande et vous exauce.",
         "ref": "Muslim 3009"
       },
       {
         "type": "hadith",
-        "ar": "أَمَا إِنَّكِ لَوْ لَمْ تُعْطِيهِ شَيْئًا كُتِبَتْ عَلَيْكِ كِذْبَةٌ",
-        "fr": "(À une mère qui avait dit à son enfant « viens, je te donne ») : si tu ne lui avais rien donné, un mensonge aurait été inscrit contre toi.",
+        "ar": "دَعَتْنِي أُمِّي يَوْمًا وَرَسُولُ اللَّهِ صلى الله عليه وسلم قَاعِدٌ فِي بَيْتِنَا فَقَالَتْ هَا تَعَالَ أُعْطِيكَ. فَقَالَ لَهَا رَسُولُ اللَّهِ صلى الله عليه وسلم وَمَا أَرَدْتِ أَنْ تُعْطِيهِ. قَالَتْ أُعْطِيهِ تَمْرًا. فَقَالَ لَهَا رَسُولُ اللَّهِ صلى الله عليه وسلم أَمَا إِنَّكِ لَوْ لَمْ تُعْطِيهِ شَيْئًا كُتِبَتْ عَلَيْكِ كِذْبَةٌ",
+        "fr": "ʿAbd Allāh ibn ʿĀmir raconte : « Un jour ma mère m'appela, alors que le Messager d'Allah ﷺ était assis chez nous : “Viens, je vais te donner quelque chose.” Le Messager d'Allah ﷺ lui dit : “Qu'as-tu voulu lui donner ?” Elle répondit : “Je lui donnerai une datte.” Il lui dit : “Si tu ne lui avais rien donné, un mensonge aurait été inscrit contre toi.” »",
         "ref": "Abū Dāwūd 4991",
         "grade": "ḥasan (al-Albānī)"
       },
       {
         "type": "hadith",
-        "ar": "وَاعْدِلُوا بَيْنَ أَوْلاَدِكُمْ",
-        "fr": "Craignez Allah et soyez justes entre vos enfants.",
+        "ar": "أَعْطَانِي أَبِي عَطِيَّةً، فَقَالَتْ عَمْرَةُ بِنْتُ رَوَاحَةَ لاَ أَرْضَى حَتَّى تُشْهِدَ رَسُولَ اللَّهِ صلى الله عليه وسلم. فَأَتَى رَسُولَ اللَّهِ صلى الله عليه وسلم فَقَالَ إِنِّي أَعْطَيْتُ ابْنِي مِنْ عَمْرَةَ بِنْتِ رَوَاحَةَ عَطِيَّةً، فَأَمَرَتْنِي أَنْ أُشْهِدَكَ يَا رَسُولَ اللَّهِ. قَالَ أَعْطَيْتَ سَائِرَ وَلَدِكَ مِثْلَ هَذَا. قَالَ لاَ. قَالَ فَاتَّقُوا اللَّهَ، وَاعْدِلُوا بَيْنَ أَوْلاَدِكُمْ. قَالَ فَرَجَعَ فَرَدَّ عَطِيَّتَهُ",
+        "fr": "An-Nuʿmān ibn Bashīr dit : « Mon père me fit un don. ʿAmra bint Rawāḥa (ma mère) dit : “Je n'accepte pas tant que tu n'auras pas pris le Messager d'Allah ﷺ à témoin.” Il alla donc le trouver : “J'ai fait un don à mon fils né de ʿAmra bint Rawāḥa, et elle m'a demandé de te prendre à témoin, ô Messager d'Allah.” Il demanda : “As-tu donné la même chose à tous tes enfants ?” — “Non.” Il dit : “Craignez Allah et soyez justes entre vos enfants.” Mon père rentra et reprit son don. »",
         "ref": "al-Bukhārī 2587"
       },
       {
@@ -314,25 +314,29 @@ export const FICHES_ENFANTS: Fiche[] = [
             "t": "Il portait l'enfant, même en priant",
             "detail": "Il priait en portant sa petite-fille Umāma : il la posait en se prosternant et la reprenait en se relevant.",
             "ar": "كَانَ يُصَلِّي وَهْوَ حَامِلٌ أُمَامَةَ بِنْتَ زَيْنَبَ بِنْتِ رَسُولِ اللَّهِ صلى الله عليه وسلم وَلأَبِي الْعَاصِ بْنِ رَبِيعَةَ بْنِ عَبْدِ شَمْسٍ، فَإِذَا سَجَدَ وَضَعَهَا، وَإِذَا قَامَ حَمَلَهَا",
-            "ref": "al-Bukhārī 516"
+            "ref": "al-Bukhārī 516",
+            "trad": "Le Messager d'Allah ﷺ priait en portant Umāma, fille de Zaynab, la fille du Messager d'Allah ﷺ, et d'Abū al-ʿĀṣ ibn Rabīʿa ibn ʿAbd Shams : quand il se prosternait il la posait, et quand il se levait il la portait."
           },
           {
             "t": "Il abrégeait la prière pour un bébé qui pleure",
             "detail": "Il pensait à l'inquiétude de la mère : les pleurs d'un petit passent avant l'envie de prolonger.",
             "ar": "إِنِّي لأَقُومُ فِي الصَّلاَةِ أُرِيدُ أَنْ أُطَوِّلَ فِيهَا، فَأَسْمَعُ بُكَاءَ الصَّبِيِّ، فَأَتَجَوَّزُ فِي صَلاَتِي كَرَاهِيَةَ أَنْ أَشُقَّ عَلَى أُمِّهِ",
-            "ref": "al-Bukhārī 707"
+            "ref": "al-Bukhārī 707",
+            "trad": "Il m'arrive de commencer la prière en voulant la prolonger, puis j'entends les pleurs d'un petit enfant ; alors je l'abrège, ne voulant pas mettre sa mère dans la peine."
           },
           {
             "t": "Il invoquait pour lui à voix haute",
             "detail": "Pour al-Ḥasan, porté sur son épaule. L'enfant entend qu'on l'aime et qu'on prie pour lui.",
-            "ar": "اللَّهُمَّ إِنِّي أُحِبُّهُ فَأَحِبَّهُ",
-            "ref": "al-Bukhārī 3749"
+            "ar": "رَأَيْتُ النَّبِيَّ صلى الله عليه وسلم وَالْحَسَنُ عَلَى عَاتِقِهِ يَقُولُ اللَّهُمَّ إِنِّي أُحِبُّهُ فَأَحِبَّهُ",
+            "ref": "al-Bukhārī 3749",
+            "trad": "Al-Barāʾ dit : « J'ai vu le Prophète ﷺ, al-Ḥasan sur son épaule, qui disait : “Ô Allah, je l'aime, aime-le donc.” »"
           },
           {
             "t": "Il exigeait la justice entre les enfants",
             "detail": "Il refusa d'être témoin d'un don fait à un seul fils.",
-            "ar": "فَاتَّقُوا اللَّهَ، وَاعْدِلُوا بَيْنَ أَوْلاَدِكُمْ",
-            "ref": "al-Bukhārī 2587"
+            "ar": "أَعْطَانِي أَبِي عَطِيَّةً، فَقَالَتْ عَمْرَةُ بِنْتُ رَوَاحَةَ لاَ أَرْضَى حَتَّى تُشْهِدَ رَسُولَ اللَّهِ صلى الله عليه وسلم. فَأَتَى رَسُولَ اللَّهِ صلى الله عليه وسلم فَقَالَ إِنِّي أَعْطَيْتُ ابْنِي مِنْ عَمْرَةَ بِنْتِ رَوَاحَةَ عَطِيَّةً، فَأَمَرَتْنِي أَنْ أُشْهِدَكَ يَا رَسُولَ اللَّهِ. قَالَ أَعْطَيْتَ سَائِرَ وَلَدِكَ مِثْلَ هَذَا. قَالَ لاَ. قَالَ فَاتَّقُوا اللَّهَ، وَاعْدِلُوا بَيْنَ أَوْلاَدِكُمْ. قَالَ فَرَجَعَ فَرَدَّ عَطِيَّتَهُ",
+            "ref": "al-Bukhārī 2587",
+            "trad": "An-Nuʿmān ibn Bashīr dit : « Mon père me fit un don. ʿAmra bint Rawāḥa (ma mère) dit : “Je n'accepte pas tant que tu n'auras pas pris le Messager d'Allah ﷺ à témoin.” Il alla donc le trouver : “J'ai fait un don à mon fils né de ʿAmra bint Rawāḥa, et elle m'a demandé de te prendre à témoin, ô Messager d'Allah.” Il demanda : “As-tu donné la même chose à tous tes enfants ?” — “Non.” Il dit : “Craignez Allah et soyez justes entre vos enfants.” Mon père rentra et reprit son don. »"
           }
         ]
       },
@@ -606,26 +610,30 @@ export const FICHES_ENFANTS: Fiche[] = [
           {
             "t": "Il s'intéressait à leur petit monde",
             "detail": "Un petit garçon avait un oiseau : le Prophète ﷺ lui en demandait des nouvelles en l'appelant par un surnom affectueux. Faites parler l'enfant de ce qui compte pour lui.",
-            "ar": "يَا أَبَا عُمَيْرٍ مَا فَعَلَ النُّغَيْرُ",
-            "ref": "al-Bukhārī 6203"
+            "ar": "كَانَ النَّبِيُّ صلى الله عليه وسلم أَحْسَنَ النَّاسِ خُلُقًا، وَكَانَ لِي أَخٌ يُقَالُ لَهُ أَبُو عُمَيْرٍ ـ قَالَ أَحْسِبُهُ فَطِيمٌ ـ وَكَانَ إِذَا جَاءَ قَالَ يَا أَبَا عُمَيْرٍ مَا فَعَلَ النُّغَيْرُ. نُغَرٌ كَانَ يَلْعَبُ بِهِ، فَرُبَّمَا حَضَرَ الصَّلاَةَ وَهُوَ فِي بَيْتِنَا، فَيَأْمُرُ بِالْبِسَاطِ الَّذِي تَحْتَهُ فَيُكْنَسُ وَيُنْضَحُ، ثُمَّ يَقُومُ وَنَقُومُ خَلْفَهُ فَيُصَلِّي بِنَا",
+            "ref": "al-Bukhārī 6203",
+            "trad": "Anas dit : « Le Prophète ﷺ avait le meilleur caractère parmi les gens. J'avais un frère qu'on appelait Abū ʿUmayr — je crois qu'il venait d'être sevré. Quand il venait, il disait : “Abū ʿUmayr, qu'est devenu le petit oiseau ?” — un oisillon avec lequel il jouait. Parfois l'heure de la prière arrivait alors qu'il était chez nous ; il demandait qu'on balaie et qu'on arrose la natte sur laquelle il était, puis il se levait, nous nous levions derrière lui et il priait avec nous. »"
           },
           {
             "t": "Il embrassait et le disait",
             "detail": "À un homme qui n'embrassait jamais ses enfants, il répondit que la miséricorde avait été retirée de son cœur. La tendresse se montre.",
-            "ar": "أَوَ أَمْلِكُ لَكَ أَنْ نَزَعَ اللَّهُ مِنْ قَلْبِكَ الرَّحْمَةَ",
-            "ref": "al-Bukhārī 5998"
+            "ar": "جَاءَ أَعْرَابِيٌّ إِلَى النَّبِيِّ صلى الله عليه وسلم فَقَالَ تُقَبِّلُونَ الصِّبْيَانَ فَمَا نُقَبِّلُهُمْ. فَقَالَ النَّبِيُّ صلى الله عليه وسلم أَوَ أَمْلِكُ لَكَ أَنْ نَزَعَ اللَّهُ مِنْ قَلْبِكَ الرَّحْمَةَ",
+            "ref": "al-Bukhārī 5998",
+            "trad": "ʿĀʾisha dit : « Un bédouin vint voir le Prophète ﷺ et dit : “Vous embrassez les enfants ? Nous, nous ne les embrassons pas.” Le Prophète ﷺ dit : “Que puis-je pour toi, si Allah a ôté la miséricorde de ton cœur ?” »"
           },
           {
             "t": "Il saluait les enfants",
             "detail": "Il passait près d'enfants et les saluait le premier : l'enfant apprend qu'il compte.",
             "ar": "أَنَّهُ مَرَّ عَلَى صِبْيَانٍ فَسَلَّمَ عَلَيْهِمْ وَقَالَ كَانَ النَّبِيُّ صلى الله عليه وسلم يَفْعَلُهُ",
-            "ref": "al-Bukhārī 6247"
+            "ref": "al-Bukhārī 6247",
+            "trad": "Anas ibn Mālik passa près d'enfants, les salua et dit : « Le Prophète ﷺ le faisait. »"
           },
           {
             "t": "Il laissait les petites jouer",
             "detail": "ʿĀʾisha jouait à la poupée avec des amies, et le Prophète ﷺ les laissait venir jouer avec elle.",
-            "ar": "كُنْتُ أَلْعَبُ بِالْبَنَاتِ عِنْدَ النَّبِيِّ صلى الله عليه وسلم وَكَانَ لِي صَوَاحِبُ يَلْعَبْنَ مَعِي",
-            "ref": "al-Bukhārī 6130"
+            "ar": "كُنْتُ أَلْعَبُ بِالْبَنَاتِ عِنْدَ النَّبِيِّ صلى الله عليه وسلم وَكَانَ لِي صَوَاحِبُ يَلْعَبْنَ مَعِي، فَكَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم إِذَا دَخَلَ يَتَقَمَّعْنَ مِنْهُ، فَيُسَرِّبُهُنَّ إِلَىَّ فَيَلْعَبْنَ مَعِي",
+            "ref": "al-Bukhārī 6130",
+            "trad": "ʿĀʾisha dit : « Je jouais à la poupée chez le Prophète ﷺ et j'avais des amies qui jouaient avec moi. Quand le Messager d'Allah ﷺ entrait, elles se cachaient de lui ; il les envoyait alors vers moi et elles jouaient avec moi. »"
           }
         ]
       },
@@ -678,14 +686,14 @@ export const FICHES_ENFANTS: Fiche[] = [
     "preuves": [
       {
         "type": "hadith",
-        "ar": "مَا مِنْ مَوْلُودٍ إِلاَّ يُولَدُ عَلَى الْفِطْرَةِ، فَأَبَوَاهُ يُهَوِّدَانِهِ أَوْ يُنَصِّرَانِهِ أَوْ يُمَجِّسَانِهِ",
-        "fr": "Tout enfant naît sur la saine nature ; ce sont ses parents qui font de lui un juif, un chrétien ou un mazdéen.",
+        "ar": "مَا مِنْ مَوْلُودٍ إِلاَّ يُولَدُ عَلَى الْفِطْرَةِ، فَأَبَوَاهُ يُهَوِّدَانِهِ أَوْ يُنَصِّرَانِهِ أَوْ يُمَجِّسَانِهِ، كَمَا تُنْتَجُ الْبَهِيمَةُ بَهِيمَةً جَمْعَاءَ هَلْ تُحِسُّونَ فِيهَا مِنْ جَدْعَاءَ",
+        "fr": "Tout enfant naît sur la saine nature ; ce sont ses parents qui font de lui un juif, un chrétien ou un mazdéen. De même que la bête met bas un petit entier : en voyez-vous un qui naisse mutilé ?",
         "ref": "al-Bukhārī 1358"
       },
       {
         "type": "hadith",
-        "ar": "أَمَا إِنَّكِ لَوْ لَمْ تُعْطِيهِ شَيْئًا كُتِبَتْ عَلَيْكِ كِذْبَةٌ",
-        "fr": "(À une mère qui appelait son enfant pour lui donner quelque chose) Si tu ne lui avais rien donné, un mensonge aurait été inscrit contre toi.",
+        "ar": "دَعَتْنِي أُمِّي يَوْمًا وَرَسُولُ اللَّهِ صلى الله عليه وسلم قَاعِدٌ فِي بَيْتِنَا فَقَالَتْ هَا تَعَالَ أُعْطِيكَ. فَقَالَ لَهَا رَسُولُ اللَّهِ صلى الله عليه وسلم وَمَا أَرَدْتِ أَنْ تُعْطِيهِ. قَالَتْ أُعْطِيهِ تَمْرًا. فَقَالَ لَهَا رَسُولُ اللَّهِ صلى الله عليه وسلم أَمَا إِنَّكِ لَوْ لَمْ تُعْطِيهِ شَيْئًا كُتِبَتْ عَلَيْكِ كِذْبَةٌ",
+        "fr": "ʿAbd Allāh ibn ʿĀmir raconte : « Un jour ma mère m'appela, alors que le Messager d'Allah ﷺ était assis chez nous : “Viens, je vais te donner quelque chose.” Le Messager d'Allah ﷺ lui dit : “Qu'as-tu voulu lui donner ?” Elle répondit : “Je lui donnerai une datte.” Il lui dit : “Si tu ne lui avais rien donné, un mensonge aurait été inscrit contre toi.” »",
         "ref": "Abū Dāwūd 4991",
         "grade": "ḥasan (al-Albānī)"
       },
@@ -697,8 +705,8 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "type": "hadith",
-        "ar": "يَا أَبَا عُمَيْرٍ مَا فَعَلَ النُّغَيْرُ",
-        "fr": "« Abū ʿUmayr, qu'a fait le petit oiseau ? » : le Prophète ﷺ s'intéresse au petit monde d'un enfant.",
+        "ar": "كَانَ النَّبِيُّ صلى الله عليه وسلم أَحْسَنَ النَّاسِ خُلُقًا، وَكَانَ لِي أَخٌ يُقَالُ لَهُ أَبُو عُمَيْرٍ ـ قَالَ أَحْسِبُهُ فَطِيمٌ ـ وَكَانَ إِذَا جَاءَ قَالَ يَا أَبَا عُمَيْرٍ مَا فَعَلَ النُّغَيْرُ. نُغَرٌ كَانَ يَلْعَبُ بِهِ، فَرُبَّمَا حَضَرَ الصَّلاَةَ وَهُوَ فِي بَيْتِنَا، فَيَأْمُرُ بِالْبِسَاطِ الَّذِي تَحْتَهُ فَيُكْنَسُ وَيُنْضَحُ، ثُمَّ يَقُومُ وَنَقُومُ خَلْفَهُ فَيُصَلِّي بِنَا",
+        "fr": "Anas dit : « Le Prophète ﷺ avait le meilleur caractère parmi les gens. J'avais un frère qu'on appelait Abū ʿUmayr — je crois qu'il venait d'être sevré. Quand il venait, il disait : “Abū ʿUmayr, qu'est devenu le petit oiseau ?” — un oisillon avec lequel il jouait. Parfois l'heure de la prière arrivait alors qu'il était chez nous ; il demandait qu'on balaie et qu'on arrose la natte sur laquelle il était, puis il se levait, nous nous levions derrière lui et il priait avec nous. »",
         "ref": "al-Bukhārī 6203"
       }
     ],
@@ -892,26 +900,30 @@ export const FICHES_ENFANTS: Fiche[] = [
           {
             "t": "Il corrigeait à table, simplement",
             "detail": "À un petit garçon dont la main courait dans le plat : trois consignes courtes, sans reproche ni colère.",
-            "ar": "يَا غُلاَمُ سَمِّ اللَّهَ، وَكُلْ بِيَمِينِكَ وَكُلْ مِمَّا يَلِيكَ",
-            "ref": "al-Bukhārī 5376"
+            "ar": "كُنْتُ غُلاَمًا فِي حَجْرِ رَسُولِ اللَّهِ صلى الله عليه وسلم وَكَانَتْ يَدِي تَطِيشُ فِي الصَّحْفَةِ فَقَالَ لِي رَسُولُ اللَّهِ صلى الله عليه وسلم يَا غُلاَمُ سَمِّ اللَّهَ، وَكُلْ بِيَمِينِكَ وَكُلْ مِمَّا يَلِيكَ. فَمَا زَالَتْ تِلْكَ طِعْمَتِي بَعْدُ",
+            "ref": "al-Bukhārī 5376",
+            "trad": "ʿUmar ibn Abī Salama dit : « J'étais un petit garçon élevé chez le Messager d'Allah ﷺ, et ma main courait partout dans le plat. Le Messager d'Allah ﷺ me dit : “Mon garçon, prononce le nom d'Allah, mange de ta main droite et mange de ce qui est devant toi.” Depuis, c'est ainsi que j'ai toujours mangé. »"
           },
           {
             "t": "Il enseignait de grandes choses à un jeune",
             "detail": "À Ibn ʿAbbās, derrière lui sur sa monture : « Préserve Allah, Il te préservera. » Profiter d'un trajet pour transmettre.",
-            "ar": "يَا غُلاَمُ إِنِّي أُعَلِّمُكَ كَلِمَاتٍ احْفَظِ اللَّهَ يَحْفَظْكَ احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ",
-            "ref": "Tirmidhī 2516"
+            "ar": "كُنْتُ خَلْفَ رَسُولِ اللَّهِ صلى الله عليه وسلم يَوْمًا فَقَالَ يَا غُلاَمُ إِنِّي أُعَلِّمُكَ كَلِمَاتٍ احْفَظِ اللَّهَ يَحْفَظْكَ احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ إِذَا سَأَلْتَ فَاسْأَلِ اللَّهَ وَإِذَا اسْتَعَنْتَ فَاسْتَعِنْ بِاللَّهِ وَاعْلَمْ أَنَّ الأُمَّةَ لَوِ اجْتَمَعَتْ عَلَى أَنْ يَنْفَعُوكَ بِشَيْءٍ لَمْ يَنْفَعُوكَ إِلاَّ بِشَيْءٍ قَدْ كَتَبَهُ اللَّهُ لَكَ وَلَوِ اجْتَمَعُوا عَلَى أَنْ يَضُرُّوكَ بِشَيْءٍ لَمْ يَضُرُّوكَ إِلاَّ بِشَيْءٍ قَدْ كَتَبَهُ اللَّهُ عَلَيْكَ رُفِعَتِ الأَقْلاَمُ وَجَفَّتِ الصُّحُفُ",
+            "ref": "Tirmidhī 2516",
+            "trad": "Ibn ʿAbbās dit : « J'étais un jour derrière le Messager d'Allah ﷺ quand il dit : “Mon garçon, je vais t'enseigner des paroles : préserve Allah, Il te préservera. Préserve Allah, tu Le trouveras devant toi. Si tu demandes, demande à Allah ; si tu cherches secours, cherche-le auprès d'Allah. Sache que si toute la communauté se réunissait pour t'être utile, elle ne te serait utile que par ce qu'Allah a déjà écrit pour toi ; et si elle se réunissait pour te nuire, elle ne te nuirait que par ce qu'Allah a déjà écrit contre toi. Les plumes sont levées et les feuilles ont séché.” »"
           },
           {
             "t": "Dix ans sans un « ouf »",
             "detail": "Anas l'a servi dix ans : il ne lui a jamais dit « ouf », ni « pourquoi as-tu fait cela ? ».",
-            "ar": "خَدَمْتُ النَّبِيَّ صلى الله عليه وسلم عَشْرَ سِنِينَ، فَمَا قَالَ لِي أُفٍّ. وَلاَ لِمَ صَنَعْتَ",
-            "ref": "al-Bukhārī 6038"
+            "ar": "خَدَمْتُ النَّبِيَّ صلى الله عليه وسلم عَشْرَ سِنِينَ، فَمَا قَالَ لِي أُفٍّ. وَلاَ لِمَ صَنَعْتَ وَلاَ أَلاَّ صَنَعْتَ",
+            "ref": "al-Bukhārī 6038",
+            "trad": "Anas dit : « J'ai servi le Prophète ﷺ dix ans : il ne m'a jamais dit “ouf”, ni “pourquoi as-tu fait cela ?”, ni “pourquoi n'as-tu pas fait cela ?” »"
           },
           {
             "t": "Il n'a pas levé la main",
             "detail": "ʿĀʾisha dit qu'il n'a jamais rien frappé de sa main, ni femme ni serviteur, hors du combat dans le sentier d'Allah.",
-            "ar": "مَا ضَرَبَ رَسُولُ اللَّهِ صلى الله عليه وسلم شَيْئًا قَطُّ بِيَدِهِ وَلاَ امْرَأَةً وَلاَ خَادِمًا إِلاَّ أَنْ يُجَاهِدَ فِي سَبِيلِ اللَّهِ",
-            "ref": "Muslim 2328"
+            "ar": "مَا ضَرَبَ رَسُولُ اللَّهِ صلى الله عليه وسلم شَيْئًا قَطُّ بِيَدِهِ وَلاَ امْرَأَةً وَلاَ خَادِمًا إِلاَّ أَنْ يُجَاهِدَ فِي سَبِيلِ اللَّهِ وَمَا نِيلَ مِنْهُ شَىْءٌ قَطُّ فَيَنْتَقِمَ مِنْ صَاحِبِهِ إِلاَّ أَنْ يُنْتَهَكَ شَىْءٌ مِنْ مَحَارِمِ اللَّهِ فَيَنْتَقِمَ لِلَّهِ عَزَّ وَجَلَّ",
+            "ref": "Muslim 2328",
+            "trad": "ʿĀʾisha dit : « Le Messager d'Allah ﷺ n'a jamais rien frappé de sa main, ni femme ni serviteur, sauf en combattant dans le sentier d'Allah. Et jamais, ayant subi un tort, il ne s'est vengé de son auteur, sauf si un interdit d'Allah était violé : il punissait alors pour Allah, Puissant et Majestueux. »"
           }
         ]
       },
@@ -1141,14 +1153,16 @@ export const FICHES_ENFANTS: Fiche[] = [
           {
             "t": "Il demandait la permission à un enfant",
             "detail": "Un garçon était à sa droite et les anciens à sa gauche : le Prophète ﷺ demanda au garçon s'il acceptait de céder son tour, et respecta son refus.",
-            "ar": "أَتَأْذَنُ لِي أَنْ أُعْطِيَ هَؤُلاَءِ",
-            "ref": "al-Bukhārī 2451"
+            "ar": "أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم أُتِيَ بِشَرَابٍ، فَشَرِبَ مِنْهُ وَعَنْ يَمِينِهِ غُلاَمٌ وَعَنْ يَسَارِهِ الأَشْيَاخُ، فَقَالَ لِلْغُلاَمِ أَتَأْذَنُ لِي أَنْ أُعْطِيَ هَؤُلاَءِ. فَقَالَ الْغُلاَمُ لاَ وَاللَّهِ يَا رَسُولَ اللَّهِ لاَ أُوثِرُ بِنَصِيبِي مِنْكَ أَحَدًا. قَالَ فَتَلَّهُ رَسُولُ اللَّهِ صلى الله عليه وسلم فِي يَدِهِ",
+            "ref": "al-Bukhārī 2451",
+            "trad": "On apporta une boisson au Messager d'Allah ﷺ et il en but. À sa droite se trouvait un jeune garçon et à sa gauche des personnes âgées. Il dit au garçon : « Me permets-tu de donner à ceux-ci ? » Le garçon répondit : « Non, par Allah, ô Messager d'Allah, je ne céderai à personne la part qui me vient de toi. » Alors le Messager d'Allah ﷺ la lui mit dans la main."
           },
           {
             "t": "Il accueillait sa fille avec honneur",
             "detail": "Quand Fāṭima entrait, il se levait, lui prenait la main, l'embrassait et la faisait asseoir à sa place.",
-            "ar": "كَانَتْ إِذَا دَخَلَتْ عَلَيْهِ قَامَ إِلَيْهَا فَأَخَذَ بِيَدِهَا وَقَبَّلَهَا وَأَجْلَسَهَا فِي مَجْلِسِهِ",
-            "ref": "Abū Dāwūd 5217"
+            "ar": "مَا رَأَيْتُ أَحَدًا كَانَ أَشْبَهَ سَمْتًا وَهَدْيًا وَدَلاًّ بِرَسُولِ اللَّهِ صلى الله عليه وسلم مِنْ فَاطِمَةَ كَرَّمَ اللَّهُ وَجْهَهَا كَانَتْ إِذَا دَخَلَتْ عَلَيْهِ قَامَ إِلَيْهَا فَأَخَذَ بِيَدِهَا وَقَبَّلَهَا وَأَجْلَسَهَا فِي مَجْلِسِهِ وَكَانَ إِذَا دَخَلَ عَلَيْهَا قَامَتْ إِلَيْهِ فَأَخَذَتْ بِيَدِهِ فَقَبَّلَتْهُ وَأَجْلَسَتْهُ فِي مَجْلِسِهَا",
+            "ref": "Abū Dāwūd 5217",
+            "trad": "ʿĀʾisha dit : « Je n'ai vu personne ressembler plus au Messager d'Allah ﷺ, par l'allure, la conduite et le maintien, que Fāṭima. Quand elle entrait chez lui, il se levait vers elle, lui prenait la main, l'embrassait et la faisait asseoir à sa place ; et quand il entrait chez elle, elle se levait vers lui, lui prenait la main, l'embrassait et le faisait asseoir à sa place. »"
           }
         ]
       },
@@ -1353,22 +1367,25 @@ export const FICHES_ENFANTS: Fiche[] = [
           {
             "t": "Il disait son affection avant le conseil",
             "detail": "Il prit la main de Muʿādh, lui dit « je t'aime », puis lui recommanda une invocation après chaque prière. Muʿādh avait embrassé l'islam vers 18 ans.",
-            "ar": "يَا مُعَاذُ وَاللَّهِ إِنِّي لأُحِبُّكَ وَاللَّهِ إِنِّي لأُحِبُّكَ . فَقَالَ أُوصِيكَ يَا مُعَاذُ لاَ تَدَعَنَّ فِي دُبُرِ كُلِّ صَلاَةٍ تَقُولُ اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+            "ar": "أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم أَخَذَ بِيَدِهِ وَقَالَ يَا مُعَاذُ وَاللَّهِ إِنِّي لأُحِبُّكَ وَاللَّهِ إِنِّي لأُحِبُّكَ. فَقَالَ أُوصِيكَ يَا مُعَاذُ لاَ تَدَعَنَّ فِي دُبُرِ كُلِّ صَلاَةٍ تَقُولُ اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
             "page": "p. 113",
-            "ref": "Abū Dāwūd 1522"
+            "ref": "Abū Dāwūd 1522",
+            "trad": "Muʿādh ibn Jabal rapporte que le Messager d'Allah ﷺ lui prit la main et dit : « Muʿādh, par Allah, je t'aime ; par Allah, je t'aime. » Puis : « Je te recommande, Muʿādh : ne manque jamais, à la fin de chaque prière, de dire : Ô Allah, aide-moi à T'évoquer, à Te remercier et à T'adorer de la meilleure façon. »"
           },
           {
             "t": "Il invoquait pour un jeune",
             "detail": "Pour Ibn ʿAbbās : que Dieu lui donne la compréhension de la religion. Invoquez pour lui devant lui.",
-            "ar": "اللَّهُمَّ فَقِّهْهُ فِي الدِّينِ",
-            "ref": "al-Bukhārī 143"
+            "ar": "أَنَّ النَّبِيَّ صلى الله عليه وسلم دَخَلَ الْخَلاَءَ، فَوَضَعْتُ لَهُ وَضُوءًا قَالَ مَنْ وَضَعَ هَذَا. فَأُخْبِرَ فَقَالَ اللَّهُمَّ فَقِّهْهُ فِي الدِّينِ",
+            "ref": "al-Bukhārī 143",
+            "trad": "Ibn ʿAbbās : le Prophète ﷺ entra aux lieux d'aisances et je lui préparai de l'eau pour ses ablutions. Il demanda : « Qui a posé cela ? » On l'informa. Il dit : « Ô Allah, donne-lui la compréhension de la religion. »"
           },
           {
             "t": "Il louait les qualités de chacun",
             "detail": "De chaque Compagnon il relevait une force différente : la miséricorde d'Abū Bakr, la fermeté de ʿUmar, la pudeur de ʿUthmān…",
-            "ar": "أَرْحَمُ أُمَّتِي بِأُمَّتِي أَبُو بَكْرٍ وَأَشَدُّهُمْ فِي أَمْرِ اللَّهِ عُمَرُ وَأَصْدَقُهُمْ حَيَاءً عُثْمَانُ",
+            "ar": "أَرْحَمُ أُمَّتِي بِأُمَّتِي أَبُو بَكْرٍ وَأَشَدُّهُمْ فِي أَمْرِ اللَّهِ عُمَرُ وَأَصْدَقُهُمْ حَيَاءً عُثْمَانُ وَأَعْلَمُهُمْ بِالْحَلاَلِ وَالْحَرَامِ مُعَاذُ بْنُ جَبَلٍ وَأَفْرَضُهُمْ زَيْدُ بْنُ ثَابِتٍ وَأَقْرَؤُهُمْ أُبَىُّ بْنُ كَعْبٍ وَلِكُلِّ أُمَّةٍ أَمِينٌ وَأَمِينُ هَذِهِ الأُمَّةِ أَبُو عُبَيْدَةَ بْنُ الْجَرَّاحِ",
             "page": "p. 129",
-            "ref": "Tirmidhī 3790"
+            "ref": "Tirmidhī 3790",
+            "trad": "Le plus miséricordieux de ma communauté envers ma communauté est Abū Bakr ; le plus ferme pour l'ordre d'Allah, ʿUmar ; celui dont la pudeur est la plus sincère, ʿUthmān ; le plus savant du licite et de l'illicite, Muʿādh ibn Jabal ; le plus savant des parts d'héritage, Zayd ibn Thābit ; le meilleur récitateur, Ubayy ibn Kaʿb. Chaque communauté a son homme de confiance, et celui de cette communauté est Abū ʿUbayda ibn al-Jarrāḥ."
           }
         ]
       },
@@ -1575,32 +1592,37 @@ export const FICHES_ENFANTS: Fiche[] = [
             "t": "L'image du bon et du mauvais compagnon",
             "detail": "Le porteur de musc et le souffleur de forge : on repart toujours avec quelque chose.",
             "ar": "مَثَلُ الْجَلِيسِ الصَّالِحِ وَالسَّوْءِ كَحَامِلِ الْمِسْكِ وَنَافِخِ الْكِيرِ، فَحَامِلُ الْمِسْكِ إِمَّا أَنْ يُحْذِيَكَ، وَإِمَّا أَنْ تَبْتَاعَ مِنْهُ، وَإِمَّا أَنْ تَجِدَ مِنْهُ رِيحًا طَيِّبَةً، وَنَافِخُ الْكِيرِ إِمَّا أَنْ يُحْرِقَ ثِيَابَكَ، وَإِمَّا أَنْ تَجِدَ رِيحًا خَبِيثَةً",
-            "ref": "al-Bukhārī 5534"
+            "ref": "al-Bukhārī 5534",
+            "trad": "Le bon et le mauvais compagnon sont comme le porteur de musc et celui qui souffle sur la forge. Le porteur de musc t'en offre, ou tu lui en achètes, ou tu sens chez lui une bonne odeur. Celui qui souffle sur la forge brûle tes vêtements, ou tu sens une mauvaise odeur."
           },
           {
             "t": "Faire attention à qui l'on prend pour ami",
             "detail": "Une règle simple à dire à son enfant.",
             "ar": "الرَّجُلُ عَلَى دِينِ خَلِيلِهِ فَلْيَنْظُرْ أَحَدُكُمْ مَنْ يُخَالِلُ",
-            "ref": "Abū Dāwūd 4833 (ḥasan, al-Albānī)"
+            "ref": "Abū Dāwūd 4833 (ḥasan, al-Albānī)",
+            "trad": "L'homme suit la religion de son ami intime ; que chacun de vous regarde donc qui il prend pour ami."
           },
           {
             "t": "On sera avec ceux qu'on aime",
             "detail": "Pour le choix des modèles.",
             "ar": "الْمَرْءُ مَعَ مَنْ أَحَبَّ",
-            "ref": "al-Bukhārī 6168"
+            "ref": "al-Bukhārī 6168",
+            "trad": "L'homme est avec ceux qu'il aime."
           },
           {
             "t": "Pas de tête-à-tête",
             "detail": "Un homme et une femme qui ne sont pas proches parents ne restent pas seuls.",
-            "ar": "لاَ يَخْلُوَنَّ رَجُلٌ بِامْرَأَةٍ إِلاَّ كَانَ ثَالِثَهُمَا الشَّيْطَانُ",
-            "ref": "Tirmidhī 2165 (ṣaḥīḥ, al-Albānī)"
+            "ar": "أُوصِيكُمْ بِأَصْحَابِي ثُمَّ الَّذِينَ يَلُونَهُمْ ثُمَّ الَّذِينَ يَلُونَهُمْ ثُمَّ يَفْشُو الْكَذِبُ حَتَّى يَحْلِفَ الرَّجُلُ وَلاَ يُسْتَحْلَفُ وَيَشْهَدَ الشَّاهِدُ وَلاَ يُسْتَشْهَدُ أَلاَ لاَ يَخْلُوَنَّ رَجُلٌ بِامْرَأَةٍ إِلاَّ كَانَ ثَالِثَهُمَا الشَّيْطَانُ عَلَيْكُمْ بِالْجَمَاعَةِ وَإِيَّاكُمْ وَالْفُرْقَةَ فَإِنَّ الشَّيْطَانَ مَعَ الْوَاحِدِ وَهُوَ مِنَ الاِثْنَيْنِ أَبْعَدُ مَنْ أَرَادَ بُحْبُوحَةَ الْجَنَّةِ فَلْيَلْزَمِ الْجَمَاعَةَ مَنْ سَرَّتْهُ حَسَنَتُهُ وَسَاءَتْهُ سَيِّئَتُهُ فَذَلِكَ الْمُؤْمِنُ",
+            "ref": "Tirmidhī 2165 (ṣaḥīḥ, al-Albānī)",
+            "trad": "ʿUmar rapporte que le Messager d'Allah ﷺ dit : « Je vous recommande mes Compagnons, puis ceux qui les suivront, puis ceux qui suivront ceux-là. Ensuite le mensonge se répandra, au point qu'un homme jurera sans qu'on le lui demande et qu'un témoin témoignera sans qu'on le lui demande. Qu'un homme ne reste jamais seul avec une femme, sans que le diable soit le troisième. Restez avec le groupe et gardez-vous de la division : le diable est avec celui qui est seul, et il est plus loin de deux. Que celui qui veut le cœur du Paradis reste avec le groupe. Celui que sa bonne action réjouit et que sa mauvaise action attriste, c'est lui le croyant. »"
           },
           {
             "t": "La jeunesse dans l'adoration",
             "detail": "Parmi les sept qu'Allah couvrira de Son ombre : un jeune qui a grandi dans l'adoration de son Seigneur.",
-            "ar": "سَبْعَةٌ يُظِلُّهُمُ اللَّهُ فِي ظِلِّهِ يَوْمَ لاَ ظِلَّ إِلاَّ ظِلُّهُ الإِمَامُ الْعَادِلُ، وَشَابٌّ نَشَأَ فِي عِبَادَةِ رَبِّهِ",
+            "ar": "سَبْعَةٌ يُظِلُّهُمُ اللَّهُ فِي ظِلِّهِ يَوْمَ لاَ ظِلَّ إِلاَّ ظِلُّهُ الإِمَامُ الْعَادِلُ، وَشَابٌّ نَشَأَ فِي عِبَادَةِ رَبِّهِ، وَرَجُلٌ قَلْبُهُ مُعَلَّقٌ فِي الْمَسَاجِدِ، وَرَجُلاَنِ تَحَابَّا فِي اللَّهِ اجْتَمَعَا عَلَيْهِ وَتَفَرَّقَا عَلَيْهِ، وَرَجُلٌ طَلَبَتْهُ امْرَأَةٌ ذَاتُ مَنْصِبٍ وَجَمَالٍ فَقَالَ إِنِّي أَخَافُ اللَّهَ. وَرَجُلٌ تَصَدَّقَ أَخْفَى حَتَّى لاَ تَعْلَمَ شِمَالُهُ مَا تُنْفِقُ يَمِينُهُ، وَرَجُلٌ ذَكَرَ اللَّهَ خَالِيًا فَفَاضَتْ عَيْنَاهُ",
             "page": "p. 99",
-            "ref": "al-Bukhārī 660"
+            "ref": "al-Bukhārī 660",
+            "trad": "Sept seront couverts par Allah de Son ombre le jour où il n'y aura d'ombre que la Sienne : le dirigeant juste ; un jeune qui a grandi dans l'adoration de son Seigneur ; un homme dont le cœur est attaché aux mosquées ; deux hommes qui s'aiment pour Allah, se réunissent et se séparent pour cela ; un homme qu'une femme de rang et de beauté a sollicité et qui a dit : « Je crains Allah » ; un homme qui fait l'aumône en secret, au point que sa main gauche ignore ce que donne sa droite ; et un homme qui évoque Allah seul et dont les yeux débordent de larmes."
           }
         ]
       }
@@ -1770,22 +1792,25 @@ export const FICHES_ENFANTS: Fiche[] = [
           {
             "t": "Il parlait du mariage aux jeunes",
             "detail": "Se marier si on le peut ; sinon, jeûner.",
-            "ar": "يَا مَعْشَرَ الشَّبَابِ مَنِ اسْتَطَاعَ الْبَاءَةَ فَلْيَتَزَوَّجْ، فَإِنَّهُ أَغَضُّ لِلْبَصَرِ، وَأَحْصَنُ لِلْفَرْجِ، وَمَنْ لَمْ يَسْتَطِعْ فَعَلَيْهِ بِالصَّوْمِ، فَإِنَّهُ لَهُ وِجَاءٌ",
+            "ar": "كُنَّا مَعَ النَّبِيِّ صلى الله عليه وسلم شَبَابًا لاَ نَجِدُ شَيْئًا فَقَالَ لَنَا رَسُولُ اللَّهُ صلى الله عليه وسلم يَا مَعْشَرَ الشَّبَابِ مَنِ اسْتَطَاعَ الْبَاءَةَ فَلْيَتَزَوَّجْ، فَإِنَّهُ أَغَضُّ لِلْبَصَرِ، وَأَحْصَنُ لِلْفَرْجِ، وَمَنْ لَمْ يَسْتَطِعْ فَعَلَيْهِ بِالصَّوْمِ، فَإِنَّهُ لَهُ وِجَاءٌ",
             "page": "p. 149",
-            "ref": "al-Bukhārī 5066"
+            "ref": "al-Bukhārī 5066",
+            "trad": "ʿAbd Allāh (ibn Masʿūd) dit : « Nous étions jeunes avec le Prophète ﷺ et ne possédions rien. Le Messager d'Allah ﷺ nous dit : “Ô jeunes gens ! Que celui d'entre vous qui en a les moyens se marie : cela aide à baisser le regard et préserve la chasteté. Et que celui qui ne le peut pas jeûne, car le jeûne le protège.” »"
           },
           {
             "t": "L'accord de la personne est exigé",
             "detail": "Ni la femme déjà mariée auparavant ni la jeune fille ne sont mariées sans leur consentement.",
-            "ar": "لاَ تُنْكَحُ الأَيِّمُ حَتَّى تُسْتَأْمَرَ وَلاَ تُنْكَحُ الْبِكْرُ حَتَّى تُسْتَأْذَنَ",
-            "ref": "al-Bukhārī 5136"
+            "ar": "لاَ تُنْكَحُ الأَيِّمُ حَتَّى تُسْتَأْمَرَ وَلاَ تُنْكَحُ الْبِكْرُ حَتَّى تُسْتَأْذَنَ. قَالُوا يَا رَسُولَ اللَّهِ وَكَيْفَ إِذْنُهَا قَالَ أَنْ تَسْكُتَ",
+            "ref": "al-Bukhārī 5136",
+            "trad": "La femme qui a déjà été mariée n'est pas donnée en mariage sans qu'on lui demande son ordre, et la jeune fille n'est pas mariée sans qu'on lui demande son accord. » On demanda : « Ô Messager d'Allah, comment donne-t-elle son accord ? » Il dit : « En gardant le silence."
           },
           {
             "t": "Il rappelait la valeur du temps",
             "detail": "La santé et le temps libre : deux bienfaits que beaucoup gaspillent.",
             "ar": "نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ، الصِّحَّةُ وَالْفَرَاغُ",
             "page": "p. 153",
-            "ref": "al-Bukhārī 6412"
+            "ref": "al-Bukhārī 6412",
+            "trad": "Il y a deux bienfaits que beaucoup de gens gaspillent : la santé et le temps libre."
           }
         ]
       }
@@ -1934,37 +1959,42 @@ export const FICHES_ENFANTS: Fiche[] = [
           {
             "t": "Il honorait le travail de ses mains",
             "detail": "Le meilleur repas est celui qu'on a gagné soi-même ; le prophète Dāwūd vivait du travail de sa main.",
-            "ar": "مَا أَكَلَ أَحَدٌ طَعَامًا قَطُّ خَيْرًا مِنْ أَنْ يَأْكُلَ مِنْ عَمَلِ يَدِهِ",
+            "ar": "مَا أَكَلَ أَحَدٌ طَعَامًا قَطُّ خَيْرًا مِنْ أَنْ يَأْكُلَ مِنْ عَمَلِ يَدِهِ، وَإِنَّ نَبِيَّ اللَّهِ دَاوُدَ ـ عَلَيْهِ السَّلاَمُ ـ كَانَ يَأْكُلُ مِنْ عَمَلِ يَدِهِ",
             "page": "p. 164",
-            "ref": "al-Bukhārī 2072"
+            "ref": "al-Bukhārī 2072",
+            "trad": "Nul n'a jamais mangé une meilleure nourriture que celle qu'il a gagnée du travail de sa main. Et le prophète d'Allah Dāwūd — que la paix soit sur lui — mangeait du travail de sa main."
           },
           {
             "t": "Travailler plutôt que demander",
             "detail": "Même ramasser du bois vaut mieux que tendre la main.",
             "ar": "لأَنْ يَأْخُذَ أَحَدُكُمْ حَبْلَهُ فَيَأْتِيَ بِحُزْمَةِ الْحَطَبِ عَلَى ظَهْرِهِ فَيَبِيعَهَا فَيَكُفَّ اللَّهُ بِهَا وَجْهَهُ، خَيْرٌ لَهُ مِنْ أَنْ يَسْأَلَ النَّاسَ أَعْطَوْهُ أَوْ مَنَعُوهُ",
             "page": "p. 164",
-            "ref": "al-Bukhārī 1471"
+            "ref": "al-Bukhārī 1471",
+            "trad": "Que l'un de vous prenne sa corde, rapporte un fagot de bois sur son dos et le vende, et qu'Allah préserve ainsi sa dignité, vaut mieux pour lui que de demander aux gens, qu'ils lui donnent ou qu'ils refusent."
           },
           {
             "t": "Le vivant et le mort",
             "detail": "Celui qui rappelle son Seigneur et celui qui ne Le rappelle pas.",
             "ar": "مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لاَ يَذْكُرُ مَثَلُ الْحَىِّ وَالْمَيِّتِ",
             "page": "p. 170",
-            "ref": "al-Bukhārī 6407"
+            "ref": "al-Bukhārī 6407",
+            "trad": "Celui qui évoque son Seigneur et celui qui ne L'évoque pas sont comme le vivant et le mort."
           },
           {
             "t": "La meilleure demande de pardon",
             "detail": "Sayyid al-istighfār, à apprendre et à dire matin et soir.",
-            "ar": "سَيِّدُ الاِسْتِغْفَارِ أَنْ تَقُولَ اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ",
+            "ar": "سَيِّدُ الاِسْتِغْفَارِ أَنْ تَقُولَ اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ. قَالَ وَمَنْ قَالَهَا مِنَ النَّهَارِ مُوقِنًا بِهَا، فَمَاتَ مِنْ يَوْمِهِ قَبْلَ أَنْ يُمْسِيَ، فَهُوَ مِنْ أَهْلِ الْجَنَّةِ، وَمَنْ قَالَهَا مِنَ اللَّيْلِ وَهْوَ مُوقِنٌ بِهَا، فَمَاتَ قَبْلَ أَنْ يُصْبِحَ، فَهْوَ مِنْ أَهْلِ الْجَنَّةِ",
             "page": "p. 168",
-            "ref": "al-Bukhārī 6306"
+            "ref": "al-Bukhārī 6306",
+            "trad": "La meilleure des demandes de pardon est de dire : « Ô Allah, Tu es mon Seigneur, il n'y a de divinité que Toi. Tu m'as créé et je suis Ton serviteur ; je tiens Ton pacte et Ta promesse autant que je le peux. Je cherche refuge auprès de Toi contre le mal que j'ai fait. Je reconnais Ton bienfait sur moi et je reconnais mon péché : pardonne-moi, car nul autre que Toi ne pardonne les péchés. » Celui qui la dit le jour avec certitude et meurt ce jour-là avant le soir est des gens du Paradis ; celui qui la dit la nuit avec certitude et meurt avant le matin est des gens du Paradis."
           },
           {
             "t": "Se souvenir de la mort",
             "detail": "Rappelez souvent ce qui met fin aux plaisirs.",
-            "ar": "أَكْثِرُوا ذِكْرَ هَاذِمِ اللَّذَّاتِ",
+            "ar": "أَكْثِرُوا ذِكْرَ هَاذِمِ اللَّذَّاتِ. يَعْنِي الْمَوْتَ",
             "page": "p. 173",
-            "ref": "Tirmidhī 2307 (ḥasan ṣaḥīḥ)"
+            "ref": "Tirmidhī 2307 (ḥasan ṣaḥīḥ)",
+            "trad": "« Évoquez souvent ce qui détruit les plaisirs » — c'est-à-dire la mort."
           }
         ]
       }
