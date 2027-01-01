@@ -69,7 +69,7 @@ export function SourceInfo({
         </button>
       )}
       {open && (
-        <div className="fixed inset-0 z-[60]" onClick={() => setOpen(false)}>
+        <div role="dialog" className="fixed inset-0 z-[60]" onClick={() => setOpen(false)}>
           <div
             className="absolute inset-x-0 bottom-0 rounded-t-3xl border-t border-border bg-card p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[var(--shadow-elevated)]"
             onClick={(e) => e.stopPropagation()}

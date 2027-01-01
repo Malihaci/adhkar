@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { useRef, type ReactNode } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Check, ChevronRight } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { QuranRefLink } from "@/components/QuranRefLink";
@@ -48,6 +48,18 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
   const { isDone, toggle } = useFoyerActions();
   const index = fiches.findIndex((f) => f.id === fiche);
   const f = fiches[index];
+  const navigate = useNavigate();
+  const depart = useRef<{ x: number; y: number } | null>(null);
+  /** Fiche précédente (-1) ou suivante (+1), s'il y en a une. */
+  const aller = (pas: -1 | 1) => {
+    const cible = fiches[index + pas];
+    if (cible) navigate({ to: c.fiche, params: { fiche: cible.id }, replace: true });
+  };
+  // Les liens, boutons, cases et fenêtres ouvertes (ⓘ) gardent leur propre action.
+  const surTexte = (e: React.SyntheticEvent) => {
+    const cible = e.target as HTMLElement;
+    return e.currentTarget.contains(cible) && !cible.closest("a, button, input, label, [role=button], [role=dialog]");
+  };
   if (!f) {
     return (
       <AppShell title="Thème introuvable" back>
@@ -62,7 +74,28 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
 
   return (
     <AppShell title={f.titre} subtitle={`${c.nom} · ${index + 1} sur ${fiches.length}`} back>
-      <div key={f.id} className="space-y-3">
+      <div
+        key={f.id}
+        className="space-y-3"
+        onTouchStart={(e) => {
+          const t = e.touches[0];
+          depart.current = e.touches.length === 1 && !(e.target as HTMLElement).closest("[role=dialog]") ? { x: t.clientX, y: t.clientY } : null;
+        }}
+        onTouchEnd={(e) => {
+          if (!depart.current) return;
+          const dx = e.changedTouches[0].clientX - depart.current.x;
+          const dy = e.changedTouches[0].clientY - depart.current.y;
+          depart.current = null;
+          if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) aller(dx < 0 ? 1 : -1);
+        }}
+        onClick={(e) => {
+          // Appui à gauche = précédent, à droite = suivant, sur le quart du bord, comme dans les adhkār.
+          if (!surTexte(e) || window.getSelection()?.toString()) return;
+          const x = e.clientX / window.innerWidth;
+          if (x < 0.25) aller(-1);
+          else if (x > 0.75) aller(1);
+        }}
+      >
         {f.pourquoi && <p className="px-1 font-display text-lg leading-snug">{f.pourquoi}</p>}
 
         {f.resume && (
