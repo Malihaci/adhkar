@@ -4,7 +4,17 @@ import { morningAdhkar, eveningAdhkar } from "@/data/adhkar";
 import { coucherAdhkar } from "@/data/adhkar-occasions";
 import { SURAH_NAMES } from "@/data/surah-names";
 import { useLocalState } from "@/lib/storage";
-import { daysElapsedSince, effectiveSchedule, isUpcoming, getWirdResumeTarget, type WirdState } from "@/lib/khatma";
+import {
+  daysElapsedSince,
+  effectiveSchedule,
+  getWirdResumeTarget,
+  isUpcoming,
+  prayersStillOpen,
+  redistributeLate,
+  splitLabel,
+  type WirdState,
+} from "@/lib/khatma";
+import { PRAYER_LABELS, usePrayerTimings } from "@/lib/prayerTimes";
 import { adhkarStatus } from "@/lib/todayState";
 import type { AdhkarMoment } from "@/lib/dayPeriod";
 
@@ -42,7 +52,8 @@ export function HomeNow({
   counts: Record<string, number>;
   moment: AdhkarMoment;
 }) {
-  const [wird] = useLocalState<WirdState | null>("adhkar:wird", null);
+  const [wird, setWird] = useLocalState<WirdState | null>("adhkar:wird", null);
+  const { timings } = usePrayerTimings();
   const [lastPage] = useLocalState<number>("quran-last-page", 1);
   const [lastAt] = useLocalState<number>("quran-last-read-at", 0);
   const [lastSurah] = useLocalState<{ page: number; surah: number } | null>("quran-last-surah", null);
@@ -52,18 +63,20 @@ export function HomeNow({
   const status = dhikrList ? adhkarStatus(dhikrList, counts) : null;
   const meta = moment ? DHIKR_META[moment] : null;
 
-  let overdue: { day: number; startPage: number; endPage: number; yesterday: boolean } | null = null;
-  let today: { day: number; startPage: number; endPage: number } | null = null;
+  // Wird : toujours le plus ancien jour non lu (on lit le Coran dans l'ordre, et
+  // c'est ce jour que la lecture valide). Rien si l'on est à jour.
+  let reading: { day: number; startPage: number; endPage: number } | null = null;
+  let lateDays = 0;
+  let totalDays = 0;
   if (wird && !isUpcoming(wird)) {
     const schedule = effectiveSchedule(wird);
+    totalDays = schedule.length;
     const next = wird.lastCompletedDay + 1;
     const elapsed = daysElapsedSince(wird.startDateISO);
-    const expected = Number.isFinite(elapsed) ? Math.min(elapsed + 1, schedule.length) : next;
-    if (next <= schedule.length) {
-      const late = next < expected ? schedule.find((d) => d.day === next) : undefined;
-      if (late) overdue = { ...late, yesterday: next === expected - 1 };
-      const cur = schedule.find((d) => d.day === expected);
-      if (cur && wird.lastCompletedDay < expected) today = cur;
+    const expected = Number.isFinite(elapsed) ? Math.min(elapsed + 1, totalDays) : next;
+    if (next <= expected) {
+      reading = schedule.find((d) => d.day === next) ?? null;
+      lateDays = expected - next;
     }
   }
 
@@ -80,12 +93,20 @@ export function HomeNow({
         }
       : null;
 
-  // Lecture du jour (Wird) : toujours sur sa propre carte, à côté des adhkār.
-  const reading = today ?? overdue;
-  const totalDays = wird ? effectiveSchedule(wird).length : 0;
   // Reprise dans la portion du jour : la dernière page ouverte, si elle y est.
   const resumePage = reading ? (lastPage > reading.startPage && lastPage <= reading.endPage ? lastPage : reading.startPage) : 1;
   const pagesLeft = reading ? reading.endPage - resumePage + 1 : 0;
+  // Répartition sur les prières qui restent aujourd'hui.
+  const openPrayers = timings ? prayersStillOpen(timings) : [];
+  const afterPrayer =
+    reading && openPrayers.length > 0 && pagesLeft > 1
+      ? `Après ${PRAYER_LABELS[openPrayers[0]!]} : environ ${splitLabel(pagesLeft, openPrayers.length)} page${
+          Math.ceil(pagesLeft / openPrayers.length) > 1 ? "s" : ""
+        }`
+      : null;
+  // Avancement en pages (les jours répartis ne comptent pas comme lus).
+  const firstPage = wird?.startPage ?? 1;
+  const readPct = reading ? ((reading.startPage - firstPage) / (605 - firstPage)) * 100 : 0;
 
   // « Continuer » : seulement si le Coran a été lu récemment et que la Lecture
   // du jour ne propose pas déjà la même chose.
@@ -101,7 +122,7 @@ export function HomeNow({
   if (!hero && !reading && !showResume && !hasBookmark) return null;
 
   return (
-    <section aria-label="À faire maintenant" className="space-y-3">
+    <section aria-label="À faire maintenant" className={`space-y-3 ${!hero && !reading ? "order-1" : ""}`}>
       {hero && (
         <div className="relative rounded-[24px] border border-[color-mix(in_srgb,var(--gold)_45%,transparent)] bg-[color-mix(in_srgb,var(--gold)_20%,var(--card))] p-4 shadow-[var(--shadow-elevated)] transition active:scale-[0.99]">
           <Link
@@ -130,7 +151,7 @@ export function HomeNow({
           {hero.pct !== undefined && (
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--gold)_30%,transparent)]" aria-hidden>
               <div
-                className="h-full rounded-full bg-[var(--gold)] transition-[width] duration-300"
+                className="anim-grow h-full rounded-full bg-[var(--gold)] transition-[width] duration-300"
                 style={{ width: `${Math.max(hero.pct, 4)}%` }}
               />
             </div>
@@ -152,7 +173,7 @@ export function HomeNow({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                  {today ? "Wird" : "En attente"} · jour {reading.day} sur {totalDays}
+                  {lateDays > 0 ? `En retard de ${lateDays} jour${lateDays > 1 ? "s" : ""}` : "Wird"} · jour {reading.day} sur {totalDays}
                 </span>
                 <span className="block text-[17px] font-bold leading-tight text-foreground">
                   Pages {reading.startPage} → {reading.endPage}
@@ -162,15 +183,25 @@ export function HomeNow({
                   {pagesLeft} page{pagesLeft > 1 ? "s" : ""}
                   {resumePage > reading.startPage ? `, reprendre page ${resumePage}` : " à lire"}
                 </span>
+                {afterPrayer && <span className="block text-[13px] font-semibold text-primary">{afterPrayer}</span>}
                 <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-primary/15" aria-hidden>
                   <span
-                    className="block h-full rounded-full bg-primary"
-                    style={{ width: `${(wird.lastCompletedDay / totalDays) * 100}%` }}
+                    className="anim-grow block h-full rounded-full bg-primary"
+                    style={{ width: `${readPct}%` }}
                   />
                 </span>
               </span>
               <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
             </Link>
+          )}
+          {reading && wird && lateDays > 0 && (
+            <button
+              type="button"
+              onClick={() => setWird(redistributeLate(wird))}
+              className="w-full px-4 py-3 text-left text-[13px] font-semibold text-primary transition active:bg-primary/5"
+            >
+              Ou répartir le retard sur les jours restants
+            </button>
           )}
           {hasBookmark ? (
             <Link

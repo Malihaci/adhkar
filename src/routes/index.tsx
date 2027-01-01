@@ -56,7 +56,7 @@ function Index() {
     <AppShell title="Accueil" homeHeader>
       {hydrated && !prefs.onboarded && <OnboardingModal />}
       <HomeHero />
-      <div className="relative -mt-12 space-y-3">
+      <div className="home-cards relative -mt-12 flex flex-col gap-3">
         <InstallBanner />
         <HomeFasting now={period.now} />
         <HomeIftar />
@@ -67,8 +67,12 @@ function Index() {
         <HomeChallenges />
 
         <HomeAyah now={period.now} />
-        <HomeHadith now={period.now} />
-        <HomeDua now={period.now} />
+        <div className="order-2 empty:hidden">
+          <HomeHadith now={period.now} />
+        </div>
+        <div className="order-2 empty:hidden">
+          <HomeDua now={period.now} />
+        </div>
       </div>
 
     </AppShell>

@@ -161,6 +161,23 @@ export function effectiveSchedule(state: WirdState): WirdDay[] {
   return getSchedule(state, state.redistributedFrom);
 }
 
+/**
+ * Répartit les pages non lues sur les jours qui restent, à partir
+ * d'aujourd'hui (les jours manqués ne sont plus à faire un par un).
+ * Sans effet si la durée prévue est déjà écoulée.
+ */
+export function redistributeLate(state: WirdState): WirdState {
+  const schedule = effectiveSchedule(state);
+  const next = schedule.find((d) => d.day === state.lastCompletedDay + 1);
+  const todayDay = daysElapsedSince(state.startDateISO) + 1;
+  if (!next || todayDay <= next.day || todayDay > state.durationDays) return state;
+  return {
+    ...state,
+    redistributedFrom: { fromDay: todayDay, fromPage: next.startPage },
+    lastCompletedDay: todayDay - 1,
+  };
+}
+
 export interface WirdResumeTarget {
   startPage: number;
   endPage: number;

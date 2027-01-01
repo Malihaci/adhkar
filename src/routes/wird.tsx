@@ -14,6 +14,7 @@ import {
   encodeKhatmaShare,
   isUpcoming,
   prayersStillOpen,
+  redistributeLate,
   PRAYERS_WITH_READING,
   splitLabel,
   todayISO,
@@ -448,10 +449,7 @@ function ActiveWird({
   };
 
   const redistribute = () => {
-    onUpdate({
-      ...wird,
-      redistributedFrom: { fromDay: today.day, fromPage: today.startPage },
-    });
+    onUpdate(redistributeLate(wird));
   };
 
   const share = async (dayOnly: boolean) => {
@@ -534,7 +532,7 @@ function ActiveWird({
           Jour {today.day}/{totalDays} · fin prévue le {formatDay(addDaysISO(wird.startDateISO, totalDays - 1))}
         </p>
 
-        {isLate && !wird.redistributedFrom && (
+        {isLate && elapsed < totalDays && (
           <div className="rounded-2xl border border-gold/30 bg-gold/10 p-3 text-xs text-foreground">
             <p className="mb-2">
               {missedPages} page{missedPages > 1 ? "s" : ""} à rattraper — sans souci.
