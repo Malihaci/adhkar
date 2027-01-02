@@ -42,6 +42,12 @@ export const FICHES_ENFANTS: Fiche[] = [
         "key": "25:74",
         "fr": "Seigneur, donne-nous, en nos épouses et nos descendants, la joie des yeux.",
         "ar": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعْيُنٍ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا"
+      },
+      {
+        "type": "hadith",
+        "ar": "إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلاَّ مِنْ ثَلاَثَةٍ إِلاَّ مِنْ صَدَقَةٍ جَارِيَةٍ أَوْ عِلْمٍ يُنْتَفَعُ بِهِ أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ",
+        "fr": "Quand l'homme meurt, ses œuvres s'arrêtent, sauf trois : une aumône continue, une science dont on profite, ou un enfant vertueux qui invoque pour lui.",
+        "ref": "Muslim 1631"
       }
     ],
     "faire": [
@@ -64,6 +70,11 @@ export const FICHES_ENFANTS: Fiche[] = [
         "t": "Être juste entre les enfants",
         "detail": "Dans les dons comme dans l'attention.",
         "ref": "al-Bukhārī 2587"
+      },
+      {
+        "t": "L'élever pour qu'il prie pour toi",
+        "detail": "L'enfant vertueux qui invoque pour ses parents est une œuvre qui continue.",
+        "ref": "Muslim 1631"
       }
     ],
     "sources": [
@@ -97,7 +108,25 @@ export const FICHES_ENFANTS: Fiche[] = [
         "ref": "Muslim 2612"
       }
     ],
-    "action": "Faire une invocation pour chaque enfant, par son prénom."
+    "action": "Faire une invocation pour chaque enfant, par son prénom.",
+    "savants": [
+      {
+        "t": "As-Saʿdī : invoquer pour sa famille",
+        "detail": "Son commentaire du verset 25:74.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "أي: تقر بهم أعيننا",
+        "href": "https://quran.com/25:74/tafsirs/ar-tafseer-al-saddi",
+        "trad": "C'est-à-dire : que nos yeux se réjouissent d'eux."
+      },
+      {
+        "t": "As-Saʿdī : protéger les siens",
+        "detail": "Son commentaire du verset 66:6.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "ووقاية الأهل [والأولاد]، بتأديبهم وتعليمهم، وإجبارهم على أمر الله",
+        "href": "https://quran.com/66:6/tafsirs/ar-tafseer-al-saddi",
+        "trad": "Protéger la famille et les enfants, c'est les éduquer, les instruire et les amener à respecter l'ordre d'Allah."
+      }
+    ]
   },
   {
     "id": "enfants-coran",
@@ -173,7 +202,25 @@ export const FICHES_ENFANTS: Fiche[] = [
     "provenance": [
       "Les phrases à dire et les situations sont des propositions de l'application, pas des textes du livre ni des hadiths."
     ],
-    "action": "Lire les conseils de Luqmān avec les enfants."
+    "action": "Lire les conseils de Luqmān avec les enfants.",
+    "savants": [
+      {
+        "t": "As-Saʿdī : le conseil de Luqmān",
+        "detail": "Son commentaire du verset 31:13.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "قال له قولا به يعظه بالأمر، والنهي، المقرون بالترغيب والترهيب",
+        "href": "https://quran.com/31:13/tafsirs/ar-tafseer-al-saddi",
+        "trad": "Il lui dit des paroles par lesquelles il l'exhortait : ordre et interdiction, accompagnés d'encouragement et de mise en garde."
+      },
+      {
+        "t": "As-Saʿdī : protéger les siens",
+        "detail": "Son commentaire du verset 66:6.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "ووقاية الأهل [والأولاد]، بتأديبهم وتعليمهم، وإجبارهم على أمر الله",
+        "href": "https://quran.com/66:6/tafsirs/ar-tafseer-al-saddi",
+        "trad": "Protéger la famille et les enfants, c'est les éduquer, les instruire et les amener à respecter l'ordre d'Allah."
+      }
+    ]
   },
   {
     "id": "enfants-0-3",
@@ -431,6 +478,16 @@ export const FICHES_ENFANTS: Fiche[] = [
         "page": "https://drshaal.com/material/2053/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D9%81%D9%8A_%D8%A7%D9%84%D8%B3%D9%86%D9%88%D8%A7%D8%AA_%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB_%D8%A7%D9%84%D8%A3%D9%88%D9%84_3",
         "video": "https://youtu.be/YnLuKHIWhUg",
         "pdf": "https://cdn.islamark.com/public/drshaal/67a878ea-c8c9-471b-a30f-0b359df0a3ab/f84bfe8a-9cd7-438c-8aa2-cc0f693cd8f9/document_pdf.pdf"
+      }
+    ],
+    "savants": [
+      {
+        "t": "As-Saʿdī : l'allaitement complet",
+        "detail": "Son commentaire du verset 2:233.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "فإذا تم للرضيع حولان, فقد تم رضاعه",
+        "href": "https://quran.com/2:233/tafsirs/ar-tafseer-al-saddi",
+        "trad": "Lorsque le nourrisson a accompli deux années, son allaitement est complet."
       }
     ]
   },
@@ -746,6 +803,16 @@ export const FICHES_ENFANTS: Fiche[] = [
         "video": "https://youtu.be/nabQiC35Y94",
         "pdf": "https://cdn.islamark.com/public/drshaal/4acb829d-fd3a-48ae-8aaa-251fed1829d1/e53f7fd2-f88e-467b-8d35-d88ba10391a7/document_pdf.pdf"
       }
+    ],
+    "savants": [
+      {
+        "t": "As-Saʿdī : protéger les siens",
+        "detail": "Son commentaire du verset 66:6.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "ووقاية الأهل [والأولاد]، بتأديبهم وتعليمهم، وإجبارهم على أمر الله",
+        "href": "https://quran.com/66:6/tafsirs/ar-tafseer-al-saddi",
+        "trad": "Protéger la famille et les enfants, c'est les éduquer, les instruire et les amener à respecter l'ordre d'Allah."
+      }
     ]
   },
   {
@@ -974,6 +1041,13 @@ export const FICHES_ENFANTS: Fiche[] = [
         "key": "31:17",
         "ar": "يَـٰبُنَىَّ أَقِمِ ٱلصَّلَوٰةَ وَأْمُرْ بِٱلْمَعْرُوفِ وَٱنْهَ عَنِ ٱلْمُنكَرِ وَٱصْبِرْ عَلَىٰ مَآ أَصَابَكَ ۖ إِنَّ ذَٰلِكَ مِنْ عَزْمِ ٱلْأُمُورِ",
         "fr": "Ô mon fils, accomplis la prière, ordonne le bien, interdis le mal et endure ce qui t'atteint. (Conseil de Luqmān à son fils.)"
+      },
+      {
+        "type": "hadith",
+        "ar": "مُرُوا أَوْلاَدَكُمْ بِالصَّلاَةِ وَهُمْ أَبْنَاءُ سَبْعِ سِنِينَ وَاضْرِبُوهُمْ عَلَيْهَا وَهُمْ أَبْنَاءُ عَشْرِ سِنِينَ وَفَرِّقُوا بَيْنَهُمْ فِي الْمَضَاجِعِ",
+        "fr": "« Ordonnez à vos enfants la prière quand ils ont sept ans, frappez-les pour elle quand ils ont dix ans, et séparez leurs lits. » (En France, les violences sur un enfant sont interdites par la loi.)",
+        "ref": "Abū Dāwūd 495",
+        "grade": "ḥasan ṣaḥīḥ (al-Albānī)"
       }
     ],
     "action": "Prier ensemble une prière chaque jour et le féliciter.",
@@ -1011,6 +1085,16 @@ export const FICHES_ENFANTS: Fiche[] = [
         "page": "https://drshaal.com/material/2059/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D8%B9%D8%A9_%D9%88%D8%A7%D9%84%D8%AB%D8%A7%D9%85%D9%86%D8%A9_%D9%88%D8%A7%D9%84%D8%AA%D8%A7%D8%B3%D8%B9%D8%A9_3",
         "video": "https://youtu.be/LWVgJdeYEzQ",
         "pdf": "https://cdn.islamark.com/public/drshaal/5ce62f84-5ec9-4753-a3af-72b42de6b8d6/6b416b41-8f0c-46dd-87c6-34b92bd6f059/document_pdf.pdf"
+      }
+    ],
+    "savants": [
+      {
+        "t": "As-Saʿdī : la patience avec la prière",
+        "detail": "Son commentaire du verset 20:132.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "أي: حث أهلك على الصلاة، وأزعجهم إليها من فرض ونفل",
+        "href": "https://quran.com/20:132/tafsirs/ar-tafseer-al-saddi",
+        "trad": "C'est-à-dire : encourage ta famille à la prière et pousse-la à l'accomplir, l'obligatoire comme le surérogatoire."
       }
     ]
   },
@@ -1207,6 +1291,12 @@ export const FICHES_ENFANTS: Fiche[] = [
         "key": "12:4",
         "ar": "إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَـٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَٱلشَّمْسَ وَٱلْقَمَرَ رَأَيْتُهُمْ لِى سَـٰجِدِينَ",
         "fr": "Quand Yūsuf dit à son père : « Père, j'ai vu en rêve onze étoiles, le soleil et la lune ; je les ai vus se prosterner devant moi. » (Un enfant qui ose se confier à son père.)"
+      },
+      {
+        "type": "coran",
+        "key": "24:58",
+        "fr": "Ô vous qui croyez ! Que vos esclaves et ceux d'entre vous qui n'ont pas atteint la puberté vous demandent la permission à trois moments : avant la prière de l'aube, quand vous ôtez vos vêtements à la mi-journée, et après la prière du soir : trois moments d'intimité pour vous…",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لِيَسْتَـْٔذِنكُمُ ٱلَّذِينَ مَلَكَتْ أَيْمَـٰنُكُمْ وَٱلَّذِينَ لَمْ يَبْلُغُوا۟ ٱلْحُلُمَ مِنكُمْ ثَلَـٰثَ مَرَّٰتٍ ۚ مِّن قَبْلِ صَلَوٰةِ ٱلْفَجْرِ وَحِينَ تَضَعُونَ ثِيَابَكُم مِّنَ ٱلظَّهِيرَةِ وَمِنۢ بَعْدِ صَلَوٰةِ ٱلْعِشَآءِ ۚ ثَلَـٰثُ عَوْرَٰتٍ لَّكُمْ ۚ لَيْسَ عَلَيْكُمْ وَلَا عَلَيْهِمْ جُنَاحٌۢ بَعْدَهُنَّ ۚ طَوَّٰفُونَ عَلَيْكُم بَعْضُكُمْ عَلَىٰ بَعْضٍ ۚ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمُ ٱلْـَٔايَـٰتِ ۗ وَٱللَّهُ عَلِيمٌ حَكِيمٌ"
       }
     ],
     "action": "Lui confier une responsabilité réelle et le remercier devant les autres.",
@@ -1244,6 +1334,16 @@ export const FICHES_ENFANTS: Fiche[] = [
         "page": "https://drshaal.com/material/2062/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D8%B1%D8%A9_%D9%88%D8%A7%D9%84%D8%AD%D8%A7%D8%AF%D9%8A%D8%A9_%D9%88%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9_%D8%B9%D8%B4%D8%B1%D8%A9_3",
         "video": "https://youtu.be/wI_yEKWNE0E",
         "pdf": "https://cdn.islamark.com/public/drshaal/459e19c0-7816-453c-a2a5-80275767ce08/b2bf3542-be0d-4397-8ce0-7ee2aa74c4ed/document_pdf.pdf"
+      }
+    ],
+    "savants": [
+      {
+        "t": "As-Saʿdī : l'intimité des parents",
+        "detail": "Son commentaire du verset 24:58.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "ثلاث عورات للمستأذن عليهم، وقت نومهم بالليل بعد العشاء، وعند انتباههم قبل صلاة الفجر",
+        "href": "https://quran.com/24:58/tafsirs/ar-tafseer-al-saddi",
+        "trad": "Ce sont trois moments d'intimité pour celui à qui l'on demande la permission : l'heure du sommeil, la nuit après la prière du soir, et au réveil avant la prière de l'aube."
       }
     ]
   },
@@ -1430,6 +1530,12 @@ export const FICHES_ENFANTS: Fiche[] = [
         "key": "37:102",
         "ar": "فَلَمَّا بَلَغَ مَعَهُ ٱلسَّعْىَ قَالَ يَـٰبُنَىَّ إِنِّىٓ أَرَىٰ فِى ٱلْمَنَامِ أَنِّىٓ أَذْبَحُكَ فَٱنظُرْ مَاذَا تَرَىٰ ۚ قَالَ يَـٰٓأَبَتِ ٱفْعَلْ مَا تُؤْمَرُ ۖ سَتَجِدُنِىٓ إِن شَآءَ ٱللَّهُ مِنَ ٱلصَّـٰبِرِينَ",
         "fr": "Ibrāhīm à son fils : « Mon enfant, je me vois en songe en train de t'immoler. Vois donc ce que tu en penses. » Il répondit : « Père, fais ce qui t'est ordonné. » (Même pour une chose immense, le père demande son avis.)"
+      },
+      {
+        "type": "coran",
+        "key": "24:59",
+        "fr": "Et quand les enfants parmi vous atteignent la puberté, qu'ils demandent la permission d'entrer, comme le faisaient leurs aînés…",
+        "ar": "وَإِذَا بَلَغَ ٱلْأَطْفَـٰلُ مِنكُمُ ٱلْحُلُمَ فَلْيَسْتَـْٔذِنُوا۟ كَمَا ٱسْتَـْٔذَنَ ٱلَّذِينَ مِن قَبْلِهِمْ ۚ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمْ ءَايَـٰتِهِۦ ۗ وَٱللَّهُ عَلِيمٌ حَكِيمٌ"
       }
     ],
     "action": "Lui dire une qualité précise que vous voyez en lui, et l'écouter vingt minutes sans juger.",
@@ -1473,6 +1579,16 @@ export const FICHES_ENFANTS: Fiche[] = [
         "page": "https://drshaal.com/material/2066/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9_%D9%88%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9_%D9%88%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9_%D8%B9%D8%B4%D8%B1%D8%A9_4",
         "video": "https://youtu.be/yjpYkAmvEVU",
         "pdf": "https://cdn.islamark.com/public/drshaal/a7dc084f-9cab-42c7-88ad-8d9763996593/fcac981c-5b7b-4667-8e20-3b59d6221598/document_pdf.pdf"
+      }
+    ],
+    "savants": [
+      {
+        "t": "As-Saʿdī : l'instruire avant la puberté",
+        "detail": "Son commentaire du verset 24:59.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "إلا بالتعليم والتأديب",
+        "href": "https://quran.com/24:59/tafsirs/ar-tafseer-al-saddi",
+        "trad": "(Cela n'est possible) que par l'enseignement et l'éducation."
       }
     ]
   },
@@ -1656,6 +1772,12 @@ export const FICHES_ENFANTS: Fiche[] = [
         "key": "33:21",
         "ar": "لَّقَدْ كَانَ لَكُمْ فِى رَسُولِ ٱللَّهِ أُسْوَةٌ حَسَنَةٌ لِّمَن كَانَ يَرْجُوا۟ ٱللَّهَ وَٱلْيَوْمَ ٱلْـَٔاخِرَ وَذَكَرَ ٱللَّهَ كَثِيرًا",
         "fr": "Vous avez dans le Messager d'Allah un excellent modèle, pour quiconque espère en Allah et au Jour dernier et invoque Allah fréquemment."
+      },
+      {
+        "type": "coran",
+        "key": "17:36",
+        "fr": "Et ne poursuis pas ce dont tu n'as aucune connaissance. L'ouïe, la vue et le cœur : sur tout cela on sera interrogé.",
+        "ar": "وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِۦ عِلْمٌ ۚ إِنَّ ٱلسَّمْعَ وَٱلْبَصَرَ وَٱلْفُؤَادَ كُلُّ أُو۟لَـٰٓئِكَ كَانَ عَنْهُ مَسْـُٔولًا"
       }
     ],
     "action": "Demander à connaître un de ses amis et l'inviter à la maison ; lui demander qui il admire et pourquoi, sans juger.",
@@ -1689,6 +1811,16 @@ export const FICHES_ENFANTS: Fiche[] = [
         "page": "https://drshaal.com/material/2069/x",
         "video": "https://youtu.be/KJ2yuFVK7zo",
         "pdf": "https://cdn.islamark.com/public/drshaal/4f40fe78-aab7-48af-8f61-99d1b33e916e/c452e245-b0f4-4f06-8c07-b8c45a1443f3/document_pdf.pdf"
+      }
+    ],
+    "savants": [
+      {
+        "t": "As-Saʿdī : vérifier avant de parler",
+        "detail": "Son commentaire du verset 17:36.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "أي: ولا تتبع ما ليس لك به علم، بل تثبت في كل ما تقوله وتفعله",
+        "href": "https://quran.com/17:36/tafsirs/ar-tafseer-al-saddi",
+        "trad": "C'est-à-dire : ne suis pas ce dont tu n'as pas la science ; vérifie plutôt tout ce que tu dis et fais."
       }
     ]
   },
@@ -1838,6 +1970,12 @@ export const FICHES_ENFANTS: Fiche[] = [
         "key": "103:1",
         "ar": " وَٱلْعَصْرِ",
         "fr": "Par le temps ! (L'être humain est en perdition, sauf ceux qui croient, font de bonnes œuvres, se recommandent la vérité et la patience : 103:2-3.)"
+      },
+      {
+        "type": "coran",
+        "key": "24:32",
+        "fr": "Mariez les célibataires d'entre vous… S'ils sont pauvres, Allah les enrichira de Sa grâce.",
+        "ar": "وَأَنكِحُوا۟ ٱلْأَيَـٰمَىٰ مِنكُمْ وَٱلصَّـٰلِحِينَ مِنْ عِبَادِكُمْ وَإِمَآئِكُمْ ۚ إِن يَكُونُوا۟ فُقَرَآءَ يُغْنِهِمُ ٱللَّهُ مِن فَضْلِهِۦ ۗ وَٱللَّهُ وَٰسِعٌ عَلِيمٌ"
       }
     ],
     "action": "Faire avec lui le programme d'une semaine, et parler calmement de son projet de vie, mariage compris.",
@@ -1871,6 +2009,16 @@ export const FICHES_ENFANTS: Fiche[] = [
         "page": "https://drshaal.com/material/2072/x",
         "video": "https://youtu.be/qsEJnwSCeeo",
         "pdf": "https://cdn.islamark.com/public/drshaal/8a739810-c4db-4cbf-bbb5-082ee38d96f5/b68ad191-43e6-40d3-9781-a6f83d985a84/document_pdf.pdf"
+      }
+    ],
+    "savants": [
+      {
+        "t": "As-Saʿdī : se recommander la vérité",
+        "detail": "Son commentaire du verset 103:3.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "أي: يوصي بعضهم بعضًا بذلك، ويحثه عليه، ويرغبه فيه",
+        "href": "https://quran.com/103:3/tafsirs/ar-tafseer-al-saddi",
+        "trad": "C'est-à-dire : ils se la recommandent les uns aux autres, s'y encouragent et se la font désirer."
       }
     ]
   },
@@ -2056,6 +2204,16 @@ export const FICHES_ENFANTS: Fiche[] = [
         "page": "https://drshaal.com/material/2075/x",
         "video": "https://youtu.be/AhhJJHTESPE",
         "pdf": "https://cdn.islamark.com/public/drshaal/e4e3b15b-7c17-4b1c-b8a7-135f2df85bb6/dbda71f1-0496-49e9-93cb-38b9c6f6bc6c/document_pdf.pdf"
+      }
+    ],
+    "savants": [
+      {
+        "t": "As-Saʿdī : faire ses comptes",
+        "detail": "Son commentaire du verset 59:18.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "وهذه الآية الكريمة أصل في محاسبة العبد نفسه، وأنه ينبغي له أن يتفقدها",
+        "href": "https://quran.com/59:18/tafsirs/ar-tafseer-al-saddi",
+        "trad": "Ce noble verset est un fondement de l'examen de conscience : le serviteur doit se surveiller lui-même."
       }
     ]
   },

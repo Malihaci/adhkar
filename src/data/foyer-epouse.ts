@@ -189,7 +189,17 @@ export const FICHES_EPOUSE: Fiche[] = [
         "page": "p. 34"
       }
     ],
-    "chapitre": "La place et l'honneur de la femme"
+    "chapitre": "La place et l'honneur de la femme",
+    "savants": [
+      {
+        "t": "As-Saʿdī : des droits des deux côtés",
+        "detail": "Son commentaire du verset 2:228.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "وللنساء على بعولتهن من الحقوق واللوازم مثل الذي عليهن لأزواجهن من الحقوق اللازمة والمستحبة",
+        "href": "https://quran.com/2:228/tafsirs/ar-tafseer-al-saddi",
+        "trad": "Les femmes ont sur leurs maris des droits et des dus semblables à ceux que leurs maris ont sur elles, obligatoires ou recommandés."
+      }
+    ]
   },
   {
     "id": "lien-avec-allah",
@@ -228,6 +238,18 @@ export const FICHES_EPOUSE: Fiche[] = [
         "fr": "Si la femme prie ses cinq prières, jeûne son mois, préserve sa chasteté et obéit à son mari, il lui sera dit : « Entre au Paradis par la porte du Paradis que tu veux. »",
         "ref": "ʿAbd ar-Raḥmān ibn ʿAwf, Aḥmad 1661 (livret, p. 10)",
         "grade": "ḥasan li-ghayrih (al-Albānī, Ṣaḥīḥ at-Targhīb 1932)"
+      },
+      {
+        "type": "coran",
+        "key": "16:97",
+        "fr": "Quiconque, homme ou femme, fait une bonne œuvre en étant croyant, Nous lui ferons vivre une vie bonne, et Nous les récompenserons selon le meilleur de ce qu'ils faisaient.",
+        "ar": "مَنْ عَمِلَ صَـٰلِحًا مِّن ذَكَرٍ أَوْ أُنثَىٰ وَهُوَ مُؤْمِنٌ فَلَنُحْيِيَنَّهُۥ حَيَوٰةً طَيِّبَةً ۖ وَلَنَجْزِيَنَّهُمْ أَجْرَهُم بِأَحْسَنِ مَا كَانُوا۟ يَعْمَلُونَ"
+      },
+      {
+        "type": "hadith",
+        "ar": "الدُّنْيَا مَتَاعٌ وَخَيْرُ مَتَاعِ الدُّنْيَا الْمَرْأَةُ الصَّالِحَةُ",
+        "fr": "Ce bas monde est une jouissance, et la meilleure jouissance de ce monde est la femme vertueuse.",
+        "ref": "Muslim 1467"
       }
     ],
     "faire": [
@@ -282,6 +304,11 @@ export const FICHES_EPOUSE: Fiche[] = [
         "t": "Élever ses filles sur la prière et le jeûne",
         "detail": "Les tuteurs doivent leur apprendre les obligations et les éloigner de ce qui touche leur pudeur.",
         "page": "p. 11"
+      },
+      {
+        "t": "Viser la « bonne vie » promise",
+        "detail": "Foi et bonnes œuvres : la promesse vaut pour la femme comme pour l'homme.",
+        "ref": "Coran 16:97"
       }
     ],
     "eviter": [
@@ -312,6 +339,16 @@ export const FICHES_EPOUSE: Fiche[] = [
     "chapitre": "Son lien avec son Seigneur",
     "notes": [
       "Les quatre conditions du hadith pour entrer au Paradis : les cinq prières, le jeûne de Ramadan, la chasteté et l'obéissance au mari dans le convenable."
+    ],
+    "savants": [
+      {
+        "t": "As-Saʿdī : la vie bonne",
+        "detail": "Son commentaire du verset 16:97.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "وذلك بطمأنينة قلبه، وسكون نفسه",
+        "href": "https://quran.com/16:97/tafsirs/ar-tafseer-al-saddi",
+        "trad": "Cela par la tranquillité de son cœur et l'apaisement de son âme."
+      }
     ]
   },
   {
@@ -334,6 +371,24 @@ export const FICHES_EPOUSE: Fiche[] = [
         "fr": "Le meilleur mariage est le plus facile.",
         "ref": "Abū Dāwūd 2117",
         "grade": "ṣaḥīḥ (al-Albānī)"
+      },
+      {
+        "type": "coran",
+        "key": "24:32",
+        "fr": "Mariez les célibataires d'entre vous et les gens de bien parmi vos serviteurs et servantes. S'ils sont pauvres, Allah les enrichira de Sa grâce.",
+        "ar": "وَأَنكِحُوا۟ ٱلْأَيَـٰمَىٰ مِنكُمْ وَٱلصَّـٰلِحِينَ مِنْ عِبَادِكُمْ وَإِمَآئِكُمْ ۚ إِن يَكُونُوا۟ فُقَرَآءَ يُغْنِهِمُ ٱللَّهُ مِن فَضْلِهِۦ ۗ وَٱللَّهُ وَٰسِعٌ عَلِيمٌ"
+      },
+      {
+        "type": "hadith",
+        "ar": "أَعْطِهَا وَلَوْ خَاتَمًا مِنْ حَدِيدٍ",
+        "fr": "(À un homme qui voulait se marier et n'avait rien :) « Donne-lui (quelque chose), ne serait-ce qu'une bague en fer. »",
+        "ref": "al-Bukhārī 5029"
+      },
+      {
+        "type": "hadith",
+        "ar": "أَوْلِمْ وَلَوْ بِشَاةٍ",
+        "fr": "Fais un repas de noces, ne serait-ce qu'avec un mouton.",
+        "ref": "al-Bukhārī 2048"
       }
     ],
     "faire": [
@@ -357,6 +412,16 @@ export const FICHES_EPOUSE: Fiche[] = [
         "t": "Commencer le mariage sans interdit",
         "detail": "Ce début influence toute la vie conjugale, en bien ou en mal.",
         "page": "p. 13"
+      },
+      {
+        "t": "Une dot à la mesure du mari",
+        "detail": "Le Prophète ﷺ a accepté même une bague en fer.",
+        "ref": "al-Bukhārī 5029"
+      },
+      {
+        "t": "Un repas de noces sans excès",
+        "detail": "Le fêter, à la mesure de ses moyens.",
+        "ref": "al-Bukhārī 2048"
       }
     ],
     "eviter": [
@@ -383,7 +448,17 @@ export const FICHES_EPOUSE: Fiche[] = [
         "pages": "p. 12-13"
       }
     ],
-    "chapitre": "Éviter le faste au mariage"
+    "chapitre": "Éviter le faste au mariage",
+    "savants": [
+      {
+        "t": "As-Saʿdī : ne pas craindre la pauvreté",
+        "detail": "Son commentaire du verset 24:32.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "وفيه حث على التزوج، ووعد للمتزوج بالغنى بعد الفقر",
+        "href": "https://quran.com/24:32/tafsirs/ar-tafseer-al-saddi",
+        "trad": "Il y a là un encouragement au mariage et la promesse faite aux mariés de l'aisance après la pauvreté."
+      }
+    ]
   },
   {
     "id": "proteger-le-foyer",
@@ -404,6 +479,18 @@ export const FICHES_EPOUSE: Fiche[] = [
         "ar": "إِنَّ إِبْلِيسَ يَضَعُ عَرْشَهُ عَلَى الْمَاءِ ثُمَّ يَبْعَثُ سَرَايَاهُ فَأَدْنَاهُمْ مِنْهُ مَنْزِلَةً أَعْظَمُهُمْ فِتْنَةً يَجِيءُ أَحَدُهُمْ فَيَقُولُ فَعَلْتُ كَذَا وَكَذَا فَيَقُولُ مَا صَنَعْتَ شَيْئًا قَالَ ثُمَّ يَجِيءُ أَحَدُهُمْ فَيَقُولُ مَا تَرَكْتُهُ حَتَّى فَرَّقْتُ بَيْنَهُ وَبَيْنَ امْرَأَتِهِ - قَالَ - فَيُدْنِيهِ مِنْهُ وَيَقُولُ نِعْمَ أَنْتَ",
         "fr": "Iblīs pose son trône sur l'eau puis envoie ses troupes. Le plus proche de lui en rang est celui qui cause le plus grand trouble. L'un d'eux vient et dit : « J'ai fait telle et telle chose. » Il répond : « Tu n'as rien fait. » Puis un autre vient et dit : « Je ne l'ai pas quitté avant de l'avoir séparé de sa femme. » Alors il le rapproche de lui et dit : « Toi, tu es excellent !",
         "ref": "Muslim 2813"
+      },
+      {
+        "type": "hadith",
+        "ar": "إِذَا دَخَلَ الرَّجُلُ بَيْتَهُ فَذَكَرَ اللَّهَ عِنْدَ دُخُولِهِ وَعِنْدَ طَعَامِهِ قَالَ الشَّيْطَانُ لاَ مَبِيتَ لَكُمْ وَلاَ عَشَاءَ. وَإِذَا دَخَلَ فَلَمْ يَذْكُرِ اللَّهَ عِنْدَ دُخُولِهِ قَالَ الشَّيْطَانُ أَدْرَكْتُمُ الْمَبِيتَ. وَإِذَا لَمْ يَذْكُرِ اللَّهَ عِنْدَ طَعَامِهِ قَالَ أَدْرَكْتُمُ الْمَبِيتَ وَالْعَشَاءَ",
+        "fr": "Quand l'homme entre chez lui et évoque Allah en entrant et au moment de manger, le diable dit : « Pas de gîte pour vous ni de dîner. » S'il entre sans évoquer Allah, le diable dit : « Vous avez trouvé un gîte. » Et s'il n'évoque pas Allah en mangeant, il dit : « Vous avez trouvé le gîte et le dîner. »",
+        "ref": "Muslim 2018"
+      },
+      {
+        "type": "hadith",
+        "ar": "لاَ تَجْعَلُوا بُيُوتَكُمْ مَقَابِرَ إِنَّ الشَّيْطَانَ يَنْفِرُ مِنَ الْبَيْتِ الَّذِي تُقْرَأُ فِيهِ سُورَةُ الْبَقَرَةِ",
+        "fr": "Ne faites pas de vos maisons des cimetières : le diable fuit la maison où l'on récite la sourate al-Baqara.",
+        "ref": "Muslim 780"
       }
     ],
     "faire": [
@@ -435,6 +522,11 @@ export const FICHES_EPOUSE: Fiche[] = [
         "detail": "Le Coran, les invocations rapportées et l'obéissance à Allah protègent la maison.",
         "ref": "Muslim 780",
         "page": "p. 15"
+      },
+      {
+        "t": "Réciter al-Baqara à la maison",
+        "detail": "Le diable fuit la maison où elle est récitée.",
+        "ref": "Muslim 780"
       }
     ],
     "eviter": [
@@ -506,6 +598,12 @@ export const FICHES_EPOUSE: Fiche[] = [
         "ar": "بَعَثَ جَيْشًا وَأَمَّرَ عَلَيْهِمْ رَجُلاً، فَأَوْقَدَ نَارًا وَقَالَ ادْخُلُوهَا. فَأَرَادُوا أَنْ يَدْخُلُوهَا، وَقَالَ آخَرُونَ إِنَّمَا فَرَرْنَا مِنْهَا، فَذَكَرُوا لِلنَّبِيِّ صلى الله عليه وسلم فَقَالَ لِلَّذِينَ أَرَادُوا أَنْ يَدْخُلُوهَا لَوْ دَخَلُوهَا لَمْ يَزَالُوا فِيهَا إِلَى يَوْمِ الْقِيَامَةِ. وَقَالَ لِلآخَرِينَ لاَ طَاعَةَ فِي مَعْصِيَةٍ، إِنَّمَا الطَّاعَةُ فِي الْمَعْرُوفِ",
         "fr": "ʿAlī : le Prophète ﷺ envoya une troupe et lui donna pour chef un homme. Celui-ci alluma un feu et dit : « Entrez-y ! » Certains voulurent y entrer ; d'autres dirent : « C'est justement le feu que nous avons fui. » On le rapporta au Prophète ﷺ, qui dit à ceux qui avaient voulu y entrer : « S'ils y étaient entrés, ils n'en seraient pas sortis jusqu'au Jour de la résurrection. » Et il dit aux autres : « Pas d'obéissance dans un péché : on n'obéit que dans le convenable.",
         "ref": "al-Bukhārī 7257"
+      },
+      {
+        "type": "hadith",
+        "ar": "إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ",
+        "fr": "Allah est Beau et Il aime la beauté.",
+        "ref": "Muslim 91"
       }
     ],
     "faire": [
@@ -543,6 +641,11 @@ export const FICHES_EPOUSE: Fiche[] = [
         "detail": "La femme du Paradis dit : « Voici ma main dans la tienne, je ne fermerai pas l'œil avant que tu sois satisfait. »",
         "ref": "aṭ-Ṭabarānī, al-Awsaṭ 1743",
         "page": "p. 19"
+      },
+      {
+        "t": "Soigner la beauté du foyer et de soi",
+        "detail": "La beauté sans orgueil est aimée d'Allah.",
+        "ref": "Muslim 91"
       }
     ],
     "eviter": [
@@ -613,6 +716,19 @@ export const FICHES_EPOUSE: Fiche[] = [
         "key": "30:21",
         "fr": "Il a mis entre les époux affection et miséricorde.",
         "ar": "وَمِنْ ءَايَـٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ"
+      },
+      {
+        "type": "hadith",
+        "ar": "تَزَوَّجُوا الْوَدُودَ الْوَلُودَ فَإِنِّي مُكَاثِرٌ بِكُمُ الأُمَمَ",
+        "fr": "Épousez l'affectueuse et la féconde, car je me glorifierai de votre nombre auprès des communautés.",
+        "ref": "Abū Dāwūd 2050",
+        "grade": "ḥasan ṣaḥīḥ (al-Albānī)"
+      },
+      {
+        "type": "hadith",
+        "ar": "فَرَجَعَ بِهَا رَسُولُ اللَّهِ صلى الله عليه وسلم يَرْجُفُ فُؤَادُهُ، فَدَخَلَ عَلَى خَدِيجَةَ بِنْتِ خُوَيْلِدٍ رضى الله عنها فَقَالَ زَمِّلُونِي زَمِّلُونِي. فَزَمَّلُوهُ حَتَّى ذَهَبَ عَنْهُ الرَّوْعُ، فَقَالَ لِخَدِيجَةَ وَأَخْبَرَهَا الْخَبَرَ لَقَدْ خَشِيتُ عَلَى نَفْسِي. فَقَالَتْ خَدِيجَةُ كَلاَّ وَاللَّهِ مَا يُخْزِيكَ اللَّهُ أَبَدًا، إِنَّكَ لَتَصِلُ الرَّحِمَ، وَتَحْمِلُ الْكَلَّ، وَتَكْسِبُ الْمَعْدُومَ، وَتَقْرِي الضَّيْفَ، وَتُعِينُ عَلَى نَوَائِبِ الْحَقِّ",
+        "fr": "(Après la première révélation) le Messager d'Allah ﷺ entra chez Khadīja : « Couvrez-moi ! » Il lui raconta tout et dit : « J'ai eu peur pour moi. » Elle répondit : « Non, par Allah ! Allah ne t'humiliera jamais : tu maintiens les liens de parenté, tu portes le fardeau du faible, tu donnes à celui qui n'a rien, tu honores l'hôte et tu aides dans les épreuves. »",
+        "ref": "al-Bukhārī 3"
       }
     ],
     "faire": [
@@ -645,6 +761,11 @@ export const FICHES_EPOUSE: Fiche[] = [
         "t": "Le faire par crainte d'Allah",
         "detail": "Ces qualités ne profitent que si elle craint Allah et cherche Son agrément.",
         "page": "p. 21"
+      },
+      {
+        "t": "Le rassurer comme Khadīja",
+        "detail": "Dans sa peur, rappelle-lui le bien qu'il fait.",
+        "ref": "al-Bukhārī 3"
       }
     ],
     "eviter": [
@@ -683,7 +804,17 @@ export const FICHES_EPOUSE: Fiche[] = [
         "pages": "p. 20-21"
       }
     ],
-    "chapitre": "Affectueuse, conciliante et présente"
+    "chapitre": "Affectueuse, conciliante et présente",
+    "savants": [
+      {
+        "t": "As-Saʿdī : l'affection entre époux",
+        "detail": "Son commentaire du verset 30:21.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "فلا تجد بين أحد في الغالب مثل ما بين الزوجين من المودة والرحمة",
+        "href": "https://quran.com/30:21/tafsirs/ar-tafseer-al-saddi",
+        "trad": "On ne trouve généralement entre deux êtres une affection et une miséricorde comme celles qui unissent les époux."
+      }
+    ]
   },
   {
     "id": "ses-droits",
@@ -708,6 +839,12 @@ export const FICHES_EPOUSE: Fiche[] = [
         "fr": "Si j'avais à ordonner à quelqu'un de se prosterner devant un autre, j'aurais ordonné à la femme de se prosterner devant son mari.",
         "ref": "at-Tirmidhī 1159",
         "grade": "ḥasan ṣaḥīḥ (al-Albānī)"
+      },
+      {
+        "type": "hadith",
+        "ar": "لاَ يَحِلُّ لِلْمَرْأَةِ أَنْ تَصُومَ وَزَوْجُهَا شَاهِدٌ إِلاَّ بِإِذْنِهِ، وَلاَ تَأْذَنَ فِي بَيْتِهِ إِلاَّ بِإِذْنِهِ، وَمَا أَنْفَقَتْ مِنْ نَفَقَةٍ عَنْ غَيْرِ أَمْرِهِ فَإِنَّهُ يُؤَدَّى إِلَيْهِ شَطْرُهُ",
+        "fr": "Il n'est pas permis à la femme de jeûner (un jeûne surérogatoire), son mari présent, sans sa permission ; ni de laisser entrer quelqu'un chez lui sans sa permission ; et ce qu'elle dépense sans qu'il l'ait ordonné, la moitié (de la récompense) lui en revient.",
+        "ref": "al-Bukhārī 5195"
       }
     ],
     "faire": [
@@ -742,6 +879,11 @@ export const FICHES_EPOUSE: Fiche[] = [
         "t": "Répondre à son désir sauf empêchement réel",
         "detail": "Maladie, menstrues ou jeûne obligatoire se disent avec douceur.",
         "ref": "al-Bukhārī 5193"
+      },
+      {
+        "t": "Ne recevoir chez vous qu'avec son accord",
+        "detail": "La maison est commune : mettez-vous d'accord sur les visites.",
+        "ref": "al-Bukhārī 5195"
       }
     ],
     "eviter": [
@@ -769,7 +911,17 @@ export const FICHES_EPOUSE: Fiche[] = [
         "pages": "p. 25"
       }
     ],
-    "chapitre": "Ne pas manquer aux droits du mari"
+    "chapitre": "Ne pas manquer aux droits du mari",
+    "savants": [
+      {
+        "t": "As-Saʿdī : la responsabilité du mari",
+        "detail": "Son commentaire du verset 4:34.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "وقوامون عليهن أيضا بالإنفاق عليهن، والكسوة والمسكن",
+        "href": "https://quran.com/4:34/tafsirs/ar-tafseer-al-saddi",
+        "trad": "Ils sont aussi responsables d'elles par la dépense pour elles : le vêtement et le logement."
+      }
+    ]
   },
   {
     "id": "les-depenses",
@@ -786,6 +938,18 @@ export const FICHES_EPOUSE: Fiche[] = [
         "key": "25:67",
         "fr": "Les serviteurs du Tout Miséricordieux ne gaspillent pas et ne sont pas avares.",
         "ar": "وَٱلَّذِينَ إِذَآ أَنفَقُوا۟ لَمْ يُسْرِفُوا۟ وَلَمْ يَقْتُرُوا۟ وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا"
+      },
+      {
+        "type": "hadith",
+        "ar": "إِذَا أَنْفَقَتِ الْمَرْأَةُ مِنْ طَعَامِ بَيْتِهَا غَيْرَ مُفْسِدَةٍ كَانَ لَهَا أَجْرُهَا بِمَا أَنْفَقَتْ وَلِزَوْجِهَا أَجْرُهُ بِمَا كَسَبَ، وَلِلْخَازِنِ مِثْلُ ذَلِكَ، لاَ يَنْقُصُ بَعْضُهُمْ أَجْرَ بَعْضٍ شَيْئًا",
+        "fr": "Quand la femme donne de la nourriture de sa maison, sans gaspiller, elle a la récompense de ce qu'elle a donné, son mari celle de ce qu'il a gagné, et le gardien de même, sans que l'un ne diminue en rien la récompense de l'autre.",
+        "ref": "al-Bukhārī 1425"
+      },
+      {
+        "type": "coran",
+        "key": "17:27",
+        "fr": "Les gaspilleurs sont les frères des diables, et le diable est très ingrat envers son Seigneur.",
+        "ar": "إِنَّ ٱلْمُبَذِّرِينَ كَانُوٓا۟ إِخْوَٰنَ ٱلشَّيَـٰطِينِ ۖ وَكَانَ ٱلشَّيْطَـٰنُ لِرَبِّهِۦ كَفُورًا"
       }
     ],
     "faire": [
@@ -809,6 +973,11 @@ export const FICHES_EPOUSE: Fiche[] = [
         "t": "Donner de la nourriture du foyer sans abus",
         "detail": "Elle en a la récompense, et le mari aussi.",
         "ref": "al-Bukhārī 1425"
+      },
+      {
+        "t": "Éviter le gaspillage",
+        "detail": "Avant de jeter, pense à réutiliser ou à donner.",
+        "ref": "Coran 17:27"
       }
     ],
     "eviter": [
@@ -861,6 +1030,19 @@ export const FICHES_EPOUSE: Fiche[] = [
         "ar": "أُرِيتُ النَّارَ فَإِذَا أَكْثَرُ أَهْلِهَا النِّسَاءُ يَكْفُرْنَ. قِيلَ أَيَكْفُرْنَ بِاللَّهِ قَالَ يَكْفُرْنَ الْعَشِيرَ، وَيَكْفُرْنَ الإِحْسَانَ، لَوْ أَحْسَنْتَ إِلَى إِحْدَاهُنَّ الدَّهْرَ ثُمَّ رَأَتْ مِنْكَ شَيْئًا قَالَتْ مَا رَأَيْتُ مِنْكَ خَيْرًا قَطُّ",
         "fr": "On m'a montré le Feu, et la plupart de ses habitants étaient des femmes qui renient. » On demanda : « Renient-elles Allah ? » Il dit : « Elles renient le mari et renient le bienfait. Si tu fais du bien à l'une d'elles toute une vie, puis qu'elle voit de toi une chose, elle dit : je n'ai jamais vu de toi aucun bien.",
         "ref": "al-Bukhārī 29"
+      },
+      {
+        "type": "coran",
+        "key": "14:7",
+        "fr": "Et lorsque votre Seigneur proclama : « Si vous êtes reconnaissants, Je vous donnerai davantage ; et si vous êtes ingrats, Mon châtiment est sévère. »",
+        "ar": "وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِى لَشَدِيدٌ"
+      },
+      {
+        "type": "hadith",
+        "ar": "انْظُرُوا إِلَى مَنْ هُوَ أَسْفَلَ مِنْكُمْ وَلاَ تَنْظُرُوا إِلَى مَنْ هُوَ فَوْقَكُمْ فَإِنَّهُ أَجْدَرُ أَنْ لاَ تَزْدَرُوا نِعْمَةَ اللَّهِ عَلَيْكُمْ",
+        "fr": "Regardez ceux qui sont en dessous de vous et ne regardez pas ceux qui sont au-dessus : vous risquerez moins de mépriser les bienfaits d'Allah sur vous.",
+        "ref": "at-Tirmidhī 2513",
+        "grade": "ṣaḥīḥ (al-Albānī)"
       }
     ],
     "faire": [
@@ -880,6 +1062,11 @@ export const FICHES_EPOUSE: Fiche[] = [
         "detail": "Le Prophète ﷺ l'a recommandé aux femmes.",
         "ref": "al-Bukhārī 304",
         "page": "p. 23"
+      },
+      {
+        "t": "Comparer vers le bas",
+        "detail": "Cela préserve de mépriser ce que son foyer possède.",
+        "ref": "at-Tirmidhī 2513"
       }
     ],
     "eviter": [
@@ -908,7 +1095,17 @@ export const FICHES_EPOUSE: Fiche[] = [
         "pages": "p. 27"
       }
     ],
-    "chapitre": "Ne pas renier les bienfaits"
+    "chapitre": "Ne pas renier les bienfaits",
+    "savants": [
+      {
+        "t": "As-Saʿdī : ce qu'est la reconnaissance",
+        "detail": "Son commentaire du verset 14:7.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "والشكر: هو اعتراف القلب بنعم الله والثناء على الله بها وصرفها في مرضاة الله تعالى",
+        "href": "https://quran.com/14:7/tafsirs/ar-tafseer-al-saddi",
+        "trad": "La reconnaissance, c'est que le cœur reconnaisse les bienfaits d'Allah, qu'on en loue Allah, et qu'on les emploie dans ce qu'Il agrée."
+      }
+    ]
   },
   {
     "id": "respect",
@@ -925,6 +1122,19 @@ export const FICHES_EPOUSE: Fiche[] = [
         "ar": "لاَ تُؤْذِي امْرَأَةٌ زَوْجَهَا فِي الدُّنْيَا إِلاَّ قَالَتْ زَوْجَتُهُ مِنَ الْحُورِ الْعِينِ لاَ تُؤْذِيهِ قَاتَلَكِ اللَّهُ فَإِنَّمَا هُوَ عِنْدَكِ دَخِيلٌ يُوشِكُ أَنْ يُفَارِقَكِ إِلَيْنَا",
         "fr": "Aucune femme ne fait du tort à son mari en ce monde sans que son épouse du Paradis ne dise : « Ne lui fais pas de tort ! Il n'est chez toi qu'un hôte, bientôt il te quittera pour nous. »",
         "ref": "at-Tirmidhī 1174",
+        "grade": "ṣaḥīḥ (al-Albānī)"
+      },
+      {
+        "type": "coran",
+        "key": "17:53",
+        "fr": "Dis à Mes serviteurs de dire ce qu'il y a de meilleur : Satan sème la discorde entre eux…",
+        "ar": "وَقُل لِّعِبَادِى يَقُولُوا۟ ٱلَّتِى هِىَ أَحْسَنُ ۚ إِنَّ ٱلشَّيْطَـٰنَ يَنزَغُ بَيْنَهُمْ ۚ إِنَّ ٱلشَّيْطَـٰنَ كَانَ لِلْإِنسَـٰنِ عَدُوًّا مُّبِينًا"
+      },
+      {
+        "type": "hadith",
+        "ar": "لَيْسَ الْمُؤْمِنُ بِالطَّعَّانِ وَلاَ اللَّعَّانِ وَلاَ الْفَاحِشِ وَلاَ الْبَذِيءِ",
+        "fr": "Le croyant n'est ni un dénigreur, ni un maudisseur, ni un grossier, ni un indécent.",
+        "ref": "at-Tirmidhī 1977",
         "grade": "ṣaḥīḥ (al-Albānī)"
       }
     ],
@@ -950,6 +1160,11 @@ export const FICHES_EPOUSE: Fiche[] = [
         "detail": "Les épouses du Paradis disent : « Il n'est chez toi qu'un hôte. »",
         "ref": "at-Tirmidhī 1174",
         "page": "p. 29"
+      },
+      {
+        "t": "Choisir la meilleure parole",
+        "detail": "Même en désaccord, sans insulte ni mépris.",
+        "ref": "Coran 17:53"
       }
     ],
     "eviter": [
@@ -977,7 +1192,17 @@ export const FICHES_EPOUSE: Fiche[] = [
         "pages": "p. 28"
       }
     ],
-    "chapitre": "Respecter son mari et connaître son rang"
+    "chapitre": "Respecter son mari et connaître son rang",
+    "savants": [
+      {
+        "t": "As-Saʿdī : la parole maîtrisée",
+        "detail": "Son commentaire du verset 17:53.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "والقول الحسن داع لكل خلق جميل وعمل صالح فإن من ملك لسانه ملك جميع أمره",
+        "href": "https://quran.com/17:53/tafsirs/ar-tafseer-al-saddi",
+        "trad": "La bonne parole appelle à tout beau caractère et à toute bonne œuvre : celui qui maîtrise sa langue maîtrise toute son affaire."
+      }
+    ]
   },
   {
     "id": "enfants-pudeur-secret",
@@ -1009,6 +1234,18 @@ export const FICHES_EPOUSE: Fiche[] = [
         "ar": "إِنَّ مِنْ أَشَرِّ النَّاسِ عِنْدَ اللَّهِ مَنْزِلَةً يَوْمَ الْقِيَامَةِ الرَّجُلَ يُفْضِي إِلَى امْرَأَتِهِ وَتُفْضِي إِلَيْهِ ثُمَّ يَنْشُرُ سِرَّهَا",
         "fr": "Parmi les gens qui auront la pire place auprès d'Allah au Jour de la résurrection : l'homme qui s'unit à sa femme et elle à lui, puis qui divulgue son secret.",
         "ref": "Muslim 1437"
+      },
+      {
+        "type": "coran",
+        "key": "66:6",
+        "fr": "Ô vous qui croyez ! Préservez-vous, vous et vos familles, d'un Feu dont le combustible est les gens et les pierres…",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ قُوٓا۟ أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا ٱلنَّاسُ وَٱلْحِجَارَةُ عَلَيْهَا مَلَـٰٓئِكَةٌ غِلَاظٌ شِدَادٌ لَّا يَعْصُونَ ٱللَّهَ مَآ أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ"
+      },
+      {
+        "type": "coran",
+        "key": "24:59",
+        "fr": "Et quand les enfants parmi vous atteignent la puberté, qu'ils demandent la permission d'entrer, comme le faisaient leurs aînés…",
+        "ar": "وَإِذَا بَلَغَ ٱلْأَطْفَـٰلُ مِنكُمُ ٱلْحُلُمَ فَلْيَسْتَـْٔذِنُوا۟ كَمَا ٱسْتَـْٔذَنَ ٱلَّذِينَ مِن قَبْلِهِمْ ۚ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمْ ءَايَـٰتِهِۦ ۗ وَٱللَّهُ عَلِيمٌ حَكِيمٌ"
       }
     ],
     "faire": [
@@ -1034,6 +1271,11 @@ export const FICHES_EPOUSE: Fiche[] = [
         "t": "Garder le secret du couple, même après une séparation",
         "detail": "Chacun des deux doit craindre Allah à ce sujet.",
         "page": "p. 30-31"
+      },
+      {
+        "t": "Apprendre aux enfants à demander la permission",
+        "detail": "Avant d'entrer dans la chambre des parents, selon leur âge.",
+        "ref": "Coran 24:59"
       }
     ],
     "eviter": [
@@ -1062,7 +1304,17 @@ export const FICHES_EPOUSE: Fiche[] = [
         "pages": "p. 29-30"
       }
     ],
-    "chapitre": "Les enfants, la maison et le secret"
+    "chapitre": "Les enfants, la maison et le secret",
+    "savants": [
+      {
+        "t": "As-Saʿdī : protéger les siens",
+        "detail": "Son commentaire du verset 66:6.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "ووقاية الأهل [والأولاد]، بتأديبهم وتعليمهم، وإجبارهم على أمر الله",
+        "href": "https://quran.com/66:6/tafsirs/ar-tafseer-al-saddi",
+        "trad": "Protéger la famille et les enfants, c'est les éduquer, les instruire et les amener à respecter l'ordre d'Allah."
+      }
+    ]
   },
   {
     "id": "pudeur-tenue",
@@ -1403,6 +1655,25 @@ export const FICHES_EPOUSE: Fiche[] = [
         "fr": "Si l'homme appelle sa femme pour son besoin, qu'elle vienne, même si elle est au four.",
         "ref": "at-Tirmidhī 1160",
         "grade": "ṣaḥīḥ (al-Albānī)"
+      },
+      {
+        "type": "hadith",
+        "ar": "لاَ تَحْقِرَنَّ مِنَ الْمَعْرُوفِ شَيْئًا وَلَوْ أَنْ تَلْقَى أَخَاكَ بِوَجْهٍ طَلْقٍ",
+        "fr": "Ne méprise rien du bien, ne serait-ce que d'accueillir ton frère avec un visage souriant.",
+        "ref": "Muslim 2626"
+      },
+      {
+        "type": "hadith",
+        "ar": "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ",
+        "fr": "Ton sourire au visage de ton frère est pour toi une aumône.",
+        "ref": "at-Tirmidhī 1956",
+        "grade": "ṣaḥīḥ (al-Albānī)"
+      },
+      {
+        "type": "coran",
+        "key": "3:159",
+        "fr": "C'est par une miséricorde d'Allah que tu as été doux avec eux. Si tu avais été rude et dur de cœur, ils se seraient dispersés d'autour de toi…",
+        "ar": "فَبِمَا رَحْمَةٍ مِّنَ ٱللَّهِ لِنتَ لَهُمْ ۖ وَلَوْ كُنتَ فَظًّا غَلِيظَ ٱلْقَلْبِ لَٱنفَضُّوا۟ مِنْ حَوْلِكَ ۖ فَٱعْفُ عَنْهُمْ وَٱسْتَغْفِرْ لَهُمْ وَشَاوِرْهُمْ فِى ٱلْأَمْرِ ۖ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى ٱللَّهِ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُتَوَكِّلِينَ"
       }
     ],
     "notes": [
@@ -1418,6 +1689,16 @@ export const FICHES_EPOUSE: Fiche[] = [
     "provenance": [
       "Chaque point renvoie au procédé et à la page du livre, résumé avec d'autres mots."
     ],
-    "chapitre": "Les procédés pour raffermir l'amour"
+    "chapitre": "Les procédés pour raffermir l'amour",
+    "savants": [
+      {
+        "t": "As-Saʿdī : la douceur attire",
+        "detail": "Son commentaire du verset 3:159.",
+        "ref": "Tafsīr as-Saʿdī",
+        "ar": "فالأخلاق الحسنة من الرئيس في الدين، تجذب الناس إلى دين الله، وترغبهم فيه",
+        "href": "https://quran.com/3:159/tafsirs/ar-tafseer-al-saddi",
+        "trad": "Les beaux caractères chez celui qui dirige en religion attirent les gens vers la religion d'Allah et la leur font désirer."
+      }
+    ]
   }
 ];
