@@ -93,7 +93,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 90, 91, 92, 93, 94, 95, 102, 107, 191, 291, 295, 296, 303"
+        "pages": "p. 90, 91, 92, 93, 94, 95, 97, 99, 100, 101, 102, 103, 107, 108, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 124, 126, 127, 130, 131, 132, 139, 140, 141, 191, 291, 295, 296, 303"
       }
     ],
     "provenance": [
@@ -184,6 +184,28 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "Le Prophète ﷺ dit à un garçon qui dépeçait mal un mouton : « Écarte-toi, je vais te montrer », et le fit devant lui.",
             "page": "p. NS 191",
             "ref": "Abū Dāwūd 185"
+          },
+          {
+            "t": "Séparer des enfants qui se battent, puis rendre justice",
+            "detail": "« Aide ton frère, qu'il soit injuste ou victime » : l'aider quand il est injuste, c'est l'en empêcher.",
+            "page": "p. NS 97",
+            "ref": "Muslim 2584"
+          },
+          {
+            "t": "Accepter la vérité qui vient de l'enfant",
+            "detail": "Suwayd : écouter ce que dit le petit et reconnaître son droit, sans orgueil.",
+            "page": "p. NS 99-101"
+          },
+          {
+            "t": "Invoquer le bien pour eux",
+            "detail": "Le Prophète ﷺ serra Ibn ʿAbbās contre lui et demanda pour lui la compréhension de la religion.",
+            "page": "p. NS 103",
+            "ref": "al-Bukhārī 143"
+          },
+          {
+            "t": "Ne pas trop blâmer",
+            "detail": "Blâmer son enfant sans cesse, c'est se blâmer soi-même : mieux vaut se hâter de l'éduquer.",
+            "page": "p. NS 107-108"
           }
         ]
       },
@@ -218,6 +240,75 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "Les parents n'habillent pas le garçon de soie ; Suwayd cite Ibn al-Qayyim à ce sujet.",
             "page": "p. NS 303",
             "ref": "Abū Dāwūd 4057"
+          }
+        ]
+      },
+      {
+        "titre": "Parler à son esprit, chez Suwayd",
+        "points": [
+          {
+            "t": "Raconter des histoires vraies",
+            "detail": "Les récits du Coran et du Prophète ﷺ : Ibrāhīm, Ismāʿīl et sa mère ; le lépreux, le chauve et l'aveugle ; l'homme qui emprunta mille pièces.",
+            "page": "p. NS 110-116",
+            "ref": "al-Bukhārī 3464"
+          },
+          {
+            "t": "Lui parler directement et brièvement",
+            "detail": "« Ô jeune homme, je vais t'enseigner des paroles » : peu de mots, clairs, qu'il peut retenir.",
+            "page": "p. NS 116-117",
+            "ref": "Tirmidhī 2516"
+          },
+          {
+            "t": "Se mettre à son niveau",
+            "detail": "Adapter les mots et les plaisanteries à son âge. Suwayd : lui parler au-dessus de sa portée le rend buté.",
+            "page": "p. NS 117-119"
+          },
+          {
+            "t": "Dialoguer avec calme",
+            "detail": "Le laisser s'exprimer et poser des questions ; le faire taire toujours n'est pas une bonne règle.",
+            "page": "p. NS 119-121"
+          },
+          {
+            "t": "Lui attacher le cœur au Prophète ﷺ",
+            "detail": "Lui raconter sa vie et sa conduite, pour qu'il ait un vrai modèle plutôt que des héros imaginaires.",
+            "page": "p. NS 124"
+          }
+        ]
+      },
+      {
+        "titre": "Toucher son cœur, chez Suwayd",
+        "points": [
+          {
+            "t": "Lui tenir compagnie",
+            "detail": "Le Prophète ﷺ prenait des enfants avec lui en chemin et sur sa monture.",
+            "page": "p. NS 126-127"
+          },
+          {
+            "t": "L'encourager sans excès",
+            "detail": "L'encouragement, matériel ou moral, le fait avancer et révèle ses capacités.",
+            "page": "p. NS 130"
+          },
+          {
+            "t": "Faire son éloge au bon moment",
+            "detail": "« Quel homme excellent que ʿAbd Allāh, s'il priait la nuit ! » Depuis, Ibn ʿUmar dormait peu la nuit.",
+            "page": "p. NS 131-132",
+            "ref": "al-Bukhārī 1121"
+          },
+          {
+            "t": "Répéter avec patience",
+            "detail": "L'enfant n'obéit pas forcément à la première fois : redire, sans désespérer.",
+            "page": "p. NS 139-140"
+          },
+          {
+            "t": "Avancer par étapes",
+            "detail": "Pour la prière : d'abord il voit ses parents prier, puis on lui demande, et seulement après on insiste.",
+            "page": "p. NS 140-141",
+            "ref": "Abū Dāwūd 495"
+          },
+          {
+            "t": "Encourager et mettre en garde",
+            "detail": "Rappeler la récompense du bien et la conséquence de la faute, sans effrayer ni angoisser l'enfant.",
+            "page": "p. NS 141"
           }
         ]
       }
@@ -1063,7 +1154,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 128, 135, 276, 279, 299, 301, 318, 343, 347"
+        "pages": "p. 105, 106, 128, 132, 133, 134, 135, 137, 276, 279, 299, 301, 318, 343, 347"
       }
     ],
     "sermons": [
@@ -1127,6 +1218,23 @@ export const FICHES_ENFANTS: Fiche[] = [
             "t": "Le retrouver vite quand il s'égare",
             "detail": "Plus l'attente dure, plus sa peur grandit : les parents le cherchent sans tarder.",
             "page": "p. NS 318"
+          },
+          {
+            "t": "Lui offrir des jouets adaptés",
+            "detail": "Le Prophète ﷺ laissait ʿĀʾisha jouer à la poupée. Suwayd : choisir un jouet qui fait bouger, découvrir, construire ou imiter les grands.",
+            "page": "p. NS 105-106",
+            "ref": "al-Bukhārī 6130"
+          },
+          {
+            "t": "Redevenir enfant avec lui",
+            "detail": "Le Prophète ﷺ laissait al-Ḥasan et al-Ḥusayn monter sur son dos pendant la prière et plaisantait avec les petits.",
+            "page": "p. NS 132-134"
+          },
+          {
+            "t": "L'appeler gentiment",
+            "detail": "Par un joli surnom : « Ô toi aux deux oreilles », disait le Prophète ﷺ à Anas pour le taquiner.",
+            "page": "p. NS 134, 137",
+            "ref": "Abū Dāwūd 5002"
           }
         ]
       },
@@ -1444,7 +1552,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 90, 193, 258, 275, 277, 278, 305"
+        "pages": "p. 90, 122, 128, 129, 130, 134, 137, 138, 139, 193, 258, 275, 277, 278, 305"
       }
     ],
     "sermons": [
@@ -1536,6 +1644,28 @@ export const FICHES_ENFANTS: Fiche[] = [
             "t": "L'aider à choisir un bon ami",
             "detail": "Suwayd : l'enfant prendra un ami de toute façon ; mieux vaut l'aider à en choisir un bon.",
             "page": "p. NS 278"
+          },
+          {
+            "t": "Lui apprendre à répondre à l'éternuement",
+            "detail": "On répond à celui qui éternue s'il a loué Allah.",
+            "page": "p. NS 122",
+            "ref": "Muslim 2992"
+          },
+          {
+            "t": "Créer une saine émulation",
+            "detail": "Poser des devinettes, organiser des jeux et récompenser le gagnant, comme la question du palmier posée devant Ibn ʿUmar.",
+            "page": "p. NS 128-130",
+            "ref": "al-Bukhārī 131"
+          },
+          {
+            "t": "Lui apprendre à jeûner et à garder un secret",
+            "detail": "Suwayd : ces deux choses fortifient sa volonté et sa confiance en lui.",
+            "page": "p. NS 134"
+          },
+          {
+            "t": "Répondre à ses envies quand c'est possible",
+            "detail": "Suwayd : satisfaire une demande raisonnable apaise l'enfant ; tout refuser l'irrite.",
+            "page": "p. NS 137-139"
           }
         ]
       }
