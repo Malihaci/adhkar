@@ -4,6 +4,7 @@ import { Check, ChevronRight } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { QuranRefLink } from "@/components/QuranRefLink";
 import { SourceInfo } from "@/components/SourceInfo";
+import { PagesLivre, RefLinks, type LivrePagine } from "@/components/RefLinks";
 import { LIVRES, type Fiche, type Point, type Preuve } from "@/data/foyer-epouse";
 import { useFoyerActions } from "@/lib/foyer-actions";
 import { cn } from "@/lib/utils";
@@ -111,7 +112,7 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
         {f.sections && (
           <>
             {f.sections.map((s) => (
-              <Liste key={s.titre} titre={s.titre} points={s.points} />
+              <Liste key={s.titre} titre={s.titre} points={s.points} livre={pagine(f)} />
             ))}
           </>
         )}
@@ -121,7 +122,9 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
             {f.paroles.map((p) => (
               <blockquote key={p.texte} className="mb-3 last:mb-0">
                 <p className="font-display text-lg leading-snug">« {p.texte} »</p>
-                <p className="mt-1 text-xs text-muted-foreground">p. {p.page}</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  <Page livre={pagine(f)} pages={`p. ${p.page}`} />
+                </p>
               </blockquote>
             ))}
           </Bloc>
@@ -149,8 +152,9 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
           </Bloc>
         )}
 
-        {f.faire && <Liste titre="À faire" points={f.faire} />}
-        {f.eviter && <Liste titre="À éviter" points={f.eviter} eviter />}
+        {f.faire && <Liste titre="À faire" points={f.faire} livre={pagine(f)} />}
+        {f.eviter && <Liste titre="À éviter" points={f.eviter} livre={pagine(f)} eviter />}
+        {f.savants && <Liste titre="Ce que disent les savants" points={f.savants} livre={pagine(f)} />}
 
         {f.sections && f.preuves.length > 0 && (
           <Bloc titre="Preuves">
@@ -288,7 +292,17 @@ function Bloc({
   );
 }
 
-function Liste({ titre, points, eviter }: { titre: string; points: Point[]; eviter?: boolean }) {
+/** Le livre de la fiche dont on peut montrer les pages. */
+function pagine(fiche: Fiche): LivrePagine | undefined {
+  const livres = fiche.sources.map((s) => s.livre).filter((l): l is LivrePagine => l === "ME" || l === "MM");
+  return livres.length === 1 ? livres[0] : undefined;
+}
+
+function Page({ livre, pages }: { livre?: LivrePagine; pages: string }) {
+  return livre ? <PagesLivre livre={livre} pages={pages} /> : <>{pages}</>;
+}
+
+function Liste({ titre, points, eviter, livre }: { titre: string; points: Point[]; eviter?: boolean; livre?: LivrePagine }) {
   return (
     <section className="surface-card rounded-3xl px-4 py-3">
       <h2 className={cn("mb-2 font-display text-xl font-semibold", eviter ? "text-destructive" : "text-primary")}>
@@ -306,7 +320,17 @@ function Liste({ titre, points, eviter }: { titre: string; points: Point[]; evit
             {p.trad && <p className="mb-1 text-sm">{entreGuillemets(p.trad)}</p>}
             <p className="text-sm text-foreground/80">{p.detail}</p>
             {(p.ref || p.page) && (
-              <p className="text-xs text-muted-foreground">{[p.ref, p.page].filter(Boolean).join(" · ")}</p>
+              <p className="text-xs leading-6 text-muted-foreground">
+                {p.href ? (
+                  <a href={p.href} target="_blank" rel="noreferrer" className="font-semibold text-primary underline underline-offset-4">
+                    {p.ref}
+                  </a>
+                ) : (
+                  p.ref && <RefLinks texte={p.ref} />
+                )}
+                {p.ref && p.page && " · "}
+                {p.page && <Page livre={livre} pages={p.page} />}
+              </p>
             )}
           </li>
         ))}
@@ -351,7 +375,7 @@ function PreuveTexte({ preuve }: { preuve: Preuve }) {
         {entreGuillemets(preuve.fr)}
       </p>
       <p className="mt-1 text-xs text-muted-foreground">
-        {preuve.ref}
+        <RefLinks texte={preuve.ref} />
         {preuve.grade ? ` · ${preuve.grade}` : ""}
       </p>
     </>

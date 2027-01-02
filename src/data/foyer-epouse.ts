@@ -36,6 +36,8 @@ export interface Point {
   trad?: string;
   /** Texte sur lequel le point s'appuie. */
   ref?: string;
+  /** Page officielle où lire la référence (fatwa, livre d'un savant). */
+  href?: string;
 }
 
 export interface Fiche {
@@ -54,6 +56,8 @@ export interface Fiche {
   preuves: Preuve[];
   faire?: Point[];
   eviter?: Point[];
+  /** Paroles de savants sur le thème, avec leur page officielle. */
+  savants?: Point[];
   action?: string;
   divergence?: string;
   notes?: string[];

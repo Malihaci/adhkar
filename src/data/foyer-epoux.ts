@@ -213,6 +213,50 @@ export const FICHES_EPOUX: Fiche[] = [
         "fr": "Le Messager d'Allah ﷺ dit : « Ne frappez pas les servantes d'Allah. » ʿUmar vint lui dire : « Les femmes sont devenues hardies envers leurs maris. » Il permit alors de les frapper, et beaucoup de femmes vinrent autour de la famille du Messager d'Allah ﷺ se plaindre de leurs maris. Le Prophète ﷺ dit : « Beaucoup de femmes sont venues autour de la famille de Muḥammad se plaindre de leurs maris : ceux-là ne sont pas les meilleurs d'entre vous.",
         "ref": "Abū Dāwūd 2146",
         "grade": "ṣaḥīḥ (al-Albānī)"
+      },
+      {
+        "type": "coran",
+        "key": "41:34",
+        "fr": "La bonne action et la mauvaise ne sont pas égales. Repousse (le mal) par ce qui est meilleur : et voilà que celui avec qui tu étais en inimitié devient comme un ami chaleureux.",
+        "ar": "وَلَا تَسْتَوِى ٱلْحَسَنَةُ وَلَا ٱلسَّيِّئَةُ ۚ ٱدْفَعْ بِٱلَّتِى هِىَ أَحْسَنُ فَإِذَا ٱلَّذِى بَيْنَكَ وَبَيْنَهُۥ عَدَٰوَةٌ كَأَنَّهُۥ وَلِىٌّ حَمِيمٌ"
+      },
+      {
+        "type": "coran",
+        "key": "42:37",
+        "fr": "(Les croyants sont) ceux qui évitent les grands péchés et les turpitudes, et qui pardonnent quand ils se mettent en colère.",
+        "ar": "وَٱلَّذِينَ يَجْتَنِبُونَ كَبَـٰٓئِرَ ٱلْإِثْمِ وَٱلْفَوَٰحِشَ وَإِذَا مَا غَضِبُوا۟ هُمْ يَغْفِرُونَ"
+      },
+      {
+        "type": "hadith",
+        "ar": "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ",
+        "fr": "L'homme fort n'est pas celui qui terrasse les autres ; le fort est celui qui se maîtrise dans la colère.",
+        "ref": "al-Bukhārī 6114"
+      },
+      {
+        "type": "hadith",
+        "ar": "اسْتَبَّ رَجُلاَنِ عِنْدَ النَّبِيِّ صلى الله عليه وسلم وَنَحْنُ عِنْدَهُ جُلُوسٌ، وَأَحَدُهُمَا يَسُبُّ صَاحِبَهُ مُغْضَبًا قَدِ احْمَرَّ وَجْهُهُ فَقَالَ النَّبِيُّ صلى الله عليه وسلم إِنِّي لأَعْلَمُ كَلِمَةً لَوْ قَالَهَا لَذَهَبَ عَنْهُ مَا يَجِدُ لَوْ قَالَ أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+        "fr": "Deux hommes s'insultaient auprès du Prophète ﷺ, alors que nous étions assis chez lui. L'un insultait l'autre, en colère, le visage rouge. Le Prophète ﷺ dit : « Je connais une parole qui, s'il la disait, ferait partir ce qu'il ressent : s'il disait “Je cherche refuge auprès d'Allah contre Satan le maudit”. »",
+        "ref": "al-Bukhārī 6115"
+      },
+      {
+        "type": "hadith",
+        "ar": "إِذَا غَضِبَ أَحَدُكُمْ وَهُوَ قَائِمٌ فَلْيَجْلِسْ فَإِنْ ذَهَبَ عَنْهُ الْغَضَبُ وَإِلاَّ فَلْيَضْطَجِعْ",
+        "fr": "Quand l'un de vous se met en colère alors qu'il est debout, qu'il s'asseye ; si la colère s'en va (tant mieux), sinon qu'il s'allonge.",
+        "ref": "Abū Dāwūd 4782",
+        "grade": "ṣaḥīḥ (al-Albānī)"
+      },
+      {
+        "type": "hadith",
+        "ar": "مَنْ كَظَمَ غَيْظًا - وَهُوَ قَادِرٌ عَلَى أَنْ يُنْفِذَهُ - دَعَاهُ اللَّهُ عَزَّ وَجَلَّ عَلَى رُءُوسِ الْخَلاَئِقِ يَوْمَ الْقِيَامَةِ حَتَّى يُخَيِّرَهُ اللَّهُ مِنَ الْحُورِ مَا شَاءَ",
+        "fr": "Celui qui contient une fureur alors qu'il est capable de l'assouvir, Allah, Puissant et Majestueux, l'appellera devant toutes les créatures au Jour de la résurrection et lui laissera choisir parmi les ḥūr ce qu'il voudra.",
+        "ref": "Abū Dāwūd 4777",
+        "grade": "ḥasan (al-Albānī)"
+      },
+      {
+        "type": "hadith",
+        "ar": "يَا عَائِشَةُ إِنَّ اللَّهَ رَفِيقٌ يُحِبُّ الرِّفْقَ وَيُعْطِي عَلَى الرِّفْقِ مَا لاَ يُعْطِي عَلَى الْعُنْفِ وَمَا لاَ يُعْطِي عَلَى مَا سِوَاهُ",
+        "fr": "Ô ʿĀʾisha, Allah est Doux et Il aime la douceur ; Il donne pour la douceur ce qu'Il ne donne pas pour la violence, ni pour aucune autre chose.",
+        "ref": "Muslim 2593"
       }
     ],
     "faire": [
@@ -231,6 +275,36 @@ export const FICHES_EPOUX: Fiche[] = [
         "t": "Choisir la douceur",
         "detail": "Elle embellit chaque chose.",
         "ref": "Muslim 2594"
+      },
+      {
+        "t": "Dire « Aʿūdhu billāhi mina ash-shayṭāni ar-rajīm »",
+        "detail": "Le Prophète ﷺ a indiqué que cette parole fait partir la colère.",
+        "ref": "al-Bukhārī 6115"
+      },
+      {
+        "t": "Changer de position",
+        "detail": "Debout, assieds-toi ; si la colère reste, allonge-toi.",
+        "ref": "Abū Dāwūd 4782"
+      },
+      {
+        "t": "Te maîtriser",
+        "detail": "La vraie force est là, et non dans le fait de dominer l'autre.",
+        "ref": "al-Bukhārī 6114"
+      },
+      {
+        "t": "Répondre par ce qui est meilleur",
+        "detail": "Une bonne parole face à un mal peut changer l'hostilité en amitié.",
+        "ref": "Coran 41:34"
+      },
+      {
+        "t": "Pardonner au moment même de la colère",
+        "detail": "C'est une des qualités des croyants.",
+        "ref": "Coran 42:37"
+      },
+      {
+        "t": "T'entraîner, avec patience",
+        "detail": "La maîtrise de soi se construit par l'apprentissage, la patience et l'effort répété.",
+        "page": "p. 17-18"
       }
     ],
     "eviter": [
@@ -255,6 +329,40 @@ export const FICHES_EPOUX: Fiche[] = [
       {
         "livre": "ME",
         "pages": "p. 17-18"
+      }
+    ],
+    "savants": [
+      {
+        "t": "Ibn Rajab : la colère rassemble le mal",
+        "detail": "Commentaire du 16ᵉ hadith d'an-Nawawī (« Ne te mets pas en colère »).",
+        "ref": "Ibn Rajab, Jāmiʿ al-ʿulūm wa-l-ḥikam (al-Shāmila)",
+        "ar": "الغَضَبُ جِمَاعُ الشَّرِّ، وَأَنَّ التَّحَرُّزَ مِنْهُ جِمَاعُ الخَيْرِ",
+        "href": "https://shamela.ws/book/4268/356",
+        "trad": "La colère rassemble tout le mal, et s'en préserver rassemble tout le bien."
+      },
+      {
+        "t": "Salmān al-Fārisī : retenir sa langue et sa main",
+        "detail": "Parole rapportée par Ibn Abī ad-Dunyā, citée par Ibn Rajab.",
+        "ref": "Ibn Rajab, Jāmiʿ al-ʿulūm wa-l-ḥikam (al-Shāmila)",
+        "ar": "فَإِنْ غَضِبْتَ، فَامْلِكْ لِسَانَكَ وَيَدَكَ",
+        "href": "https://shamela.ws/book/4268/362",
+        "trad": "Si tu te mets en colère, maîtrise ta langue et ta main."
+      },
+      {
+        "t": "Ibn al-Mubārak : le bon caractère en un mot",
+        "detail": "On lui demanda de résumer le bon caractère ; parole citée par Ibn Rajab.",
+        "ref": "Ibn Rajab, Jāmiʿ al-ʿulūm wa-l-ḥikam (al-Shāmila)",
+        "ar": "تَرْكُ الغَضَبِ",
+        "href": "https://shamela.ws/book/4268/357",
+        "trad": "Délaisser la colère."
+      },
+      {
+        "t": "Ibn Bāz : ceux qui frappent leurs femmes ne sont pas les meilleurs",
+        "detail": "Réponse à une question sur un mari qui frappe pour les motifs les plus futiles. Il demande de bien traiter sa femme et de retenir sa main.",
+        "ref": "Ibn Bāz, fatwa sur son site",
+        "ar": "لَيْسَ الضَّرَّابُونَ لِنِسَائِهِمْ بِخِيَارِهِمْ، وَإِنَّمَا أَهْلُ الْعِفَّةِ وَالصَّبْرِ وَالتَّحَمُّلِ أَوْلَى",
+        "href": "https://binbaz.org.sa/fatwas/9103/%D8%AD%D9%83%D9%85-%D8%B6%D8%B1%D8%A8-%D8%A7%D9%84%D8%B2%D9%88%D8%AC%D8%A9-%D8%B9%D9%86%D8%AF-%D8%A7%D8%AA%D9%81%D9%87-%D8%A7%D9%84%D8%A7%D8%B3%D8%A8%D8%A7%D8%A8-%D9%88%D8%A7%D9%84%D8%A8%D8%AE%D9%84-%D8%B9%D9%84%D9%8A%D9%87%D8%A7-%D8%A8%D8%A7%D9%84%D9%86%D9%81%D9%82%D8%A9",
+        "trad": "Ceux qui frappent leurs femmes ne sont pas les meilleurs ; les gens de retenue, de patience et d'endurance sont préférables."
       }
     ]
   },
