@@ -93,7 +93,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 90, 91, 92, 93, 94, 95, 97, 99, 100, 101, 102, 103, 107, 108, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 124, 126, 127, 130, 131, 132, 139, 140, 141, 181, 184, 186, 187, 188, 191, 198, 199, 200, 203, 210, 211, 212, 213, 219, 220, 221, 222, 291, 295, 296, 303"
+        "pages": "p. 90, 91, 92, 93, 94, 95, 97, 99, 100, 101, 102, 103, 107, 108, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 124, 126, 127, 130, 131, 132, 139, 140, 141, 181, 184, 186, 187, 188, 191, 198, 199, 200, 203, 210, 211, 212, 213, 219, 220, 221, 222, 291, 295, 296, 303, 306, 307, 316, 318, 319, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 333, 334, 335, 336, 337, 338"
       }
     ],
     "provenance": [
@@ -392,6 +392,84 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "Lui raconter sa vie. Anas : « Tu seras avec ceux que tu aimes. »",
             "page": "p. NS 219-222",
             "ref": "al-Bukhārī 3688"
+          }
+        ]
+      },
+      {
+        "titre": "Donner de l'affection, chez Suwayd",
+        "points": [
+          {
+            "t": "La patience du Prophète ﷺ",
+            "detail": "Anas l'a servi dix ans : jamais il ne lui a dit « Ouf », ni « pourquoi as-tu fait cela ? ».",
+            "page": "p. NS 306-307",
+            "ref": "al-Bukhārī 6038"
+          },
+          {
+            "t": "Offrir des cadeaux",
+            "detail": "Le Prophète ﷺ donnait le premier fruit de la saison au plus petit présent.",
+            "page": "p. NS 316",
+            "ref": "Muslim 1373"
+          },
+          {
+            "t": "Bien l'accueillir",
+            "detail": "Au retour d'un voyage, le Prophète ﷺ faisait monter les enfants avec lui.",
+            "page": "p. NS 318",
+            "ref": "Muslim 2428"
+          },
+          {
+            "t": "Prendre de ses nouvelles",
+            "detail": "Remarquer son absence, le chercher, le rassurer quand il a peur.",
+            "page": "p. NS 318-319"
+          },
+          {
+            "t": "Aimer sans gâter",
+            "detail": "L'excès de tendresse gâte ; l'amour de l'enfant passe après celui d'Allah et de Son Messager ﷺ.",
+            "page": "p. NS 330-331",
+            "ref": "al-Bukhārī 15"
+          }
+        ]
+      },
+      {
+        "titre": "Les filles et les orphelins, chez Suwayd",
+        "points": [
+          {
+            "t": "Ne pas préférer le garçon",
+            "detail": "Même amour, mêmes cadeaux, même baiser, même accès au savoir.",
+            "page": "p. NS 322-324"
+          },
+          {
+            "t": "Élever des filles est une grande récompense",
+            "detail": "« Celui qui élève deux filles jusqu'à leur puberté viendra avec moi, comme ceci. »",
+            "page": "p. NS 325-326",
+            "ref": "Muslim 2631"
+          },
+          {
+            "t": "Prendre soin de l'orphelin",
+            "detail": "« Moi et celui qui prend en charge l'orphelin serons ainsi au Paradis. »",
+            "page": "p. NS 327",
+            "ref": "al-Bukhārī 6005"
+          },
+          {
+            "t": "Protéger son bien",
+            "detail": "Le patrimoine de l'orphelin se garde et se fait fructifier, sans y toucher injustement.",
+            "page": "p. NS 328-329"
+          }
+        ]
+      },
+      {
+        "titre": "Quand l'enfant est malade ou meurt, chez Suwayd",
+        "points": [
+          {
+            "t": "Patienter et espérer la récompense",
+            "detail": "« Les yeux pleurent, le cœur est triste, et nous ne disons que ce qui plaît à notre Seigneur. »",
+            "page": "p. NS 333-335",
+            "ref": "al-Bukhārī 1303"
+          },
+          {
+            "t": "La promesse pour les parents",
+            "detail": "Celui qui perd des enfants avant la puberté et patiente : Allah le fait entrer au Paradis par Sa miséricorde.",
+            "page": "p. NS 335-338",
+            "ref": "al-Bukhārī 1248"
           }
         ]
       }
@@ -1237,7 +1315,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 105, 106, 128, 132, 133, 134, 135, 137, 276, 279, 299, 301, 318, 343, 347"
+        "pages": "p. 105, 106, 128, 132, 133, 134, 135, 137, 276, 279, 281, 282, 283, 299, 300, 301, 304, 310, 311, 313, 314, 318, 343, 347"
       }
     ],
     "sermons": [
@@ -1368,6 +1446,35 @@ export const FICHES_ENFANTS: Fiche[] = [
             "t": "Lui choisir de bons camarades de jeu",
             "detail": "Qu'il joue avec ses frères, ses voisins, ses proches bien élevés, pour ne pas apprendre les gros mots et la colère.",
             "page": "p. NS 347"
+          }
+        ]
+      },
+      {
+        "titre": "À table et dans la vie, chez Suwayd",
+        "points": [
+          {
+            "t": "« Dis : Bismillāh, mange de la main droite »",
+            "detail": "Et de ce qui est devant toi : ainsi le Prophète ﷺ corrigea ʿUmar ibn Abī Salama, calmement, à table.",
+            "page": "p. NS 299-301",
+            "ref": "al-Bukhārī 5376"
+          },
+          {
+            "t": "Ne jamais mentir à un enfant",
+            "detail": "Une mère dit « Viens, je vais te donner » : le Prophète ﷺ lui dit que si elle ne donne rien, cela est écrit comme un mensonge.",
+            "page": "p. NS 304",
+            "ref": "Abū Dāwūd 4991"
+          },
+          {
+            "t": "Le bisou et la tendresse",
+            "detail": "« Celui qui ne fait pas miséricorde, on ne lui fait pas miséricorde. »",
+            "page": "p. NS 310-311",
+            "ref": "al-Bukhārī 5997"
+          },
+          {
+            "t": "Plaisanter avec lui",
+            "detail": "« Ô Abū ʿUmayr, qu'a fait le petit oiseau ? » : le Prophète ﷺ jouait avec un tout-petit.",
+            "page": "p. NS 281-283, 313-314",
+            "ref": "al-Bukhārī 6203"
           }
         ]
       }
@@ -1635,7 +1742,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 90, 122, 128, 129, 130, 134, 137, 138, 139, 145, 150, 161, 162, 167, 168, 169, 193, 232, 233, 234, 235, 236, 237, 238, 253, 254, 255, 256, 257, 258, 261, 262, 263, 265, 266, 267, 268, 269, 270, 275, 277, 278, 305"
+        "pages": "p. 90, 122, 128, 129, 130, 134, 137, 138, 139, 145, 150, 161, 162, 167, 168, 169, 193, 232, 233, 234, 235, 236, 237, 238, 253, 254, 255, 256, 257, 258, 261, 262, 263, 265, 266, 267, 268, 269, 270, 275, 277, 278, 295, 296, 297, 298, 299, 305, 306"
       }
     ],
     "sermons": [
@@ -1829,6 +1936,45 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "L'enfant qui fait le pèlerinage est récompensé, et ses parents aussi ; la zakāt al-fiṭr est due aussi pour les petits.",
             "page": "p. NS 266-270",
             "ref": "Muslim 1336 ; al-Bukhārī 1503"
+          }
+        ]
+      },
+      {
+        "titre": "Les bonnes mœurs, chez Suwayd",
+        "points": [
+          {
+            "t": "Demander la permission",
+            "detail": "Le Coran fait apprendre aux enfants à frapper aux moments intimes, puis à tout moment à la puberté.",
+            "page": "p. NS 297-299",
+            "ref": "Sourate an-Nūr 24:58-59"
+          },
+          {
+            "t": "Respecter les plus grands",
+            "detail": "« Laisse parler le plus âgé » ; laisser les aînés commencer.",
+            "page": "p. NS 295-296",
+            "ref": "al-Bukhārī 6142"
+          },
+          {
+            "t": "Bien se tenir avec les voisins",
+            "detail": "Ne pas les gêner, ne pas narguer leur enfant avec un fruit ou un jouet.",
+            "page": "p. NS 297"
+          },
+          {
+            "t": "Garder un secret",
+            "detail": "Anas refusa de dire le secret du Prophète ﷺ, même à sa mère.",
+            "page": "p. NS 305",
+            "ref": "Muslim 2482"
+          },
+          {
+            "t": "Ne jamais menacer un frère",
+            "detail": "Même pour jouer avec un objet en métal.",
+            "page": "p. NS 296",
+            "ref": "Muslim 2616"
+          },
+          {
+            "t": "Un cœur sans rancune",
+            "detail": "Suwayd : apprendre à pardonner, matin et soir, et à ne pas garder de tromperie envers les autres.",
+            "page": "p. NS 306"
           }
         ]
       }
