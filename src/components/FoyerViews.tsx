@@ -297,7 +297,7 @@ function Bloc({
 /** Le livre de la fiche dont on peut montrer les pages. */
 function pagine(fiche: Fiche): LivrePagine | undefined {
   // « NS » n’est qu’un complément : ses pages sont toujours préfixées (« p. NS 90 »).
-  const livres = fiche.sources.map((s) => s.livre).filter((l) => l !== "NS").filter(estPagine);
+  const livres = fiche.sources.map((s) => s.livre).filter(estPagine).filter((l) => l !== "NS");
   return livres.length === 1 ? livres[0] : undefined;
 }
 
