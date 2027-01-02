@@ -152,6 +152,7 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
           </Bloc>
         )}
 
+        {f.complements?.map((c) => <Liste key={c.titre} titre={c.titre} points={c.points} livre={pagine(f)} />)}
         {f.conditions && <Liste titre="Les conditions du vêtement" points={f.conditions} livre={pagine(f)} />}
         {f.faire && <Liste titre="À faire" points={f.faire} livre={pagine(f)} />}
         {f.eviter && <Liste titre="À éviter" points={f.eviter} livre={pagine(f)} eviter />}
@@ -295,7 +296,8 @@ function Bloc({
 
 /** Le livre de la fiche dont on peut montrer les pages. */
 function pagine(fiche: Fiche): LivrePagine | undefined {
-  const livres = fiche.sources.map((s) => s.livre).filter(estPagine);
+  // « NS » n’est qu’un complément : ses pages sont toujours préfixées (« p. NS 90 »).
+  const livres = fiche.sources.map((s) => s.livre).filter((l) => l !== "NS").filter(estPagine);
   return livres.length === 1 ? livres[0] : undefined;
 }
 

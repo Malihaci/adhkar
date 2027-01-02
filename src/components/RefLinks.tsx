@@ -51,7 +51,7 @@ export function RefLinks({ texte }: { texte: string }) {
 }
 
 /** Livres dont les pages citées sont dans `public/livres/`. */
-const PAGINES = ["ME", "MM", "SZ", "TK", "HJ", "GH"] as const;
+const PAGINES = ["ME", "MM", "SZ", "TK", "HJ", "GH", "NS"] as const;
 export type LivrePagine = (typeof PAGINES)[number];
 export const estPagine = (l: string): l is LivrePagine => (PAGINES as readonly string[]).includes(l);
 

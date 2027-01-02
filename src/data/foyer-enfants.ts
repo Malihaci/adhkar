@@ -90,6 +90,10 @@ export const FICHES_ENFANTS: Fiche[] = [
       {
         "livre": "SH",
         "pages": "conclusion de la série"
+      },
+      {
+        "livre": "NS",
+        "pages": "p. 90-95, 102, 107, 191"
       }
     ],
     "provenance": [
@@ -134,6 +138,54 @@ export const FICHES_ENFANTS: Fiche[] = [
         "ar": "ووقاية الأهل [والأولاد]، بتأديبهم وتعليمهم، وإجبارهم على أمر الله",
         "href": "https://quran.com/66:6/tafsirs/ar-tafseer-al-saddi",
         "trad": "Protéger la famille et les enfants, c'est les éduquer, les instruire et les amener à respecter l'ordre d'Allah."
+      }
+    ],
+    "complements": [
+      {
+        "titre": "Les bases de l'éducation selon Suwayd",
+        "points": [
+          {
+            "t": "Donner soi-même l'exemple",
+            "detail": "L'enfant imite ses parents. Ne pas mentir, même pour le faire venir : si on lui promet quelque chose, on le donne.",
+            "page": "p. NS 90",
+            "ref": "Abū Dāwūd 4991"
+          },
+          {
+            "t": "Choisir le bon moment",
+            "detail": "Suwayd retient trois moments : en promenade, en chemin ou en transport ; au repas ; quand l'enfant est malade.",
+            "page": "p. NS 91-94",
+            "ref": "al-Bukhārī 1356"
+          },
+          {
+            "t": "Être juste entre les enfants",
+            "detail": "Ne pas donner à l'un ce qu'on refuse aux autres : « Craignez Allah et soyez équitables entre vos enfants. »",
+            "page": "p. NS 94-95",
+            "ref": "al-Bukhārī 2587"
+          },
+          {
+            "t": "Invoquer pour eux, jamais contre eux",
+            "detail": "Le Prophète ﷺ a interdit d'invoquer contre ses enfants.",
+            "page": "p. NS 102",
+            "ref": "Abū Dāwūd 1532"
+          },
+          {
+            "t": "Ne pas multiplier les reproches",
+            "detail": "Anas a servi le Prophète ﷺ dix ans : il ne lui a jamais dit « ouf », ni « pourquoi as-tu fait cela ? ».",
+            "page": "p. NS 107",
+            "ref": "Muslim 2309"
+          },
+          {
+            "t": "L'aider à être un enfant bienfaisant",
+            "detail": "Lui faciliter l'obéissance avec sagesse, bonne exhortation et patience, sans lui demander plus qu'il ne peut.",
+            "page": "p. NS 107"
+          },
+          {
+            "t": "Montrer plutôt que gronder",
+            "detail": "Le Prophète ﷺ dit à un garçon qui dépeçait mal un mouton : « Écarte-toi, je vais te montrer », et le fit devant lui.",
+            "page": "p. NS 191",
+            "ref": "Abū Dāwūd 185"
+          }
+        ]
       }
     ]
   },
@@ -251,6 +303,10 @@ export const FICHES_ENFANTS: Fiche[] = [
       {
         "livre": "SH",
         "pages": "introduction de la série"
+      },
+      {
+        "livre": "NS",
+        "pages": "p. 235-242"
       }
     ],
     "provenance": [
@@ -273,6 +329,34 @@ export const FICHES_ENFANTS: Fiche[] = [
         "ar": "ووقاية الأهل [والأولاد]، بتأديبهم وتعليمهم، وإجبارهم على أمر الله",
         "href": "https://quran.com/66:6/tafsirs/ar-tafseer-al-saddi",
         "trad": "Protéger la famille et les enfants, c'est les éduquer, les instruire et les amener à respecter l'ordre d'Allah."
+      }
+    ],
+    "complements": [
+      {
+        "titre": "Le Coran et l'enfant, chez Suwayd",
+        "points": [
+          {
+            "t": "Commencer tôt",
+            "detail": "Ibn ʿAbbās : à la mort du Prophète ﷺ, il avait dix ans et avait déjà appris le « muḥkam » (les dernières sourates).",
+            "page": "p. NS 235",
+            "ref": "al-Bukhārī 5035"
+          },
+          {
+            "t": "Expliquer simplement",
+            "detail": "Les parents veillent à donner une courte explication pendant que l'enfant récite.",
+            "page": "p. NS 235"
+          },
+          {
+            "t": "Débuter par les sourates courtes",
+            "detail": "Elles sont faciles à mémoriser et adaptées au souffle de l'enfant.",
+            "page": "p. NS 237"
+          },
+          {
+            "t": "Récompenser l'enfant et son maître",
+            "detail": "Suwayd cite Abū Ḥanīfa, qui récompensa largement le maître quand son fils eut appris la Fātiḥa.",
+            "page": "p. NS 242"
+          }
+        ]
       }
     ]
   },
@@ -521,6 +605,10 @@ export const FICHES_ENFANTS: Fiche[] = [
       {
         "livre": "TM",
         "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
+      },
+      {
+        "livre": "NS",
+        "pages": "p. 83"
       }
     ],
     "sermons": [
@@ -551,6 +639,30 @@ export const FICHES_ENFANTS: Fiche[] = [
         "ar": "فإذا تم للرضيع حولان, فقد تم رضاعه",
         "href": "https://quran.com/2:233/tafsirs/ar-tafseer-al-saddi",
         "trad": "Lorsque le nourrisson a accompli deux années, son allaitement est complet."
+      }
+    ],
+    "complements": [
+      {
+        "titre": "Le tout-petit, chez Suwayd",
+        "points": [
+          {
+            "t": "Le frotter d'une datte et invoquer la bénédiction",
+            "detail": "C'est ce que le Prophète ﷺ faisait pour les nouveau-nés qu'on lui amenait.",
+            "page": "p. NS 83",
+            "ref": "al-Bukhārī 5467"
+          },
+          {
+            "t": "L'allaiter avec une bonne intention",
+            "detail": "Suwayd rapporte ce conseil (d'après al-Māwardī) : l'allaiter par miséricorde, en espérant la récompense d'Allah et qu'il L'adorera un jour.",
+            "page": "p. NS 83"
+          },
+          {
+            "t": "La mère peut l'emmener à la mosquée",
+            "detail": "Elle peut porter son nourrisson pour prier en groupe. Le Prophète ﷺ a prié en portant sa petite-fille Umāma.",
+            "page": "p. NS 83",
+            "ref": "al-Bukhārī 516"
+          }
+        ]
       }
     ]
   },
@@ -845,6 +957,10 @@ export const FICHES_ENFANTS: Fiche[] = [
       {
         "livre": "TM",
         "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
+      },
+      {
+        "livre": "NS",
+        "pages": "p. 128, 135, 318"
       }
     ],
     "sermons": [
@@ -875,6 +991,41 @@ export const FICHES_ENFANTS: Fiche[] = [
         "ar": "ووقاية الأهل [والأولاد]، بتأديبهم وتعليمهم، وإجبارهم على أمر الله",
         "href": "https://quran.com/66:6/tafsirs/ar-tafseer-al-saddi",
         "trad": "Protéger la famille et les enfants, c'est les éduquer, les instruire et les amener à respecter l'ordre d'Allah."
+      }
+    ],
+    "complements": [
+      {
+        "titre": "La joie et l'affection, chez Suwayd",
+        "points": [
+          {
+            "t": "L'accueillir avec joie",
+            "detail": "En rentrant de voyage, le Prophète ﷺ était accueilli par les enfants de sa famille : il les prenait avec lui sur sa monture.",
+            "page": "p. NS 128, 318",
+            "ref": "Muslim 2428"
+          },
+          {
+            "t": "Les gestes qui rendent heureux",
+            "detail": "Bien l'accueillir, l'embrasser, plaisanter avec lui, lui caresser la tête, le porter, le prendre sur ses genoux, lui offrir de bonnes choses, manger avec lui.",
+            "page": "p. NS 128"
+          },
+          {
+            "t": "Jouer avec lui et s'intéresser à son jeu",
+            "detail": "Le Prophète ﷺ demandait à un petit : « Abū ʿUmayr, qu'a fait le petit oiseau ? »",
+            "page": "p. NS 135",
+            "ref": "al-Bukhārī 6203"
+          },
+          {
+            "t": "Lui apprendre les manières avec douceur",
+            "detail": "À table : « Mon garçon, dis le nom d'Allah, mange de la main droite et mange devant toi. »",
+            "page": "p. NS 135",
+            "ref": "al-Bukhārī 5376"
+          },
+          {
+            "t": "Le retrouver vite quand il s'égare",
+            "detail": "Plus l'attente dure, plus sa peur grandit : les parents le cherchent sans tarder.",
+            "page": "p. NS 318"
+          }
+        ]
       }
     ]
   },
@@ -1137,6 +1288,10 @@ export const FICHES_ENFANTS: Fiche[] = [
       {
         "livre": "TM",
         "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
+      },
+      {
+        "livre": "NS",
+        "pages": "p. 90, 193, 258"
       }
     ],
     "sermons": [
@@ -1167,6 +1322,30 @@ export const FICHES_ENFANTS: Fiche[] = [
         "ar": "أي: حث أهلك على الصلاة، وأزعجهم إليها من فرض ونفل",
         "href": "https://quran.com/20:132/tafsirs/ar-tafseer-al-saddi",
         "trad": "C'est-à-dire : encourage ta famille à la prière et pousse-la à l'accomplir, l'obligatoire comme le surérogatoire."
+      }
+    ],
+    "complements": [
+      {
+        "titre": "La prière, chez Suwayd",
+        "points": [
+          {
+            "t": "Prier devant lui",
+            "detail": "Ibn ʿAbbās, enfant, vit le Prophète ﷺ se lever la nuit ; il fit ses ablutions comme lui et pria à ses côtés.",
+            "page": "p. NS 90",
+            "ref": "al-Bukhārī 138"
+          },
+          {
+            "t": "L'emmener à la prière du vendredi",
+            "detail": "Elle n'est pas obligatoire pour lui ; il s'y habitue, écoute le sermon, connaît la communauté.",
+            "page": "p. NS 258"
+          },
+          {
+            "t": "L'ordonner à sept ans, avec patience",
+            "detail": "Avant dix ans, on n'emploie que la patience et la douceur.",
+            "page": "p. NS 193",
+            "ref": "Abū Dāwūd 495"
+          }
+        ]
       }
     ]
   },
@@ -1404,6 +1583,10 @@ export const FICHES_ENFANTS: Fiche[] = [
       {
         "livre": "TM",
         "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
+      },
+      {
+        "livre": "NS",
+        "pages": "p. 191-194"
       }
     ],
     "sermons": [
@@ -1434,6 +1617,29 @@ export const FICHES_ENFANTS: Fiche[] = [
         "ar": "ثلاث عورات للمستأذن عليهم، وقت نومهم بالليل بعد العشاء، وعند انتباههم قبل صلاة الفجر",
         "href": "https://quran.com/24:58/tafsirs/ar-tafseer-al-saddi",
         "trad": "Ce sont trois moments d'intimité pour celui à qui l'on demande la permission : l'heure du sommeil, la nuit après la prière du soir, et au réveil avant la prière de l'aube."
+      }
+    ],
+    "complements": [
+      {
+        "titre": "Corriger, chez Suwayd",
+        "points": [
+          {
+            "t": "Par étapes",
+            "detail": "D'abord expliquer et montrer. La correction physique ne vient qu'après les autres moyens, et jamais avant dix ans (en France, frapper un enfant est interdit par la loi).",
+            "page": "p. NS 191-193"
+          },
+          {
+            "t": "Jamais pour se venger ou passer sa colère",
+            "detail": "Suwayd insiste : le but est d'éduquer. Frapper souvent abîme le corps et l'esprit, et fait perdre tout effet.",
+            "page": "p. NS 194"
+          },
+          {
+            "t": "Le modèle : le Prophète ﷺ n'a frappé personne",
+            "detail": "ʿĀʾisha : il n'a jamais rien frappé de sa main, ni femme ni serviteur, sauf dans le combat pour Allah (ajout de l'application, hors de ces pages).",
+            "page": "p. NS 194",
+            "ref": "Muslim 2328"
+          }
+        ]
       }
     ]
   },
@@ -1661,6 +1867,10 @@ export const FICHES_ENFANTS: Fiche[] = [
       {
         "livre": "TM",
         "pages": "ch. 16, p. 230-244 (éd. al-Arnāʾūṭ)"
+      },
+      {
+        "livre": "NS",
+        "pages": "p. 131, 135"
       }
     ],
     "sermons": [
@@ -1697,6 +1907,34 @@ export const FICHES_ENFANTS: Fiche[] = [
         "ar": "إلا بالتعليم والتأديب",
         "href": "https://quran.com/24:59/tafsirs/ar-tafseer-al-saddi",
         "trad": "(Cela n'est possible) que par l'enseignement et l'éducation."
+      }
+    ],
+    "complements": [
+      {
+        "titre": "Lui donner confiance, chez Suwayd",
+        "points": [
+          {
+            "t": "L'encourager à parler devant les grands",
+            "detail": "ʿUmar dit au jeune Ibn ʿAbbās : « Dis, fils de mon frère, et ne te sous-estime pas. »",
+            "page": "p. NS 131",
+            "ref": "al-Bukhārī 4538"
+          },
+          {
+            "t": "L'appeler d'une belle manière",
+            "detail": "« Mon fils », « Jeune homme » : cela attire son attention et le prépare à écouter.",
+            "page": "p. NS 135"
+          },
+          {
+            "t": "Lui confier des achats",
+            "detail": "Acheter, vendre, aller au marché avec ses parents ou pour eux développe sa confiance.",
+            "page": "p. NS 135"
+          },
+          {
+            "t": "Lui acheter des livres utiles",
+            "detail": "Pour qu'il ait une bibliothèque qui grandit avec lui ; Suwayd cite le père d'Ibn ʿĀbidīn.",
+            "page": "p. NS 131"
+          }
+        ]
       }
     ]
   },

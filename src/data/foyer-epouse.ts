@@ -4,7 +4,7 @@
  * tels quels des recueils numérisés (fawazahmed0/hadith-api).
  * Généré une première fois par script ; se modifie ensuite à la main.
  */
-export type LivreId = "SZ" | "TK" | "HJ" | "MM" | "ME" | "SH" | "GH" | "TM";
+export type LivreId = "SZ" | "TK" | "HJ" | "MM" | "ME" | "SH" | "GH" | "TM" | "NS";
 
 export const LIVRES: Record<LivreId, { fr: string; court: string; titre: string; auteur: string; liens?: { label: string; href: string }[] }> = {
   SZ: {
@@ -18,6 +18,7 @@ export const LIVRES: Record<LivreId, { fr: string; court: string; titre: string;
   ME: { fr: "J'aime mon épouse", court: "J'aime mon épouse", titre: "J'aime mon épouse. 51 procédés, éd. Almadina", auteur: "ʿĀdil Fatḥī ʿAbd-Allāh", liens: [{ label: "Lire le PDF", href: "https://islamicbulletin.org/fr/ebooks/women/mon_epouse.pdf" }] },
   SH: { fr: "L'éducation des enfants (sermons)", court: "ash-Shaʿʿāl", titre: "Tarbiyat al-abnāʾ (تربية الأبناء), série de sermons, Damas, 2016", auteur: "cheikh Muḥammad Khayr ash-Shaʿʿāl", liens: [{ label: "Chaîne YouTube du cheikh", href: "https://www.youtube.com/DrShaalTube" }, { label: "La série complète sur son site", href: "https://drshaal.com/series/283/%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9_%D8%A7%D9%84%D8%A3%D8%A8%D9%86%D8%A7%D8%A1_-_2016" }] },
   TM: { fr: "Le présent sur les règles du nouveau-né", court: "Ibn al-Qayyim", titre: "Tuḥfat al-mawdūd bi-aḥkām al-mawlūd (تحفة المودود)", auteur: "Ibn Qayyim al-Jawziyya (m. 751 H)", liens: [{ label: "Lire le livre (al-Maktaba ash-Shāmila)", href: "https://shamela.ws/book/6266" }] },
+  NS: { fr: "La méthode prophétique d'éducation de l'enfant", court: "Suwayd", titre: "Manhaj at-tarbiya an-nabawiyya li-ṭ-ṭifl (منهج التربية النبوية للطفل), Dār Ibn Kathīr", auteur: "Muḥammad Nūr Suwayd" },
   GH: { fr: "Éduquer par la vie des Compagnons", court: "al-Ghānim", titre: "Tarbiyat aṭfāl al-muslimīn bi-sīrat aṣḥāb sayyid al-anbiyāʾ", auteur: "Yazan al-Ghānim" },
 };
 
@@ -66,6 +67,8 @@ export interface Fiche {
   preuves: Preuve[];
   /** Conditions du vêtement, une par une. */
   conditions?: Point[];
+  /** Points tirés d'un autre livre, ajoutés à la fiche. */
+  complements?: { titre: string; points: Point[] }[];
   faire?: Point[];
   eviter?: Point[];
   /** Paroles de savants sur le thème, avec leur page officielle. */

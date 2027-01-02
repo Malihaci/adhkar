@@ -24,7 +24,7 @@ function passages(f: Fiche): string[] {
     ]),
     ...(f.paroles ?? []).map((p) => p.texte),
     ...(f.resume ?? []),
-    ...[...(f.sections ?? []).flatMap((s) => s.points), ...(f.faire ?? []), ...(f.eviter ?? []), ...(f.savants ?? [])].map((p) =>
+    ...[...(f.sections ?? []).flatMap((s) => s.points), ...(f.faire ?? []), ...(f.eviter ?? []), ...(f.savants ?? []), ...(f.conditions ?? []), ...(f.complements ?? []).flatMap((c) => c.points)].map((p) =>
       [p.t, p.detail, p.trad, p.ar, p.ref].filter(Boolean).join(" · "),
     ),
     ...(f.notes ?? []),
