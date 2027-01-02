@@ -21,9 +21,19 @@ export const LIVRES: Record<LivreId, { fr: string; court: string; titre: string;
   GH: { fr: "Éduquer par la vie des Compagnons", court: "al-Ghānim", titre: "Tarbiyat aṭfāl al-muslimīn bi-sīrat aṣḥāb sayyid al-anbiyāʾ", auteur: "Yazan al-Ghānim" },
 };
 
+/** Explication d'un verset ou d'un hadith, avec sa source. */
+export interface Explication {
+  qui: string;
+  ar?: string;
+  fr: string;
+  ref: string;
+  grade?: string;
+  href?: string;
+}
+
 export type Preuve =
-  | { type: "hadith"; ar?: string; fr: string; ref: string; grade?: string }
-  | { type: "coran"; key: string; fr: string; ar?: string };
+  | { type: "hadith"; ar?: string; fr: string; ref: string; grade?: string; explications?: Explication[] }
+  | { type: "coran"; key: string; fr: string; ar?: string; explications?: Explication[] };
 
 export interface Point {
   t: string;
@@ -54,6 +64,8 @@ export interface Fiche {
   sermons?: { titre: string; page: string; video?: string; pdf?: string }[];
   paroles?: { texte: string; page: string }[];
   preuves: Preuve[];
+  /** Conditions du vêtement, une par une. */
+  conditions?: Point[];
   faire?: Point[];
   eviter?: Point[];
   /** Paroles de savants sur le thème, avec leur page officielle. */
@@ -1325,31 +1337,116 @@ export const FICHES_EPOUSE: Fiche[] = [
         "type": "coran",
         "key": "24:31",
         "fr": "Baisser le regard, préserver sa chasteté, rabattre son voile, ne pas attirer l'attention.",
-        "ar": "وَقُل لِّلْمُؤْمِنَـٰتِ يَغْضُضْنَ مِنْ أَبْصَـٰرِهِنَّ وَيَحْفَظْنَ فُرُوجَهُنَّ وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا مَا ظَهَرَ مِنْهَا ۖ وَلْيَضْرِبْنَ بِخُمُرِهِنَّ عَلَىٰ جُيُوبِهِنَّ ۖ وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا لِبُعُولَتِهِنَّ أَوْ ءَابَآئِهِنَّ أَوْ ءَابَآءِ بُعُولَتِهِنَّ أَوْ أَبْنَآئِهِنَّ أَوْ أَبْنَآءِ بُعُولَتِهِنَّ أَوْ إِخْوَٰنِهِنَّ أَوْ بَنِىٓ إِخْوَٰنِهِنَّ أَوْ بَنِىٓ أَخَوَٰتِهِنَّ أَوْ نِسَآئِهِنَّ أَوْ مَا مَلَكَتْ أَيْمَـٰنُهُنَّ أَوِ ٱلتَّـٰبِعِينَ غَيْرِ أُو۟لِى ٱلْإِرْبَةِ مِنَ ٱلرِّجَالِ أَوِ ٱلطِّفْلِ ٱلَّذِينَ لَمْ يَظْهَرُوا۟ عَلَىٰ عَوْرَٰتِ ٱلنِّسَآءِ ۖ وَلَا يَضْرِبْنَ بِأَرْجُلِهِنَّ لِيُعْلَمَ مَا يُخْفِينَ مِن زِينَتِهِنَّ ۚ وَتُوبُوٓا۟ إِلَى ٱللَّهِ جَمِيعًا أَيُّهَ ٱلْمُؤْمِنُونَ لَعَلَّكُمْ تُفْلِحُونَ"
+        "ar": "وَقُل لِّلْمُؤْمِنَـٰتِ يَغْضُضْنَ مِنْ أَبْصَـٰرِهِنَّ وَيَحْفَظْنَ فُرُوجَهُنَّ وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا مَا ظَهَرَ مِنْهَا ۖ وَلْيَضْرِبْنَ بِخُمُرِهِنَّ عَلَىٰ جُيُوبِهِنَّ ۖ وَلَا يُبْدِينَ زِينَتَهُنَّ إِلَّا لِبُعُولَتِهِنَّ أَوْ ءَابَآئِهِنَّ أَوْ ءَابَآءِ بُعُولَتِهِنَّ أَوْ أَبْنَآئِهِنَّ أَوْ أَبْنَآءِ بُعُولَتِهِنَّ أَوْ إِخْوَٰنِهِنَّ أَوْ بَنِىٓ إِخْوَٰنِهِنَّ أَوْ بَنِىٓ أَخَوَٰتِهِنَّ أَوْ نِسَآئِهِنَّ أَوْ مَا مَلَكَتْ أَيْمَـٰنُهُنَّ أَوِ ٱلتَّـٰبِعِينَ غَيْرِ أُو۟لِى ٱلْإِرْبَةِ مِنَ ٱلرِّجَالِ أَوِ ٱلطِّفْلِ ٱلَّذِينَ لَمْ يَظْهَرُوا۟ عَلَىٰ عَوْرَٰتِ ٱلنِّسَآءِ ۖ وَلَا يَضْرِبْنَ بِأَرْجُلِهِنَّ لِيُعْلَمَ مَا يُخْفِينَ مِن زِينَتِهِنَّ ۚ وَتُوبُوٓا۟ إِلَى ٱللَّهِ جَمِيعًا أَيُّهَ ٱلْمُؤْمِنُونَ لَعَلَّكُمْ تُفْلِحُونَ",
+        "explications": [
+          {
+            "qui": "Ce que firent les femmes à la descente du verset (ʿĀʾisha)",
+            "ar": "يَرْحَمُ اللَّهُ نِسَاءَ الْمُهَاجِرَاتِ الأُوَلَ، لَمَّا أَنْزَلَ اللَّهُ {وَلْيَضْرِبْنَ بِخُمُرِهِنَّ عَلَى جُيُوبِهِنَّ} شَقَّقْنَ مُرُوطَهُنَّ فَاخْتَمَرْنَ بِها",
+            "fr": "Qu'Allah fasse miséricorde aux premières émigrées ! Quand Allah a fait descendre « qu'elles rabattent leurs voiles sur leurs poitrines », elles ont déchiré leurs pagnes et s'en sont couvertes.",
+            "ref": "al-Bukhārī 4758"
+          },
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ وَلْيَضْرِبْنَ بِخُمُرِهِنَّ عَلَى جُيُوبِهِنَّ } وهذا لكمال الاستتار، ويدل ذلك على أن الزينة التي يحرم إبداؤها، يدخل فيها جميع البدن، كما ذكرنا.",
+            "fr": "« Qu'elles rabattent leurs voiles sur leurs poitrines » : c'est pour que la femme soit complètement couverte ; cela montre que la parure qu'il est interdit de montrer englobe tout le corps.",
+            "ref": "Tafsīr as-Saʿdī, Coran 24:31",
+            "href": "https://quran.com/24:31/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "33:59",
         "fr": "Ramener sur elles leurs grands voiles (jalābīb).",
-        "ar": "يَـٰٓأَيُّهَا ٱلنَّبِىُّ قُل لِّأَزْوَٰجِكَ وَبَنَاتِكَ وَنِسَآءِ ٱلْمُؤْمِنِينَ يُدْنِينَ عَلَيْهِنَّ مِن جَلَـٰبِيبِهِنَّ ۚ ذَٰلِكَ أَدْنَىٰٓ أَن يُعْرَفْنَ فَلَا يُؤْذَيْنَ ۗ وَكَانَ ٱللَّهُ غَفُورًا رَّحِيمًا"
+        "ar": "يَـٰٓأَيُّهَا ٱلنَّبِىُّ قُل لِّأَزْوَٰجِكَ وَبَنَاتِكَ وَنِسَآءِ ٱلْمُؤْمِنِينَ يُدْنِينَ عَلَيْهِنَّ مِن جَلَـٰبِيبِهِنَّ ۚ ذَٰلِكَ أَدْنَىٰٓ أَن يُعْرَفْنَ فَلَا يُؤْذَيْنَ ۗ وَكَانَ ٱللَّهُ غَفُورًا رَّحِيمًا",
+        "explications": [
+          {
+            "qui": "Ce que firent les femmes des Anṣār (Umm Salama)",
+            "ar": "لَمَّا نَزَلَتْ { يُدْنِينَ عَلَيْهِنَّ مِنْ جَلاَبِيبِهِنَّ } خَرَجَ نِسَاءُ الأَنْصَارِ كَأَنَّ عَلَى رُءُوسِهِنَّ الْغِرْبَانُ مِنَ الأَكْسِيَةِ",
+            "fr": "Quand est descendu « qu'elles ramènent sur elles leurs grands voiles », les femmes des Anṣār sortirent comme si elles avaient des corbeaux sur la tête, à cause de leurs vêtements (sombres).",
+            "ref": "Abū Dāwūd 4101",
+            "grade": "ṣaḥīḥ (al-Albānī)"
+          },
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ ذَلِكَ أَدْنَى أَنْ يُعْرَفْنَ فَلَا يُؤْذَيْنَ } دل على وجود أذية، إن لم يحتجبن، وذلك، لأنهن إذا لم يحتجبن، ربما ظن أنهن غير عفيفات، فيتعرض لهن من في قلبه مرض، فيؤذيهن",
+            "fr": "La sagesse : être reconnues et ne pas être importunées. Sans cela, on pourrait croire qu'elles ne sont pas chastes, et celui qui a le cœur malade s'en prendrait à elles.",
+            "ref": "Tafsīr as-Saʿdī, Coran 33:59",
+            "href": "https://quran.com/33:59/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "33:32",
         "fr": "Parler dignement, sans voix langoureuse.",
-        "ar": "يَـٰنِسَآءَ ٱلنَّبِىِّ لَسْتُنَّ كَأَحَدٍ مِّنَ ٱلنِّسَآءِ ۚ إِنِ ٱتَّقَيْتُنَّ فَلَا تَخْضَعْنَ بِٱلْقَوْلِ فَيَطْمَعَ ٱلَّذِى فِى قَلْبِهِۦ مَرَضٌ وَقُلْنَ قَوْلًا مَّعْرُوفًا"
+        "ar": "يَـٰنِسَآءَ ٱلنَّبِىِّ لَسْتُنَّ كَأَحَدٍ مِّنَ ٱلنِّسَآءِ ۚ إِنِ ٱتَّقَيْتُنَّ فَلَا تَخْضَعْنَ بِٱلْقَوْلِ فَيَطْمَعَ ٱلَّذِى فِى قَلْبِهِۦ مَرَضٌ وَقُلْنَ قَوْلًا مَّعْرُوفًا",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ فَلَا تَخْضَعْنَ بِالْقَوْلِ } أي: في مخاطبة الرجال، أو بحيث يسمعون فَتَلِنَّ في ذلك، وتتكلمن بكلام رقيق يدعو ويطمع { الَّذِي فِي قَلْبِهِ مَرَضٌ } أي: مرض شهوة الزنا",
+            "fr": "« Ne soyez pas trop complaisantes dans votre langage » : en parlant aux hommes, ou là où ils entendent, pas de voix douce et tendre qui fasse espérer celui qui a au cœur la maladie du désir interdit.",
+            "ref": "Tafsīr as-Saʿdī, Coran 33:32",
+            "href": "https://quran.com/33:32/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
+      },
+      {
+        "type": "coran",
+        "key": "33:53",
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَدْخُلُوا۟ بُيُوتَ ٱلنَّبِىِّ إِلَّآ أَن يُؤْذَنَ لَكُمْ إِلَىٰ طَعَامٍ غَيْرَ نَـٰظِرِينَ إِنَىٰهُ وَلَـٰكِنْ إِذَا دُعِيتُمْ فَٱدْخُلُوا۟ فَإِذَا طَعِمْتُمْ فَٱنتَشِرُوا۟ وَلَا مُسْتَـْٔنِسِينَ لِحَدِيثٍ ۚ إِنَّ ذَٰلِكُمْ كَانَ يُؤْذِى ٱلنَّبِىَّ فَيَسْتَحْىِۦ مِنكُمْ ۖ وَٱللَّهُ لَا يَسْتَحْىِۦ مِنَ ٱلْحَقِّ ۚ وَإِذَا سَأَلْتُمُوهُنَّ مَتَـٰعًا فَسْـَٔلُوهُنَّ مِن وَرَآءِ حِجَابٍ ۚ ذَٰلِكُمْ أَطْهَرُ لِقُلُوبِكُمْ وَقُلُوبِهِنَّ ۚ وَمَا كَانَ لَكُمْ أَن تُؤْذُوا۟ رَسُولَ ٱللَّهِ وَلَآ أَن تَنكِحُوٓا۟ أَزْوَٰجَهُۥ مِنۢ بَعْدِهِۦٓ أَبَدًا ۚ إِنَّ ذَٰلِكُمْ كَانَ عِندَ ٱللَّهِ عَظِيمًا",
+        "fr": "Passage cité par cheikh al-Badr (p. 56) : « Et si vous leur demandez quelque objet, demandez-le de derrière un rideau : c'est plus pur pour vos cœurs et les leurs. » (Le verset parle des épouses du Prophète ﷺ.)",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ ذَلِكُمْ أَطْهَرُ لِقُلُوبِكُمْ وَقُلُوبِهِنَّ } لأنه أبعد عن الريبة، وكلما بعد الإنسان عن الأسباب الداعية إلى الشر، فإنه أسلم له، وأطهر لقلبه.",
+            "fr": "« C'est plus pur pour vos cœurs et les leurs » : c'est plus éloigné du soupçon ; plus on s'éloigne de ce qui mène au mal, plus c'est sûr et pur pour le cœur.",
+            "ref": "Tafsīr as-Saʿdī, Coran 33:53",
+            "href": "https://quran.com/33:53/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "24:30",
         "fr": "L'homme aussi doit baisser le regard.",
-        "ar": "قُل لِّلْمُؤْمِنِينَ يَغُضُّوا۟ مِنْ أَبْصَـٰرِهِمْ وَيَحْفَظُوا۟ فُرُوجَهُمْ ۚ ذَٰلِكَ أَزْكَىٰ لَهُمْ ۗ إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا يَصْنَعُونَ"
+        "ar": "قُل لِّلْمُؤْمِنِينَ يَغُضُّوا۟ مِنْ أَبْصَـٰرِهِمْ وَيَحْفَظُوا۟ فُرُوجَهُمْ ۚ ذَٰلِكَ أَزْكَىٰ لَهُمْ ۗ إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا يَصْنَعُونَ",
+        "explications": [
+          {
+            "qui": "Ce que le Prophète ﷺ a dit du regard soudain (Jarīr)",
+            "ar": "سَأَلْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم عَنْ نَظْرَةِ الْفَجْأَةِ فَقَالَ  \" اصْرِفْ بَصَرَكَ",
+            "fr": "J'ai interrogé le Messager d'Allah ﷺ sur le regard qui tombe par surprise ; il a dit : « Détourne ton regard. »",
+            "ref": "Abū Dāwūd 2148",
+            "grade": "ṣaḥīḥ (al-Albānī)"
+          },
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "ومن غض بصره عن المحرم، أنار الله بصيرته",
+            "fr": "Celui qui baisse son regard devant l'interdit, Allah éclaire sa clairvoyance.",
+            "ref": "Tafsīr as-Saʿdī, Coran 24:30",
+            "href": "https://quran.com/24:30/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
+      },
+      {
+        "type": "hadith",
+        "ar": "الْمَرْأَةُ عَوْرَةٌ فَإِذَا خَرَجَتِ اسْتَشْرَفَهَا الشَّيْطَانُ",
+        "fr": "La femme est une ʿawra (à préserver) ; quand elle sort, le diable la guette.",
+        "ref": "Tirmidhī 1173",
+        "grade": "ḥasan gharīb selon at-Tirmidhī ; ṣaḥīḥ selon al-Albānī"
       },
       {
         "type": "hadith",
         "ar": "صِنْفَانِ مِنْ أَهْلِ النَّارِ لَمْ أَرَهُمَا قَوْمٌ مَعَهُمْ سِيَاطٌ كَأَذْنَابِ الْبَقَرِ يَضْرِبُونَ بِهَا النَّاسَ وَنِسَاءٌ كَاسِيَاتٌ عَارِيَاتٌ مُمِيلاَتٌ مَائِلاَتٌ رُءُوسُهُنَّ كَأَسْنِمَةِ الْبُخْتِ الْمَائِلَةِ لاَ يَدْخُلْنَ الْجَنَّةَ وَلاَ يَجِدْنَ رِيحَهَا وَإِنَّ رِيحَهَا لَيُوجَدُ مِنْ مَسِيرَةِ كَذَا وَكَذَا",
         "fr": "Il y a deux sortes de gens du Feu que je n'ai pas vues : des gens avec des fouets semblables à des queues de vaches, avec lesquels ils frappent les gens ; et des femmes vêtues et pourtant nues, qui font pencher et qui penchent, la tête comme la bosse inclinée d'un chameau. Elles n'entreront pas au Paradis et n'en sentiront pas l'odeur, alors que son odeur se sent à telle et telle distance.",
-        "ref": "Muslim 2128"
+        "ref": "Muslim 2128",
+        "explications": [
+          {
+            "qui": "« Vêtues et pourtant nues » : explication citée par cheikh al-Badr",
+            "fr": "C'est la femme qui porte ce qui ne la couvre pas : habillée, mais en réalité découverte. Par exemple un vêtement fin qui laisse voir la peau, un vêtement serré qui dessine le corps, ou un vêtement court qui ne couvre pas une partie des membres.",
+            "ref": "Takrīm al-Islām, p. 71 (citation relayée, fatwa du Comité permanent)"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -1380,6 +1477,13 @@ export const FICHES_EPOUSE: Fiche[] = [
         "ar": "لاَ يَحِلُّ لاِمْرَأَةٍ تُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ تُسَافِرُ مَسِيرَةَ يَوْمٍ إِلاَّ مَعَ ذِي مَحْرَمٍ",
         "fr": "Il n'est pas permis à une femme qui croit en Allah et au Jour dernier de voyager un jour sans un maḥram.",
         "ref": "Muslim 1339"
+      },
+      {
+        "type": "hadith",
+        "ar": "مَنْ جَرَّ ثَوْبَهُ خُيَلاَءَ لَمْ يَنْظُرِ اللَّهُ إِلَيْهِ يَوْمَ الْقِيَامَةِ \" . فَقَالَتْ أُمُّ سَلَمَةَ فَكَيْفَ يَصْنَعْنَ النِّسَاءُ بِذُيُولِهِنَّ قَالَ \" يُرْخِينَ شِبْرًا \" . فَقَالَتْ إِذًا تَنْكَشِفَ أَقْدَامُهُنَّ . قَالَ \" فَيُرْخِينَهُ ذِرَاعًا لاَ يَزِدْنَ عَلَيْهِ",
+        "fr": "« Celui qui laisse traîner son vêtement par orgueil, Allah ne le regardera pas au Jour de la Résurrection. » Umm Salama demanda : « Et les femmes, que font-elles du bas de leur robe ? » Il dit : « Qu'elles le laissent descendre d'un empan. » Elle dit : « Alors leurs pieds se découvriront. » Il dit : « Qu'elles le laissent descendre d'une coudée, sans dépasser. »",
+        "ref": "Tirmidhī 1731",
+        "grade": "ḥasan ṣaḥīḥ (at-Tirmidhī)"
       }
     ],
     "faire": [
@@ -1424,6 +1528,17 @@ export const FICHES_EPOUSE: Fiche[] = [
         "detail": "",
         "ref": "Coran 33:33",
         "page": "p. TK 59"
+      },
+      {
+        "t": "Devant les femmes et les maḥārim",
+        "detail": "Ne laisser paraître que ce qui apparaît d'ordinaire à la maison : tête, mains, cou, pieds.",
+        "page": "p. TK 70",
+        "ref": "Coran 24:31"
+      },
+      {
+        "t": "Les responsables de famille",
+        "detail": "Craindre Allah au sujet des femmes à leur charge, et ne pas les laisser porter des vêtements qui dévoilent.",
+        "page": "p. TK 72"
       }
     ],
     "eviter": [
@@ -1462,6 +1577,12 @@ export const FICHES_EPOUSE: Fiche[] = [
         "detail": "",
         "ref": "Muslim 2077",
         "page": "p. HJ 77"
+      },
+      {
+        "t": "Imiter un autre peuple",
+        "detail": "« Celui qui imite un peuple en fait partie. »",
+        "page": "p. TK 70",
+        "ref": "Abū Dāwūd 4031"
       }
     ],
     "action": "Vérifier une de ses tenues avec ces conditions.",
@@ -1476,7 +1597,39 @@ export const FICHES_EPOUSE: Fiche[] = [
         "pages": "p. 55-59, 66-72"
       }
     ],
-    "chapitre": "La protection de la femme : voile et convenances"
+    "chapitre": "La protection de la femme : voile et convenances",
+    "conditions": [
+      {
+        "t": "1. Épais",
+        "detail": "Il ne laisse pas voir ce qui est dessous, et ne colle pas au corps. Cité par al-Badr d'après la fatwa du Comité permanent (Arabie saoudite).",
+        "page": "p. TK 67"
+      },
+      {
+        "t": "2. Ample et couvrant tout le corps",
+        "detail": "Il ne dessine pas les formes.",
+        "page": "p. TK 67"
+      },
+      {
+        "t": "3. Ouvert seulement devant, avec des manches resserrées",
+        "detail": "",
+        "page": "p. TK 67"
+      },
+      {
+        "t": "4. Sans parure qui attire le regard",
+        "detail": "Ni dessins, ni ornements, ni inscriptions, ni signes.",
+        "page": "p. TK 67"
+      },
+      {
+        "t": "5. Ne pas ressembler à la tenue propre aux non-musulmanes ni à celle des hommes",
+        "detail": "",
+        "page": "p. TK 68"
+      },
+      {
+        "t": "6. La ʿabāʾa se pose dès le haut de la tête",
+        "detail": "Et non sur les épaules.",
+        "page": "p. TK 68"
+      }
+    ]
   },
   {
     "id": "petits-gestes",

@@ -51,10 +51,12 @@ export function RefLinks({ texte }: { texte: string }) {
 }
 
 /** Livres dont les pages citées sont dans `public/livres/`. */
-export type LivrePagine = "ME" | "MM";
+const PAGINES = ["ME", "MM", "SZ", "TK", "HJ", "GH"] as const;
+export type LivrePagine = (typeof PAGINES)[number];
+export const estPagine = (l: string): l is LivrePagine => (PAGINES as readonly string[]).includes(l);
 
 /** « p. 17-18 » : ouvre la vraie page du livre (image du PDF officiel). */
-export function PagesLivre({ livre, pages }: { livre: LivrePagine; pages: string }) {
+export function PagesLivre({ livre, pages, nom }: { livre: LivrePagine; pages: string; nom?: string }) {
   const [ouvert, setOuvert] = useState(false);
   const numeros: number[] = [];
   for (const [, a, b] of pages.matchAll(/(\d+)(?:-(\d+))?/g)) {
@@ -64,7 +66,7 @@ export function PagesLivre({ livre, pages }: { livre: LivrePagine; pages: string
   return (
     <>
       <button type="button" onClick={() => setOuvert(true)} className={LIEN}>
-        {pages}
+        {nom ? `${nom}, ${pages}` : pages}
       </button>
       {ouvert && (
         <div role="dialog" aria-label={`${info.fr}, ${pages}`} className="fixed inset-0 z-[60] flex flex-col bg-background">

@@ -4,8 +4,8 @@ import { Check, ChevronRight } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { QuranRefLink } from "@/components/QuranRefLink";
 import { SourceInfo } from "@/components/SourceInfo";
-import { PagesLivre, RefLinks, type LivrePagine } from "@/components/RefLinks";
-import { LIVRES, type Fiche, type Point, type Preuve } from "@/data/foyer-epouse";
+import { PagesLivre, RefLinks, estPagine, type LivrePagine } from "@/components/RefLinks";
+import { LIVRES, type Explication, type Fiche, type Point, type Preuve } from "@/data/foyer-epouse";
 import { useFoyerActions } from "@/lib/foyer-actions";
 import { cn } from "@/lib/utils";
 
@@ -118,7 +118,7 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
         )}
 
         {f.paroles && (
-          <Bloc titre={f.chapitre} livre={LIVRES[f.sources[0].livre].fr} action={<Sources fiche={f} />}>
+          <Bloc titre={f.chapitre} livre={f.sources.map((s) => LIVRES[s.livre].fr).join(" · ")} action={<Sources fiche={f} />}>
             {f.paroles.map((p) => (
               <blockquote key={p.texte} className="mb-3 last:mb-0">
                 <p className="font-display text-lg leading-snug">« {p.texte} »</p>
@@ -133,7 +133,7 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
         {!f.sections && f.preuves.length > 0 && (
           <Bloc
             titre={f.paroles ? "Preuves" : f.chapitre}
-            livre={f.paroles ? undefined : LIVRES[f.sources[0].livre].fr}
+            livre={f.paroles ? undefined : f.sources.map((s) => LIVRES[s.livre].fr).join(" · ")}
             action={f.paroles ? undefined : <Sources fiche={f} />}
           >
             <ul className="space-y-4">
@@ -147,11 +147,12 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
         )}
 
         {!f.paroles && f.preuves.length === 0 && (
-          <Bloc titre={f.chapitre} livre={LIVRES[f.sources[0].livre].fr} action={<Sources fiche={f} />}>
+          <Bloc titre={f.chapitre} livre={f.sources.map((s) => LIVRES[s.livre].fr).join(" · ")} action={<Sources fiche={f} />}>
             <p className="text-xs text-muted-foreground">Pages {f.sources[0].pages.replace("p. ", "")}</p>
           </Bloc>
         )}
 
+        {f.conditions && <Liste titre="Les conditions du vêtement" points={f.conditions} livre={pagine(f)} />}
         {f.faire && <Liste titre="À faire" points={f.faire} livre={pagine(f)} />}
         {f.eviter && <Liste titre="À éviter" points={f.eviter} livre={pagine(f)} eviter />}
         {f.savants && <Liste titre="Ce que disent les savants" points={f.savants} livre={pagine(f)} />}
@@ -243,7 +244,7 @@ export function FoyerFiche({ cle, fiches, fiche }: { cle: Cle; fiches: Fiche[]; 
 /** ⓘ : provenance de la fiche, à côté du titre de la première carte. */
 function Sources({ fiche }: { fiche: Fiche }) {
   return (
-    <span className="flex shrink-0 flex-wrap justify-end gap-2">
+    <span className="flex flex-wrap gap-x-4 gap-y-1">
       {fiche.sources.map((s) => {
         const livre = LIVRES[s.livre];
         return (
@@ -282,9 +283,9 @@ function Bloc({
 }) {
   return (
     <section className="surface-card rounded-3xl px-4 py-3">
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <h2 className="min-w-0 font-display text-xl font-semibold leading-tight text-primary">{titre}</h2>
-        {action}
+      <div className="mb-2">
+        <h2 className="font-display text-xl font-semibold leading-tight text-primary">{titre}</h2>
+        {action && <div className="mt-1">{action}</div>}
       </div>
       {livre && <p className="-mt-1 mb-3 text-xs text-muted-foreground">Livre : {livre}</p>}
       {children}
@@ -294,12 +295,17 @@ function Bloc({
 
 /** Le livre de la fiche dont on peut montrer les pages. */
 function pagine(fiche: Fiche): LivrePagine | undefined {
-  const livres = fiche.sources.map((s) => s.livre).filter((l): l is LivrePagine => l === "ME" || l === "MM");
+  const livres = fiche.sources.map((s) => s.livre).filter(estPagine);
   return livres.length === 1 ? livres[0] : undefined;
 }
 
+/** « p. 12 », ou « p. TK 55 » quand la fiche a plusieurs livres. */
 function Page({ livre, pages }: { livre?: LivrePagine; pages: string }) {
-  return livre ? <PagesLivre livre={livre} pages={pages} /> : <>{pages}</>;
+  const [, code, reste] = pages.match(/^p\. ([A-Z]{2}) (.+)$/) ?? [];
+  const cible = code && estPagine(code) ? code : livre;
+  const texte = code ? `p. ${reste}` : pages;
+  if (!cible) return <>{texte}</>;
+  return <PagesLivre livre={cible} pages={texte} nom={code ? LIVRES[cible].court : undefined} />;
 }
 
 function Liste({ titre, points, eviter, livre }: { titre: string; points: Point[]; eviter?: boolean; livre?: LivrePagine }) {
@@ -348,6 +354,35 @@ function entreGuillemets(texte: string) {
   return debut + texte + fin;
 }
 
+function Explications({ liste }: { liste?: Explication[] }) {
+  if (!liste) return null;
+  return (
+    <div className="mt-2 space-y-3 border-l-2 border-primary/30 pl-3">
+      {liste.map((e) => (
+        <div key={e.ref}>
+          <p className="text-sm font-semibold text-primary">{e.qui}</p>
+          {e.ar && (
+            <p lang="ar" dir="rtl" className="font-arabic text-lg leading-[2.2]">
+              {e.ar}
+            </p>
+          )}
+          <p className="text-sm leading-relaxed">{e.fr}</p>
+          <p className="text-xs leading-6 text-muted-foreground">
+            {e.href ? (
+              <a href={e.href} target="_blank" rel="noreferrer" className="font-semibold text-primary underline underline-offset-4">
+                {e.ref}
+              </a>
+            ) : (
+              <RefLinks texte={e.ref} />
+            )}
+            {e.grade ? ` · ${e.grade}` : ""}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function PreuveTexte({ preuve }: { preuve: Preuve }) {
   if (preuve.type === "coran") {
     return (
@@ -361,6 +396,7 @@ function PreuveTexte({ preuve }: { preuve: Preuve }) {
         <QuranRefLink verseKey={preuve.key} className="inline-flex min-h-9 items-center text-xs font-semibold text-primary">
           Coran {preuve.key}
         </QuranRefLink>
+        <Explications liste={preuve.explications} />
       </>
     );
   }
@@ -378,6 +414,7 @@ function PreuveTexte({ preuve }: { preuve: Preuve }) {
         <RefLinks texte={preuve.ref} />
         {preuve.grade ? ` · ${preuve.grade}` : ""}
       </p>
+      <Explications liste={preuve.explications} />
     </>
   );
 }
