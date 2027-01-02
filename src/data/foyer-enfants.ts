@@ -93,7 +93,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 90, 91, 92, 93, 94, 95, 97, 99, 100, 101, 102, 103, 107, 108, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 124, 126, 127, 130, 131, 132, 139, 140, 141, 191, 291, 295, 296, 303"
+        "pages": "p. 90, 91, 92, 93, 94, 95, 97, 99, 100, 101, 102, 103, 107, 108, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 124, 126, 127, 130, 131, 132, 139, 140, 141, 181, 184, 186, 187, 188, 191, 291, 295, 296, 303"
       }
     ],
     "provenance": [
@@ -309,6 +309,33 @@ export const FICHES_ENFANTS: Fiche[] = [
             "t": "Encourager et mettre en garde",
             "detail": "Rappeler la récompense du bien et la conséquence de la faute, sans effrayer ni angoisser l'enfant.",
             "page": "p. NS 141"
+          }
+        ]
+      },
+      {
+        "titre": "Corriger avec méthode, chez Suwayd",
+        "points": [
+          {
+            "t": "Corriger n'est pas se venger",
+            "detail": "Le but est d'éduquer, pas de se soulager.",
+            "page": "p. NS 184"
+          },
+          {
+            "t": "D'abord expliquer",
+            "detail": "Chercher la cause de la faute : il ne savait pas, il ne sait pas encore faire, ou il s'entête. Puis corriger en conséquence.",
+            "page": "p. NS 186-187"
+          },
+          {
+            "t": "Dire le bien à faire, simplement",
+            "detail": "Quand al-Ḥasan mit une datte de l'aumône à la bouche : « Kikh, kikh ! Ne sais-tu pas que nous ne mangeons pas l'aumône ? »",
+            "page": "p. NS 187-188",
+            "ref": "al-Bukhārī 1491"
+          },
+          {
+            "t": "La douceur avant tout",
+            "detail": "Suwayd ouvre le chapitre sur la correction par la douceur du foyer.",
+            "page": "p. NS 181",
+            "ref": "Muslim 2594"
           }
         ]
       }
@@ -1552,7 +1579,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 90, 122, 128, 129, 130, 134, 137, 138, 139, 193, 258, 275, 277, 278, 305"
+        "pages": "p. 90, 122, 128, 129, 130, 134, 137, 138, 139, 145, 150, 161, 162, 167, 168, 169, 193, 258, 275, 277, 278, 305"
       }
     ],
     "sermons": [
@@ -1666,6 +1693,40 @@ export const FICHES_ENFANTS: Fiche[] = [
             "t": "Répondre à ses envies quand c'est possible",
             "detail": "Suwayd : satisfaire une demande raisonnable apaise l'enfant ; tout refuser l'irrite.",
             "page": "p. NS 137-139"
+          }
+        ]
+      },
+      {
+        "titre": "Le bien envers les parents, chez Suwayd",
+        "points": [
+          {
+            "t": "Commencer par soi-même",
+            "detail": "Suwayd : pour que nos enfants soient bons envers nous, corrigeons notre conduite envers nos propres parents.",
+            "page": "p. NS 145"
+          },
+          {
+            "t": "Apprendre l'ordre des priorités",
+            "detail": "Après la prière à son heure vient le bien envers les parents, avant le combat dans le sentier d'Allah.",
+            "page": "p. NS 150",
+            "ref": "al-Bukhārī 527"
+          },
+          {
+            "t": "Ta mère, puis ta mère, puis ta mère",
+            "detail": "Puis ton père : à enseigner tôt, avec les mots du Prophète ﷺ.",
+            "page": "p. NS 161-162",
+            "ref": "al-Bukhārī 5971"
+          },
+          {
+            "t": "Ne pas faire insulter ses parents",
+            "detail": "Insulter le père ou la mère d'un autre, c'est provoquer l'insulte contre les siens.",
+            "page": "p. NS 168-169",
+            "ref": "al-Bukhārī 5973"
+          },
+          {
+            "t": "Les invocations dans les deux sens",
+            "detail": "L'invocation du père ou de la mère pour son enfant est exaucée : invoquer pour lui, et lui apprendre à invoquer pour ses parents.",
+            "page": "p. NS 167",
+            "ref": "Abū Dāwūd 1536"
           }
         ]
       }
@@ -2235,7 +2296,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 131, 135"
+        "pages": "p. 131, 135, 157, 158, 159, 160, 170"
       }
     ],
     "sermons": [
@@ -2298,6 +2359,29 @@ export const FICHES_ENFANTS: Fiche[] = [
             "t": "Lui acheter des livres utiles",
             "detail": "Pour qu'il ait une bibliothèque qui grandit avec lui ; Suwayd cite le père d'Ibn ʿĀbidīn.",
             "page": "p. NS 131"
+          }
+        ]
+      },
+      {
+        "titre": "Les parents, chez Suwayd",
+        "points": [
+          {
+            "t": "Pas d'obéissance dans le péché",
+            "detail": "L'obéissance aux parents s'arrête à la désobéissance à Allah, mais le bon comportement envers eux continue.",
+            "page": "p. NS 157-158",
+            "ref": "al-Bukhārī 7257"
+          },
+          {
+            "t": "Rester bon avec un parent non musulman",
+            "detail": "Le Prophète ﷺ dit à Asmāʾ : « Oui, garde le lien avec ta mère. »",
+            "page": "p. NS 159-160",
+            "ref": "al-Bukhārī 2620"
+          },
+          {
+            "t": "La désobéissance aux parents est un grand péché",
+            "detail": "Elle est citée juste après le fait d'associer à Allah.",
+            "page": "p. NS 170",
+            "ref": "al-Bukhārī 5976"
           }
         ]
       }
@@ -2736,6 +2820,10 @@ export const FICHES_ENFANTS: Fiche[] = [
       {
         "livre": "SH",
         "pages": "p. 146-161"
+      },
+      {
+        "livre": "NS",
+        "pages": "p. 175, 176, 177, 178, 179"
       }
     ],
     "sermons": [
@@ -2766,6 +2854,31 @@ export const FICHES_ENFANTS: Fiche[] = [
         "ar": "أي: يوصي بعضهم بعضًا بذلك، ويحثه عليه، ويرغبه فيه",
         "href": "https://quran.com/103:3/tafsirs/ar-tafseer-al-saddi",
         "trad": "C'est-à-dire : ils se la recommandent les uns aux autres, s'y encouragent et se la font désirer."
+      }
+    ],
+    "complements": [
+      {
+        "titre": "Les parents, chez Suwayd",
+        "points": [
+          {
+            "t": "Honorer les amis de ses parents",
+            "detail": "Faire le bien aux proches et aux amis du père, même après sa mort.",
+            "page": "p. NS 175-176",
+            "ref": "Muslim 2552"
+          },
+          {
+            "t": "Aumône et pèlerinage pour eux",
+            "detail": "L'aumône faite en leur nom leur profite ; le pèlerinage peut être accompli pour un parent incapable.",
+            "page": "p. NS 176-178",
+            "ref": "al-Bukhārī 2756"
+          },
+          {
+            "t": "Prier pour eux après leur mort",
+            "detail": "Parmi ce qui reste après la mort : un enfant vertueux qui invoque pour le défunt.",
+            "page": "p. NS 179",
+            "ref": "Muslim 1631"
+          }
+        ]
       }
     ]
   },
