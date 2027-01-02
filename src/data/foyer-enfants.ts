@@ -642,7 +642,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 83"
+        "pages": "p. 62, 66, 67, 70, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85"
       }
     ],
     "sermons": [
@@ -695,6 +695,75 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "Elle peut porter son nourrisson pour prier en groupe. Le Prophète ﷺ a prié en portant sa petite-fille Umāma.",
             "page": "p. NS 83",
             "ref": "al-Bukhārī 516"
+          }
+        ]
+      },
+      {
+        "titre": "La naissance et le septième jour, chez Suwayd",
+        "points": [
+          {
+            "t": "L'adhān à l'oreille du nouveau-né",
+            "detail": "Suwayd le rapporte (Aḥmad, at-Tirmidhī) : le Prophète ﷺ fit l'adhān à l'oreille d'al-Ḥasan. Les savants divergent sur l'authenticité de ce hadith.",
+            "page": "p. NS 62",
+            "ref": "Abū Dāwūd 5105"
+          },
+          {
+            "t": "Féliciter et invoquer pour la famille",
+            "detail": "Partager la joie des parents ; Suwayd cite l'invocation rapportée d'al-Ḥasan al-Baṣrī (ce n'est pas un hadith) : « Qu'Allah bénisse pour toi celui qui t'est donné… »",
+            "page": "p. NS 62"
+          },
+          {
+            "t": "Lui choisir un beau nom",
+            "detail": "« Les noms les plus aimés d'Allah sont ʿAbd Allāh et ʿAbd ar-Raḥmān. »",
+            "page": "p. NS 66-67",
+            "ref": "Muslim 2132"
+          },
+          {
+            "t": "Changer un nom laid",
+            "detail": "Le Prophète ﷺ changea le nom ʿĀṣiya (la désobéissante) en Jamīla.",
+            "page": "p. NS 70",
+            "ref": "Muslim 2139"
+          },
+          {
+            "t": "La ʿaqīqa",
+            "detail": "Deux moutons pour le garçon, un pour la fille, en remerciement à Allah, de préférence le septième jour.",
+            "page": "p. NS 72-76",
+            "ref": "Abū Dāwūd 2834"
+          },
+          {
+            "t": "Le nom et la tête le septième jour",
+            "detail": "« Tout enfant est lié à sa ʿaqīqa : on la sacrifie pour lui le septième jour, on lui rase la tête et on le nomme. »",
+            "page": "p. NS 72",
+            "ref": "Abū Dāwūd 2838"
+          },
+          {
+            "t": "La circoncision du garçon",
+            "detail": "Elle fait partie de la saine nature (fiṭra). À faire pratiquer par un médecin.",
+            "page": "p. NS 76-78",
+            "ref": "al-Bukhārī 5889"
+          }
+        ]
+      },
+      {
+        "titre": "L'allaitement et le nourrisson, chez Suwayd",
+        "points": [
+          {
+            "t": "Allaiter deux années pleines",
+            "detail": "Pour qui veut mener l'allaitement à son terme. Le lait de la mère est le plus adapté, sauf raison de santé.",
+            "page": "p. NS 79-82",
+            "ref": "Coran 2:233"
+          },
+          {
+            "t": "Avoir pitié de ses pleurs",
+            "detail": "Le Prophète ﷺ abrégeait la prière en entendant pleurer un enfant, pour ne pas faire souffrir sa mère.",
+            "page": "p. NS 84",
+            "ref": "al-Bukhārī 707"
+          },
+          {
+            "t": "La garde du petit après une séparation",
+            "detail": "À une mère, le Prophète ﷺ dit : « Tu as plus de droit sur lui tant que tu ne te remaries pas. » Pour un cas réel, s'adresser à un savant et suivre la loi du pays.",
+            "page": "p. NS 85",
+            "ref": "Abū Dāwūd 2276"
           }
         ]
       }
