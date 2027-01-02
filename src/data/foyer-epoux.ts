@@ -16,13 +16,31 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "4:19",
         "fr": "Vivez avec elles convenablement. Si vous avez de l'aversion pour elles, il se peut que vous détestiez une chose où Allah a mis un grand bien.",
-        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا يَحِلُّ لَكُمْ أَن تَرِثُوا۟ ٱلنِّسَآءَ كَرْهًا ۖ وَلَا تَعْضُلُوهُنَّ لِتَذْهَبُوا۟ بِبَعْضِ مَآ ءَاتَيْتُمُوهُنَّ إِلَّآ أَن يَأْتِينَ بِفَـٰحِشَةٍ مُّبَيِّنَةٍ ۚ وَعَاشِرُوهُنَّ بِٱلْمَعْرُوفِ ۚ فَإِن كَرِهْتُمُوهُنَّ فَعَسَىٰٓ أَن تَكْرَهُوا۟ شَيْـًٔا وَيَجْعَلَ ٱللَّهُ فِيهِ خَيْرًا كَثِيرًا"
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا يَحِلُّ لَكُمْ أَن تَرِثُوا۟ ٱلنِّسَآءَ كَرْهًا ۖ وَلَا تَعْضُلُوهُنَّ لِتَذْهَبُوا۟ بِبَعْضِ مَآ ءَاتَيْتُمُوهُنَّ إِلَّآ أَن يَأْتِينَ بِفَـٰحِشَةٍ مُّبَيِّنَةٍ ۚ وَعَاشِرُوهُنَّ بِٱلْمَعْرُوفِ ۚ فَإِن كَرِهْتُمُوهُنَّ فَعَسَىٰٓ أَن تَكْرَهُوا۟ شَيْـًٔا وَيَجْعَلَ ٱللَّهُ فِيهِ خَيْرًا كَثِيرًا",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ } وهذا يشمل المعاشرة القولية والفعلية، فعلى الزوج أن يعاشر زوجته بالمعروف، من الصحبة الجميلة، وكف الأذى وبذل الإحسان، وحسن المعاملة",
+            "fr": "« Comportez-vous convenablement avec elles » : en paroles et en actes. Le mari doit à sa femme une belle compagnie, ne pas lui nuire, lui faire du bien et bien la traiter.",
+            "ref": "Tafsīr as-Saʿdī, Coran 4:19",
+            "href": "https://quran.com/4:19/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "4:4",
         "fr": "Donnez aux femmes leur dot de bonne grâce ; si elles vous en abandonnent une partie de bon cœur, profitez-en.",
-        "ar": "وَءَاتُوا۟ ٱلنِّسَآءَ صَدُقَـٰتِهِنَّ نِحْلَةً ۚ فَإِن طِبْنَ لَكُمْ عَن شَىْءٍ مِّنْهُ نَفْسًا فَكُلُوهُ هَنِيٓـًٔا مَّرِيٓـًٔا"
+        "ar": "وَءَاتُوا۟ ٱلنِّسَآءَ صَدُقَـٰتِهِنَّ نِحْلَةً ۚ فَإِن طِبْنَ لَكُمْ عَن شَىْءٍ مِّنْهُ نَفْسًا فَكُلُوهُ هَنِيٓـًٔا مَّرِيٓـًٔا",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "وفيه: أن المهر يدفع إلى المرأة إذا كانت مكلفة، وأنـها تملكه بالعقد",
+            "fr": "On tire du verset que la dot est remise à la femme, si elle est responsable, et qu'elle en devient propriétaire par le contrat.",
+            "ref": "Tafsīr as-Saʿdī, Coran 4:4",
+            "href": "https://quran.com/4:4/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -41,7 +59,16 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "2:237",
         "fr": "… Pardonner est plus proche de la piété. Et n'oubliez pas la générosité entre vous. (Fin d'un verset sur le divorce.)",
-        "ar": "وَإِن طَلَّقْتُمُوهُنَّ مِن قَبْلِ أَن تَمَسُّوهُنَّ وَقَدْ فَرَضْتُمْ لَهُنَّ فَرِيضَةً فَنِصْفُ مَا فَرَضْتُمْ إِلَّآ أَن يَعْفُونَ أَوْ يَعْفُوَا۟ ٱلَّذِى بِيَدِهِۦ عُقْدَةُ ٱلنِّكَاحِ ۚ وَأَن تَعْفُوٓا۟ أَقْرَبُ لِلتَّقْوَىٰ ۚ وَلَا تَنسَوُا۟ ٱلْفَضْلَ بَيْنَكُمْ ۚ إِنَّ ٱللَّهَ بِمَا تَعْمَلُونَ بَصِيرٌ"
+        "ar": "وَإِن طَلَّقْتُمُوهُنَّ مِن قَبْلِ أَن تَمَسُّوهُنَّ وَقَدْ فَرَضْتُمْ لَهُنَّ فَرِيضَةً فَنِصْفُ مَا فَرَضْتُمْ إِلَّآ أَن يَعْفُونَ أَوْ يَعْفُوَا۟ ٱلَّذِى بِيَدِهِۦ عُقْدَةُ ٱلنِّكَاحِ ۚ وَأَن تَعْفُوٓا۟ أَقْرَبُ لِلتَّقْوَىٰ ۚ وَلَا تَنسَوُا۟ ٱلْفَضْلَ بَيْنَكُمْ ۚ إِنَّ ٱللَّهَ بِمَا تَعْمَلُونَ بَصِيرٌ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "وإما فضل وإحسان, وهو إعطاء ما ليس بواجب والتسامح في الحقوق",
+            "fr": "Il y a aussi le degré de la faveur et de la bienfaisance : donner ce qui n'est pas obligatoire et être indulgent sur ses droits.",
+            "ref": "Tafsīr as-Saʿdī, Coran 2:237",
+            "href": "https://quran.com/2:237/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       }
     ],
     "faire": [
@@ -173,7 +200,16 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "30:21",
         "fr": "Parmi Ses signes : Il a créé pour vous, à partir de vous-mêmes, des épouses pour que vous trouviez le repos auprès d'elles, et Il a mis entre vous affection et miséricorde.",
-        "ar": "وَمِنْ ءَايَـٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ"
+        "ar": "وَمِنْ ءَايَـٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً } بما رتب على الزواج من الأسباب الجالبة للمودة والرحمة.",
+            "fr": "« Il a mis entre vous affection et miséricorde » : par les causes d'affection et de miséricorde qu'Il a attachées au mariage.",
+            "ref": "Tafsīr as-Saʿdī, Coran 30:21",
+            "href": "https://quran.com/30:21/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       }
     ],
     "faire": [
@@ -237,7 +273,16 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "3:134",
         "fr": "Ceux qui dominent leur rage et pardonnent aux gens ; Allah aime les bienfaisants.",
-        "ar": "ٱلَّذِينَ يُنفِقُونَ فِى ٱلسَّرَّآءِ وَٱلضَّرَّآءِ وَٱلْكَـٰظِمِينَ ٱلْغَيْظَ وَٱلْعَافِينَ عَنِ ٱلنَّاسِ ۗ وَٱللَّهُ يُحِبُّ ٱلْمُحْسِنِينَ"
+        "ar": "ٱلَّذِينَ يُنفِقُونَ فِى ٱلسَّرَّآءِ وَٱلضَّرَّآءِ وَٱلْكَـٰظِمِينَ ٱلْغَيْظَ وَٱلْعَافِينَ عَنِ ٱلنَّاسِ ۗ وَٱللَّهُ يُحِبُّ ٱلْمُحْسِنِينَ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ والعافين عن الناس } يدخل في العفو عن الناس، العفو عن كل من أساء إليك بقول أو فعل، والعفو أبلغ من الكظم، لأن العفو ترك المؤاخذة مع السماحة عن المسيء",
+            "fr": "« Pardonnant aux gens » : pardonner à quiconque t'a fait du tort, en parole ou en acte. Pardonner est plus que retenir sa colère, car c'est renoncer à tenir rigueur, avec indulgence envers l'auteur du tort.",
+            "ref": "Tafsīr as-Saʿdī, Coran 3:134",
+            "href": "https://quran.com/3:134/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -274,13 +319,31 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "41:34",
         "fr": "La bonne action et la mauvaise ne sont pas égales. Repousse (le mal) par ce qui est meilleur : et voilà que celui avec qui tu étais en inimitié devient comme un ami chaleureux.",
-        "ar": "وَلَا تَسْتَوِى ٱلْحَسَنَةُ وَلَا ٱلسَّيِّئَةُ ۚ ٱدْفَعْ بِٱلَّتِى هِىَ أَحْسَنُ فَإِذَا ٱلَّذِى بَيْنَكَ وَبَيْنَهُۥ عَدَٰوَةٌ كَأَنَّهُۥ وَلِىٌّ حَمِيمٌ"
+        "ar": "وَلَا تَسْتَوِى ٱلْحَسَنَةُ وَلَا ٱلسَّيِّئَةُ ۚ ٱدْفَعْ بِٱلَّتِى هِىَ أَحْسَنُ فَإِذَا ٱلَّذِى بَيْنَكَ وَبَيْنَهُۥ عَدَٰوَةٌ كَأَنَّهُۥ وَلِىٌّ حَمِيمٌ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "فإذا أساء إليك مسيء من الخلق، خصوصًا من له حق كبير عليك، كالأقارب، والأصحاب، ونحوهم، إساءة بالقول أو بالفعل، فقابله بالإحسان إليه",
+            "fr": "Quand quelqu'un te fait du tort, surtout s'il a un grand droit sur toi, comme les proches et les amis, réponds-lui par le bien.",
+            "ref": "Tafsīr as-Saʿdī, Coran 41:34",
+            "href": "https://quran.com/41:34/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "42:37",
         "fr": "(Les croyants sont) ceux qui évitent les grands péchés et les turpitudes, et qui pardonnent quand ils se mettent en colère.",
-        "ar": "وَٱلَّذِينَ يَجْتَنِبُونَ كَبَـٰٓئِرَ ٱلْإِثْمِ وَٱلْفَوَٰحِشَ وَإِذَا مَا غَضِبُوا۟ هُمْ يَغْفِرُونَ"
+        "ar": "وَٱلَّذِينَ يَجْتَنِبُونَ كَبَـٰٓئِرَ ٱلْإِثْمِ وَٱلْفَوَٰحِشَ وَإِذَا مَا غَضِبُوا۟ هُمْ يَغْفِرُونَ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "حتى إذا أغضبهم أحد بمقاله أو فعاله، كظموا ذلك الغضب فلم ينفذوه، بل غفروه",
+            "fr": "Quand quelqu'un les met en colère par sa parole ou son acte, ils retiennent cette colère, ne la font pas passer à l'acte et pardonnent.",
+            "ref": "Tafsīr as-Saʿdī, Coran 42:37",
+            "href": "https://quran.com/42:37/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -439,13 +502,31 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "49:11",
         "fr": "Ne vous moquez pas les uns des autres, ne vous dénigrez pas et ne vous donnez pas de surnoms blessants.",
-        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا يَسْخَرْ قَوْمٌ مِّن قَوْمٍ عَسَىٰٓ أَن يَكُونُوا۟ خَيْرًا مِّنْهُمْ وَلَا نِسَآءٌ مِّن نِّسَآءٍ عَسَىٰٓ أَن يَكُنَّ خَيْرًا مِّنْهُنَّ ۖ وَلَا تَلْمِزُوٓا۟ أَنفُسَكُمْ وَلَا تَنَابَزُوا۟ بِٱلْأَلْقَـٰبِ ۖ بِئْسَ ٱلِٱسْمُ ٱلْفُسُوقُ بَعْدَ ٱلْإِيمَـٰنِ ۚ وَمَن لَّمْ يَتُبْ فَأُو۟لَـٰٓئِكَ هُمُ ٱلظَّـٰلِمُونَ"
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا يَسْخَرْ قَوْمٌ مِّن قَوْمٍ عَسَىٰٓ أَن يَكُونُوا۟ خَيْرًا مِّنْهُمْ وَلَا نِسَآءٌ مِّن نِّسَآءٍ عَسَىٰٓ أَن يَكُنَّ خَيْرًا مِّنْهُنَّ ۖ وَلَا تَلْمِزُوٓا۟ أَنفُسَكُمْ وَلَا تَنَابَزُوا۟ بِٱلْأَلْقَـٰبِ ۖ بِئْسَ ٱلِٱسْمُ ٱلْفُسُوقُ بَعْدَ ٱلْإِيمَـٰنِ ۚ وَمَن لَّمْ يَتُبْ فَأُو۟لَـٰٓئِكَ هُمُ ٱلظَّـٰلِمُونَ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "بكل كلام، وقول، وفعل دال على تحقير الأخ المسلم، فإن ذلك حرام، لا يجوز",
+            "fr": "(Qu'on ne se raille pas) par toute parole ou tout acte qui rabaisse son frère musulman : c'est interdit.",
+            "ref": "Tafsīr as-Saʿdī, Coran 49:11",
+            "href": "https://quran.com/49:11/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "17:53",
         "fr": "Dis à Mes serviteurs de dire ce qu'il y a de meilleur : Satan sème la discorde entre eux ; Satan est pour l'homme un ennemi déclaré.",
-        "ar": "وَقُل لِّعِبَادِى يَقُولُوا۟ ٱلَّتِى هِىَ أَحْسَنُ ۚ إِنَّ ٱلشَّيْطَـٰنَ يَنزَغُ بَيْنَهُمْ ۚ إِنَّ ٱلشَّيْطَـٰنَ كَانَ لِلْإِنسَـٰنِ عَدُوًّا مُّبِينًا"
+        "ar": "وَقُل لِّعِبَادِى يَقُولُوا۟ ٱلَّتِى هِىَ أَحْسَنُ ۚ إِنَّ ٱلشَّيْطَـٰنَ يَنزَغُ بَيْنَهُمْ ۚ إِنَّ ٱلشَّيْطَـٰنَ كَانَ لِلْإِنسَـٰنِ عَدُوًّا مُّبِينًا",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "والقول الحسن داع لكل خلق جميل وعمل صالح فإن من ملك لسانه ملك جميع أمره.",
+            "fr": "La bonne parole conduit à tout beau caractère et à toute bonne œuvre : qui maîtrise sa langue maîtrise toutes ses affaires.",
+            "ref": "Tafsīr as-Saʿdī, Coran 17:53",
+            "href": "https://quran.com/17:53/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -698,7 +779,16 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "42:38",
         "fr": "… et dont les affaires se décident par consultation entre eux.",
-        "ar": "وَٱلَّذِينَ ٱسْتَجَابُوا۟ لِرَبِّهِمْ وَأَقَامُوا۟ ٱلصَّلَوٰةَ وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ وَمِمَّا رَزَقْنَـٰهُمْ يُنفِقُونَ"
+        "ar": "وَٱلَّذِينَ ٱسْتَجَابُوا۟ لِرَبِّهِمْ وَأَقَامُوا۟ ٱلصَّلَوٰةَ وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ وَمِمَّا رَزَقْنَـٰهُمْ يُنفِقُونَ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "أي: لا يستبد أحد منهم برأيه في أمر من الأمور المشتركة بينهم",
+            "fr": "Aucun d'eux ne décide seul, selon son avis, d'une affaire qui les concerne tous.",
+            "ref": "Tafsīr as-Saʿdī, Coran 42:38",
+            "href": "https://quran.com/42:38/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -799,13 +889,31 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "66:6",
         "fr": "Préservez-vous, vous et vos familles, d'un Feu.",
-        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ قُوٓا۟ أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا ٱلنَّاسُ وَٱلْحِجَارَةُ عَلَيْهَا مَلَـٰٓئِكَةٌ غِلَاظٌ شِدَادٌ لَّا يَعْصُونَ ٱللَّهَ مَآ أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ"
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ قُوٓا۟ أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا ٱلنَّاسُ وَٱلْحِجَارَةُ عَلَيْهَا مَلَـٰٓئِكَةٌ غِلَاظٌ شِدَادٌ لَّا يَعْصُونَ ٱللَّهَ مَآ أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "ووقاية الأهل [والأولاد] ، بتأديبهم وتعليمهم، وإجبارهم على أمر الله",
+            "fr": "Préserver sa famille et ses enfants, c'est les éduquer, les instruire et les obliger à suivre l'ordre d'Allah.",
+            "ref": "Tafsīr as-Saʿdī, Coran 66:6",
+            "href": "https://quran.com/66:6/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "5:2",
         "fr": "… Entraidez-vous dans la bonté et la piété, et ne vous entraidez pas dans le péché et l'agression…",
-        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُحِلُّوا۟ شَعَـٰٓئِرَ ٱللَّهِ وَلَا ٱلشَّهْرَ ٱلْحَرَامَ وَلَا ٱلْهَدْىَ وَلَا ٱلْقَلَـٰٓئِدَ وَلَآ ءَآمِّينَ ٱلْبَيْتَ ٱلْحَرَامَ يَبْتَغُونَ فَضْلًا مِّن رَّبِّهِمْ وَرِضْوَٰنًا ۚ وَإِذَا حَلَلْتُمْ فَٱصْطَادُوا۟ ۚ وَلَا يَجْرِمَنَّكُمْ شَنَـَٔانُ قَوْمٍ أَن صَدُّوكُمْ عَنِ ٱلْمَسْجِدِ ٱلْحَرَامِ أَن تَعْتَدُوا۟ ۘ وَتَعَاوَنُوا۟ عَلَى ٱلْبِرِّ وَٱلتَّقْوَىٰ ۖ وَلَا تَعَاوَنُوا۟ عَلَى ٱلْإِثْمِ وَٱلْعُدْوَٰنِ ۚ وَٱتَّقُوا۟ ٱللَّهَ ۖ إِنَّ ٱللَّهَ شَدِيدُ ٱلْعِقَابِ"
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُحِلُّوا۟ شَعَـٰٓئِرَ ٱللَّهِ وَلَا ٱلشَّهْرَ ٱلْحَرَامَ وَلَا ٱلْهَدْىَ وَلَا ٱلْقَلَـٰٓئِدَ وَلَآ ءَآمِّينَ ٱلْبَيْتَ ٱلْحَرَامَ يَبْتَغُونَ فَضْلًا مِّن رَّبِّهِمْ وَرِضْوَٰنًا ۚ وَإِذَا حَلَلْتُمْ فَٱصْطَادُوا۟ ۚ وَلَا يَجْرِمَنَّكُمْ شَنَـَٔانُ قَوْمٍ أَن صَدُّوكُمْ عَنِ ٱلْمَسْجِدِ ٱلْحَرَامِ أَن تَعْتَدُوا۟ ۘ وَتَعَاوَنُوا۟ عَلَى ٱلْبِرِّ وَٱلتَّقْوَىٰ ۖ وَلَا تَعَاوَنُوا۟ عَلَى ٱلْإِثْمِ وَٱلْعُدْوَٰنِ ۚ وَٱتَّقُوا۟ ٱللَّهَ ۖ إِنَّ ٱللَّهَ شَدِيدُ ٱلْعِقَابِ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى ْ} أي: ليعن بعضكم بعضا على البر.",
+            "fr": "« Entraidez-vous dans la bonté et la piété » : que chacun aide l'autre à faire le bien.",
+            "ref": "Tafsīr as-Saʿdī, Coran 5:2",
+            "href": "https://quran.com/5:2/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       }
     ],
     "faire": [
@@ -892,7 +1000,16 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "65:7",
         "fr": "Que celui qui est aisé dépense de son aisance, et que celui dont les moyens sont limités dépense de ce qu'Allah lui a donné.",
-        "ar": "لِيُنفِقْ ذُو سَعَةٍ مِّن سَعَتِهِۦ ۖ وَمَن قُدِرَ عَلَيْهِ رِزْقُهُۥ فَلْيُنفِقْ مِمَّآ ءَاتَىٰهُ ٱللَّهُ ۚ لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا مَآ ءَاتَىٰهَا ۚ سَيَجْعَلُ ٱللَّهُ بَعْدَ عُسْرٍ يُسْرًا"
+        "ar": "لِيُنفِقْ ذُو سَعَةٍ مِّن سَعَتِهِۦ ۖ وَمَن قُدِرَ عَلَيْهِ رِزْقُهُۥ فَلْيُنفِقْ مِمَّآ ءَاتَىٰهُ ٱللَّهُ ۚ لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا مَآ ءَاتَىٰهَا ۚ سَيَجْعَلُ ٱللَّهُ بَعْدَ عُسْرٍ يُسْرًا",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "وهذا مناسب للحكمة والرحمة الإلهية حيث جعل كلا بحسبه",
+            "fr": "C'est conforme à la sagesse et à la miséricorde divines : Il a demandé à chacun selon ses moyens.",
+            "ref": "Tafsīr as-Saʿdī, Coran 65:7",
+            "href": "https://quran.com/65:7/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -923,7 +1040,16 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "25:67",
         "fr": "Et ceux qui, lorsqu'ils dépensent, ne sont ni prodigues ni avares, mais se tiennent au juste milieu.",
-        "ar": "وَٱلَّذِينَ إِذَآ أَنفَقُوا۟ لَمْ يُسْرِفُوا۟ وَلَمْ يَقْتُرُوا۟ وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا"
+        "ar": "وَٱلَّذِينَ إِذَآ أَنفَقُوا۟ لَمْ يُسْرِفُوا۟ وَلَمْ يَقْتُرُوا۟ وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ لَمْ يُسْرِفُوا } بأن يزيدوا على الحد فيدخلوا في قسم التبذير وإهمال الحقوق الواجبة",
+            "fr": "« Ils ne sont pas prodigues » : ils ne dépassent pas la limite, ce qui les ferait tomber dans le gaspillage et la négligence des droits obligatoires.",
+            "ref": "Tafsīr as-Saʿdī, Coran 25:67",
+            "href": "https://quran.com/25:67/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -1026,7 +1152,16 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "2:222",
         "fr": "Les menstrues sont un mal ; tenez-vous à l'écart des rapports pendant cette période.",
-        "ar": "وَيَسْـَٔلُونَكَ عَنِ ٱلْمَحِيضِ ۖ قُلْ هُوَ أَذًى فَٱعْتَزِلُوا۟ ٱلنِّسَآءَ فِى ٱلْمَحِيضِ ۖ وَلَا تَقْرَبُوهُنَّ حَتَّىٰ يَطْهُرْنَ ۖ فَإِذَا تَطَهَّرْنَ فَأْتُوهُنَّ مِنْ حَيْثُ أَمَرَكُمُ ٱللَّهُ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلتَّوَّٰبِينَ وَيُحِبُّ ٱلْمُتَطَهِّرِينَ"
+        "ar": "وَيَسْـَٔلُونَكَ عَنِ ٱلْمَحِيضِ ۖ قُلْ هُوَ أَذًى فَٱعْتَزِلُوا۟ ٱلنِّسَآءَ فِى ٱلْمَحِيضِ ۖ وَلَا تَقْرَبُوهُنَّ حَتَّىٰ يَطْهُرْنَ ۖ فَإِذَا تَطَهَّرْنَ فَأْتُوهُنَّ مِنْ حَيْثُ أَمَرَكُمُ ٱللَّهُ ۚ إِنَّ ٱللَّهَ يُحِبُّ ٱلتَّوَّٰبِينَ وَيُحِبُّ ٱلْمُتَطَهِّرِينَ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ وَيُحِبُّ الْمُتَطَهِّرِينَ } أي: المتنزهين عن الآثام وهذا يشمل التطهر الحسي من الأنجاس والأحداث.",
+            "fr": "« Il aime ceux qui se purifient » : ceux qui se tiennent loin des péchés ; cela comprend aussi la purification matérielle des souillures.",
+            "ref": "Tafsīr as-Saʿdī, Coran 2:222",
+            "href": "https://quran.com/2:222/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -1038,7 +1173,16 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "2:223",
         "fr": "Vos épouses sont pour vous un champ : allez à votre champ comme vous le voulez, et préparez pour vous-mêmes (de bonnes œuvres). Craignez Allah et sachez que vous Le rencontrerez…",
-        "ar": "نِسَآؤُكُمْ حَرْثٌ لَّكُمْ فَأْتُوا۟ حَرْثَكُمْ أَنَّىٰ شِئْتُمْ ۖ وَقَدِّمُوا۟ لِأَنفُسِكُمْ ۚ وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّكُم مُّلَـٰقُوهُ ۗ وَبَشِّرِ ٱلْمُؤْمِنِينَ"
+        "ar": "نِسَآؤُكُمْ حَرْثٌ لَّكُمْ فَأْتُوا۟ حَرْثَكُمْ أَنَّىٰ شِئْتُمْ ۖ وَقَدِّمُوا۟ لِأَنفُسِكُمْ ۚ وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّكُم مُّلَـٰقُوهُ ۗ وَبَشِّرِ ٱلْمُؤْمِنِينَ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "مقبلة ومدبرة غير أنه لا يكون إلا في القبل, لكونه موضع الحرث",
+            "fr": "« Allez à votre champ de labour comme vous voulez » : de face ou par derrière, mais uniquement par la voie naturelle, car c'est là que se fait l'ensemencement.",
+            "ref": "Tafsīr as-Saʿdī, Coran 2:223",
+            "href": "https://quran.com/2:223/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -1113,13 +1257,31 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "20:132",
         "fr": "Ordonne à ta famille la prière et persévère à la faire.",
-        "ar": "وَأْمُرْ أَهْلَكَ بِٱلصَّلَوٰةِ وَٱصْطَبِرْ عَلَيْهَا ۖ لَا نَسْـَٔلُكَ رِزْقًا ۖ نَّحْنُ نَرْزُقُكَ ۗ وَٱلْعَـٰقِبَةُ لِلتَّقْوَىٰ"
+        "ar": "وَأْمُرْ أَهْلَكَ بِٱلصَّلَوٰةِ وَٱصْطَبِرْ عَلَيْهَا ۖ لَا نَسْـَٔلُكَ رِزْقًا ۖ نَّحْنُ نَرْزُقُكَ ۗ وَٱلْعَـٰقِبَةُ لِلتَّقْوَىٰ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ وَاصْطَبِرْ عَلَيْهَا } أي: على الصلاة بإقامتها، بحدودها وأركانها وآدابها وخشوعها",
+            "fr": "« Et persévère en cela » : dans la prière, en l'accomplissant avec ses limites, ses piliers, ses convenances et son recueillement.",
+            "ref": "Tafsīr as-Saʿdī, Coran 20:132",
+            "href": "https://quran.com/20:132/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "19:55",
         "fr": "Ismāʿīl ordonnait à sa famille la prière et l'aumône.",
-        "ar": "وَكَانَ يَأْمُرُ أَهْلَهُۥ بِٱلصَّلَوٰةِ وَٱلزَّكَوٰةِ وَكَانَ عِندَ رَبِّهِۦ مَرْضِيًّا"
+        "ar": "وَكَانَ يَأْمُرُ أَهْلَهُۥ بِٱلصَّلَوٰةِ وَٱلزَّكَوٰةِ وَكَانَ عِندَ رَبِّهِۦ مَرْضِيًّا",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "فكمل نفسه، وكمل غيره، وخصوصا أخص الناس عنده وهم أهله، لأنهم أحق بدعوته من غيرهم.",
+            "fr": "Il s'est perfectionné et a perfectionné les autres, en particulier ses proches les plus chers, sa famille, car ils ont plus que d'autres droit à son appel.",
+            "ref": "Tafsīr as-Saʿdī, Coran 19:55",
+            "href": "https://quran.com/19:55/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -1145,7 +1307,16 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "66:6",
         "fr": "Ô vous qui croyez ! Préservez-vous, vous et vos familles, d'un Feu dont le combustible est les gens et les pierres…",
-        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ قُوٓا۟ أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا ٱلنَّاسُ وَٱلْحِجَارَةُ عَلَيْهَا مَلَـٰٓئِكَةٌ غِلَاظٌ شِدَادٌ لَّا يَعْصُونَ ٱللَّهَ مَآ أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ"
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ قُوٓا۟ أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا ٱلنَّاسُ وَٱلْحِجَارَةُ عَلَيْهَا مَلَـٰٓئِكَةٌ غِلَاظٌ شِدَادٌ لَّا يَعْصُونَ ٱللَّهَ مَآ أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "ووقاية الأهل [والأولاد] ، بتأديبهم وتعليمهم، وإجبارهم على أمر الله",
+            "fr": "Préserver sa famille et ses enfants, c'est les éduquer, les instruire et les obliger à suivre l'ordre d'Allah.",
+            "ref": "Tafsīr as-Saʿdī, Coran 66:6",
+            "href": "https://quran.com/66:6/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -1214,7 +1385,16 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "49:12",
         "fr": "Évitez de trop conjecturer : une partie des conjectures est un péché. Et n'espionnez pas.",
-        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱجْتَنِبُوا۟ كَثِيرًا مِّنَ ٱلظَّنِّ إِنَّ بَعْضَ ٱلظَّنِّ إِثْمٌ ۖ وَلَا تَجَسَّسُوا۟ وَلَا يَغْتَب بَّعْضُكُم بَعْضًا ۚ أَيُحِبُّ أَحَدُكُمْ أَن يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًا فَكَرِهْتُمُوهُ ۚ وَٱتَّقُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ تَوَّابٌ رَّحِيمٌ"
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱجْتَنِبُوا۟ كَثِيرًا مِّنَ ٱلظَّنِّ إِنَّ بَعْضَ ٱلظَّنِّ إِثْمٌ ۖ وَلَا تَجَسَّسُوا۟ وَلَا يَغْتَب بَّعْضُكُم بَعْضًا ۚ أَيُحِبُّ أَحَدُكُمْ أَن يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًا فَكَرِهْتُمُوهُ ۚ وَٱتَّقُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ تَوَّابٌ رَّحِيمٌ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "فكما أنكم تكرهون أكل لحمه، وخصوصًا إذا كان ميتًا، فاقد الروح، فكذلك، [فلتكرهوا] غيبته، وأكل لحمه حيًا.",
+            "fr": "De même que vous détestez manger sa chair, surtout mort, détestez médire de lui et manger sa chair de son vivant.",
+            "ref": "Tafsīr as-Saʿdī, Coran 49:12",
+            "href": "https://quran.com/49:12/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -1239,7 +1419,16 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "24:12",
         "fr": "Pourquoi, lorsque vous l'avez entendue (la calomnie), les croyants et les croyantes n'ont-ils pas pensé du bien d'eux-mêmes et dit : « C'est un mensonge évident » ?",
-        "ar": "لَّوْلَآ إِذْ سَمِعْتُمُوهُ ظَنَّ ٱلْمُؤْمِنُونَ وَٱلْمُؤْمِنَـٰتُ بِأَنفُسِهِمْ خَيْرًا وَقَالُوا۟ هَـٰذَآ إِفْكٌ مُّبِينٌ"
+        "ar": "لَّوْلَآ إِذْ سَمِعْتُمُوهُ ظَنَّ ٱلْمُؤْمِنُونَ وَٱلْمُؤْمِنَـٰتُ بِأَنفُسِهِمْ خَيْرًا وَقَالُوا۟ هَـٰذَآ إِفْكٌ مُّبِينٌ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "أي: ظن المؤمنون بعضهم ببعض خيرا",
+            "fr": "Les croyants doivent penser du bien les uns des autres.",
+            "ref": "Tafsīr as-Saʿdī, Coran 24:12",
+            "href": "https://quran.com/24:12/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       }
     ],
     "faire": [
@@ -1324,13 +1513,31 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "41:34",
         "fr": "Repousse le mal par ce qui est meilleur : ton ennemi deviendra comme un ami chaleureux.",
-        "ar": "وَلَا تَسْتَوِى ٱلْحَسَنَةُ وَلَا ٱلسَّيِّئَةُ ۚ ٱدْفَعْ بِٱلَّتِى هِىَ أَحْسَنُ فَإِذَا ٱلَّذِى بَيْنَكَ وَبَيْنَهُۥ عَدَٰوَةٌ كَأَنَّهُۥ وَلِىٌّ حَمِيمٌ"
+        "ar": "وَلَا تَسْتَوِى ٱلْحَسَنَةُ وَلَا ٱلسَّيِّئَةُ ۚ ٱدْفَعْ بِٱلَّتِى هِىَ أَحْسَنُ فَإِذَا ٱلَّذِى بَيْنَكَ وَبَيْنَهُۥ عَدَٰوَةٌ كَأَنَّهُۥ وَلِىٌّ حَمِيمٌ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "فإذا أساء إليك مسيء من الخلق، خصوصًا من له حق كبير عليك، كالأقارب، والأصحاب، ونحوهم، إساءة بالقول أو بالفعل، فقابله بالإحسان إليه",
+            "fr": "Quand quelqu'un te fait du tort, surtout s'il a un grand droit sur toi, comme les proches et les amis, réponds-lui par le bien.",
+            "ref": "Tafsīr as-Saʿdī, Coran 41:34",
+            "href": "https://quran.com/41:34/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "64:14",
         "fr": "… Et si vous passez outre, si vous oubliez et pardonnez, alors Allah est Pardonneur et Miséricordieux.",
-        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِنَّ مِنْ أَزْوَٰجِكُمْ وَأَوْلَـٰدِكُمْ عَدُوًّا لَّكُمْ فَٱحْذَرُوهُمْ ۚ وَإِن تَعْفُوا۟ وَتَصْفَحُوا۟ وَتَغْفِرُوا۟ فَإِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ"
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِنَّ مِنْ أَزْوَٰجِكُمْ وَأَوْلَـٰدِكُمْ عَدُوًّا لَّكُمْ فَٱحْذَرُوهُمْ ۚ وَإِن تَعْفُوا۟ وَتَصْفَحُوا۟ وَتَغْفِرُوا۟ فَإِنَّ ٱللَّهَ غَفُورٌ رَّحِيمٌ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "فنصح تعالى عباده أن توجب لهم هذه المحبة الانقياد لمطالب الأزواج والأولاد، ولو كان فيها ما فيها من المحذور الشرعي",
+            "fr": "Allah conseille à Ses serviteurs que cet amour ne les amène pas à céder aux demandes des conjoints et des enfants quand elles comportent un interdit religieux.",
+            "ref": "Tafsīr as-Saʿdī, Coran 64:14",
+            "href": "https://quran.com/64:14/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -1439,7 +1646,16 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "2:155",
         "fr": "Très certainement, Nous vous éprouverons par un peu de peur, de faim et de diminution de biens, de personnes et de fruits. Et fais la bonne annonce aux patients.",
-        "ar": "وَلَنَبْلُوَنَّكُم بِشَىْءٍ مِّنَ ٱلْخَوْفِ وَٱلْجُوعِ وَنَقْصٍ مِّنَ ٱلْأَمْوَٰلِ وَٱلْأَنفُسِ وَٱلثَّمَرَٰتِ ۗ وَبَشِّرِ ٱلصَّـٰبِرِينَ"
+        "ar": "وَلَنَبْلُوَنَّكُم بِشَىْءٍ مِّنَ ٱلْخَوْفِ وَٱلْجُوعِ وَنَقْصٍ مِّنَ ٱلْأَمْوَٰلِ وَٱلْأَنفُسِ وَٱلثَّمَرَٰتِ ۗ وَبَشِّرِ ٱلصَّـٰبِرِينَ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ وَبَشِّرِ الصَّابِرِينَ } أي: بشرهم بأنهم يوفون أجرهم بغير حساب.",
+            "fr": "« Fais l'annonce aux endurants » : annonce-leur qu'ils recevront leur récompense entière, sans compter.",
+            "ref": "Tafsīr as-Saʿdī, Coran 2:155",
+            "href": "https://quran.com/2:155/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -1518,7 +1734,16 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "47:22",
         "fr": "Si vous vous détournez, ne risquez-vous pas de semer le désordre et de rompre vos liens de parenté ?",
-        "ar": "فَهَلْ عَسَيْتُمْ إِن تَوَلَّيْتُمْ أَن تُفْسِدُوا۟ فِى ٱلْأَرْضِ وَتُقَطِّعُوٓا۟ أَرْحَامَكُمْ"
+        "ar": "فَهَلْ عَسَيْتُمْ إِن تَوَلَّيْتُمْ أَن تُفْسِدُوا۟ فِى ٱلْأَرْضِ وَتُقَطِّعُوٓا۟ أَرْحَامَكُمْ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "وإما إعراض عن ذلك، وتولٍ عن طاعة الله، فما ثم إلا الفساد في الأرض بالعمل بالمعاصي وقطيعة الأرحام.",
+            "fr": "Ou bien l'on se détourne de l'obéissance à Allah, et il n'y a alors que désordre sur terre par les péchés et la rupture des liens de parenté.",
+            "ref": "Tafsīr as-Saʿdī, Coran 47:22",
+            "href": "https://quran.com/47:22/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -1615,25 +1840,61 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "4:35",
         "fr": "Si vous craignez la rupture, envoyez un arbitre de sa famille à lui et un de sa famille à elle ; s'ils veulent la réconciliation, Allah rétablira l'entente.",
-        "ar": "وَإِنْ خِفْتُمْ شِقَاقَ بَيْنِهِمَا فَٱبْعَثُوا۟ حَكَمًا مِّنْ أَهْلِهِۦ وَحَكَمًا مِّنْ أَهْلِهَآ إِن يُرِيدَآ إِصْلَـٰحًا يُوَفِّقِ ٱللَّهُ بَيْنَهُمَآ ۗ إِنَّ ٱللَّهَ كَانَ عَلِيمًا خَبِيرًا"
+        "ar": "وَإِنْ خِفْتُمْ شِقَاقَ بَيْنِهِمَا فَٱبْعَثُوا۟ حَكَمًا مِّنْ أَهْلِهِۦ وَحَكَمًا مِّنْ أَهْلِهَآ إِن يُرِيدَآ إِصْلَـٰحًا يُوَفِّقِ ٱللَّهُ بَيْنَهُمَآ ۗ إِنَّ ٱللَّهَ كَانَ عَلِيمًا خَبِيرًا",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ فَابْعَثُوا حَكَمًا مِنْ أَهْلِهِ وَحَكَمًا مِنْ أَهْلِهَا } أي: رجلين مكلفين مسلمين عدلين عاقلين يعرفان ما بين الزوجين، ويعرفان الجمع والتفريق. وهذا مستفاد من لفظ \"الحكم\" لأنه لا يصلح حكما إلا من اتصف بتلك الصفات.",
+            "fr": "« Envoyez un arbitre de sa famille à lui et un arbitre de sa famille à elle » : deux hommes responsables, musulmans, justes, sensés, connaissant la situation des époux.",
+            "ref": "Tafsīr as-Saʿdī, Coran 4:35",
+            "href": "https://quran.com/4:35/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "4:128",
         "fr": "La réconciliation est meilleure.",
-        "ar": "وَإِنِ ٱمْرَأَةٌ خَافَتْ مِنۢ بَعْلِهَا نُشُوزًا أَوْ إِعْرَاضًا فَلَا جُنَاحَ عَلَيْهِمَآ أَن يُصْلِحَا بَيْنَهُمَا صُلْحًا ۚ وَٱلصُّلْحُ خَيْرٌ ۗ وَأُحْضِرَتِ ٱلْأَنفُسُ ٱلشُّحَّ ۚ وَإِن تُحْسِنُوا۟ وَتَتَّقُوا۟ فَإِنَّ ٱللَّهَ كَانَ بِمَا تَعْمَلُونَ خَبِيرًا"
+        "ar": "وَإِنِ ٱمْرَأَةٌ خَافَتْ مِنۢ بَعْلِهَا نُشُوزًا أَوْ إِعْرَاضًا فَلَا جُنَاحَ عَلَيْهِمَآ أَن يُصْلِحَا بَيْنَهُمَا صُلْحًا ۚ وَٱلصُّلْحُ خَيْرٌ ۗ وَأُحْضِرَتِ ٱلْأَنفُسُ ٱلشُّحَّ ۚ وَإِن تُحْسِنُوا۟ وَتَتَّقُوا۟ فَإِنَّ ٱللَّهَ كَانَ بِمَا تَعْمَلُونَ خَبِيرًا",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ وَالصُّلْحُ خَيْرٌ ْ} ويؤخذ من عموم هذا اللفظ والمعنى أن الصلح بين مَن بينهما حق أو منازعة في جميع الأشياء أنه خير من استقصاء كل منهما على كل حقه",
+            "fr": "« La réconciliation est meilleure » : de ce sens général on tire que s'arranger, pour ceux qu'un droit ou un différend oppose, vaut mieux que d'exiger chacun tout son droit.",
+            "ref": "Tafsīr as-Saʿdī, Coran 4:128",
+            "href": "https://quran.com/4:128/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "4:135",
         "fr": "Observez strictement la justice, même contre vous-mêmes.",
-        "ar": "۞ يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُونُوا۟ قَوَّٰمِينَ بِٱلْقِسْطِ شُهَدَآءَ لِلَّهِ وَلَوْ عَلَىٰٓ أَنفُسِكُمْ أَوِ ٱلْوَٰلِدَيْنِ وَٱلْأَقْرَبِينَ ۚ إِن يَكُنْ غَنِيًّا أَوْ فَقِيرًا فَٱللَّهُ أَوْلَىٰ بِهِمَا ۖ فَلَا تَتَّبِعُوا۟ ٱلْهَوَىٰٓ أَن تَعْدِلُوا۟ ۚ وَإِن تَلْوُۥٓا۟ أَوْ تُعْرِضُوا۟ فَإِنَّ ٱللَّهَ كَانَ بِمَا تَعْمَلُونَ خَبِيرًا"
+        "ar": "۞ يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُونُوا۟ قَوَّٰمِينَ بِٱلْقِسْطِ شُهَدَآءَ لِلَّهِ وَلَوْ عَلَىٰٓ أَنفُسِكُمْ أَوِ ٱلْوَٰلِدَيْنِ وَٱلْأَقْرَبِينَ ۚ إِن يَكُنْ غَنِيًّا أَوْ فَقِيرًا فَٱللَّهُ أَوْلَىٰ بِهِمَا ۖ فَلَا تَتَّبِعُوا۟ ٱلْهَوَىٰٓ أَن تَعْدِلُوا۟ ۚ وَإِن تَلْوُۥٓا۟ أَوْ تُعْرِضُوا۟ فَإِنَّ ٱللَّهَ كَانَ بِمَا تَعْمَلُونَ خَبِيرًا",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "أي: كونوا في كل أحوالكم قائمين بالقسط الذي هو العدل في حقوق الله وحقوق عباده",
+            "fr": "Soyez en toute circonstance fermes dans l'équité, c'est-à-dire la justice dans les droits d'Allah et dans les droits de Ses serviteurs.",
+            "ref": "Tafsīr as-Saʿdī, Coran 4:135",
+            "href": "https://quran.com/4:135/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "49:10",
         "fr": "Les croyants ne sont que des frères : réconciliez donc vos deux frères et craignez Allah, afin qu'on vous fasse miséricorde.",
-        "ar": "إِنَّمَا ٱلْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا۟ بَيْنَ أَخَوَيْكُمْ ۚ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُرْحَمُونَ"
+        "ar": "إِنَّمَا ٱلْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا۟ بَيْنَ أَخَوَيْكُمْ ۚ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُرْحَمُونَ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "فإنه أخ للمؤمنين، أخوة توجب أن يحب له المؤمنون، ما يحبون لأنفسهم",
+            "fr": "Tout croyant est un frère pour les croyants : une fraternité qui fait qu'ils aiment pour lui ce qu'ils aiment pour eux-mêmes et détestent pour lui ce qu'ils détestent pour eux-mêmes.",
+            "ref": "Tafsīr as-Saʿdī, Coran 49:10",
+            "href": "https://quran.com/49:10/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -1715,13 +1976,31 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "4:3",
         "fr": "Si vous craignez de ne pas être justes, alors une seule.",
-        "ar": "وَإِنْ خِفْتُمْ أَلَّا تُقْسِطُوا۟ فِى ٱلْيَتَـٰمَىٰ فَٱنكِحُوا۟ مَا طَابَ لَكُم مِّنَ ٱلنِّسَآءِ مَثْنَىٰ وَثُلَـٰثَ وَرُبَـٰعَ ۖ فَإِنْ خِفْتُمْ أَلَّا تَعْدِلُوا۟ فَوَٰحِدَةً أَوْ مَا مَلَكَتْ أَيْمَـٰنُكُمْ ۚ ذَٰلِكَ أَدْنَىٰٓ أَلَّا تَعُولُوا۟"
+        "ar": "وَإِنْ خِفْتُمْ أَلَّا تُقْسِطُوا۟ فِى ٱلْيَتَـٰمَىٰ فَٱنكِحُوا۟ مَا طَابَ لَكُم مِّنَ ٱلنِّسَآءِ مَثْنَىٰ وَثُلَـٰثَ وَرُبَـٰعَ ۖ فَإِنْ خِفْتُمْ أَلَّا تَعْدِلُوا۟ فَوَٰحِدَةً أَوْ مَا مَلَكَتْ أَيْمَـٰنُكُمْ ۚ ذَٰلِكَ أَدْنَىٰٓ أَلَّا تَعُولُوا۟",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "ومن أحسن ما يختار من ذلك صفة الدين",
+            "fr": "La meilleure qualité à rechercher dans ce choix est la religion.",
+            "ref": "Tafsīr as-Saʿdī, Coran 4:3",
+            "href": "https://quran.com/4:3/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "4:129",
         "fr": "Vous ne pourrez jamais être parfaitement équitables entre vos femmes ; ne penchez donc pas tout à fait vers l'une en laissant l'autre en suspens.",
-        "ar": "وَلَن تَسْتَطِيعُوٓا۟ أَن تَعْدِلُوا۟ بَيْنَ ٱلنِّسَآءِ وَلَوْ حَرَصْتُمْ ۖ فَلَا تَمِيلُوا۟ كُلَّ ٱلْمَيْلِ فَتَذَرُوهَا كَٱلْمُعَلَّقَةِ ۚ وَإِن تُصْلِحُوا۟ وَتَتَّقُوا۟ فَإِنَّ ٱللَّهَ كَانَ غَفُورًا رَّحِيمًا"
+        "ar": "وَلَن تَسْتَطِيعُوٓا۟ أَن تَعْدِلُوا۟ بَيْنَ ٱلنِّسَآءِ وَلَوْ حَرَصْتُمْ ۖ فَلَا تَمِيلُوا۟ كُلَّ ٱلْمَيْلِ فَتَذَرُوهَا كَٱلْمُعَلَّقَةِ ۚ وَإِن تُصْلِحُوا۟ وَتَتَّقُوا۟ فَإِنَّ ٱللَّهَ كَانَ غَفُورًا رَّحِيمًا",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "يخبر تعالى: أن الأزواج لا يستطيعون وليس في قدرتهم العدل التام بين النساء",
+            "fr": "Allah informe que les maris (de plusieurs femmes) ne peuvent réaliser la justice parfaite entre elles.",
+            "ref": "Tafsīr as-Saʿdī, Coran 4:129",
+            "href": "https://quran.com/4:129/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -1734,7 +2013,16 @@ export const FICHES_EPOUX: Fiche[] = [
         "type": "coran",
         "key": "4:58",
         "fr": "Allah vous commande de rendre les dépôts à leurs ayants droit et, quand vous jugez entre les gens, de juger avec justice…",
-        "ar": "۞ إِنَّ ٱللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا۟ ٱلْأَمَـٰنَـٰتِ إِلَىٰٓ أَهْلِهَا وَإِذَا حَكَمْتُم بَيْنَ ٱلنَّاسِ أَن تَحْكُمُوا۟ بِٱلْعَدْلِ ۚ إِنَّ ٱللَّهَ نِعِمَّا يَعِظُكُم بِهِۦٓ ۗ إِنَّ ٱللَّهَ كَانَ سَمِيعًۢا بَصِيرًا"
+        "ar": "۞ إِنَّ ٱللَّهَ يَأْمُرُكُمْ أَن تُؤَدُّوا۟ ٱلْأَمَـٰنَـٰتِ إِلَىٰٓ أَهْلِهَا وَإِذَا حَكَمْتُم بَيْنَ ٱلنَّاسِ أَن تَحْكُمُوا۟ بِٱلْعَدْلِ ۚ إِنَّ ٱللَّهَ نِعِمَّا يَعِظُكُم بِهِۦٓ ۗ إِنَّ ٱللَّهَ كَانَ سَمِيعًۢا بَصِيرًا",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "الأمانات كل ما ائتمن عليه الإنسان وأمر بالقيام به. فأمر الله عباده بأدائها",
+            "fr": "Les dépôts, c'est tout ce qui est confié à l'être humain et dont il est chargé ; Allah ordonne de les rendre.",
+            "ref": "Tafsīr as-Saʿdī, Coran 4:58",
+            "href": "https://quran.com/4:58/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",

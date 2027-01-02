@@ -41,7 +41,16 @@ export const FICHES_ENFANTS: Fiche[] = [
         "type": "coran",
         "key": "25:74",
         "fr": "Seigneur, donne-nous, en nos épouses et nos descendants, la joie des yeux.",
-        "ar": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعْيُنٍ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا"
+        "ar": "وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعْيُنٍ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "وإذا استقرأنا حالهم وصفاتهم عرفنا من هممهم وعلو مرتبتهم أنهم لا تقر أعينهم حتى يروهم مطيعين لربهم عالمين عاملين",
+            "fr": "À examiner leur état, on sait que leurs yeux ne se réjouiront que lorsqu'ils verront (épouses et enfants) obéissant à leur Seigneur, savants et pratiquants.",
+            "ref": "Tafsīr as-Saʿdī, Coran 25:74",
+            "href": "https://quran.com/25:74/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "hadith",
@@ -138,7 +147,16 @@ export const FICHES_ENFANTS: Fiche[] = [
         "type": "coran",
         "key": "31:13",
         "fr": "Luqmān à son fils : « Ô mon fils, n'associe rien à Allah. »",
-        "ar": "وَإِذْ قَالَ لُقْمَـٰنُ لِٱبْنِهِۦ وَهُوَ يَعِظُهُۥ يَـٰبُنَىَّ لَا تُشْرِكْ بِٱللَّهِ ۖ إِنَّ ٱلشِّرْكَ لَظُلْمٌ عَظِيمٌ"
+        "ar": "وَإِذْ قَالَ لُقْمَـٰنُ لِٱبْنِهِۦ وَهُوَ يَعِظُهُۥ يَـٰبُنَىَّ لَا تُشْرِكْ بِٱللَّهِ ۖ إِنَّ ٱلشِّرْكَ لَظُلْمٌ عَظِيمٌ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "فأمره بالإخلاص، ونهاه عن الشرك، وبيَّن له السبب في ذلك",
+            "fr": "Luqmān lui ordonne le culte sincère, lui interdit l'association et lui en explique la raison.",
+            "ref": "Tafsīr as-Saʿdī, Coran 31:13",
+            "href": "https://quran.com/31:13/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
@@ -150,25 +168,61 @@ export const FICHES_ENFANTS: Fiche[] = [
         "type": "coran",
         "key": "12:5",
         "fr": "Yaʿqūb écoute le rêve de Yūsuf puis le conseille.",
-        "ar": "قَالَ يَـٰبُنَىَّ لَا تَقْصُصْ رُءْيَاكَ عَلَىٰٓ إِخْوَتِكَ فَيَكِيدُوا۟ لَكَ كَيْدًا ۖ إِنَّ ٱلشَّيْطَـٰنَ لِلْإِنسَـٰنِ عَدُوٌّ مُّبِينٌ"
+        "ar": "قَالَ يَـٰبُنَىَّ لَا تَقْصُصْ رُءْيَاكَ عَلَىٰٓ إِخْوَتِكَ فَيَكِيدُوا۟ لَكَ كَيْدًا ۖ إِنَّ ٱلشَّيْطَـٰنَ لِلْإِنسَـٰنِ عَدُوٌّ مُّبِينٌ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "فعلم بذلك أنها قصة تامة كاملة حسنة",
+            "fr": "On sait ainsi que c'est un récit complet, entier et beau.",
+            "ref": "Tafsīr as-Saʿdī, Coran 12:5",
+            "href": "https://quran.com/12:5/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "37:102",
         "fr": "Ibrāhīm demande l'avis de son fils.",
-        "ar": "فَلَمَّا بَلَغَ مَعَهُ ٱلسَّعْىَ قَالَ يَـٰبُنَىَّ إِنِّىٓ أَرَىٰ فِى ٱلْمَنَامِ أَنِّىٓ أَذْبَحُكَ فَٱنظُرْ مَاذَا تَرَىٰ ۚ قَالَ يَـٰٓأَبَتِ ٱفْعَلْ مَا تُؤْمَرُ ۖ سَتَجِدُنِىٓ إِن شَآءَ ٱللَّهُ مِنَ ٱلصَّـٰبِرِينَ"
+        "ar": "فَلَمَّا بَلَغَ مَعَهُ ٱلسَّعْىَ قَالَ يَـٰبُنَىَّ إِنِّىٓ أَرَىٰ فِى ٱلْمَنَامِ أَنِّىٓ أَذْبَحُكَ فَٱنظُرْ مَاذَا تَرَىٰ ۚ قَالَ يَـٰٓأَبَتِ ٱفْعَلْ مَا تُؤْمَرُ ۖ سَتَجِدُنِىٓ إِن شَآءَ ٱللَّهُ مِنَ ٱلصَّـٰبِرِينَ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "أي: أدرك أن يسعى معه، وبلغ سنا يكون في الغالب، أحب ما يكون لوالديه",
+            "fr": "(Quand l'enfant) fut en âge de marcher et d'œuvrer avec lui : l'âge où il est le plus cher à ses parents.",
+            "ref": "Tafsīr as-Saʿdī, Coran 37:102",
+            "href": "https://quran.com/37:102/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "11:42",
         "fr": "Nūḥ appelle son fils avec tendresse.",
-        "ar": "وَهِىَ تَجْرِى بِهِمْ فِى مَوْجٍ كَٱلْجِبَالِ وَنَادَىٰ نُوحٌ ٱبْنَهُۥ وَكَانَ فِى مَعْزِلٍ يَـٰبُنَىَّ ٱرْكَب مَّعَنَا وَلَا تَكُن مَّعَ ٱلْكَـٰفِرِينَ"
+        "ar": "وَهِىَ تَجْرِى بِهِمْ فِى مَوْجٍ كَٱلْجِبَالِ وَنَادَىٰ نُوحٌ ٱبْنَهُۥ وَكَانَ فِى مَعْزِلٍ يَـٰبُنَىَّ ٱرْكَب مَّعَنَا وَلَا تَكُن مَّعَ ٱلْكَـٰفِرِينَ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ يَا بُنَيَّ ارْكَبْ مَعَنَا وَلَا تَكُنْ مَعَ الْكَافِرِينَ } فيصيبك ما يصيبهم.",
+            "fr": "Nūḥ lui dit : « Mon fils, monte avec nous et ne sois pas avec les mécréants », de peur que tu sois atteint par ce qui les atteindra.",
+            "ref": "Tafsīr as-Saʿdī, Coran 11:42",
+            "href": "https://quran.com/11:42/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "66:6",
         "fr": "Préservez-vous, vous et vos familles, d'un Feu.",
-        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ قُوٓا۟ أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا ٱلنَّاسُ وَٱلْحِجَارَةُ عَلَيْهَا مَلَـٰٓئِكَةٌ غِلَاظٌ شِدَادٌ لَّا يَعْصُونَ ٱللَّهَ مَآ أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ"
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ قُوٓا۟ أَنفُسَكُمْ وَأَهْلِيكُمْ نَارًا وَقُودُهَا ٱلنَّاسُ وَٱلْحِجَارَةُ عَلَيْهَا مَلَـٰٓئِكَةٌ غِلَاظٌ شِدَادٌ لَّا يَعْصُونَ ٱللَّهَ مَآ أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "ووقاية الأهل [والأولاد] ، بتأديبهم وتعليمهم، وإجبارهم على أمر الله",
+            "fr": "Préserver sa famille et ses enfants, c'est les éduquer, les instruire et les obliger à suivre l'ordre d'Allah.",
+            "ref": "Tafsīr as-Saʿdī, Coran 66:6",
+            "href": "https://quran.com/66:6/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       }
     ],
     "faire": [
@@ -439,7 +493,16 @@ export const FICHES_ENFANTS: Fiche[] = [
         "type": "coran",
         "key": "2:233",
         "ar": "۞ وَٱلْوَٰلِدَٰتُ يُرْضِعْنَ أَوْلَـٰدَهُنَّ حَوْلَيْنِ كَامِلَيْنِ ۖ لِمَنْ أَرَادَ أَن يُتِمَّ ٱلرَّضَاعَةَ ۚ وَعَلَى ٱلْمَوْلُودِ لَهُۥ رِزْقُهُنَّ وَكِسْوَتُهُنَّ بِٱلْمَعْرُوفِ ۚ لَا تُكَلَّفُ نَفْسٌ إِلَّا وُسْعَهَا ۚ لَا تُضَآرَّ وَٰلِدَةٌۢ بِوَلَدِهَا وَلَا مَوْلُودٌ لَّهُۥ بِوَلَدِهِۦ ۚ وَعَلَى ٱلْوَارِثِ مِثْلُ ذَٰلِكَ ۗ فَإِنْ أَرَادَا فِصَالًا عَن تَرَاضٍ مِّنْهُمَا وَتَشَاوُرٍ فَلَا جُنَاحَ عَلَيْهِمَا ۗ وَإِنْ أَرَدتُّمْ أَن تَسْتَرْضِعُوٓا۟ أَوْلَـٰدَكُمْ فَلَا جُنَاحَ عَلَيْكُمْ إِذَا سَلَّمْتُم مَّآ ءَاتَيْتُم بِٱلْمَعْرُوفِ ۗ وَٱتَّقُوا۟ ٱللَّهَ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ بِمَا تَعْمَلُونَ بَصِيرٌ",
-        "fr": "Les mères allaiteront leurs enfants deux années complètes, pour qui veut achever l'allaitement ; au père de les nourrir et vêtir convenablement. (Début du verset.)"
+        "fr": "Les mères allaiteront leurs enfants deux années complètes, pour qui veut achever l'allaitement ; au père de les nourrir et vêtir convenablement. (Début du verset.)",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ وَعَلَى الْمَوْلُودِ لَهُ } أي: الأب { رِزْقُهُنَّ وَكِسْوَتُهُنَّ بِالْمَعْرُوفِ }",
+            "fr": "« Au père incombent leur subsistance et leur habillement, convenablement » : c'est au père qu'incombe leur entretien.",
+            "ref": "Tafsīr as-Saʿdī, Coran 2:233",
+            "href": "https://quran.com/2:233/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       }
     ],
     "action": "Chaque jour, quinze minutes avec lui sans téléphone : jouer, parler, réciter.",
@@ -1034,7 +1097,16 @@ export const FICHES_ENFANTS: Fiche[] = [
         "type": "coran",
         "key": "20:132",
         "ar": "وَأْمُرْ أَهْلَكَ بِٱلصَّلَوٰةِ وَٱصْطَبِرْ عَلَيْهَا ۖ لَا نَسْـَٔلُكَ رِزْقًا ۖ نَّحْنُ نَرْزُقُكَ ۗ وَٱلْعَـٰقِبَةُ لِلتَّقْوَىٰ",
-        "fr": "Ordonne à ta famille la prière et fais-la avec persévérance."
+        "fr": "Ordonne à ta famille la prière et fais-la avec persévérance.",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "{ وَاصْطَبِرْ عَلَيْهَا } أي: على الصلاة بإقامتها، بحدودها وأركانها وآدابها وخشوعها",
+            "fr": "« Et persévère en cela » : dans la prière, en l'accomplissant avec ses limites, ses piliers, ses convenances et son recueillement.",
+            "ref": "Tafsīr as-Saʿdī, Coran 20:132",
+            "href": "https://quran.com/20:132/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
@@ -1290,13 +1362,31 @@ export const FICHES_ENFANTS: Fiche[] = [
         "type": "coran",
         "key": "12:4",
         "ar": "إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَـٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَٱلشَّمْسَ وَٱلْقَمَرَ رَأَيْتُهُمْ لِى سَـٰجِدِينَ",
-        "fr": "Quand Yūsuf dit à son père : « Père, j'ai vu en rêve onze étoiles, le soleil et la lune ; je les ai vus se prosterner devant moi. » (Un enfant qui ose se confier à son père.)"
+        "fr": "Quand Yūsuf dit à son père : « Père, j'ai vu en rêve onze étoiles, le soleil et la lune ; je les ai vus se prosterner devant moi. » (Un enfant qui ose se confier à son père.)",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "فأوَّلها يعقوب بأن الشمس: أمه، والقمر: أبوه، والكواكب: إخوته",
+            "fr": "Yaʿqūb interpréta le rêve : le soleil était la mère de Yūsuf, la lune son père, et les astres ses frères.",
+            "ref": "Tafsīr as-Saʿdī, Coran 12:4",
+            "href": "https://quran.com/12:4/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "24:58",
         "fr": "Ô vous qui croyez ! Que vos esclaves et ceux d'entre vous qui n'ont pas atteint la puberté vous demandent la permission à trois moments : avant la prière de l'aube, quand vous ôtez vos vêtements à la mi-journée, et après la prière du soir : trois moments d'intimité pour vous…",
-        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لِيَسْتَـْٔذِنكُمُ ٱلَّذِينَ مَلَكَتْ أَيْمَـٰنُكُمْ وَٱلَّذِينَ لَمْ يَبْلُغُوا۟ ٱلْحُلُمَ مِنكُمْ ثَلَـٰثَ مَرَّٰتٍ ۚ مِّن قَبْلِ صَلَوٰةِ ٱلْفَجْرِ وَحِينَ تَضَعُونَ ثِيَابَكُم مِّنَ ٱلظَّهِيرَةِ وَمِنۢ بَعْدِ صَلَوٰةِ ٱلْعِشَآءِ ۚ ثَلَـٰثُ عَوْرَٰتٍ لَّكُمْ ۚ لَيْسَ عَلَيْكُمْ وَلَا عَلَيْهِمْ جُنَاحٌۢ بَعْدَهُنَّ ۚ طَوَّٰفُونَ عَلَيْكُم بَعْضُكُمْ عَلَىٰ بَعْضٍ ۚ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمُ ٱلْـَٔايَـٰتِ ۗ وَٱللَّهُ عَلِيمٌ حَكِيمٌ"
+        "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لِيَسْتَـْٔذِنكُمُ ٱلَّذِينَ مَلَكَتْ أَيْمَـٰنُكُمْ وَٱلَّذِينَ لَمْ يَبْلُغُوا۟ ٱلْحُلُمَ مِنكُمْ ثَلَـٰثَ مَرَّٰتٍ ۚ مِّن قَبْلِ صَلَوٰةِ ٱلْفَجْرِ وَحِينَ تَضَعُونَ ثِيَابَكُم مِّنَ ٱلظَّهِيرَةِ وَمِنۢ بَعْدِ صَلَوٰةِ ٱلْعِشَآءِ ۚ ثَلَـٰثُ عَوْرَٰتٍ لَّكُمْ ۚ لَيْسَ عَلَيْكُمْ وَلَا عَلَيْهِمْ جُنَاحٌۢ بَعْدَهُنَّ ۚ طَوَّٰفُونَ عَلَيْكُم بَعْضُكُمْ عَلَىٰ بَعْضٍ ۚ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمُ ٱلْـَٔايَـٰتِ ۗ وَٱللَّهُ عَلِيمٌ حَكِيمٌ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "أمر المؤمنين أن يستأذنهم مماليكهم، والذين لم يبلغوا الحلم منهم.",
+            "fr": "Allah ordonne aux croyants que leurs serviteurs, et ceux d'entre eux qui ne sont pas pubères, demandent la permission d'entrer.",
+            "ref": "Tafsīr as-Saʿdī, Coran 24:58",
+            "href": "https://quran.com/24:58/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       }
     ],
     "action": "Lui confier une responsabilité réelle et le remercier devant les autres.",
@@ -1529,13 +1619,31 @@ export const FICHES_ENFANTS: Fiche[] = [
         "type": "coran",
         "key": "37:102",
         "ar": "فَلَمَّا بَلَغَ مَعَهُ ٱلسَّعْىَ قَالَ يَـٰبُنَىَّ إِنِّىٓ أَرَىٰ فِى ٱلْمَنَامِ أَنِّىٓ أَذْبَحُكَ فَٱنظُرْ مَاذَا تَرَىٰ ۚ قَالَ يَـٰٓأَبَتِ ٱفْعَلْ مَا تُؤْمَرُ ۖ سَتَجِدُنِىٓ إِن شَآءَ ٱللَّهُ مِنَ ٱلصَّـٰبِرِينَ",
-        "fr": "Ibrāhīm à son fils : « Mon enfant, je me vois en songe en train de t'immoler. Vois donc ce que tu en penses. » Il répondit : « Père, fais ce qui t'est ordonné. » (Même pour une chose immense, le père demande son avis.)"
+        "fr": "Ibrāhīm à son fils : « Mon enfant, je me vois en songe en train de t'immoler. Vois donc ce que tu en penses. » Il répondit : « Père, fais ce qui t'est ordonné. » (Même pour une chose immense, le père demande son avis.)",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "أي: أدرك أن يسعى معه، وبلغ سنا يكون في الغالب، أحب ما يكون لوالديه",
+            "fr": "(Quand l'enfant) fut en âge de marcher et d'œuvrer avec lui : l'âge où il est le plus cher à ses parents.",
+            "ref": "Tafsīr as-Saʿdī, Coran 37:102",
+            "href": "https://quran.com/37:102/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "24:59",
         "fr": "Et quand les enfants parmi vous atteignent la puberté, qu'ils demandent la permission d'entrer, comme le faisaient leurs aînés…",
-        "ar": "وَإِذَا بَلَغَ ٱلْأَطْفَـٰلُ مِنكُمُ ٱلْحُلُمَ فَلْيَسْتَـْٔذِنُوا۟ كَمَا ٱسْتَـْٔذَنَ ٱلَّذِينَ مِن قَبْلِهِمْ ۚ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمْ ءَايَـٰتِهِۦ ۗ وَٱللَّهُ عَلِيمٌ حَكِيمٌ"
+        "ar": "وَإِذَا بَلَغَ ٱلْأَطْفَـٰلُ مِنكُمُ ٱلْحُلُمَ فَلْيَسْتَـْٔذِنُوا۟ كَمَا ٱسْتَـْٔذَنَ ٱلَّذِينَ مِن قَبْلِهِمْ ۚ كَذَٰلِكَ يُبَيِّنُ ٱللَّهُ لَكُمْ ءَايَـٰتِهِۦ ۗ وَٱللَّهُ عَلِيمٌ حَكِيمٌ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "ولا يمكن ذلك، إلا بالتعليم والتأديب",
+            "fr": "Cela (que les enfants demandent la permission) n'est possible que par l'enseignement et l'éducation.",
+            "ref": "Tafsīr as-Saʿdī, Coran 24:59",
+            "href": "https://quran.com/24:59/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       }
     ],
     "action": "Lui dire une qualité précise que vous voyez en lui, et l'écouter vingt minutes sans juger.",
@@ -1765,19 +1873,46 @@ export const FICHES_ENFANTS: Fiche[] = [
         "type": "coran",
         "key": "24:30",
         "ar": "قُل لِّلْمُؤْمِنِينَ يَغُضُّوا۟ مِنْ أَبْصَـٰرِهِمْ وَيَحْفَظُوا۟ فُرُوجَهُمْ ۚ ذَٰلِكَ أَزْكَىٰ لَهُمْ ۗ إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا يَصْنَعُونَ",
-        "fr": "Dis aux croyants de baisser leurs regards et de garder leur chasteté. C'est plus pur pour eux. Allah est parfaitement informé de ce qu'ils font. (La suite, 24:31, s'adresse aux croyantes.)"
+        "fr": "Dis aux croyants de baisser leurs regards et de garder leur chasteté. C'est plus pur pour eux. Allah est parfaitement informé de ce qu'ils font. (La suite, 24:31, s'adresse aux croyantes.)",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "ومن غض بصره عن المحرم، أنار الله بصيرته",
+            "fr": "Celui qui baisse son regard devant l'interdit, Allah éclaire sa clairvoyance.",
+            "ref": "Tafsīr as-Saʿdī, Coran 24:30",
+            "href": "https://quran.com/24:30/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "33:21",
         "ar": "لَّقَدْ كَانَ لَكُمْ فِى رَسُولِ ٱللَّهِ أُسْوَةٌ حَسَنَةٌ لِّمَن كَانَ يَرْجُوا۟ ٱللَّهَ وَٱلْيَوْمَ ٱلْـَٔاخِرَ وَذَكَرَ ٱللَّهَ كَثِيرًا",
-        "fr": "Vous avez dans le Messager d'Allah un excellent modèle, pour quiconque espère en Allah et au Jour dernier et invoque Allah fréquemment."
+        "fr": "Vous avez dans le Messager d'Allah un excellent modèle, pour quiconque espère en Allah et au Jour dernier et invoque Allah fréquemment.",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "فالأسوة الحسنة، في الرسول صلى اللّه عليه وسلم، فإن المتأسِّي به، سالك الطريق الموصل إلى كرامة اللّه",
+            "fr": "Le bon modèle se trouve chez le Messager ﷺ : celui qui le suit marche sur le chemin qui mène à la générosité d'Allah.",
+            "ref": "Tafsīr as-Saʿdī, Coran 33:21",
+            "href": "https://quran.com/33:21/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "17:36",
         "fr": "Et ne poursuis pas ce dont tu n'as aucune connaissance. L'ouïe, la vue et le cœur : sur tout cela on sera interrogé.",
-        "ar": "وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِۦ عِلْمٌ ۚ إِنَّ ٱلسَّمْعَ وَٱلْبَصَرَ وَٱلْفُؤَادَ كُلُّ أُو۟لَـٰٓئِكَ كَانَ عَنْهُ مَسْـُٔولًا"
+        "ar": "وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِۦ عِلْمٌ ۚ إِنَّ ٱلسَّمْعَ وَٱلْبَصَرَ وَٱلْفُؤَادَ كُلُّ أُو۟لَـٰٓئِكَ كَانَ عَنْهُ مَسْـُٔولًا",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "أي: ولا تتبع ما ليس لك به علم، بل تثبت في كل ما تقوله وتفعله",
+            "fr": "Ne suis pas ce dont tu n'as pas connaissance ; vérifie tout ce que tu dis et fais.",
+            "ref": "Tafsīr as-Saʿdī, Coran 17:36",
+            "href": "https://quran.com/17:36/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       }
     ],
     "action": "Demander à connaître un de ses amis et l'inviter à la maison ; lui demander qui il admire et pourquoi, sans juger.",
@@ -1975,7 +2110,16 @@ export const FICHES_ENFANTS: Fiche[] = [
         "type": "coran",
         "key": "24:32",
         "fr": "Mariez les célibataires d'entre vous… S'ils sont pauvres, Allah les enrichira de Sa grâce.",
-        "ar": "وَأَنكِحُوا۟ ٱلْأَيَـٰمَىٰ مِنكُمْ وَٱلصَّـٰلِحِينَ مِنْ عِبَادِكُمْ وَإِمَآئِكُمْ ۚ إِن يَكُونُوا۟ فُقَرَآءَ يُغْنِهِمُ ٱللَّهُ مِن فَضْلِهِۦ ۗ وَٱللَّهُ وَٰسِعٌ عَلِيمٌ"
+        "ar": "وَأَنكِحُوا۟ ٱلْأَيَـٰمَىٰ مِنكُمْ وَٱلصَّـٰلِحِينَ مِنْ عِبَادِكُمْ وَإِمَآئِكُمْ ۚ إِن يَكُونُوا۟ فُقَرَآءَ يُغْنِهِمُ ٱللَّهُ مِن فَضْلِهِۦ ۗ وَٱللَّهُ وَٰسِعٌ عَلِيمٌ",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "فيجب على القريب وولي اليتيم، أن يزوج من يحتاج للزواج",
+            "fr": "Le proche et le tuteur de l'orphelin doivent marier celui qui en a besoin parmi ceux dont ils ont la charge.",
+            "ref": "Tafsīr as-Saʿdī, Coran 24:32",
+            "href": "https://quran.com/24:32/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       }
     ],
     "action": "Faire avec lui le programme d'une semaine, et parler calmement de son projet de vie, mariage compris.",
@@ -2164,13 +2308,31 @@ export const FICHES_ENFANTS: Fiche[] = [
         "type": "coran",
         "key": "59:18",
         "ar": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ ۖ وَٱتَّقُوا۟ ٱللَّهَ ۚ إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا تَعْمَلُونَ",
-        "fr": "Ô vous qui croyez ! Craignez Allah, et que chaque âme regarde ce qu'elle a préparé pour demain."
+        "fr": "Ô vous qui croyez ! Craignez Allah, et que chaque âme regarde ce qu'elle a préparé pour demain.",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "وينظروا ما لهم وما عليهم، وماذا حصلوا عليه من الأعمال التي تنفعهم أو تضرهم في يوم القيامة",
+            "fr": "Qu'ils regardent ce qui est en leur faveur et contre eux, et les œuvres qu'ils ont acquises qui leur seront utiles ou nuisibles au Jour de la Résurrection.",
+            "ref": "Tafsīr as-Saʿdī, Coran 59:18",
+            "href": "https://quran.com/59:18/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       },
       {
         "type": "coran",
         "key": "59:19",
         "ar": "وَلَا تَكُونُوا۟ كَٱلَّذِينَ نَسُوا۟ ٱللَّهَ فَأَنسَىٰهُمْ أَنفُسَهُمْ ۚ أُو۟لَـٰٓئِكَ هُمُ ٱلْفَـٰسِقُونَ",
-        "fr": "Et ne soyez pas comme ceux qui ont oublié Allah : Il leur a fait oublier leurs propres âmes."
+        "fr": "Et ne soyez pas comme ceux qui ont oublié Allah : Il leur a fait oublier leurs propres âmes.",
+        "explications": [
+          {
+            "qui": "Explication du cheikh as-Saʿdī",
+            "ar": "بل أنساهم الله مصالح أنفسهم، وأغفلهم عن منافعها وفوائدها",
+            "fr": "Allah leur a fait oublier leurs propres intérêts et les a rendus insouciants de ce qui leur est utile.",
+            "ref": "Tafsīr as-Saʿdī, Coran 59:19",
+            "href": "https://quran.com/59:19/tafsirs/ar-tafseer-al-saddi"
+          }
+        ]
       }
     ],
     "action": "Lui offrir votre aide concrète pour un projet (CV, contact, formation), et lire ensemble les invocations du matin.",
