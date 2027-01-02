@@ -93,7 +93,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 90-95, 102, 107, 191"
+        "pages": "p. 90, 91, 92, 93, 94, 95, 102, 107, 191, 291, 295, 296, 303"
       }
     ],
     "provenance": [
@@ -184,6 +184,40 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "Le Prophète ﷺ dit à un garçon qui dépeçait mal un mouton : « Écarte-toi, je vais te montrer », et le fit devant lui.",
             "page": "p. NS 191",
             "ref": "Abū Dāwūd 185"
+          }
+        ]
+      },
+      {
+        "titre": "Les bonnes manières, chez Suwayd",
+        "points": [
+          {
+            "t": "Avec ses parents",
+            "detail": "Suwayd cite an-Nawawī (al-Adhkār) : ne pas appeler son père par son prénom, ne pas marcher devant lui ni s'asseoir avant lui.",
+            "page": "p. NS 291"
+          },
+          {
+            "t": "Respecter les grands, être tendre avec les petits",
+            "detail": "« N'est pas des nôtres celui qui n'a pas de miséricorde pour nos petits et ne respecte pas nos aînés. »",
+            "page": "p. NS 295",
+            "ref": "Tirmidhī 1919"
+          },
+          {
+            "t": "Laisser parler l'aîné",
+            "detail": "« L'aîné d'abord » : le plus âgé prend la parole, sauf si on interroge le plus jeune.",
+            "page": "p. NS 296",
+            "ref": "al-Bukhārī 6142"
+          },
+          {
+            "t": "Ne jamais menacer son frère avec un objet",
+            "detail": "Même pour jouer : les anges maudissent celui qui pointe un fer vers son frère.",
+            "page": "p. NS 296",
+            "ref": "Muslim 2616"
+          },
+          {
+            "t": "L'interdit vaut aussi pour lui",
+            "detail": "Les parents n'habillent pas le garçon de soie ; Suwayd cite Ibn al-Qayyim à ce sujet.",
+            "page": "p. NS 303",
+            "ref": "Abū Dāwūd 4057"
           }
         ]
       }
@@ -960,7 +994,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 128, 135, 318"
+        "pages": "p. 128, 135, 276, 279, 299, 301, 318, 343, 347"
       }
     ],
     "sermons": [
@@ -1024,6 +1058,56 @@ export const FICHES_ENFANTS: Fiche[] = [
             "t": "Le retrouver vite quand il s'égare",
             "detail": "Plus l'attente dure, plus sa peur grandit : les parents le cherchent sans tarder.",
             "page": "p. NS 318"
+          }
+        ]
+      },
+      {
+        "titre": "La vie avec les autres, chez Suwayd",
+        "points": [
+          {
+            "t": "Le saluer en premier",
+            "detail": "Le Prophète ﷺ saluait les enfants qui jouaient : ils apprennent ainsi à saluer.",
+            "page": "p. NS 276",
+            "ref": "al-Bukhārī 6247"
+          },
+          {
+            "t": "Lui demander son avis sur ce qui lui revient",
+            "detail": "On apporta à boire au Prophète ﷺ : il demanda au garçon assis à sa droite la permission de servir d'abord les anciens ; le garçon voulut garder son tour, et il le lui donna.",
+            "page": "p. NS 299",
+            "ref": "al-Bukhārī 5620"
+          },
+          {
+            "t": "Soigner sa coiffure",
+            "detail": "Ne pas raser une partie de la tête en laissant le reste (al-qazaʿ).",
+            "page": "p. NS 301",
+            "ref": "al-Bukhārī 5921"
+          },
+          {
+            "t": "L'emmener aux fêtes permises",
+            "detail": "Le Prophète ﷺ vit des femmes et des enfants revenir d'un mariage et dit : « Vous êtes parmi les gens que j'aime le plus. »",
+            "page": "p. NS 279",
+            "ref": "al-Bukhārī 5180"
+          }
+        ]
+      },
+      {
+        "titre": "Le corps et le jeu, chez Suwayd",
+        "points": [
+          {
+            "t": "Le laisser jouer",
+            "detail": "Suwayd cite al-Ghazālī : après l'étude, laisser l'enfant jouer pour se reposer ; l'en priver et l'accabler d'étude éteint son cœur et son intelligence.",
+            "page": "p. NS 343"
+          },
+          {
+            "t": "Jouer avec lui",
+            "detail": "Le Prophète ﷺ vit al-Ḥusayn jouer dans la rue, le poursuivit en riant, l'attrapa, l'embrassa et dit : « Ḥusayn est de moi et je suis de lui. »",
+            "page": "p. NS 347",
+            "ref": "Ibn Mājah 144"
+          },
+          {
+            "t": "Lui choisir de bons camarades de jeu",
+            "detail": "Qu'il joue avec ses frères, ses voisins, ses proches bien élevés, pour ne pas apprendre les gros mots et la colère.",
+            "page": "p. NS 347"
           }
         ]
       }
@@ -1291,7 +1375,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 90, 193, 258"
+        "pages": "p. 90, 193, 258, 275, 277, 278, 305"
       }
     ],
     "sermons": [
@@ -1344,6 +1428,45 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "Avant dix ans, on n'emploie que la patience et la douceur.",
             "page": "p. NS 193",
             "ref": "Abū Dāwūd 495"
+          }
+        ]
+      },
+      {
+        "titre": "La vie sociale, chez Suwayd",
+        "points": [
+          {
+            "t": "Lui confier de petites courses",
+            "detail": "Anas, enfant, fut envoyé faire une commission par le Prophète ﷺ : l'enfant y gagne confiance et expérience.",
+            "page": "p. NS 275",
+            "ref": "Muslim 2482"
+          },
+          {
+            "t": "Lui apprendre à garder un secret",
+            "detail": "Anas n'a pas dit le secret du Prophète ﷺ, même à sa mère, qui l'approuva.",
+            "page": "p. NS 275, 305",
+            "ref": "Muslim 2482"
+          },
+          {
+            "t": "Le faire participer à la maison",
+            "detail": "Mettre la table, par exemple : il prend sa part dans la famille.",
+            "page": "p. NS 275"
+          },
+          {
+            "t": "Visiter l'enfant malade",
+            "detail": "Le Prophète ﷺ rendit visite à un jeune garçon malade et s'assit près de sa tête.",
+            "page": "p. NS 277-278",
+            "ref": "al-Bukhārī 1356"
+          },
+          {
+            "t": "L'habituer à saluer",
+            "detail": "« Le petit salue le grand. » Surtout en entrant à la maison.",
+            "page": "p. NS 277",
+            "ref": "al-Bukhārī 6231"
+          },
+          {
+            "t": "L'aider à choisir un bon ami",
+            "detail": "Suwayd : l'enfant prendra un ami de toute façon ; mieux vaut l'aider à en choisir un bon.",
+            "page": "p. NS 278"
           }
         ]
       }
@@ -1586,7 +1709,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 191-194"
+        "pages": "p. 191, 192, 193, 194, 272, 280, 295, 344, 345"
       }
     ],
     "sermons": [
@@ -1638,6 +1761,49 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "ʿĀʾisha : il n'a jamais rien frappé de sa main, ni femme ni serviteur, sauf dans le combat pour Allah (ajout de l'application, hors de ces pages).",
             "page": "p. NS 194",
             "ref": "Muslim 2328"
+          }
+        ]
+      },
+      {
+        "titre": "Le corps et le sport, chez Suwayd",
+        "points": [
+          {
+            "t": "Le tir et les jeux d'adresse",
+            "detail": "« Tirez, fils d'Ismāʿīl, car votre père était archer. »",
+            "page": "p. NS 345",
+            "ref": "al-Bukhārī 2899"
+          },
+          {
+            "t": "La natation et l'équitation",
+            "detail": "Suwayd les compte parmi les droits de l'enfant. La parole souvent citée de ʿUmar à ce sujet est rapportée sans certitude (« on rapporte »).",
+            "page": "p. NS 344"
+          },
+          {
+            "t": "Des courses entre enfants",
+            "detail": "Organiser des compétitions, puis montrer la même affection à tous, pas seulement au gagnant.",
+            "page": "p. NS 345"
+          }
+        ]
+      },
+      {
+        "titre": "Les grandes personnes, chez Suwayd",
+        "points": [
+          {
+            "t": "L'emmener dans les assemblées des grands",
+            "detail": "Ibn ʿUmar, le plus jeune de l'assemblée, connaissait la réponse sur le palmier ; son père aurait aimé qu'il la dise.",
+            "page": "p. NS 272",
+            "ref": "al-Bukhārī 131"
+          },
+          {
+            "t": "Lui apprendre à bien écouter",
+            "detail": "Suwayd rapporte d'al-Ḥasan al-Baṣrī le conseil à son fils : apprendre à écouter comme on apprend à parler, et ne pas couper la parole.",
+            "page": "p. NS 295"
+          },
+          {
+            "t": "Dormir chez des proches pieux",
+            "detail": "Ibn ʿAbbās passa la nuit chez sa tante Maymūna et y apprit la prière de nuit.",
+            "page": "p. NS 280",
+            "ref": "al-Bukhārī 183"
           }
         ]
       }
