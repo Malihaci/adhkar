@@ -93,7 +93,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 90, 91, 92, 93, 94, 95, 97, 99, 100, 101, 102, 103, 107, 108, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 124, 126, 127, 130, 131, 132, 139, 140, 141, 181, 184, 186, 187, 188, 191, 198, 199, 200, 203, 210, 211, 212, 213, 219, 220, 221, 222, 291, 295, 296, 303, 306, 307, 316, 318, 319, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 333, 334, 335, 336, 337, 338"
+        "pages": "p. 31, 32, 33, 34, 39, 40, 41, 43, 44, 46, 47, 48, 90, 91, 92, 93, 94, 95, 97, 99, 100, 101, 102, 103, 107, 108, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 124, 126, 127, 130, 131, 132, 139, 140, 141, 181, 184, 186, 187, 188, 191, 198, 199, 200, 203, 210, 211, 212, 213, 219, 220, 221, 222, 291, 295, 296, 303, 306, 307, 316, 318, 319, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 333, 334, 335, 336, 337, 338"
       }
     ],
     "provenance": [
@@ -470,6 +470,47 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "Celui qui perd des enfants avant la puberté et patiente : Allah le fait entrer au Paradis par Sa miséricorde.",
             "page": "p. NS 335-338",
             "ref": "al-Bukhārī 1248"
+          }
+        ]
+      },
+      {
+        "titre": "Les qualités du parent éducateur, chez Suwayd",
+        "points": [
+          {
+            "t": "La patience et le calme",
+            "detail": "« Tu as deux qualités qu'Allah aime : la maîtrise de soi et la lenteur à réagir. »",
+            "page": "p. NS 43-44",
+            "ref": "Muslim 17"
+          },
+          {
+            "t": "La douceur",
+            "detail": "« Allah est doux et aime la douceur. » Il accorde par elle ce qu'Il n'accorde pas par la dureté.",
+            "page": "p. NS 44",
+            "ref": "Muslim 2593"
+          },
+          {
+            "t": "Maîtriser sa colère",
+            "detail": "« Le fort n'est pas celui qui terrasse les autres, mais celui qui se maîtrise dans la colère. »",
+            "page": "p. NS 46-47",
+            "ref": "al-Bukhārī 6114"
+          },
+          {
+            "t": "Ne pas lasser de conseils",
+            "detail": "Le Prophète ﷺ espaçait ses exhortations pour ne pas ennuyer.",
+            "page": "p. NS 47-48",
+            "ref": "al-Bukhārī 68"
+          },
+          {
+            "t": "Dépenser pour sa famille",
+            "detail": "La dépense pour les siens est la plus récompensée.",
+            "page": "p. NS 39-41",
+            "ref": "Muslim 995"
+          },
+          {
+            "t": "Se savoir responsable",
+            "detail": "« Chacun de vous est un berger et répondra de son troupeau. »",
+            "page": "p. NS 31-34",
+            "ref": "al-Bukhārī 893"
           }
         ]
       }
@@ -894,7 +935,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 62, 66, 67, 70, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85"
+        "pages": "p. 35, 36, 37, 52, 53, 55, 62, 66, 67, 70, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85"
       }
     ],
     "sermons": [
@@ -1016,6 +1057,29 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "À une mère, le Prophète ﷺ dit : « Tu as plus de droit sur lui tant que tu ne te remaries pas. » Pour un cas réel, s'adresser à un savant et suivre la loi du pays.",
             "page": "p. NS 85",
             "ref": "Abū Dāwūd 2276"
+          }
+        ]
+      },
+      {
+        "titre": "Avant la naissance, chez Suwayd",
+        "points": [
+          {
+            "t": "Bien choisir son conjoint",
+            "detail": "La religion d'abord : c'est le premier droit de l'enfant à venir.",
+            "page": "p. NS 35-37",
+            "ref": "al-Bukhārī 5090"
+          },
+          {
+            "t": "Invoquer au moment des rapports",
+            "detail": "« Bismillāh. Ô Allah, écarte de nous le diable et écarte-le de ce que Tu nous accordes. »",
+            "page": "p. NS 55",
+            "ref": "al-Bukhārī 141"
+          },
+          {
+            "t": "La droiture des parents protège les enfants",
+            "detail": "Suwayd : la piété des parents profite à leur descendance, comme le mur des deux orphelins dans la sourate al-Kahf.",
+            "page": "p. NS 52-53",
+            "ref": "Sourate al-Kahf 18:82"
           }
         ]
       }
@@ -1315,7 +1379,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 105, 106, 128, 132, 133, 134, 135, 137, 276, 279, 281, 282, 283, 299, 300, 301, 304, 310, 311, 313, 314, 318, 343, 347"
+        "pages": "p. 105, 106, 128, 132, 133, 134, 135, 137, 276, 279, 281, 282, 283, 299, 300, 301, 304, 310, 311, 313, 314, 318, 343, 347, 349, 381, 382, 383, 386, 402"
       }
     ],
     "sermons": [
@@ -1475,6 +1539,47 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "« Ô Abū ʿUmayr, qu'a fait le petit oiseau ? » : le Prophète ﷺ jouait avec un tout-petit.",
             "page": "p. NS 281-283, 313-314",
             "ref": "al-Bukhārī 6203"
+          }
+        ]
+      },
+      {
+        "titre": "La santé et l'hygiène, chez Suwayd",
+        "points": [
+          {
+            "t": "L'habituer à se nettoyer les dents",
+            "detail": "Le Prophète ﷺ frottait ses dents au siwāk en se levant la nuit ; l'enfant peut utiliser ce qui nettoie.",
+            "page": "p. NS 381-382",
+            "ref": "al-Bukhārī 245"
+          },
+          {
+            "t": "Les ongles et la propreté",
+            "detail": "Couper les ongles fait partie de la nature saine.",
+            "page": "p. NS 382",
+            "ref": "al-Bukhārī 5889"
+          },
+          {
+            "t": "Boire calmement",
+            "detail": "En plusieurs fois, sans souffler dans le récipient.",
+            "page": "p. NS 383",
+            "ref": "al-Bukhārī 153"
+          },
+          {
+            "t": "Dormir sur le côté droit avec une invocation",
+            "detail": "Lui apprendre l'invocation du coucher.",
+            "page": "p. NS 383, 402",
+            "ref": "al-Bukhārī 247"
+          },
+          {
+            "t": "Le protéger par l'invocation",
+            "detail": "Le Prophète ﷺ disait sur al-Ḥasan et al-Ḥusayn : « Je vous place sous la protection des paroles parfaites d'Allah… »",
+            "page": "p. NS 386",
+            "ref": "al-Bukhārī 3371"
+          },
+          {
+            "t": "Le garder à la maison à la tombée de la nuit",
+            "detail": "C'est l'ordre du Prophète ﷺ, le temps qu'une heure de la nuit soit passée.",
+            "page": "p. NS 349",
+            "ref": "al-Bukhārī 3304"
           }
         ]
       }
@@ -1742,7 +1847,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 90, 122, 128, 129, 130, 134, 137, 138, 139, 145, 150, 161, 162, 167, 168, 169, 193, 232, 233, 234, 235, 236, 237, 238, 253, 254, 255, 256, 257, 258, 261, 262, 263, 265, 266, 267, 268, 269, 270, 275, 277, 278, 295, 296, 297, 298, 299, 305, 306"
+        "pages": "p. 90, 122, 128, 129, 130, 134, 137, 138, 139, 145, 150, 161, 162, 167, 168, 169, 193, 232, 233, 234, 235, 236, 237, 238, 253, 254, 255, 256, 257, 258, 261, 262, 263, 265, 266, 267, 268, 269, 270, 275, 277, 278, 295, 296, 297, 298, 299, 305, 306, 347, 348, 349, 350, 351, 353, 354, 355, 356, 360, 361, 362, 370, 371, 372, 380, 387, 388, 389, 390, 391, 392, 393, 394"
       }
     ],
     "sermons": [
@@ -1975,6 +2080,50 @@ export const FICHES_ENFANTS: Fiche[] = [
             "t": "Un cœur sans rancune",
             "detail": "Suwayd : apprendre à pardonner, matin et soir, et à ne pas garder de tromperie envers les autres.",
             "page": "p. NS 306"
+          }
+        ]
+      },
+      {
+        "titre": "Le corps, le savoir et la maladie, chez Suwayd",
+        "points": [
+          {
+            "t": "Laisser jouer",
+            "detail": "Le jeu développe le corps, l'esprit et la vie avec les autres ; choisir de bons compagnons de jeu.",
+            "page": "p. NS 347-351"
+          },
+          {
+            "t": "Ne jamais faire souffrir un animal",
+            "detail": "Le Prophète ﷺ a interdit de prendre une bête pour cible.",
+            "page": "p. NS 348",
+            "ref": "al-Bukhārī 5513"
+          },
+          {
+            "t": "Rendre le savoir facile",
+            "detail": "« Facilitez et ne rendez pas difficile, annoncez la bonne nouvelle et ne faites pas fuir. »",
+            "page": "p. NS 353-356",
+            "ref": "al-Bukhārī 69"
+          },
+          {
+            "t": "Choisir un bon enseignant",
+            "detail": "Suwayd : l'enfant prend de son maître ses manières autant que son savoir.",
+            "page": "p. NS 360-362"
+          },
+          {
+            "t": "Une petite bibliothèque à la maison",
+            "detail": "Des livres utiles, choisis selon son âge et ses goûts.",
+            "page": "p. NS 370-372"
+          },
+          {
+            "t": "Soigner et faire soigner",
+            "detail": "Consulter vite : « Allah n'a pas fait descendre de maladie sans faire descendre son remède. » La ruqya avec le Coran, jamais d'amulettes.",
+            "page": "p. NS 380, 387-394",
+            "ref": "al-Bukhārī 5678 ; Abū Dāwūd 3883"
+          },
+          {
+            "t": "Visiter l'enfant malade",
+            "detail": "Le Prophète ﷺ rendit visite à un jeune garçon malade.",
+            "page": "p. NS 388",
+            "ref": "al-Bukhārī 1356"
           }
         ]
       }
@@ -2217,7 +2366,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 191, 192, 193, 194, 243, 244, 245, 272, 280, 295, 344, 345"
+        "pages": "p. 191, 192, 193, 194, 243, 244, 245, 272, 280, 295, 344, 345, 396, 397, 398, 399, 400, 401, 404, 405, 406, 408"
       }
     ],
     "sermons": [
@@ -2328,6 +2477,40 @@ export const FICHES_ENFANTS: Fiche[] = [
             "t": "Le témoigner par l'exemple",
             "detail": "Suwayd : la fermeté dans la foi s'apprend par les récits et par la conduite des parents.",
             "page": "p. NS 243"
+          }
+        ]
+      },
+      {
+        "titre": "La pudeur et la puberté, chez Suwayd",
+        "points": [
+          {
+            "t": "Demander la permission avant d'entrer",
+            "detail": "Aux trois moments intimes, puis toujours à la puberté.",
+            "page": "p. NS 396-398",
+            "ref": "Sourate an-Nūr 24:58-59"
+          },
+          {
+            "t": "Apprendre à baisser le regard",
+            "detail": "Le Prophète ﷺ détourna doucement le visage d'al-Faḍl, sans le gronder.",
+            "page": "p. NS 399-400",
+            "ref": "al-Bukhārī 6228"
+          },
+          {
+            "t": "Séparer les lits",
+            "detail": "À partir de dix ans.",
+            "page": "p. NS 400-401",
+            "ref": "Abū Dāwūd 495"
+          },
+          {
+            "t": "Lui expliquer la purification avant la puberté",
+            "detail": "Les signes de la puberté et le ghusl, calmement, par les parents eux-mêmes.",
+            "page": "p. NS 404, 408"
+          },
+          {
+            "t": "En parler franchement et sans violence",
+            "detail": "Au jeune qui demandait la permission de fornication, le Prophète ﷺ parla avec douceur puis invoqua pour lui.",
+            "page": "p. NS 405-406",
+            "ref": "Aḥmad (ṣaḥīḥ, al-Albānī)"
           }
         ]
       }
@@ -2560,7 +2743,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 131, 135, 157, 158, 159, 160, 170"
+        "pages": "p. 131, 135, 157, 158, 159, 160, 170, 366, 367, 368, 369, 370, 371"
       }
     ],
     "sermons": [
@@ -2646,6 +2829,27 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "Elle est citée juste après le fait d'associer à Allah.",
             "page": "p. NS 170",
             "ref": "al-Bukhārī 5976"
+          }
+        ]
+      },
+      {
+        "titre": "Le savoir et les langues, chez Suwayd",
+        "points": [
+          {
+            "t": "L'arabe d'abord",
+            "detail": "La langue du Coran ouvre les autres sciences.",
+            "page": "p. NS 366-369"
+          },
+          {
+            "t": "Une langue étrangère utile",
+            "detail": "Zayd ibn Thābit apprit l'écriture des juifs à la demande du Prophète ﷺ.",
+            "page": "p. NS 369-370",
+            "ref": "Abū Dāwūd 3645"
+          },
+          {
+            "t": "Suivre ses penchants",
+            "detail": "Suwayd : orienter l'enfant selon ses capacités et ses goûts.",
+            "page": "p. NS 370-371"
           }
         ]
       }
