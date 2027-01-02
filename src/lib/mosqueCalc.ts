@@ -50,12 +50,13 @@ const method = (
  * France : aucune méthode commune, chaque mosquée choisit ses angles. Valeurs
  * mesurées sur les calendriers 2026 des trois mosquées de l'app (Dhuhr +5 et
  * Maghrib +3 chez les trois) ; la méthode UOIF (12°) annonçait le Fajr 15 à
- * 39 min plus tard que ces mosquées. Île-de-France : réglages de la mosquée
- * d'Orly, confirmés à 1 min près pour le Fajr par une mosquée voisine.
+ * 39 min plus tard que ces mosquées. Île-de-France, Fajr : sur cinq mosquées
+ * relevées le 01/01/2027, de 12,5° à 18° (06:48 à 07:21) ; 16° est au milieu et
+ * limite le plus grand écart. Seul le réglage de la mosquée donne l'heure exacte.
  */
 const FRANCE = method(16, 15, { Dhuhr: 5, Maghrib: 3 });
 const FRENCH_REGIONS = [
-  { latitude: 48.748, longitude: 2.393, method: method(18, 17, { Dhuhr: 5, Maghrib: 4 }) },
+  { latitude: 48.748, longitude: 2.393, method: method(16, 17, { Dhuhr: 5, Maghrib: 4 }) },
   { latitude: 45.766, longitude: 4.88, method: method(14, 14, { Dhuhr: 6, Maghrib: 3 }) },
 ];
 const REGION_KM = 60;
@@ -379,28 +380,71 @@ export interface FoundPlace {
   place: string;
 }
 
-/** Recherche d'une ville (Open-Meteo, API publique sans clé). Lève si injoignable. */
-export async function searchPlaces(city: string): Promise<FoundPlace[]> {
-  const params = new URLSearchParams({ name: city.trim(), language: "fr", count: "5" });
+/** Minuscules, sans accents ni tirets : pour comparer deux noms de villes. */
+export const plainName = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+
+/** Nombre de fautes entre ce qui est tapé et le début d'un nom. */
+function typos(typed: string, name: string): number {
+  let row = Array.from({ length: name.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= typed.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= name.length; j++) {
+      const swap = typed[i - 1] === name[j - 1] ? 0 : 1;
+      next[j] = Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + swap);
+    }
+    row = next;
+  }
+  return Math.min(...row);
+}
+
+interface GeoResult {
+  name: string;
+  latitude: number;
+  longitude: number;
+  timezone?: string;
+  admin1?: string;
+  admin2?: string;
+  country?: string;
+}
+
+async function geocode(name: string, count: number): Promise<GeoResult[]> {
+  const params = new URLSearchParams({ name, language: "fr", count: String(count) });
   const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?${params}`);
   if (!res.ok) throw new Error(`geocoding ${res.status}`);
-  const json = (await res.json()) as {
-    results?: {
-      name: string;
-      latitude: number;
-      longitude: number;
-      timezone?: string;
-      admin1?: string;
-      admin2?: string;
-      country?: string;
-    }[];
-  };
+  return ((await res.json()) as { results?: GeoResult[] }).results ?? [];
+}
+
+/**
+ * Recherche d'une ville (Open-Meteo, API publique sans clé), dès le début du
+ * nom et avec une petite tolérance aux fautes. Lève si injoignable.
+ */
+export async function searchPlaces(city: string): Promise<FoundPlace[]> {
+  const typed = city.trim();
+  let results = await geocode(typed, 20);
+  // Rien (« les clays sou ») : on repart du début du nom et on garde les proches.
+  const wanted = plainName(typed);
+  for (const length of [7, 5]) {
+    if (results.length || wanted.length <= length) break;
+    const wide = await geocode(typed.slice(0, length).trim(), 100);
+    results = wide
+      .map((r) => ({ r, n: typos(wanted, plainName(r.name)) }))
+      .filter((x) => x.n <= 2)
+      .sort((a, b) => a.n - b.n)
+      .map((x) => x.r);
+  }
   // Villes homonymes : d'abord celles du fuseau du téléphone (ex. Saint-Denis
   // en France avant La Réunion).
   const here = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  return (json.results ?? [])
+  return results
     .filter((r) => r.timezone)
     .sort((a, b) => Number(b.timezone === here) - Number(a.timezone === here))
+    .slice(0, 5)
     .map((r) => ({
       latitude: r.latitude,
       longitude: r.longitude,

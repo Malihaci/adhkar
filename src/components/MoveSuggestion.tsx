@@ -203,7 +203,7 @@ export function MoveSuggestion({ invite = false }: { invite?: boolean }) {
               className={choice}
               onClick={() => {
                 decline();
-                void navigate({ to: "/parametres", search: { section: "horaires" } });
+                void navigate({ to: "/parametres", search: { section: "horaires", vue: "ajouter" } });
               }}
             >
               <Plus className="size-5 shrink-0 text-primary" /> Ajouter une mosquée d'ici

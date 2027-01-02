@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { Building2, ChevronRight, Clock, MapPin } from "lucide-react";
+import { Building2, ChevronDown, Clock, MapPin, Plus } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { MoveSuggestion } from "@/components/MoveSuggestion";
 import {
@@ -13,13 +13,17 @@ import {
   isCalibrationOld,
   usePrayerTimings,
 } from "@/lib/prayerTimes";
+import { adoptKnownMosque } from "@/lib/myMosques";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/horaires")({
   head: () => ({
     meta: [
       { title: "Horaires de prière" },
-      { name: "description", content: "Fajr, Dhuhr, ʿAsr, Maghrib, ʿIshāʾ et la prochaine prière." },
+      {
+        name: "description",
+        content: "Fajr, Dhuhr, ʿAsr, Maghrib, ʿIshāʾ et la prochaine prière.",
+      },
     ],
   }),
   component: HorairesPage,
@@ -37,6 +41,7 @@ function HorairesPage() {
   const { settings, timings, isPending, isError, mosqueKind } = usePrayerTimings();
   const [now, setNow] = useState(() => new Date());
 
+  useEffect(() => void adoptKnownMosque(), []);
   useEffect(() => {
     // Toutes les 15 s : le compte à rebours reste fluide et bascule sur la
     // prière suivante sans jamais rester bloqué (§ "jamais dans 0 min").
@@ -52,9 +57,9 @@ function HorairesPage() {
   const mosqueMissing = settings.source === "mosque" && !!settings.mosqueName && !mosqueKind;
   const needsCalibration =
     mosqueKind === "calc" ||
-    mosqueKind === "derived" ||
     (!!mosqueKind &&
       mosqueKind !== "calendar" &&
+      mosqueKind !== "derived" &&
       isCalibrationOld(
         mosqueKind === "calibrated" || (mosqueKind === "shared" && !settings.mosqueCorrection)
           ? settings.mosqueCalc
@@ -86,19 +91,32 @@ function HorairesPage() {
             </span>
             <span className="block text-sm text-muted-foreground">
               {showMosque
-                ? settings.mosqueCity
+                ? [settings.mosqueCity, mosqueKind === "calc" && "heures estimées"]
+                    .filter(Boolean)
+                    .join(" · ")
                 : mosqueMissing
-                  ? `Horaires calculés : pas de calendrier à jour pour ${settings.mosqueName}`
-                  : "Horaires calculés · Choisir ma mosquée"}
+                  ? `Heures estimées : pas d'heures pour ${settings.mosqueName}`
+                  : "Heures estimées"}
             </span>
-            {needsCalibration && (
-              <span className="mt-1 block text-sm font-medium text-primary">
-                Régler sur les horaires de la mosquée
-              </span>
-            )}
           </span>
-          <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+          <ChevronDown aria-label="Changer" className="size-6 shrink-0 text-primary" />
         </Link>
+
+        {!isPending && (!showMosque || needsCalibration) && (
+          <Link
+            to="/parametres"
+            search={{ section: "horaires", vue: showMosque ? "heures" : "ajouter" }}
+            className="flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 text-center text-base font-semibold text-primary-foreground"
+          >
+            {showMosque ? (
+              "Mettre les heures de ma mosquée"
+            ) : (
+              <>
+                <Plus className="size-5" /> Ajouter ma mosquée
+              </>
+            )}
+          </Link>
+        )}
 
         {isPending ? (
           <div className="surface-card p-8 text-center text-sm text-muted-foreground">

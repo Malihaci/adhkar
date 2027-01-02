@@ -1,263 +1,240 @@
-import { useEffect, useRef, useState } from "react";
-import { Navigation, Search } from "lucide-react";
-import { defaultMosqueCalc, searchPlaces, type FoundPlace } from "@/lib/mosqueCalc";
-import { nearbyMosques, type Position, type SavedMosque } from "@/lib/myMosques";
-import { fetchMosquesAround, type OsmMosque } from "@/lib/osmMosques";
-import { isPresetMosque, type PrayerSettings } from "@/lib/prayerTimes";
-import { fetchReports, mosqueKey } from "@/lib/sharedTimes";
+import { useEffect, useState } from "react";
+import { defaultMosqueCalc } from "@/lib/mosqueCalc";
+import {
+  distanceKm,
+  findKnownMosque,
+  getKnownMosques,
+  getMyMosques,
+  mosqueTimesToday,
+  sameMosque,
+  type Position,
+  type SavedMosque,
+} from "@/lib/myMosques";
+import { fetchMosquesAround } from "@/lib/osmMosques";
+import { PRAYER_LABELS, makeMosqueId, type PrayerTimings } from "@/lib/prayerTimes";
+import { fetchReports, mosqueKey, pickReport } from "@/lib/sharedTimes";
 
-interface Result {
-  title: string;
-  timeZone: string;
-  city?: string;
-  ready: ReturnType<typeof nearbyMosques>;
-  mosques: OsmMosque[];
+/** `label` : ce qui a été cherché, si ce n'est pas une ville. */
+export type Around = Position & { city?: string; label?: string; timeZone?: string };
+
+interface Card {
+  mosque: SavedMosque;
+  km: number;
+  /** Heures données par la mosquée ou un fidèle ; absentes : à recopier. */
+  times?: PrayerTimings;
 }
 
+const KEYS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"] as const;
+const FIRST = 8;
+const NEAR_KM = 12;
 const distance = (km: number) =>
   km < 1 ? `${Math.max(1, Math.round(km * 10)) * 100} m` : `${km.toFixed(1).replace(".", ",")} km`;
+const zoneOf = (a: Around) => a.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-/** Mosquées autour de soi ou d'une ville : on touche la sienne pour l'ajouter. */
+/** Applique les heures déjà données par d'autres fidèles, s'il y en a. */
+async function withShared(cards: Card[]): Promise<Card[]> {
+  const missing = cards.filter((c) => !c.times && c.mosque.calc);
+  if (!missing.length) return cards;
+  const keys = await Promise.all(missing.map((c) => mosqueKey({ ...c.mosque, ...at(c.mosque) })));
+  const reports = await fetchReports(keys);
+  return cards.map((c) => {
+    const i = missing.indexOf(c);
+    const calc = c.mosque.calc;
+    const pick = i >= 0 && calc ? pickReport(reports[keys[i]] ?? [], calc) : null;
+    if (!pick || !calc) return c;
+    const shared = { ...pick.calc, place: calc.place, shared: pick.agree };
+    return { ...c, mosque: { ...c.mosque, calc: shared }, times: pick.today };
+  });
+}
+const at = (m: SavedMosque) => ({
+  latitude: m.calc?.latitude ?? 0,
+  longitude: m.calc?.longitude ?? 0,
+});
+
+/** Mosquées proches d'un lieu : on touche la sienne, ou on écrit son nom. */
 export function NearbyMosques({
-  settings,
+  school,
   around,
-  listOnly = false,
   onPick,
 }: {
-  settings: PrayerSettings;
-  /** Position qui vient d'être obtenue : la recherche part aussitôt. */
-  around?: (Position & { city?: string; timeZone?: string }) | null;
-  /** Sans les champs de recherche : la ville est déjà choisie au-dessus. */
-  listOnly?: boolean;
+  school: 0 | 1;
+  around: Around;
   onPick: (mosque: SavedMosque) => void;
 }) {
-  const [city, setCity] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
-  const [cities, setCities] = useState<FoundPlace[]>([]);
-  const [result, setResult] = useState<Result | null>(null);
-  const [shared, setShared] = useState<Set<string>>(new Set());
+  const [cards, setCards] = useState<Card[]>([]);
+  const [state, setState] = useState<"busy" | "ok" | "failed">("busy");
+  const [all, setAll] = useState(false);
+  const [writing, setWriting] = useState(false);
+  const [name, setName] = useState("");
+  const [attempt, setAttempt] = useState(0);
 
-  const show = async (pos: Position, title: string, timeZone: string, inCity?: string) => {
-    setResult(null);
-    setMessage(null);
-    setBusy(true);
-    // Les mosquées dont on a déjà le calendrier s'affichent même si la recherche échoue.
-    const ready = nearbyMosques(pos, []);
-    try {
-      const mosques = await fetchMosquesAround(pos);
-      setResult({ title, timeZone, city: inCity, ready, mosques });
-      if (!mosques.length && !ready.length) {
-        setMessage("Aucune mosquée trouvée ici : ajoutez la vôtre à la main plus bas.");
-      }
-      void markShared(mosques);
-    } catch {
-      setResult({ title, timeZone, city: inCity, ready, mosques: [] });
-      setMessage("Liste indisponible pour le moment : réessayez, ou ajoutez la mosquée à la main.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const markShared = async (mosques: OsmMosque[]) => {
-    try {
-      const keys = await Promise.all(mosques.map((m) => mosqueKey(m)));
-      const reports = await fetchReports(keys);
-      setShared(new Set(mosques.filter((_, i) => reports[keys[i]]?.length).map((m) => m.id)));
-    } catch {
-      /* simple indication : sans elle, la liste reste utilisable */
-    }
-  };
-
-  const showAround = (pos: NonNullable<typeof around>) =>
-    show(
-      pos,
-      pos.city ?? "Autour de vous",
-      pos.timeZone ?? Intl.DateTimeFormat().resolvedOptions().timeZone,
-      pos.city,
-    );
-  const latestShowAround = useRef(showAround);
-  latestShowAround.current = showAround;
   useEffect(() => {
-    if (!around) return;
-    setCities([]);
-    void latestShowAround.current(around);
-  }, [around]);
+    let active = true;
+    const byKm = (list: Card[]) => [...list].sort((a, b) => a.km - b.km);
+    setCards([]);
+    setAll(false);
+    setWriting(false);
+    setState("busy");
+    void (async () => {
+      const mine = getMyMosques();
+      const known = getKnownMosques().filter((k) => distanceKm(around, k) <= NEAR_KM);
+      const ready = await Promise.all(
+        known.map(async (k) => {
+          const mosque = mine.find((m) => m.id === k.id) ?? k;
+          const times = (await mosqueTimesToday(mosque)) ?? undefined;
+          return { mosque, km: distanceKm(around, k), times };
+        }),
+      );
+      if (!active) return;
+      setCards(byKm(ready));
+      try {
+        const found = (await fetchMosquesAround(around)).filter(
+          (m) => !known.some((k) => sameMosque(m, k)),
+        );
+        const list = await Promise.all(
+          found.map(async (m): Promise<Card> => {
+            const saved = mine.find((x) => x.id === m.id);
+            const mosque = saved ?? {
+              id: m.id,
+              name: m.name,
+              city: m.city,
+              calc: defaultMosqueCalc(
+                {
+                  latitude: m.latitude,
+                  longitude: m.longitude,
+                  timeZone: zoneOf(around),
+                  place: [m.street, m.city].filter(Boolean).join(", ") || m.name,
+                },
+                school,
+              ),
+            };
+            const times = saved && ((await mosqueTimesToday(saved)) ?? undefined);
+            return { mosque, km: m.km, times };
+          }),
+        );
+        if (!active) return;
+        const merged = byKm([...ready, ...list]);
+        setCards(merged);
+        setState("ok");
+        // Hors ligne ou partage indisponible : la liste reste utilisable.
+        const shared = await withShared(merged).catch(() => merged);
+        if (active) setCards(shared);
+      } catch {
+        if (active) setState("failed");
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [around, school, attempt]);
 
-  const aroundMe = () => {
-    setCities([]);
-    if (!navigator.geolocation) {
-      setMessage("Localisation non disponible sur cet appareil.");
-      return;
-    }
-    setBusy(true);
-    setMessage(null);
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => void showAround({ latitude: coords.latitude, longitude: coords.longitude }),
-      () => {
-        setBusy(false);
-        setMessage("Position indisponible : autorisez la localisation, ou cherchez par ville.");
+  const addByName = () => {
+    const typed = name.trim();
+    if (!typed) return;
+    onPick(
+      findKnownMosque(typed, around.city) ?? {
+        id: makeMosqueId(typed, around.city ?? `${around.latitude},${around.longitude}`),
+        name: typed,
+        city: around.city,
+        calc: defaultMosqueCalc(
+          {
+            latitude: around.latitude,
+            longitude: around.longitude,
+            timeZone: zoneOf(around),
+            place: around.city,
+          },
+          school,
+        ),
       },
-      { timeout: 15_000, maximumAge: 5 * 60_000 },
     );
   };
-
-  const showCity = (p: FoundPlace) => void show(p, p.place, p.timeZone, p.place.split(",")[0]);
-
-  const searchCity = async () => {
-    setBusy(true);
-    setMessage(null);
-    setResult(null);
-    try {
-      const found = await searchPlaces(city);
-      setCities(found);
-      if (found.length) showCity(found[0]);
-      else {
-        setBusy(false);
-        setMessage("Ville introuvable : vérifiez son nom.");
-      }
-    } catch {
-      setBusy(false);
-      setMessage("Recherche impossible : vérifiez la connexion, puis réessayez.");
-    }
-  };
-
-  const row =
-    "flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-border bg-background px-3 py-2.5 text-left text-xs";
-
-  if (listOnly && !busy && !message && !result) return null;
 
   return (
-    <div className="space-y-2">
-      {!listOnly && (
-        <>
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Trouver ma mosquée
-          </p>
-          <button
-            onClick={aroundMe}
-            disabled={busy}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground disabled:opacity-50"
-          >
-            <Navigation className="size-4" /> Autour de moi
-          </button>
-          <form
-            className="flex gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (city.trim()) void searchCity();
-            }}
-          >
-            <input
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-              placeholder="Ou dans une ville"
-              aria-label="Chercher les mosquées d'une ville"
-              className="h-11 min-w-0 flex-1 rounded-xl border border-border bg-background px-3 text-sm"
-            />
-            <button
-              disabled={busy || !city.trim()}
-              aria-label="Chercher"
-              className="grid size-11 shrink-0 place-items-center rounded-xl border border-primary/40 text-primary disabled:opacity-40"
-            >
-              <Search className="size-4" />
-            </button>
-          </form>
-        </>
+    <div className="space-y-3">
+      <p className="text-base font-semibold text-foreground">
+        {(around.label ?? around.city)
+          ? `Près de ${around.label ?? around.city}`
+          : "Autour de vous"}
+      </p>
+      {cards.slice(0, all ? undefined : FIRST).map(({ mosque, km, times }) => (
+        <button
+          key={mosque.id}
+          onClick={() => onPick(mosque)}
+          className="block w-full rounded-2xl border border-border bg-background p-4 text-left active:bg-primary/5"
+        >
+          <span className="block text-base font-semibold text-foreground">{mosque.name}</span>
+          <span className="block text-sm text-muted-foreground">
+            {[mosque.city, distance(km)].filter(Boolean).join(" · ")}
+          </span>
+          {times && (
+            <span className="mt-2 flex justify-between text-base font-semibold tabular-nums text-primary">
+              {KEYS.map((k) => (
+                <span key={k} aria-label={`${PRAYER_LABELS[k]} ${times[k]}`}>
+                  {times[k]}
+                </span>
+              ))}
+            </span>
+          )}
+        </button>
+      ))}
+      {!all && cards.length > FIRST && (
+        <button
+          onClick={() => setAll(true)}
+          className="h-12 w-full text-base font-semibold text-primary"
+        >
+          Voir plus de mosquées
+        </button>
       )}
-
-      {busy && (
-        <p role="status" className="text-xs text-muted-foreground">
+      {state === "busy" && (
+        <p role="status" className="text-base text-muted-foreground">
           Recherche des mosquées…
         </p>
       )}
-      {message && (
-        <p role="status" className="text-xs text-foreground">
-          {message}
-        </p>
+      {state === "failed" && (
+        <button
+          onClick={() => setAttempt((n) => n + 1)}
+          className="min-h-12 w-full rounded-2xl border border-primary/40 px-3 text-base font-semibold text-primary"
+        >
+          La liste n'a pas chargé. Réessayer
+        </button>
       )}
-
-      {cities.length > 1 && !busy && (
-        <details className="text-xs text-muted-foreground">
-          <summary className="min-h-8 cursor-pointer">Ce n'est pas la bonne ville ?</summary>
-          <div className="space-y-1.5 pt-1">
-            {cities.map((p) => (
-              <button
-                key={`${p.latitude},${p.longitude}`}
-                onClick={() => showCity(p)}
-                className={row}
-              >
-                {p.place}
-              </button>
-            ))}
-          </div>
-        </details>
-      )}
-
-      {result && (
-        <>
-          <p className="text-xs font-semibold text-foreground">
-            {result.title} : touchez votre mosquée
-          </p>
-          <div className="max-h-80 space-y-1.5 overflow-y-auto">
-            {result.ready
-              .filter(({ mosque }) => isPresetMosque(mosque.id))
-              .map(({ mosque }) => (
-                <button key={mosque.id} onClick={() => onPick(mosque)} className={row}>
-                  <span>
-                    <span className="block font-semibold text-foreground">{mosque.name}</span>
-                    <span className="text-muted-foreground">{mosque.city}</span>
-                  </span>
-                  <span className="shrink-0 text-primary">Calendrier disponible</span>
-                </button>
-              ))}
-            {result.mosques.map((m) => {
-              const mosqueCity = m.city ?? result.city;
-              return (
-                <button
-                  key={m.id}
-                  className={row}
-                  onClick={() =>
-                    onPick({
-                      id: m.id,
-                      name: m.name,
-                      city: mosqueCity,
-                      calc: defaultMosqueCalc(
-                        {
-                          latitude: m.latitude,
-                          longitude: m.longitude,
-                          timeZone: result.timeZone,
-                          place: [m.street, mosqueCity].filter(Boolean).join(", ") || m.name,
-                        },
-                        settings.school,
-                      ),
-                    })
-                  }
-                >
-                  <span className="min-w-0">
-                    <span className="block font-semibold text-foreground">{m.name}</span>
-                    <span className="text-muted-foreground">
-                      {[m.street, mosqueCity].filter(Boolean).join(", ")}
-                    </span>
-                  </span>
-                  <span className="shrink-0 text-right text-muted-foreground">
-                    {distance(m.km)}
-                    {shared.has(m.id) && (
-                      <span className="block text-primary">Horaires partagés</span>
-                    )}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </>
-      )}
-      <p className="text-[11px] text-muted-foreground">
-        Mosquées : ©{" "}
+      {state !== "busy" &&
+        (writing ? (
+          <form
+            className="space-y-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              addByName();
+            }}
+          >
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              autoFocus
+              aria-label="Nom de la mosquée"
+              placeholder="Nom de la mosquée"
+              className="h-14 w-full rounded-2xl border border-border bg-background px-4 text-base"
+            />
+            <button
+              disabled={!name.trim()}
+              className="h-14 w-full rounded-2xl bg-primary text-lg font-semibold text-primary-foreground disabled:opacity-40"
+            >
+              Ajouter
+            </button>
+          </form>
+        ) : (
+          <button
+            onClick={() => setWriting(true)}
+            className="min-h-12 w-full text-base font-semibold text-primary"
+          >
+            Ma mosquée n'est pas dans la liste
+          </button>
+        ))}
+      <p className="text-center text-[11px] text-muted-foreground">
+        ©{" "}
         <a href="https://www.openstreetmap.org/copyright" className="underline">
           contributeurs OpenStreetMap
-        </a>{" "}
-        · Villes : Open-Meteo, GeoNames
+        </a>
       </p>
     </div>
   );

@@ -42,6 +42,7 @@ import { Route as VoyageRouteImport } from './routes/voyage'
 import { Route as WirdRouteImport } from './routes/wird'
 import { Route as ApiChallengesRouteImport } from './routes/api.challenges'
 import { Route as ApiMosquesRouteImport } from './routes/api.mosques'
+import { Route as ApiMosquesAroundRouteImport } from './routes/api.mosques-around'
 import { Route as ChallengeIdRouteImport } from './routes/challenge.$id'
 import { Route as CompteurIndexRouteImport } from './routes/compteur.index'
 import { Route as CompteurDhikrIdRouteImport } from './routes/compteur.$dhikrId'
@@ -229,6 +230,11 @@ const ApiMosquesRoute = ApiMosquesRouteImport.update({
   path: '/api/mosques',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMosquesAroundRoute = ApiMosquesAroundRouteImport.update({
+  id: '/api/mosques-around',
+  path: '/api/mosques-around',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChallengeIdRoute = ChallengeIdRouteImport.update({
   id: '/challenge/$id',
   path: '/challenge/$id',
@@ -369,6 +375,7 @@ export interface FileRoutesByFullPath {
   '/wird': typeof WirdRoute
   '/api/challenges': typeof ApiChallengesRouteWithChildren
   '/api/mosques': typeof ApiMosquesRoute
+  '/api/mosques-around': typeof ApiMosquesAroundRoute
   '/challenge/$id': typeof ChallengeIdRoute
   '/compteur/$dhikrId': typeof CompteurDhikrIdRoute
   '/defis/nouveau': typeof DefisNouveauRoute
@@ -425,6 +432,7 @@ export interface FileRoutesByTo {
   '/wird': typeof WirdRoute
   '/api/challenges': typeof ApiChallengesRouteWithChildren
   '/api/mosques': typeof ApiMosquesRoute
+  '/api/mosques-around': typeof ApiMosquesAroundRoute
   '/challenge/$id': typeof ChallengeIdRoute
   '/compteur/$dhikrId': typeof CompteurDhikrIdRoute
   '/defis/nouveau': typeof DefisNouveauRoute
@@ -482,6 +490,7 @@ export interface FileRoutesById {
   '/wird': typeof WirdRoute
   '/api/challenges': typeof ApiChallengesRouteWithChildren
   '/api/mosques': typeof ApiMosquesRoute
+  '/api/mosques-around': typeof ApiMosquesAroundRoute
   '/challenge/$id': typeof ChallengeIdRoute
   '/compteur/$dhikrId': typeof CompteurDhikrIdRoute
   '/defis/nouveau': typeof DefisNouveauRoute
@@ -540,6 +549,7 @@ export interface FileRouteTypes {
     | '/wird'
     | '/api/challenges'
     | '/api/mosques'
+    | '/api/mosques-around'
     | '/challenge/$id'
     | '/compteur/$dhikrId'
     | '/defis/nouveau'
@@ -596,6 +606,7 @@ export interface FileRouteTypes {
     | '/wird'
     | '/api/challenges'
     | '/api/mosques'
+    | '/api/mosques-around'
     | '/challenge/$id'
     | '/compteur/$dhikrId'
     | '/defis/nouveau'
@@ -652,6 +663,7 @@ export interface FileRouteTypes {
     | '/wird'
     | '/api/challenges'
     | '/api/mosques'
+    | '/api/mosques-around'
     | '/challenge/$id'
     | '/compteur/$dhikrId'
     | '/defis/nouveau'
@@ -709,6 +721,7 @@ export interface RootRouteChildren {
   WirdRoute: typeof WirdRoute
   ApiChallengesRoute: typeof ApiChallengesRouteWithChildren
   ApiMosquesRoute: typeof ApiMosquesRoute
+  ApiMosquesAroundRoute: typeof ApiMosquesAroundRoute
   ChallengeIdRoute: typeof ChallengeIdRoute
   CompteurDhikrIdRoute: typeof CompteurDhikrIdRoute
   DefisNouveauRoute: typeof DefisNouveauRoute
@@ -961,6 +974,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiMosquesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mosques-around': {
+      id: '/api/mosques-around'
+      path: '/api/mosques-around'
+      fullPath: '/api/mosques-around'
+      preLoaderRoute: typeof ApiMosquesAroundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/challenge/$id': {
       id: '/challenge/$id'
       path: '/challenge/$id'
@@ -1183,6 +1203,7 @@ const rootRouteChildren: RootRouteChildren = {
   WirdRoute: WirdRoute,
   ApiChallengesRoute: ApiChallengesRouteWithChildren,
   ApiMosquesRoute: ApiMosquesRoute,
+  ApiMosquesAroundRoute: ApiMosquesAroundRoute,
   ChallengeIdRoute: ChallengeIdRoute,
   CompteurDhikrIdRoute: CompteurDhikrIdRoute,
   DefisNouveauRoute: DefisNouveauRoute,

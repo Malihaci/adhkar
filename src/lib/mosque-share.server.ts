@@ -20,6 +20,7 @@ const json = (body: unknown, status = 200) =>
 type Command = (string | number)[];
 const memory = new Map<string, Map<string, string>>();
 const counters = new Map<string, number>();
+const values = new Map<string, string>();
 
 /** Hors production sans Redis : mémoire du processus (tests locaux). */
 function runInMemory([op, key, ...args]: Command): unknown {
@@ -34,6 +35,11 @@ function runInMemory([op, key, ...args]: Command): unknown {
     case "HDEL":
       args.forEach((f) => hash.delete(String(f)));
       return 1;
+    case "GET":
+      return values.get(k) ?? null;
+    case "SET":
+      values.set(k, String(args[0]));
+      return "OK";
     case "INCR":
       counters.set(k, (counters.get(k) ?? 0) + 1);
       return counters.get(k);
@@ -43,7 +49,7 @@ function runInMemory([op, key, ...args]: Command): unknown {
 }
 
 /** `null` : stockage absent en production (réponse 503, rien n'est simulé). */
-async function run(commands: Command[]): Promise<unknown[] | null> {
+export async function run(commands: Command[]): Promise<unknown[] | null> {
   const cfg = redisConfig();
   if (!cfg) {
     return process.env["NODE_ENV"] === "production" ? null : commands.map(runInMemory);
@@ -67,6 +73,21 @@ async function fingerprint(text: string): Promise<string> {
     b.toString(16).padStart(2, "0"),
   ).join("");
 }
+
+/** Compte une demande de cette connexion ; vrai au-delà de `max` dans l'heure. */
+export async function overQuota(request: Request, name: string, max: number): Promise<boolean> {
+  const key = `${name}:${await fingerprint(clientIp(request))}:${Math.floor(Date.now() / 3_600_000)}`;
+  const rows = await run([
+    ["INCR", key],
+    ["EXPIRE", key, 3600],
+  ]);
+  return !!rows && Number(rows[0]) > max;
+}
+
+const clientIp = (request: Request) =>
+  request.headers.get("x-real-ip") ??
+  request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
+  "?";
 
 const unavailable = () => json({ error: "Partage indisponible." }, 503);
 
@@ -144,10 +165,7 @@ export async function handleShare(request: Request): Promise<Response> {
   if ("error" in check) return json({ error: check.error }, 422);
 
   try {
-    const ip =
-      request.headers.get("x-real-ip") ??
-      request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
-      "?";
+    const ip = clientIp(request);
     const quota = `mqrl:${await fingerprint(ip)}:${Math.floor(Date.now() / 3_600_000)}`;
     const first = await run([
       ["INCR", quota],

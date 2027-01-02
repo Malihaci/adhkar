@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { formatCountdown, getNextPrayer, PRAYER_LABELS, usePrayerTimings } from "@/lib/prayerTimes";
+import { adoptKnownMosque } from "@/lib/myMosques";
 
 /**
  * « Prochaine prière » de l'accueil — même source que la page Horaires et les
@@ -11,6 +12,7 @@ export function NextPrayerWidget() {
   const { timings, settings, mosqueKind } = usePrayerTimings();
   const [now, setNow] = useState(() => new Date());
 
+  useEffect(() => void adoptKnownMosque(), []);
   useEffect(() => {
     const id = window.setInterval(() => setNow(new Date()), 15_000);
     return () => window.clearInterval(id);

@@ -1,301 +1,170 @@
-import { useEffect, useState } from "react";
-import { Check, MapPin, Users } from "lucide-react";
-import {
-  calibrateCalendar,
-  calibrateMosque,
-  defaultMosqueCalc,
-  type FoundPlace,
-  type PublishedTimes,
-} from "@/lib/mosqueCalc";
+import { useState } from "react";
+import { Minus, Plus } from "lucide-react";
+import { calibrateCalendar, calibrateMosque, type PublishedTimes } from "@/lib/mosqueCalc";
 import { mosquePlace } from "@/lib/myMosques";
 import {
   PRAYER_LABELS,
   getCorrection,
   getMosqueCalendar,
-  isCalibrationOld,
   resolveBaseTimings,
   resolveMosqueTimings,
   todayISO,
   type PrayerKey,
   type PrayerSettings,
 } from "@/lib/prayerTimes";
-import {
-  fetchReports,
-  mosqueKey,
-  pickReport,
-  shareReport,
-  type SharedPick,
-} from "@/lib/sharedTimes";
-import { cn } from "@/lib/utils";
+import { mosqueKey, shareReport } from "@/lib/sharedTimes";
 
-const INPUT_KEYS: PrayerKey[] = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
-const SHOWN_KEYS: PrayerKey[] = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+const KEYS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"] as const;
 
-/** Réglage à partir des horaires d'un jour : calendrier corrigé, ou calcul calé. */
+const minutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
+function shift(hhmm: string, by: number): string {
+  const m = (minutes(hhmm) + by + 1440) % 1440;
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}
+
+/** Réglage à partir des heures d'un jour : calendrier corrigé, ou calcul calé. */
 function settingsFor(
   settings: PrayerSettings,
   date: string,
   times: PublishedTimes,
   ishaFixed: boolean,
-  shared?: number,
 ): { patch: Partial<PrayerSettings> } | { error: string } {
   const base = resolveBaseTimings(settings, getMosqueCalendar(), date);
   if (base && (base.kind === "calendar" || base.kind === "derived")) {
     const r = calibrateCalendar(base.timings, date, times, ishaFixed);
-    return "error" in r ? r : { patch: { mosqueCorrection: { ...r.correction, shared } } };
+    return "error" in r ? r : { patch: { mosqueCorrection: r.correction } };
   }
   if (!settings.mosqueCalc) return { error: "Lieu de la mosquée inconnu." };
   const r = calibrateMosque(settings.mosqueCalc, date, times, ishaFixed);
-  return "error" in r ? r : { patch: { mosqueCalc: { ...r.calc, shared } } };
+  return "error" in r ? r : { patch: { mosqueCalc: r.calc } };
 }
 
-/**
- * Régler une mosquée sur ses vrais horaires : reprendre ceux partagés par
- * d'autres, ou recopier ceux du jour (et les partager si on le souhaite).
- */
+/** Les 5 heures du jour à recopier, déjà remplies ; les jours suivants s'en déduisent. */
 export function MosqueCalibration({
   settings,
-  places,
-  onChange,
+  onSave,
+  onLater,
 }: {
   settings: PrayerSettings;
-  places: FoundPlace[];
-  onChange: (patch: Partial<PrayerSettings>) => void;
+  onSave: (patch: Partial<PrayerSettings>) => void;
+  onLater: () => void;
 }) {
-  // Seulement les heures modifiées : les autres cases montrent celles de l'app.
   const [edited, setEdited] = useState<Partial<Record<PrayerKey, string>>>({});
-  const [fixedChoice, setIshaFixed] = useState<boolean | null>(null);
-  const [compared, setCompared] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [status, setStatus] = useState<string | null>(null);
-  const [shared, setShared] = useState<SharedPick | null>(null);
-
   const today = todayISO();
-  const calc = settings.mosqueCalc;
-  const place = mosquePlace(settings);
   const current = resolveMosqueTimings(settings, getMosqueCalendar(), today);
-  const base = resolveBaseTimings(settings, getMosqueCalendar(), today);
-  const tuned =
-    base && (base.kind === "calendar" || base.kind === "derived")
-      ? getCorrection(settings, base.kind)
-      : calc;
-  // Ouvert d'office pour une mosquée pas encore réglée ; ne se referme pas seul.
-  const [open, setOpen] = useState(current?.kind === "calc");
-  const times = Object.fromEntries(
-    INPUT_KEYS.map((k) => [k, edited[k] ?? current?.timings[k] ?? ""]),
-  ) as Record<PrayerKey, string>;
-  const ishaFixed = fixedChoice ?? !!tuned?.ishaFixed;
-  const ready = INPUT_KEYS.every((k) => k === "Sunrise" || times[k]);
-
-  const { mosqueId, mosqueName, mosqueCity } = settings;
-  const latitude = place?.latitude;
-  const longitude = place?.longitude;
-  const timeZone = place?.timeZone;
-  useEffect(() => {
-    let active = true;
-    setShared(null);
-    if (!mosqueId || !mosqueName || latitude == null || longitude == null || !timeZone) return;
-    const at = { latitude, longitude, timeZone };
-    void (async () => {
-      try {
-        const key = await mosqueKey({ id: mosqueId, name: mosqueName, city: mosqueCity, ...at });
-        const reports = (await fetchReports([key]))[key] ?? [];
-        if (active) setShared(pickReport(reports, at));
-      } catch {
-        /* hors ligne ou partage indisponible : on peut toujours recopier */
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, [mosqueId, mosqueName, mosqueCity, latitude, longitude, timeZone]);
-
   if (!current) return null;
 
-  const calibrate = async (share: boolean) => {
-    const published = { ...times, Sunrise: times.Sunrise || undefined };
-    const result = settingsFor(settings, today, published, ishaFixed);
-    setStatus(null);
+  const times = { ...current.timings, ...edited };
+  const set = (k: PrayerKey, v: string) => setEdited((t) => ({ ...t, [k]: v }));
+
+  const save = () => {
+    const published: PublishedTimes = {
+      Fajr: times.Fajr,
+      Dhuhr: times.Dhuhr,
+      Asr: times.Asr,
+      Maghrib: times.Maghrib,
+      Isha: times.Isha,
+    };
+    // Heure ronde (19:00, 19:30…) : ʿIshāʾ à heure fixe l'hiver, jamais avant le calcul.
+    const wasFixed =
+      (current.kind === "calibrated" || current.kind === "shared"
+        ? settings.mosqueCalc
+        : getCorrection(settings, "derived")
+      )?.ishaFixed === times.Isha;
+    const round = wasFixed || minutes(times.Isha) % 15 === 0;
+    let fixed = round;
+    let result = settingsFor(settings, today, published, fixed);
+    if (round && "error" in result) {
+      fixed = false;
+      result = settingsFor(settings, today, published, fixed);
+    }
     if ("error" in result) {
       setError(result.error);
       return;
     }
-    setError(null);
-    setEdited({});
-    setIshaFixed(null);
-    setCompared(false);
-    onChange(result.patch);
-    if (!share || !place || !mosqueId || !mosqueName) {
-      setStatus("Horaires réglés.");
-      return;
+    // Des heures estimées, laissées telles quelles, n'apprennent rien aux autres.
+    const place = mosquePlace(settings);
+    const { mosqueId: id, mosqueName: name, mosqueCity: city } = settings;
+    const changed = KEYS.some((k) => times[k] !== current.timings[k]);
+    if (changed && place && id && name) {
+      const at = { latitude: place.latitude, longitude: place.longitude };
+      void mosqueKey({ id, name, city, ...at })
+        .then((key) => shareReport(key, place, { date: today, times: published, ishaFixed: fixed }))
+        .catch(() => false);
     }
-    const at = { latitude: place.latitude, longitude: place.longitude };
-    const key = await mosqueKey({ id: mosqueId, name: mosqueName, city: mosqueCity, ...at });
-    const ok = await shareReport(key, place, { date: today, times: published, ishaFixed });
-    setStatus(
-      ok
-        ? "Horaires réglés et partagés. Jazāk Allāhu khayran."
-        : "Horaires réglés sur votre téléphone, mais le partage n'a pas fonctionné.",
-    );
+    onSave(result.patch);
   };
 
-  const applyShared = (pick: SharedPick) => {
-    const result = settingsFor(settings, pick.date, pick.times, pick.ishaFixed, pick.agree);
-    if ("error" in result) {
-      setError(result.error);
-      return;
-    }
-    setError(null);
-    setStatus("Horaires partagés appliqués : vérifiez-les auprès de votre mosquée.");
-    onChange(result.patch);
-  };
+  const step =
+    "grid size-12 shrink-0 place-items-center rounded-full border border-primary/40 text-primary active:bg-primary/10";
 
   return (
-    <details
-      open={open}
-      onToggle={(e) => setOpen(e.currentTarget.open)}
-      className="rounded-xl border border-primary/30 bg-primary/5 p-3"
-    >
-      <summary className="min-h-8 cursor-pointer text-sm font-semibold text-primary">
-        Régler sur les horaires de la mosquée
-      </summary>
-      <div className="space-y-3 pt-2">
-        <p className="flex items-start gap-1.5 text-xs text-foreground">
-          <MapPin className="size-3.5 shrink-0 text-primary" />
-          {[settings.mosqueName, calc?.place ?? settings.mosqueCity].filter(Boolean).join(" · ")}
-        </p>
-        {places.length > 1 && calc && (
-          <div className="space-y-1">
-            <p className="text-[11px] text-muted-foreground">Ce n'est pas la bonne ville ?</p>
-            {places.map((p) => (
-              <button
-                key={`${p.latitude},${p.longitude}`}
-                onClick={() => onChange({ mosqueCalc: defaultMosqueCalc(p, settings.school) })}
-                className={cn(
-                  "block min-h-9 w-full rounded-lg border px-3 py-2 text-left text-xs",
-                  p.latitude === calc.latitude && p.longitude === calc.longitude
-                    ? "border-primary/50 font-semibold"
-                    : "border-border",
-                )}
-              >
-                {p.place}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {tuned?.calibratedOn && (
-          <p className="flex items-start gap-1.5 text-xs text-foreground">
-            <Check className="size-3.5 shrink-0 text-primary" />
-            <span>
-              Réglé sur les horaires du{" "}
-              {new Date(tuned.calibratedOn + "T00:00:00").toLocaleDateString("fr-FR")}
-              {tuned.shared ? ", recopiés par d'autres utilisateurs" : ""}.
-              {isCalibrationOld(tuned) &&
-                " Cela fait plus d'un mois : recopiez les horaires du jour pour rester précis."}
-            </span>
-          </p>
-        )}
-
-        {shared && (
-          <div className="space-y-2 rounded-xl border border-border bg-background p-3">
-            <p className="flex items-start gap-1.5 text-xs text-foreground">
-              <Users className="size-3.5 shrink-0 text-primary" />
-              <span>
-                {shared.agree > 1
-                  ? `Horaires confirmés par ${shared.agree} utilisateurs`
-                  : "Horaires recopiés par 1 utilisateur, pas encore confirmés"}
-                . Pour aujourd'hui :
-              </span>
-            </p>
-            <div className="grid grid-cols-5 gap-1 text-center text-[11px] text-muted-foreground">
-              {SHOWN_KEYS.map((k) => (
-                <span key={k}>
-                  {PRAYER_LABELS[k]}
-                  <span className="block text-sm font-semibold tabular-nums text-foreground">
-                    {shared.today[k]}
-                  </span>
-                </span>
-              ))}
-            </div>
-            <button
-              onClick={() => applyShared(shared)}
-              className="h-11 w-full rounded-xl border border-primary/40 text-sm font-semibold text-primary"
-            >
-              Utiliser ces horaires
-            </button>
-          </div>
-        )}
-
-        <p className="text-xs leading-relaxed text-foreground">
-          Ces heures sont celles de l'app pour aujourd'hui. Corrigez seulement celles qui sont
-          différentes dans votre mosquée (l'adhān, pas l'iqāma).
-        </p>
-        <div className="grid grid-cols-2 gap-2">
-          {INPUT_KEYS.map((k) => (
-            <label key={k} className="text-[11px] text-muted-foreground">
+    <div className="space-y-4">
+      <p className="text-base leading-relaxed text-foreground">
+        Mettez les mêmes heures que votre mosquée aujourd'hui.
+      </p>
+      <div className="divide-y divide-border">
+        {KEYS.map((k) => (
+          <div key={k} className="flex items-center justify-between gap-2 py-2">
+            <span className="min-w-0 text-base font-semibold text-foreground">
               {PRAYER_LABELS[k]}
-              {k === "Sunrise" && " (facultatif)"}
-              <input
-                type="time"
-                value={times[k]}
-                onChange={(e) => setEdited((t) => ({ ...t, [k]: e.target.value }))}
-                className="mt-0.5 h-11 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground"
-              />
-              {edited[k] !== undefined && edited[k] !== current.timings[k] && (
-                <span className="block">Avant : {current.timings[k] || "—"}</span>
-              )}
-            </label>
-          ))}
-        </div>
-        <label className="flex min-h-11 items-center gap-2 text-xs text-foreground">
-          <input
-            type="checkbox"
-            checked={ishaFixed}
-            onChange={(e) => setIshaFixed(e.target.checked)}
-            className="size-5 shrink-0 accent-primary"
-          />
-          ʿIshāʾ est à heure fixe en ce moment (par exemple 19:00 tous les soirs)
-        </label>
-        {error && (
-          <p role="alert" className="text-xs text-destructive">
-            {error}
-          </p>
-        )}
-        {status && (
-          <p role="status" className="text-xs text-primary">
-            {status}
-          </p>
-        )}
-        <label className="flex min-h-11 items-center gap-2 text-xs text-foreground">
-          <input
-            type="checkbox"
-            checked={compared}
-            onChange={(e) => setCompared(e.target.checked)}
-            className="size-5 shrink-0 accent-primary"
-          />
-          J'ai comparé ces heures avec celles de ma mosquée (nécessaire pour partager)
-        </label>
-        <button
-          onClick={() => void calibrate(true)}
-          disabled={!ready || !compared}
-          className="h-11 w-full rounded-xl bg-primary text-sm font-semibold text-primary-foreground disabled:opacity-40"
-        >
-          Régler et partager
-        </button>
-        <button
-          onClick={() => void calibrate(false)}
-          disabled={!ready}
-          className="h-11 w-full rounded-xl border border-primary/40 text-sm font-semibold text-primary disabled:opacity-40"
-        >
-          Régler seulement pour moi
-        </button>
-        <p className="text-[11px] leading-relaxed text-muted-foreground">
-          Partage anonyme : seuls les horaires et le lieu de la mosquée sont envoyés. Les jours
-          suivants sont calculés : 1 ou 2 minutes d'écart possibles, davantage l'été pour Fajr et
-          ʿIshāʾ. Recopiez les horaires chaque mois, et chaque semaine de mai à août.
-        </p>
+            </span>
+            <span className="flex items-center gap-1">
+              <button
+                onClick={() => times[k] && set(k, shift(times[k], -1))}
+                aria-label={`${PRAYER_LABELS[k]} : une minute de moins`}
+                className={step}
+              >
+                <Minus className="size-5" />
+              </button>
+              {/* Toujours sur 24 h ; le champ du téléphone est posé dessus, invisible. */}
+              <span className="relative grid h-12 w-20 place-items-center rounded-xl text-2xl font-semibold tabular-nums text-foreground focus-within:ring-2 focus-within:ring-primary">
+                {times[k] || "--:--"}
+                <input
+                  type="time"
+                  value={times[k]}
+                  onChange={(e) => set(k, e.target.value)}
+                  onClick={(e) => {
+                    try {
+                      e.currentTarget.showPicker();
+                    } catch {
+                      /* non disponible : le champ s'ouvre comme d'habitude */
+                    }
+                  }}
+                  aria-label={PRAYER_LABELS[k]}
+                  className="absolute inset-0 size-full cursor-pointer opacity-0"
+                />
+              </span>
+              <button
+                onClick={() => times[k] && set(k, shift(times[k], 1))}
+                aria-label={`${PRAYER_LABELS[k]} : une minute de plus`}
+                className={step}
+              >
+                <Plus className="size-5" />
+              </button>
+            </span>
+          </div>
+        ))}
       </div>
-    </details>
+      {error && (
+        <p role="alert" className="text-base text-destructive">
+          {error}
+        </p>
+      )}
+      <button
+        onClick={save}
+        disabled={KEYS.some((k) => !times[k])}
+        className="h-14 w-full rounded-2xl bg-primary text-lg font-semibold text-primary-foreground disabled:opacity-40"
+      >
+        Enregistrer
+      </button>
+      <button onClick={onLater} className="h-12 w-full text-base font-medium text-primary">
+        Plus tard
+      </button>
+      <p className="text-center text-xs text-muted-foreground">
+        Ces heures aideront aussi les autres fidèles de cette mosquée. Rien sur vous n'est publié.
+      </p>
+    </div>
   );
 }
