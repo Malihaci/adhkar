@@ -83,7 +83,7 @@ const fiche: SourateFicheLivre = {
           fr: "Cette āyah (3) fut révélée au sujet de Salmān al-Fārisī (qu'Allah l'agrée) lorsqu'il embrassa l'islam.",
           ayat: "3",
           refAr: "رواه ابن أبي حاتم/ تفسير",
-          refFr: "Rapporté par Ibn Abī Ḥātim dans son Tafsīr (selon le livre)",
+          refFr: "Rapporté par Ibn Abī Ḥātim dans son Tafsīr (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "(الأُمِّي): هو الذي لا يعرف القراءة ولا الكتابة، ولكن الأُمِّيَّة الكبرى هي (أُمِّيَّة العلم بالله)، فمن لم يعرف الله، فهو أُمِّي جاهل.",
@@ -95,7 +95,7 @@ const fiche: SourateFicheLivre = {
           fr: "La majorité des savants interdisent la vente et l'achat dès que l'appel à la prière du vendredi est lancé.",
           ayat: "9",
           refAr: "المغني لابن قدامة",
-          refFr: "Le livre renvoie à al-Mughnī d'Ibn Qudāma",
+          refFr: "ʿĀdil Muḥammad Khalīl renvoie à al-Mughnī d'Ibn Qudāma",
         },
         {
           ar: "قال تعالى: ﴿مَثَلُ ٱلَّذِينَ حُمِّلُوا۟ ٱلتَّوْرَىٰةَ ثُمَّ لَمْ يَحْمِلُوهَا﴾...\n- دخل في عموم الآية من يقرأ القرآن من أهل الإسلام، ثم لا يَفْهَمه ولا يَعْمل به.",

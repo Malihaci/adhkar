@@ -99,7 +99,7 @@ const fiche: SourateFicheLivre = {
           fr: "Quand fut révélée l'āyah « Ô vous qui avez cru ! N'élevez pas vos voix au-dessus de la voix du Prophète… » (49:2), Thābit ibn Qays dit : « C'est moi qui élevais la voix au-dessus de celle du Prophète ; je suis donc des gens du Feu. » On le rapporta au Messager d'Allah ﷺ, qui dit : « Il est des gens du Paradis… » Thābit (qu'Allah l'agrée) avait naturellement une voix forte.",
           ayat: "2",
           refAr: "رواه مسلم",
-          refFr: "Ṣaḥīḥ Muslim (selon le livre)",
+          refFr: "Ṣaḥīḥ Muslim (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "احتوت هذه السورة المباركة على ستة نداءات، وتكررت لا الناهية عشر مرات، وهي بمثابة (دستور الأخلاق).",
@@ -110,7 +110,7 @@ const fiche: SourateFicheLivre = {
           fr: "Allah dit : « Le plus noble d'entre vous, auprès d'Allah, est le plus pieux » (49:13).\nIbn Taymiyya a dit : il n'y a pas dans le Livre d'Allah une seule āyah où quelqu'un est loué ou blâmé pour sa lignée ; on y est loué pour la foi et la piété, et blâmé pour la mécréance, la perversité et la désobéissance.",
           ayat: "13",
           refAr: "مجموع الفتاوى",
-          refFr: "Ibn Taymiyya, Majmūʿ al-Fatāwā (cité par le livre)",
+          refFr: "Ibn Taymiyya, Majmūʿ al-Fatāwā (cité par ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

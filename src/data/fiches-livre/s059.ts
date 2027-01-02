@@ -102,7 +102,7 @@ const fiche: SourateFicheLivre = {
           fr: "L'imam Mālik a dit : ceux qui insultent les Compagnons du Prophète ﷺ n'ont aucune part dans l'islam ; il s'appuyait sur cette āyah.",
           ayat: "10",
           refAr: "السنة للخلال",
-          refFr: "Rapporté par al-Khallāl dans as-Sunna (selon le livre)",
+          refFr: "Rapporté par al-Khallāl dans as-Sunna (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "من عوامل الثبات على الإيمان، دوام المحاسبة ﴿١٨﴾",
@@ -116,9 +116,9 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "قال تعالى: ﴿لَوْ أَنزَلْنَا هَـٰذَا ٱلْقُرْءَانَ عَلَىٰ جَبَلٍ لَّرَأَيْتَهُۥ خَـٰشِعًا مُّتَصَدِّعًا مِّنْ خَشْيَةِ ٱللَّهِ﴾.\nقال أحد العلماء: أعرف امرأة كبيرة في السن، ابتليت ببعض الحصوات في جسدها، فقرر الطبيب إجراء عملية جراحية؛ لإزالة الحصوات، فرفضت ثم راجعته مرة أخرى بعد مدة، فوجد الطبيب أن الحصوات تفتت ولا أثر لها في جسدها، فلما سألها: كيف عالجت الأمر؟ قالت: قرأت عليها القرآن، هذا القرآن لو قرئ على جبل لصدَّعه، ألا يُصدِّع حصوات صغيرة في جسمي!",
-          fr: "Allah dit : « Si Nous avions fait descendre ce Coran sur une montagne, tu l'aurais vu s'humilier et se fendre par crainte d'Allah » (59:21).\nUn savant (non nommé par le livre) a raconté : « Je connais une femme âgée atteinte de calculs ; le médecin décida de l'opérer, elle refusa. Elle revint le voir plus tard : les calculs s'étaient désagrégés sans laisser de trace. Il lui demanda comment elle s'était soignée ; elle dit : J'ai récité sur eux le Coran ; ce Coran qui fendrait une montagne, ne fendrait-il pas de petits calculs dans mon corps ? »",
+          fr: "Allah dit : « Si Nous avions fait descendre ce Coran sur une montagne, tu l'aurais vu s'humilier et se fendre par crainte d'Allah » (59:21).\nUn savant (non nommé par ʿĀdil Muḥammad Khalīl) a raconté : « Je connais une femme âgée atteinte de calculs ; le médecin décida de l'opérer, elle refusa. Elle revint le voir plus tard : les calculs s'étaient désagrégés sans laisser de trace. Il lui demanda comment elle s'était soignée ; elle dit : J'ai récité sur eux le Coran ; ce Coran qui fendrait une montagne, ne fendrait-il pas de petits calculs dans mon corps ? »",
           ayat: "21",
-          refFr: "Anecdote rapportée sans source par l'auteur du livre",
+          refFr: "Anecdote rapportée sans source par ʿĀdil Muḥammad Khalīl",
         },
         {
           ar: "لَنْ تسمع، ولَنْ تقرأ، مهما طال بك البحثُ، عن مثالٍ للأُخُوَّة الصادقة، والمحبة في الله، أفضل من الصحابة الكرام، رضوان الله عليهم، وإليك مثالاً واحداً:\nعَنْ أنس رضي الله عنه: آخى رسول الله ﷺ، بين قريش، والأنصار، فَآخى بين سعد بن الربيع، وعبدالرحمن بن عوف، فقال سَعْدٌ لعبد الرحمن: إن لي مالاً، وهو بيني وبينك شَطْران (نِصْفَان)، ولي امرأتان، فانظر أيهما أَحَبُّ إليك، فأنا أطلقها، فإذا حَلَّت (انتهت عِدَّتُها)، فَتزَوَّجها، فقال عبدالرحمن لِسَعْدٍ: بارك الله لك، في أهلك، ومالك، دُلَّني عَلَى السّوق.",

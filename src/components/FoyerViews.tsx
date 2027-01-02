@@ -256,7 +256,7 @@ function Sources({ fiche }: { fiche: Fiche }) {
             links={livre.liens}
             notes={[
               "Traductions françaises : brouillon à relire.",
-              "« À faire » et « À éviter » : la page indique le passage du livre, la référence indique le hadith ou le verset. Le français est une reformulation, pas une citation mot à mot.",
+              `« À faire » et « À éviter » : la page indique le passage chez ${livre.auteur}, la référence indique le hadith ou le verset. Le français est une reformulation, pas une citation mot à mot.`,
               `Chapitre : ${fiche.chapitre}.`,
               ...(fiche.provenance ?? []),
             ].map((n) => (

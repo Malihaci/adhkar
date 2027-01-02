@@ -4,7 +4,7 @@ const fiche: SourateFicheLivre = {
   surah: 110,
   pages: "336-337",
   headerAr: "السورة (مكية) عدد آياتها (٣)",
-  headerFr: "Le livre indique « mecquoise » ; elle est médinoise selon l'avis courant. 3 āyāt.",
+  headerFr: "ʿĀdil Muḥammad Khalīl indique « mecquoise » ; elle est médinoise selon l'avis courant. 3 āyāt.",
   sections: [
     {
       titleAr: "أسماء السورة المباركة",
@@ -52,7 +52,7 @@ const fiche: SourateFicheLivre = {
       items: [
         {
           ar: "تأملها أحد الكفار من الغرب في عصرنا الحاضر ثم أسلم بعدها، قال «عادة الملوك إذا تمكنوا من مخالفيهم البَطْش والفَتْك والقتل، ولكن الله يأمر محمداً إذا تمكن أن يحمد الله ويستغفره، وكأنه مُذْنب».",
-          fr: "Un mécréant d'Occident, à notre époque, a médité cette sourate puis s'est converti. Il a dit : « L'habitude des rois, quand ils ont le dessus sur leurs adversaires, est la violence, l'assassinat et le meurtre ; mais Allah ordonne à Muḥammad, quand il a le dessus, de louer Allah et de Lui demander pardon, comme s'il avait péché. » (anecdote rapportée sans source par le livre)",
+          fr: "Un mécréant d'Occident, à notre époque, a médité cette sourate puis s'est converti. Il a dit : « L'habitude des rois, quand ils ont le dessus sur leurs adversaires, est la violence, l'assassinat et le meurtre ; mais Allah ordonne à Muḥammad, quand il a le dessus, de louer Allah et de Lui demander pardon, comme s'il avait péché. » (anecdote rapportée sans source par ʿĀdil Muḥammad Khalīl)",
           ayat: "3",
         },
         {

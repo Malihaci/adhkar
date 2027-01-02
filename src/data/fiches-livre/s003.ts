@@ -40,7 +40,7 @@ const fiche: SourateFicheLivre = {
           fr: "Le Messager d'Allah ﷺ a dit : « Le nom suprême d'Allah est dans ces deux āyāt : « Et votre Divinité est une divinité unique. Pas de divinité à part lui, le Tout Miséricordieux, le Très Miséricordieux » (2:163) et le début de la sourate Āl ʿImrān : « Allah! Pas de divinité à part Lui, le Vivant, Celui qui subsiste par Lui-même (Al Qayyum) » (3:2) »",
           ayat: "2",
           refAr: "رواه أبو داود والترمذي وابن ماجه (صحيح الترغيب والترهيب ١٦٤٢)",
-          refFr: "Rapporté par Abū Dāwūd, at-Tirmidhī et Ibn Mājah ; Ṣaḥīḥ at-Targhīb n° 1642 (selon le livre)",
+          refFr: "Rapporté par Abū Dāwūd, at-Tirmidhī et Ibn Mājah ; Ṣaḥīḥ at-Targhīb n° 1642 (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "والحديث السابق في فضلها مع سورة البقرة.",
@@ -57,7 +57,7 @@ const fiche: SourateFicheLivre = {
           fr: "Un jour, Bilāl vint avertir le Messager d'Allah ﷺ de la prière de l'aube ; il le trouva en train de pleurer et dit : « Ô Messager d'Allah, qu'est-ce qui te fait pleurer, alors qu'Allah t'a pardonné tes péchés passés et futurs ? » Il dit : « Malheur à toi, Bilāl ! Qu'est-ce qui m'empêcherait de pleurer, alors qu'Allah m'a révélé cette nuit ces āyāt : « En vérité, dans la création des cieux et de la terre, et dans l'alternance de la nuit et du jour, il y a certes des signes pour les doués d'intelligence » (3:190) » Il les récita jusqu'à la fin de la sourate, puis dit : « Malheur à celui qui les récite sans y réfléchir ! »\n– Que tout musulman prenne garde à ne pas passer sur ces āyāt sans les méditer et y réfléchir, et qu'il se réfère pour cela aux paroles des savants et des exégètes.",
           ayat: "190-200",
           refAr: "رواه ابن حبان (السلسلة الصحيحة: ٦٨)",
-          refFr: "Rapporté par Ibn Ḥibbān ; as-Silsila aṣ-Ṣaḥīḥa n° 68 (selon le livre)",
+          refFr: "Rapporté par Ibn Ḥibbān ; as-Silsila aṣ-Ṣaḥīḥa n° 68 (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },
@@ -205,12 +205,12 @@ const fiche: SourateFicheLivre = {
       items: [
         {
           ar: "قال تعالى: ﴿يَـٰمَرْيَمُ ٱقْنُتِى لِرَبِّكِ وَٱسْجُدِى وَٱرْكَعِى مَعَ ٱلرَّٰكِعِينَ ﴿٤٣﴾﴾.\nأ – ينبغي على العبد أن يكثر من العبادة كلما زاده الله من النعم والفضل.\nب – عبَّرت الآية الكريمة عن صلاة المرأة بمفردها في بيتها... بالسجود\nوعبَّرت عن صلاتها في جماعة... بالركوع.\nوبما أن السجود أفضل من الركوع لقوله ﷺ: «أقرب ما يكون العبد من ربه وهو ساجد»، فكذلك صلاة المرأة بمفردها في بيتها أو محرابها، أفضل من صلاتها في جماعة (ابن القيم – التفسير القيم، بتصرّف).\nوقد جاءت السنة المطهرة تقرر هذا المعنى، كما قال النبي ﷺ لامرأة أبي حميد الساعدي «وصلاتُكِ في دَارِكِ خيرٌ من صَلاتِكِ في مسجد قَوْمِك»... (التعليقات الحسان على صحيح ابن حبان) للألباني.",
-          fr: "Allah dit : « Ô Marie ! Obéis à Ton Seigneur, prosterne-toi, et incline-toi avec ceux qui s'inclinent » (3:43)\na – Le serviteur doit augmenter son adoration chaque fois qu'Allah augmente Ses bienfaits et Sa grâce envers lui.\nb – Cette noble āyah exprime la prière de la femme seule dans sa maison par la prosternation,\net sa prière en groupe par l'inclinaison.\nOr la prosternation est meilleure que l'inclinaison, d'après la parole du Prophète ﷺ : « Le serviteur n'est jamais aussi proche de son Seigneur que lorsqu'il est prosterné » (Muslim n° 482) ; de même, la prière de la femme seule dans sa maison ou son lieu de prière est meilleure que sa prière en groupe (Ibn al-Qayyim, at-Tafsīr al-Qayyim, adapté, selon le livre).\nLa Sunna purifiée confirme ce sens : le Prophète ﷺ a dit à l'épouse d'Abū Ḥumayd as-Sāʿidī : « Ta prière dans ta maison est meilleure que ta prière dans la mosquée de ton clan »… (al-Albānī, at-Taʿlīqāt al-Ḥisān ʿalā Ṣaḥīḥ Ibn Ḥibbān, selon le livre).",
+          fr: "Allah dit : « Ô Marie ! Obéis à Ton Seigneur, prosterne-toi, et incline-toi avec ceux qui s'inclinent » (3:43)\na – Le serviteur doit augmenter son adoration chaque fois qu'Allah augmente Ses bienfaits et Sa grâce envers lui.\nb – Cette noble āyah exprime la prière de la femme seule dans sa maison par la prosternation,\net sa prière en groupe par l'inclinaison.\nOr la prosternation est meilleure que l'inclinaison, d'après la parole du Prophète ﷺ : « Le serviteur n'est jamais aussi proche de son Seigneur que lorsqu'il est prosterné » (Muslim n° 482) ; de même, la prière de la femme seule dans sa maison ou son lieu de prière est meilleure que sa prière en groupe (Ibn al-Qayyim, at-Tafsīr al-Qayyim, adapté, selon ʿĀdil Muḥammad Khalīl).\nLa Sunna purifiée confirme ce sens : le Prophète ﷺ a dit à l'épouse d'Abū Ḥumayd as-Sāʿidī : « Ta prière dans ta maison est meilleure que ta prière dans la mosquée de ton clan »… (al-Albānī, at-Taʿlīqāt al-Ḥisān ʿalā Ṣaḥīḥ Ibn Ḥibbān, selon ʿĀdil Muḥammad Khalīl).",
           ayat: "43",
         },
         {
           ar: "قال تعالى: ﴿لَن تَنَالُوا۟ ٱلْبِرَّ حَتَّىٰ تُنفِقُوا۟ مِمَّا تُحِبُّونَ﴾.\nقال ابن عثيمين (رحمه الله): ينبغي للإنسان أن يتأمل هذه الآية ولو مرة واحدة، إذا أعجبه شيء من ماله فليتصدق به، لعله ينال هذا البر.",
-          fr: "Allah dit : « Vous n'atteindrez la (vraie) piété que si vous faites largesses de ce que vous chérissez » (3:92).\nIbn ʿUthaymīn (qu'Allah lui fasse miséricorde) a dit : l'homme devrait mettre cette āyah en pratique au moins une fois : quand une chose de ses biens lui plaît, qu'il en fasse l'aumône, afin peut-être d'atteindre cette piété. (selon le livre)",
+          fr: "Allah dit : « Vous n'atteindrez la (vraie) piété que si vous faites largesses de ce que vous chérissez » (3:92).\nIbn ʿUthaymīn (qu'Allah lui fasse miséricorde) a dit : l'homme devrait mettre cette āyah en pratique au moins une fois : quand une chose de ses biens lui plaît, qu'il en fasse l'aumône, afin peut-être d'atteindre cette piété. (selon ʿĀdil Muḥammad Khalīl)",
           ayat: "92",
         },
         {
@@ -220,7 +220,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "﴿زُيِّنَ لِلنَّاسِ حُبُّ ٱلشَّهَوَٰتِ﴾... (١٤).\nقيل المُزَيِّن هو الله.\nوقيل هو الشيطان.\nولا تعارض فيهما، فتزيين الله: بالإيجاد والتهيئة للانتفاع، وتزيين الشيطان: بالوسوسة والخديعة. (ابن جُزَى)",
-          fr: "« On a enjolivé aux gens l'amour des choses qu'ils désirent… » (3:14).\nOn a dit : Celui qui enjolive, c'est Allah ;\non a dit : c'est le diable.\nIl n'y a pas de contradiction : Allah enjolive en créant ces choses et en les rendant utilisables ; le diable enjolive par la suggestion et la tromperie. (Ibn Juzayy, selon le livre)",
+          fr: "« On a enjolivé aux gens l'amour des choses qu'ils désirent… » (3:14).\nOn a dit : Celui qui enjolive, c'est Allah ;\non a dit : c'est le diable.\nIl n'y a pas de contradiction : Allah enjolive en créant ces choses et en les rendant utilisables ; le diable enjolive par la suggestion et la tromperie. (Ibn Juzayy, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "14",
         },
       ],

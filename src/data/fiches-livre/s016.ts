@@ -112,7 +112,7 @@ const fiche: SourateFicheLivre = {
           fr: "Mentionnons ici Ḥafṣa bint Sīrīn (qu'Allah lui fasse miséricorde) : quand un de ses fils mourut, un fils très bon envers elle, elle en fut attristée et en eut le cœur peiné. Puis, la nuit venue, elle se leva pour prier et commença la sourate an-Naḥl. Arrivée à la parole d'Allah, exalté soit-Il : « Tout ce que vous possédez s'épuisera, tandis que ce qui est auprès d'Allah durera. Et Nous récompenserons ceux qui auront été constants en fonction du meilleur de ce qu'ils faisaient » (16:96) elle se consola, ne fut plus triste, et ce qu'elle avait au cœur s'en alla.",
           ayat: "96",
           refAr: "البر والصلة لابن الجوزي",
-          refFr: "Ibn al-Jawzī, al-Birr wa-ṣ-Ṣila (selon le livre)",
+          refFr: "Ibn al-Jawzī, al-Birr wa-ṣ-Ṣila (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "أمر الله تعالى النحل (اتخذي – كلي – اسلكي) فلما نَفَّذت الأوامر، أخرج الله من بطونها العسل، وهنا توجيه من الله لعباده، أن يتبعوا أوامره، وينفذوها؛ حتى يُخْرِج للمجتمع الخير النافع والبركة.",
@@ -124,7 +124,7 @@ const fiche: SourateFicheLivre = {
           fr: "Allah dit : « [Et voilà] ce que ton Seigneur révéla aux abeilles : \"Prenez des demeures dans les montagnes, les arbres, et les treillages que [les hommes] font\" » (16:68). Médite la perfection de leur obéissance et la beauté de leur soumission à l'ordre de leur Seigneur : on ne voit pas l'abeille dans une demeure autre que ces trois-là. Et médite même comment la plupart de leurs demeures sont dans les montagnes, puis dans les arbres, puis là où les hommes construisent, dans le même ordre que l'āyah.",
           ayat: "68",
           refAr: "ابن القيم / التفسير القيم",
-          refFr: "Ibn al-Qayyim, at-Tafsīr al-Qayyim (selon le livre)",
+          refFr: "Ibn al-Qayyim, at-Tafsīr al-Qayyim (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "﴿وَإِن تَعُدُّوا۟ نِعْمَةَ ٱللَّهِ لَا تُحْصُوهَآ ۗ إِنَّ ٱللَّهَ لَغَفُورٌ رَّحِيمٌ ﴿١٨﴾﴾.\n- هذه معاملة الله للعبد.\nوقال تعالى ﴿وَإِن تَعُدُّوا۟ نِعْمَتَ ٱللَّهِ لَا تُحْصُوهَآ ۗ إِنَّ ٱلْإِنسَـٰنَ لَظَلُومٌ كَفَّارٌ ﴿٣٤﴾﴾ (إبراهيم ٣٤).\n- هذه معاملة العبد لله!!\nفتأمل الفرق بينهما، أعاننا الله وإياكم على شكره كما ينبغي لجلال وجهه وعظيم سلطانه.",

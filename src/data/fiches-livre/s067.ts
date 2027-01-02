@@ -42,13 +42,13 @@ const fiche: SourateFicheLivre = {
           ar: "قال ﷺ: «سورة تبارك هي المانعة من عذاب القبر».",
           fr: "Le Prophète ﷺ a dit : « La sourate Tabāraka est celle qui protège du châtiment de la tombe. »",
           refAr: "رواه الحاكم ووافقه الذهبي",
-          refFr: "Rapporté par al-Ḥākim, avec l'accord d'adh-Dhahabī (selon le livre)",
+          refFr: "Rapporté par al-Ḥākim, avec l'accord d'adh-Dhahabī (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "قال ﷺ: «إن سورة في القرآن، ثلاثون آية، شفعت لرجل حتى غفر له، وهي: تبارك الذي بيده الملك».",
           fr: "Le Prophète ﷺ a dit : « Il y a dans le Coran une sourate de trente āyāt qui a intercédé pour un homme jusqu'à ce qu'il soit pardonné : c'est “Tabāraka alladhī bi-yadihi al-mulk”. »",
           refAr: "رواه أبو داود والترمذي (صحيح الجامع: ٣٦٤٣)",
-          refFr: "Rapporté par Abū Dāwūd et at-Tirmidhī ; jugé authentique dans Ṣaḥīḥ al-Jāmiʿ n° 3643 (selon le livre)",
+          refFr: "Rapporté par Abū Dāwūd et at-Tirmidhī ; jugé authentique dans Ṣaḥīḥ al-Jāmiʿ n° 3643 (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },
@@ -114,7 +114,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "قال تعالى: ﴿فَٱمْشُوا۟ فِى مَنَاكِبِهَا﴾\nدليل على وجوب الأخذ بالأسباب في الرزق وألا يجلس العبد متواكلاً.\nتنبيه: قوله ﷺ: «لو أن ابن آدم هرب من رزقه كما يَهْرُب من الموت، لأدركه رِزْقُه كما يُدْرِكه الموت» (أبو نعيم/ الصحيحة: ٩٥٢)\nإنما هو ليزداد تعلق القلب بالخالق مُسبِّب الأسباب وليثق به سبحانه، إلى جانب الأخذ بالأسباب فيما أباح الله، وهذا هو التوكل حقاً.",
-          fr: "Allah dit : « parcourez donc ses grandes étendues » (67:15).\nC'est une preuve de l'obligation de prendre les moyens pour gagner sa subsistance, sans que le serviteur reste assis à compter sur les autres.\nRemarque : la parole du Prophète ﷺ : « Si le fils d'Adam fuyait sa subsistance comme il fuit la mort, sa subsistance l'atteindrait comme la mort l'atteint » (Abū Nuʿaym ; as-Silsila aṣ-Ṣaḥīḥa n° 952, selon le livre)\nn'a pour but que d'attacher davantage le cœur au Créateur, Celui qui fait agir les causes, et de Lui faire confiance, tout en prenant les moyens permis par Allah : voilà la vraie confiance en Allah (tawakkul).",
+          fr: "Allah dit : « parcourez donc ses grandes étendues » (67:15).\nC'est une preuve de l'obligation de prendre les moyens pour gagner sa subsistance, sans que le serviteur reste assis à compter sur les autres.\nRemarque : la parole du Prophète ﷺ : « Si le fils d'Adam fuyait sa subsistance comme il fuit la mort, sa subsistance l'atteindrait comme la mort l'atteint » (Abū Nuʿaym ; as-Silsila aṣ-Ṣaḥīḥa n° 952, selon ʿĀdil Muḥammad Khalīl)\nn'a pour but que d'attacher davantage le cœur au Créateur, Celui qui fait agir les causes, et de Lui faire confiance, tout en prenant les moyens permis par Allah : voilà la vraie confiance en Allah (tawakkul).",
           ayat: "15",
         },
         {

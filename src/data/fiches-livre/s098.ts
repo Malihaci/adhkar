@@ -4,7 +4,7 @@ const fiche: SourateFicheLivre = {
   surah: 98,
   pages: "312-313",
   headerAr: "السورة (مكية) عدد آياتها (٨)",
-  headerFr: "Le livre indique « mecquoise » ; elle est médinoise selon l'avis courant. 8 āyāt.",
+  headerFr: "ʿĀdil Muḥammad Khalīl indique « mecquoise » ; elle est médinoise selon l'avis courant. 8 āyāt.",
   sections: [
     {
       titleAr: "أسماء السورة المباركة",
@@ -83,7 +83,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "قال رسول الله ﷺ لأُبَيِّ بنْ كَعْب (رضي الله عنه): يا أُبَيّ، إن الله، أمرني، أن أقرأ عليك، سورة البينة، فقال أُبَيّ: وقَد سَمَّاني لك، يا رسول الله؟! قال: نعم، فَبَكى أُبَيّ، رضي الله عنه (البخاري ومسلم)\nقال القُرطبي مُعَلِّقاً: وإنما قرأ النبي ﷺ، على أُبَيّ، لِيُعَلِّم الناس، التواضع، ولِئَلاَّ يَأْنَف، العالم، أن يقرأ، على من هو دُونَه، أو أقل مِنْه.",
-          fr: "Le Messager d'Allah ﷺ dit à Ubayy ibn Kaʿb (qu'Allah l'agrée) : « Ô Ubayy, Allah m'a ordonné de te réciter la sourate al-Bayyina. » Ubayy dit : « Il m'a nommé pour toi, ô Messager d'Allah ?! » Il dit : « Oui. » Et Ubayy (qu'Allah l'agrée) pleura. (al-Bukhārī n° 4959-4960 et Muslim n° 799)\nAl-Qurṭubī a commenté : le Prophète ﷺ a récité à Ubayy pour enseigner l'humilité aux gens, et pour que le savant ne dédaigne pas de réciter à quelqu'un qui lui est inférieur. (selon le livre)",
+          fr: "Le Messager d'Allah ﷺ dit à Ubayy ibn Kaʿb (qu'Allah l'agrée) : « Ô Ubayy, Allah m'a ordonné de te réciter la sourate al-Bayyina. » Ubayy dit : « Il m'a nommé pour toi, ô Messager d'Allah ?! » Il dit : « Oui. » Et Ubayy (qu'Allah l'agrée) pleura. (al-Bukhārī n° 4959-4960 et Muslim n° 799)\nAl-Qurṭubī a commenté : le Prophète ﷺ a récité à Ubayy pour enseigner l'humilité aux gens, et pour que le savant ne dédaigne pas de réciter à quelqu'un qui lui est inférieur. (selon ʿĀdil Muḥammad Khalīl)",
           refAr: "البخاري ومسلم",
           refFr: "Hadith : Ṣaḥīḥ al-Bukhārī n° 4959, Ṣaḥīḥ Muslim n° 799",
         },

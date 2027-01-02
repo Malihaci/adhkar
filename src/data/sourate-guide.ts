@@ -180,7 +180,7 @@ export const SOURATE_GUIDES: Record<number, SourateGuide> = {
   "lessons": [
     {
       "ar": "الذنب الوحيد الذي ذكره الله في القرآن، ولم يقترفه أحد قط هو «نكاح أمهات المؤمنين»، وذلك لأنهن أزواج النبي ﷺ في الجنة، فحرم الله نكاحهن بعده، صونا لمقامه.",
-      "fr": "Le livre rapporte que le seul péché cité dans le Coran, et que personne n'a jamais commis, est d'épouser les mères des croyants : ce sont les épouses du Prophète ﷺ dans le Paradis, et Allah a interdit leur mariage après lui pour préserver son rang.",
+      "fr": "ʿĀdil Muḥammad Khalīl rapporte que le seul péché cité dans le Coran, et que personne n'a jamais commis, est d'épouser les mères des croyants : ce sont les épouses du Prophète ﷺ dans le Paradis, et Allah a interdit leur mariage après lui pour préserver son rang.",
       "ayat": "53",
       "source": "أول مرة أتدبر القرآن (عادل محمد خليل) ، ص. 151"
     },

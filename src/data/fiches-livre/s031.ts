@@ -88,7 +88,7 @@ const fiche: SourateFicheLivre = {
           fr: "Le chant accompagné de musique est interdit selon la loi religieuse ; Allah l'a appelé dans cette āyah « les discours futiles » (lahw al-ḥadīth).\nEt cela fait l'accord des quatre écoles.",
           ayat: "6",
           refAr: "المجموع – المغني",
-          refFr: "Al-Majmūʿ (an-Nawawī) et al-Mughnī (Ibn Qudāma), selon le livre",
+          refFr: "Al-Majmūʿ (an-Nawawī) et al-Mughnī (Ibn Qudāma), selon ʿĀdil Muḥammad Khalīl",
         },
         {
           ar: "ينبغي للعبد أن يحذر من ذنوب الخلوات، فإن الله لا يخفى عليه شيء، وقد تكون سبباً في انتكاسه أو هلاكه يوم القيامة.",
@@ -112,7 +112,7 @@ const fiche: SourateFicheLivre = {
           fr: "Allah dit : « et que le Trompeur (Satan) ne vous induise pas en erreur sur Allah » (31:33).\nIbn ʿAbbās a dit : « Le Trompeur (al-gharūr), c'est le Diable. »",
           ayat: "33",
           refAr: "ابن كثير",
-          refFr: "Rapporté dans Tafsīr Ibn Kathīr (selon le livre)",
+          refFr: "Rapporté dans Tafsīr Ibn Kathīr (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "كان (لقمان) ولياً صالحاً من عباد الله، ولم يكن نبياً، وعلى هذا القول جماهير المفسرين.",
@@ -122,7 +122,7 @@ const fiche: SourateFicheLivre = {
           ar: "مِمَّا جاء في الأثر مِنْ أخبار لُقْمان الحكيم، أنه سُئِل كيف بَلَغ هذا القَدْر من الحكمة؟ فقال:\n- قَدَرُ الله.\n- وأدائي الأمانة.\n- وصِدْق الحديث.\n- وترك ما لا يَعْنِيني.",
           fr: "Parmi ce qui est rapporté des récits sur Luqmān le Sage : on lui demanda comment il avait atteint un tel degré de sagesse. Il répondit :\n– le décret d'Allah ;\n– mon acquittement des dépôts ;\n– la véracité de ma parole ;\n– le fait de laisser ce qui ne me concerne pas.",
           refAr: "القرطبي",
-          refFr: "Al-Qurṭubī (récit rapporté, selon le livre)",
+          refFr: "Al-Qurṭubī (récit rapporté, selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

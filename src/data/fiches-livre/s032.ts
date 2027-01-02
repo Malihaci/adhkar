@@ -25,7 +25,7 @@ const fiche: SourateFicheLivre = {
           fr: "As-Sajda : parce que c'est la seule des sourates qui commencent par Alif-Lām-Mīm à contenir une prosternation de récitation.",
           ayat: "15",
           refAr: "المهايمي",
-          refFr: "Al-Mahāʾimī (selon le livre)",
+          refFr: "Al-Mahāʾimī (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "الٓمٓ تنزيل السجدة: لأن الله تعالى افتتح السورة الكريمة بها، وذِكْر (السجدة) هنا لتتميز عن باقي السور التي تبدأ بـ (الٓمٓ).",
@@ -100,7 +100,7 @@ const fiche: SourateFicheLivre = {
           fr: "Ash-Shāfiʿī (qu'Allah lui fasse miséricorde) a dit : « Le serviteur n'est pas affermi avant d'être éprouvé, et il ne devient un guide que par la patience et la certitude. » Et il récita la parole d'Allah, exalté soit-Il : « Et Nous avons désigné parmi eux des dirigeants qui guidaient (les gens) par Notre ordre aussi longtemps qu'ils enduraient et croyaient fermement en Nos versets » (32:24)",
           ayat: "24",
           refAr: "الشافعي",
-          refFr: "Ash-Shāfiʿī (selon le livre)",
+          refFr: "Ash-Shāfiʿī (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "من رحمة الله تعالى بالعبد أن يذيقه شيئاً من البلاء في الدنيا، ليتوب ويرجع إليه قال تعالى: ﴿وَلَنُذِيقَنَّهُم مِّنَ ٱلْعَذَابِ ٱلْأَدْنَىٰ دُونَ ٱلْعَذَابِ ٱلْأَكْبَرِ لَعَلَّهُمْ يَرْجِعُونَ ﴿٢١﴾﴾",
@@ -112,7 +112,7 @@ const fiche: SourateFicheLivre = {
           fr: "Le Prophète ﷺ a dit : « Allah, à Lui la puissance et la majesté, a dit : “J'ai préparé pour Mes serviteurs vertueux ce qu'aucun œil n'a vu, ce qu'aucune oreille n'a entendu, et ce qui n'est jamais venu à l'esprit d'un être humain.” » La confirmation en est dans le Livre d'Allah : « Aucun être ne sait ce qu'on a réservé pour eux comme réjouissance pour les yeux » (32:17).",
           ayat: "17",
           refAr: "رواه أحمد وصححه الألباني",
-          refFr: "Rapporté par Aḥmad, authentifié par al-Albānī (selon le livre) ; aussi al-Bukhārī n° 3244 et Muslim n° 2824",
+          refFr: "Rapporté par Aḥmad, authentifié par al-Albānī (selon ʿĀdil Muḥammad Khalīl) ; aussi al-Bukhārī n° 3244 et Muslim n° 2824",
         },
         {
           ar: "كان رسول الله ﷺ يقرأ بـ (الٓمٓ تنزيل السجدة) و﴿هَلْ أَتَىٰ عَلَى ٱلْإِنسَـٰنِ﴾... يوم الجمعة في صلاة الفجر.",
@@ -124,14 +124,14 @@ const fiche: SourateFicheLivre = {
           ar: "وكان ﷺ لا ينام حتى يقرأ (السجدة) و(الملك).",
           fr: "Et il ﷺ ne dormait pas avant d'avoir récité as-Sajda et al-Mulk.",
           refAr: "رواه أحمد والنسائي والترمذي (الصحيحة: ٥٨٥)",
-          refFr: "Rapporté par Aḥmad, an-Nasāʾī et at-Tirmidhī ; as-Silsila aṣ-Ṣaḥīḥa n° 585 (selon le livre)",
+          refFr: "Rapporté par Aḥmad, an-Nasāʾī et at-Tirmidhī ; as-Silsila aṣ-Ṣaḥīḥa n° 585 (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "﴿ٱللَّهُ ٱلَّذِى خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ وَمَا بَيْنَهُمَا فِى سِتَّةِ أَيَّامٍ﴾ (٤).\n(في ستة أيام): مِنْ يوم الأحد إلى آخر يوم الجمعة، واليوم الواحد مِنْ هذه الأيام السِّتة، مقدارُه ألفُ سنةٍ مِنْ سِنين الدنيا.",
           fr: "« Allah qui a créé en six jours les cieux et la terre, et ce qui est entre eux » (32:4).\n« En six jours » : du dimanche jusqu'à la fin du vendredi ; et chacun de ces six jours dure mille ans des années de ce monde.",
           ayat: "4",
           refAr: "القرطبي",
-          refFr: "Al-Qurṭubī (selon le livre)",
+          refFr: "Al-Qurṭubī (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "ينبغي على المخلوق تنزيه الخالق عما لا يليق به سبحانه، كقول بعضهم في دعائه: يا منتقم، والصحيح: يا ذا الانتقام، لأنه سبحانه لا ينتقم إلا من المجرمين، ورحمته سبقت غضبه. ﴿وَمَنْ أَظْلَمُ مِمَّن ذُكِّرَ بِـَٔايَـٰتِ رَبِّهِۦ ثُمَّ أَعْرَضَ عَنْهَآ ۚ إِنَّا مِنَ ٱلْمُجْرِمِينَ مُنتَقِمُونَ ﴿٢٢﴾﴾",

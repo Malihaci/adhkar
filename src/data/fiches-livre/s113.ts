@@ -53,20 +53,20 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "قال تعالى: ﴿وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾﴾.\nتأمل كيف قيدت الآية شر الحاسد ﴿إِذَا حَسَدَ ﴿٥﴾﴾؛ لأن الرجل قد يكون عنده حسد ولكن يخفيه ولا يعامل أخاه إلا بما يحب.\nقال ابن تيمية: ما خلا جسد من حسد، فالكريم يخفيه واللئيم يبديه. (الفتاوى)",
-          fr: "Allah dit : « et contre le mal de l'envieux quand il envie » (113:5)\nMédite comment l'āyah limite le mal de l'envieux par « quand il envie » : car un homme peut avoir de l'envie en lui, mais la cacher, et ne traiter son frère qu'avec ce qu'il aime.\nIbn Taymiyya a dit : « Aucun corps n'est libre d'envie ; le noble la cache et le vil la montre. » (al-Fatāwā, selon le livre)",
+          fr: "Allah dit : « et contre le mal de l'envieux quand il envie » (113:5)\nMédite comment l'āyah limite le mal de l'envieux par « quand il envie » : car un homme peut avoir de l'envie en lui, mais la cacher, et ne traiter son frère qu'avec ce qu'il aime.\nIbn Taymiyya a dit : « Aucun corps n'est libre d'envie ; le noble la cache et le vil la montre. » (al-Fatāwā, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "5",
         },
         {
           ar: "قال عُقبة بن عامر (رضي الله عنه): أمرني رسول الله ﷺ أن أقرأ بالمعوذات في دُبُر كل صلاة.",
           fr: "ʿUqba ibn ʿĀmir (qu'Allah l'agrée) a dit : « Le Messager d'Allah ﷺ m'a ordonné de réciter les sourates de protection (al-muʿawwidhāt) après chaque prière. »",
           refAr: "صحيح أبي داود: ١٣٦٣",
-          refFr: "Ṣaḥīḥ Abī Dāwūd n° 1363 (selon le livre)",
+          refFr: "Ṣaḥīḥ Abī Dāwūd n° 1363 (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "عن عُقبة بن عامر (رضي الله عنه): أن النبي ﷺ قال له: ألا أُعلِّمك سُوَراً ما أُنْزِلت في التوراة ولا في الزبور ولا في الإنجيل ولا في الفرقان مِثْلَهُن، لا يأْتِينَّ عليك ليلة إلا قرأتُهنّ فيها؟ ﴿قُلْ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾﴾ ﴿قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ﴿١﴾﴾ ﴿قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ﴿١﴾﴾.",
           fr: "D'après ʿUqba ibn ʿĀmir (qu'Allah l'agrée), le Prophète ﷺ lui a dit : « Ne t'enseignerai-je pas des sourates telles qu'il n'en a pas été révélé de semblables dans la Torah, ni dans les Psaumes, ni dans l'Évangile, ni dans le Coran ? Qu'aucune nuit ne passe sans que tu les récites : “Dis : Il est Allah, Unique”, “Dis : Je cherche protection auprès du Seigneur de l'aube naissante”, “Dis : Je cherche protection auprès du Seigneur des hommes”. »",
           refAr: "رواه أحمد (الصحيحة: ٨٩١)",
-          refFr: "Rapporté par Aḥmad ; as-Silsila aṣ-Ṣaḥīḥa n° 891 (selon le livre)",
+          refFr: "Rapporté par Aḥmad ; as-Silsila aṣ-Ṣaḥīḥa n° 891 (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

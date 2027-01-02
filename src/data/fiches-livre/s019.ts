@@ -24,7 +24,7 @@ const fiche: SourateFicheLivre = {
           ar: "مريم: التنويه بفضل (مريم) عليها السلام؛ لأنها أفضل نساء العالمين، كما في الحديث «فاطمة سيدة نساء أهل الجنة إلا ما كان من مريم بِنْت عِمْران».",
           fr: "Maryam : pour honorer le mérite de Maryam (paix sur elle), car elle est la meilleure des femmes des mondes, comme dans le hadith : « Fāṭima est la maîtresse des femmes des gens du Paradis, sauf ce qu'il en est de Maryam fille de ʿImrān. »",
           refAr: "رواه أحمد (صحيح الجامع: ٣١٨١)",
-          refFr: "Hadith rapporté par Aḥmad ; Ṣaḥīḥ al-Jāmiʿ n° 3181 (selon le livre)",
+          refFr: "Hadith rapporté par Aḥmad ; Ṣaḥīḥ al-Jāmiʿ n° 3181 (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "كهيعص: لأن الله تعالى افتتح السورة بها.",
@@ -114,11 +114,11 @@ const fiche: SourateFicheLivre = {
           fr: "Allah dit : « Et il n'y a personne parmi vous qui ne passera pas par [L'Enfer] : Car [il s'agit là] pour ton Seigneur d'une sentence irrévocable » (19:71)\nLes savants ont divergé sur le sens de « passer par » (al-wurūd), selon plusieurs avis :\n1. Il s'agit d'y entrer, mais Allah écarte des croyants le mal du Feu.\n2. Il s'agit de passer sur le Pont (aṣ-Ṣirāṭ), car c'est un pont dressé au-dessus du Feu.\n3. Il s'agit de le voir d'en haut et de s'en approcher.\n4. Seuls les mécréants y entreront ; le « passage » des croyants, c'est leur part de la chaleur de la fièvre dans ce monde, car elle vient du souffle de l'Enfer.",
           ayat: "71",
           refAr: "أضواء البيان للشنقيطي",
-          refFr: "Aḍwāʾ al-Bayān, ash-Shinqīṭī (selon le livre)",
+          refFr: "Aḍwāʾ al-Bayān, ash-Shinqīṭī (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "الدعاء هو العبادة (حديث صحيح).\nلمَّا قال إبراهيم (عليه السلام): ﴿وَأَعْتَزِلُكُمْ وَمَا تَدْعُونَ مِن دُونِ ٱللَّهِ وَأَدْعُوا۟ رَبِّى عَسَىٰٓ أَلَّآ أَكُونَ بِدُعَآءِ رَبِّى شَقِيًّا ﴿٤٨﴾﴾.\nقال تعالى: ﴿فَلَمَّا ٱعْتَزَلَهُمْ وَمَا يَعْبُدُونَ مِن دُونِ ٱللَّهِ وَهَبْنَا لَهُۥٓ﴾... (٤٩).",
-          fr: "« L'invocation, c'est l'adoration » (hadith authentique, selon le livre).\nQuand Ibrāhīm (paix sur lui) a dit : « Je me sépare de vous, ainsi que de ce que vous invoquez, en dehors d'Allah, et j'invoquerai mon Seigneur. J'espère ne pas être malheureux dans mon appel à mon Seigneur » (19:48)\nAllah dit : « Puis, lorsqu'il se fut séparé d'eux et de ce qu'ils adoraient en dehors d'Allah, Nous lui fîmes don… » (19:49).",
+          fr: "« L'invocation, c'est l'adoration » (hadith authentique, selon ʿĀdil Muḥammad Khalīl).\nQuand Ibrāhīm (paix sur lui) a dit : « Je me sépare de vous, ainsi que de ce que vous invoquez, en dehors d'Allah, et j'invoquerai mon Seigneur. J'espère ne pas être malheureux dans mon appel à mon Seigneur » (19:48)\nAllah dit : « Puis, lorsqu'il se fut séparé d'eux et de ce qu'ils adoraient en dehors d'Allah, Nous lui fîmes don… » (19:49).",
           ayat: "48, 49",
         },
         {

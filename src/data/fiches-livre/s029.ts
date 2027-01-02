@@ -78,7 +78,7 @@ const fiche: SourateFicheLivre = {
           fr: "Allah dit : « Quiconque espère rencontrer Allah, alors le terme fixé par Allah va certainement venir » (29:5).\nIbn al-Qayyim a dit : « Quand Allah, gloire à Lui, a su que les cœurs de ceux qui languissent de Lui ne trouvent le calme qu'en Le rencontrant, Il leur a fixé un terme pour la rencontre, afin d'apaiser leurs cœurs. »",
           ayat: "5",
           refAr: "ابن القيم",
-          refFr: "Ibn al-Qayyim (selon le livre)",
+          refFr: "Ibn al-Qayyim (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "يكفي المسلم شرفاً وعزةً أن الله تعالى اختصه من دون الناس ليكون من أمة حبيبه محمد أفضل الرسل، وأنزل عليه أفضل الكتب (القرآن الكريم).",

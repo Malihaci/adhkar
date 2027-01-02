@@ -38,7 +38,7 @@ const fiche: SourateFicheLivre = {
           ar: "قال رسول الله ﷺ: «من أخذ السبع الطوال فهو حَبْرٌ»\nوالسبع الطوال هُنَّ: البقرة – آل عمران – (النساء) – المائدة – الأنعام – الأعراف – التوبة.",
           fr: "Le Messager d'Allah ﷺ a dit : « Celui qui prend les sept longues est un savant. »\nLes sept longues sont : al-Baqara, Āl ʿImrān, an-Nisāʾ, al-Māʾida, al-Anʿām, al-Aʿrāf, at-Tawba.",
           refAr: "رواه أحمد (الصحيحة: ٢٣٠٥)",
-          refFr: "Rapporté par Aḥmad ; as-Silsila aṣ-Ṣaḥīḥa n° 2305 (selon le livre)",
+          refFr: "Rapporté par Aḥmad ; as-Silsila aṣ-Ṣaḥīḥa n° 2305 (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

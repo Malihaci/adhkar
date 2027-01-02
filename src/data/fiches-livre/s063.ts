@@ -82,7 +82,7 @@ const fiche: SourateFicheLivre = {
           fr: "L'ordre de dépenser dans cette āyah (10) vise la zakāt, et non l'aumône recommandée ; c'est l'avis d'Ibn ʿAbbās (qu'Allah l'agrée).",
           ayat: "10",
           refAr: "القرطبي/ تفسير",
-          refFr: "Rapporté par al-Qurṭubī dans son Tafsīr (selon le livre)",
+          refFr: "Rapporté par al-Qurṭubī dans son Tafsīr (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "قال الله تعالى ﴿لَا تُلْهِكُمْ﴾ ولم يقل: لا تَشْغَلكم، لأن الشغل قد يكون فيه فائدة، أما اللهو فهو كله بلا فائدة.",
@@ -93,7 +93,7 @@ const fiche: SourateFicheLivre = {
           ar: "حذر الله من المنافقين وصفاتهم في أكثر من (٣٠٠) آية في (١٧) سورة، وأفرد لهم سورة كاملة باسمهم.\nوقال ابن القيم (رحمه الله): كاد القرآن أن يكون كله في شأنهم.",
           fr: "Allah met en garde contre les hypocrites et leurs traits dans plus de 300 āyāt réparties sur 17 sourates, et leur a consacré une sourate entière portant leur nom.\nIbn al-Qayyim a dit : « Le Coran porte presque entièrement sur eux. »",
           refAr: "مدارج السالكين",
-          refFr: "Ibn al-Qayyim, Madārij as-Sālikīn (cité par le livre)",
+          refFr: "Ibn al-Qayyim, Madārij as-Sālikīn (cité par ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

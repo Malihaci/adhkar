@@ -61,7 +61,7 @@ const fiche: SourateFicheLivre = {
           fr: "Le Prophète ﷺ a dit : « Chaque communauté a son épreuve, et l'épreuve de ma communauté est l'argent. »",
           ayat: "2",
           refAr: "رواه أحمد (صحيح الجامع: ٢١٤٨)",
-          refFr: "Rapporté par Aḥmad ; Ṣaḥīḥ al-Jāmiʿ n° 2148 (selon le livre)",
+          refFr: "Rapporté par Aḥmad ; Ṣaḥīḥ al-Jāmiʿ n° 2148 (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "﴿وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ ﴿١﴾ ٱلَّذِى جَمَعَ مَالًا وَعَدَّدَهُۥ ﴿٢﴾﴾ مَنْ بَخِل بِمَالِه، بخل بِجَمال أَفْعاله.",
@@ -75,7 +75,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "﴿ٱلَّذِى جَمَعَ مَالًا وَعَدَّدَهُۥ ﴿٢﴾﴾ الادِّخـار في ذاتـه، لَيْس مذموماً، شرعاً، ففي الصحيحين مِن حديث عمر، (رضي الله عنه)، أَنَّ النبي ﷺ كان يبيع، نَخْل بني النَّضِير، ويَحْبِسُ لِأَهْلِه قُوتَ سَنَتِهم.\nقال ابن مفلح (الآداب الشرعية): وفيه، جواز ادِّخار، قوت سنة، ولا يُقَال، هذا مِنْ طول الأمل، لأنَّ الإِعْداد للحاجة، مُسْتَحْسَن، شَرْعاً، وعَقْلاً.\nوفي الحديث الصحيح (أَمْسِكْ عليك بَعْضَ مالك، فهو، خَيْرٌ لَك) (البخاري ومسلم)",
-          fr: "« qui amasse une fortune et la compte » (104:2) Épargner n'est pas blâmable en soi selon la religion. Dans les deux Ṣaḥīḥ, d'après ʿUmar (qu'Allah l'agrée), le Prophète ﷺ vendait les dattes des palmiers des Banū an-Naḍīr et gardait pour sa famille la nourriture de leur année (al-Bukhārī n° 5357).\nIbn Mufliḥ a dit (al-Ādāb ash-Sharʿiyya) : cela montre qu'il est permis de garder la nourriture d'une année ; on ne dit pas que c'est un trop long espoir, car se préparer au besoin est une bonne chose selon la religion et la raison.\nEt dans le hadith authentique : « Garde une partie de tes biens, c'est meilleur pour toi. » (al-Bukhārī et Muslim, selon le livre)",
+          fr: "« qui amasse une fortune et la compte » (104:2) Épargner n'est pas blâmable en soi selon la religion. Dans les deux Ṣaḥīḥ, d'après ʿUmar (qu'Allah l'agrée), le Prophète ﷺ vendait les dattes des palmiers des Banū an-Naḍīr et gardait pour sa famille la nourriture de leur année (al-Bukhārī n° 5357).\nIbn Mufliḥ a dit (al-Ādāb ash-Sharʿiyya) : cela montre qu'il est permis de garder la nourriture d'une année ; on ne dit pas que c'est un trop long espoir, car se préparer au besoin est une bonne chose selon la religion et la raison.\nEt dans le hadith authentique : « Garde une partie de tes biens, c'est meilleur pour toi. » (al-Bukhārī et Muslim, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "2",
         },
       ],

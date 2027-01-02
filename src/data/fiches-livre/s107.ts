@@ -58,12 +58,12 @@ const fiche: SourateFicheLivre = {
       items: [
         {
           ar: "﴿ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ ﴿٥﴾﴾: أي لا يحافظون على أوقاتها ولا يحافظون على ركوعها وسجودها. (تفسير ابن أبي حاتم).",
-          fr: "« tout en négligeant (et retardant) leur prière » (107:5) : c'est-à-dire qu'ils ne respectent ni ses horaires, ni ses inclinaisons, ni ses prosternations. (Tafsīr Ibn Abī Ḥātim, selon le livre)",
+          fr: "« tout en négligeant (et retardant) leur prière » (107:5) : c'est-à-dire qu'ils ne respectent ni ses horaires, ni ses inclinaisons, ni ses prosternations. (Tafsīr Ibn Abī Ḥātim, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "5",
         },
         {
           ar: "﴿وَيَمْنَعُونَ ٱلْمَاعُونَ ﴿٧﴾﴾ فيه عدة تفسيرات:\n- المال.\n- منافع البيت (الفأس – القِدْر – النار...).\n- الطاعة والانقياد.\n- كل المعروف الذي يتعاطاه الناس فيما بينهم. (تفسير ابن أبي حاتم).\n- قال تعالى ﴿وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ ﴿٣﴾﴾ فإن قيل: لِمَ قال (وَلَا يَحُضُّ عَلَى طَعَامِ الْمِسْكِينِ) ولم يقل (ولا يُطْعِم المسكين)؟\n- فالجواب: أنه إذا منع اليتيم حقَّه، فكيف يُطْعِم المسكين من مال نفسه؟ بل هو بخيل من مال غيره، وهذه هي النهاية في الخِسَّة. (تفسير الرازي).",
-          fr: "« et refusent l'ustensile (à celui qui en a besoin) » (107:7) Ce mot a plusieurs explications :\n– l'argent ;\n– les objets utiles de la maison (la hache, la marmite, le feu…) ;\n– l'obéissance et la soumission ;\n– tout le bien que les gens échangent entre eux. (Tafsīr Ibn Abī Ḥātim, selon le livre)\nAllah dit : « et qui n'encourage point à nourrir le pauvre » (107:3) Si l'on demande : pourquoi a-t-Il dit « qui n'encourage point à nourrir le pauvre » et non « qui ne nourrit pas le pauvre » ?\nRéponse : s'il refuse à l'orphelin son droit, comment nourrirait-il le pauvre de son propre argent ? Il est même avare de l'argent des autres, et c'est le comble de la bassesse. (Tafsīr ar-Rāzī, selon le livre)",
+          fr: "« et refusent l'ustensile (à celui qui en a besoin) » (107:7) Ce mot a plusieurs explications :\n– l'argent ;\n– les objets utiles de la maison (la hache, la marmite, le feu…) ;\n– l'obéissance et la soumission ;\n– tout le bien que les gens échangent entre eux. (Tafsīr Ibn Abī Ḥātim, selon ʿĀdil Muḥammad Khalīl)\nAllah dit : « et qui n'encourage point à nourrir le pauvre » (107:3) Si l'on demande : pourquoi a-t-Il dit « qui n'encourage point à nourrir le pauvre » et non « qui ne nourrit pas le pauvre » ?\nRéponse : s'il refuse à l'orphelin son droit, comment nourrirait-il le pauvre de son propre argent ? Il est même avare de l'argent des autres, et c'est le comble de la bassesse. (Tafsīr ar-Rāzī, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "3, 7",
         },
       ],

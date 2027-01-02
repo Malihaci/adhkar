@@ -88,10 +88,10 @@ const fiche: SourateFicheLivre = {
       items: [
         {
           ar: "جواز العقد على البنت التي لم تَحِض دون الدخول بها، لأن الله حدَّد لها عِدَّة ﴿٤﴾.",
-          fr: "Le livre indique la validité du contrat de mariage avec une fille qui n'a pas encore ses règles, sans consommation, car Allah lui a fixé un délai de viduité.",
+          fr: "ʿĀdil Muḥammad Khalīl indique la validité du contrat de mariage avec une fille qui n'a pas encore ses règles, sans consommation, car Allah lui a fixé un délai de viduité.",
           ayat: "4",
           refAr: "المغني لابن قدامة/ المجموع للنووي",
-          refFr: "Le livre renvoie à al-Mughnī d'Ibn Qudāma et al-Majmūʿ d'an-Nawawī",
+          refFr: "ʿĀdil Muḥammad Khalīl renvoie à al-Mughnī d'Ibn Qudāma et al-Majmūʿ d'an-Nawawī",
         },
         {
           ar: "تكرر ذكر (التقوى) في هذه السورة المباركة، مرة بالترغيب ومرة بالترهيب؛ لأن تقوى الله في القلوب، تمنع من تعدي الحدود.",
@@ -111,14 +111,14 @@ const fiche: SourateFicheLivre = {
           fr: "Allah dit : « Ô Prophète ! Quand vous répudiez les femmes, répudiez-les conformément à leur période d'attente prescrite » (65:1).\nLes Compagnons (qu'Allah les agrée) sont unanimes : la Sunna du divorce est que l'homme répudie sa femme pendant une période de pureté où il n'a pas eu de rapport avec elle ; puis, s'il veut la reprendre (avant la fin de l'attente), qu'il la reprenne s'il le veut.",
           ayat: "1",
           refAr: "الطبري - القرطبي - ابن كثير",
-          refFr: "Le livre renvoie à al-Ṭabarī, al-Qurṭubī et Ibn Kathīr",
+          refFr: "ʿĀdil Muḥammad Khalīl renvoie à al-Ṭabarī, al-Qurṭubī et Ibn Kathīr",
         },
         {
           ar: "الخطاب الموجه للنبي ﷺ من الله تعالى ﴿يَـٰٓأَيُّهَا ٱلنَّبِىُّ﴾ على ثلاثة أقسام:\nالأول: قد يتوجه إليه ﷺ، ولا يكون داخلاً فيه، وإنما يراد به الأمة، (عموم المسلمين)، بلا خلاف مثل قوله تعالى ﴿إِمَّا يَبْلُغَنَّ عِندَكَ ٱلْكِبَرَ أَحَدُهُمَآ أَوْ كِلَاهُمَا فَلَا تَقُل لَّهُمَآ أُفٍّ وَلَا تَنْهَرْهُمَا﴾ (الإسراء ٢٣) فكل صيغ الخطاب، موجهة للنبي ﷺ، وهو قطعاً ليس المراد، لعدم وجود وَالِدَيْن، عند نزول الآيات، كما هو معلوم.\nالثاني: أن يكون خاصاً به، لا يدخل أحد من الأمة معه، مثل قوله تعالى ﴿وَٱمْرَأَةً مُّؤْمِنَةً إِن وَهَبَتْ نَفْسَهَا لِلنَّبِىِّ إِنْ أَرَادَ ٱلنَّبِىُّ أَن يَسْتَنكِحَهَا خَالِصَةً لَّكَ مِن دُونِ ٱلْمُؤْمِنِينَ﴾ (الأحزاب ٥٠).\nالثالث: هو الشامل له ﷺ، ولجميع الأمة، بدليل هذه الآية ﴿يَـٰٓأَيُّهَا ٱلنَّبِىُّ لِمَ تُحَرِّمُ مَآ أَحَلَّ ٱللَّهُ لَكَ﴾ موجهة للنبي فقط، وجاء بعدها مباشرة ﴿قَدْ فَرَضَ ٱللَّهُ لَكُمْ﴾ موجهة للجميع، فدلت أنها للأمة كلها.",
           fr: "Les paroles d'Allah adressées au Prophète ﷺ (« Ô Prophète ») sont de trois sortes :\n1) Elles lui sont adressées sans qu'il soit concerné ; c'est la communauté qui est visée, sans divergence. Ainsi : « Si l'un d'eux ou tous deux doivent atteindre la vieillesse auprès de toi, alors ne leur dis point : “Fi !” et ne les brusque pas » (17:23) : tout est adressé au Prophète ﷺ, mais il n'est certainement pas visé, puisque ses parents n'étaient plus en vie à la révélation.\n2) Elles lui sont propres, sans que personne de la communauté y soit inclus : ainsi « ainsi que toute femme croyante si elle fait don de sa personne au Prophète, pourvu que le Prophète consente à se marier avec elle : c'est là un privilège pour toi, à l'exclusion des autres croyants » (33:50).\n3) Elles le concernent lui et toute la communauté : ainsi « Ô Prophète ! Pourquoi, en recherchant l'agrément de tes femmes, t'interdis-tu ce qu'Allah t'a rendu licite ? » (66:1) s'adresse au Prophète seul, et juste après vient « Allah vous a prescrit… » (66:2), adressé à tous : cela montre que c'est pour toute la communauté.",
           ayat: "1",
           refAr: "أضواء البيان",
-          refFr: "D'après Aḍwāʾ al-Bayān d'ash-Shinqīṭī (selon le livre)",
+          refFr: "D'après Aḍwāʾ al-Bayān d'ash-Shinqīṭī (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

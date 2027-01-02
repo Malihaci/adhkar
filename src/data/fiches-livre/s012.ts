@@ -146,7 +146,7 @@ const fiche: SourateFicheLivre = {
           fr: "Demander pardon aux jeunes est plus facile qu'aux anciens :\nne vois-tu pas que lorsque ses frères ont demandé pardon à Yūsuf, il a dit : « Pas de récrimination contre vous aujourd'hui ! » (12:92) ; et quand ils l'ont demandé à Yaʿqūb, il a dit : « J'implorerai pour vous le pardon de mon Seigneur » (12:98)…",
           ayat: "92, 98",
           refAr: "عطاء الخراساني",
-          refFr: "ʿAṭāʾ al-Khurāsānī (selon le livre)",
+          refFr: "ʿAṭāʾ al-Khurāsānī (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "قال تعالى: ﴿وَقَدْ أَحْسَنَ بِىٓ إِذْ أَخْرَجَنِى مِنَ ٱلسِّجْنِ وَجَآءَ بِكُم مِّنَ ٱلْبَدْوِ﴾.\nتأمل أنه لم يذكر (إخراجه من الجُب)؛ لأن في ذكره توبيخاً وتقريعاً لإخوته، فترك ذلك وذكر السجن، وهذا من عظيم خُلُقه (عليه السلام).",

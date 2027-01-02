@@ -102,7 +102,7 @@ const fiche: SourateFicheLivre = {
           fr: "ʿAlī ibn Abī Ṭālib, Commandeur des croyants, monta en chaire à Kūfa et dit : « Ne m'interrogez sur aucune āyah du Livre d'Allah ni sur aucune sunna du Messager d'Allah ﷺ sans que je vous en informe. » Un homme se leva et dit : « Ô Commandeur des croyants, que signifie « Par celles qui éparpillent » ? » Il dit : « Les vents. » — « Et celles qui portent un fardeau ? » — « Les nuages. » — « Et celles qui glissent avec aisance ? » — « Les navires. » — « Et celles qui répartissent selon un ordre ? » — « Les anges. »",
           ayat: "1-4",
           refAr: "الطبري",
-          refFr: "Rapporté par al-Ṭabarī (selon le livre)",
+          refFr: "Rapporté par al-Ṭabarī (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

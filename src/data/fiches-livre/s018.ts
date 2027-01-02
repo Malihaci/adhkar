@@ -35,7 +35,7 @@ const fiche: SourateFicheLivre = {
           ar: "قال رسول الله ﷺ: «من قرأ سورة الكهف كما نزلت كانت له نوراً يوم القيامة، من مقامه إلى مكة».",
           fr: "Le Messager d'Allah ﷺ a dit : « Celui qui récite la sourate al-Kahf telle qu'elle a été révélée, elle sera pour lui une lumière le Jour de la Résurrection, depuis l'endroit où il se tient jusqu'à La Mecque. »",
           refAr: "رواه النسائي (الصحيحة: ٢٦٥١)",
-          refFr: "Rapporté par an-Nasāʾī ; as-Silsila aṣ-Ṣaḥīḥa n° 2651 (selon le livre)",
+          refFr: "Rapporté par an-Nasāʾī ; as-Silsila aṣ-Ṣaḥīḥa n° 2651 (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "قال رسول الله ﷺ: «من حفظ عشر آيات من أول سورة الكهف عُصِم من فتنة الدجال».",
@@ -134,14 +134,14 @@ const fiche: SourateFicheLivre = {
           fr: "Allah dit : « Et lorsque Nous dîmes aux Anges : \"Prosternez-vous devant Adam !\". Ils se prosternèrent, excepté Iblīs qui était du nombre des djinns » (18:50).\nC'est un reproche doux et étonnant qu'Allah, exalté soit-Il, nous adresse : « J'ai pris Iblīs pour ennemi parce qu'il ne s'est pas prosterné devant votre père Ādam ; Mon hostilité envers lui était donc pour vous. Et voilà qu'au bout de cette hostilité, vous avez conclu avec lui un pacte de réconciliation ! »",
           ayat: "50",
           refAr: "ابن القيم / التفسير القيم",
-          refFr: "Ibn al-Qayyim, at-Tafsīr al-Qayyim (selon le livre)",
+          refFr: "Ibn al-Qayyim, at-Tafsīr al-Qayyim (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "قال تعالى: ﴿حَتَّىٰٓ إِذَا سَاوَىٰ بَيْنَ ٱلصَّدَفَيْنِ قَالَ ٱنفُخُوا۟﴾ ... ﴿وَمَا ٱسْتَطَـٰعُوا۟ لَهُۥ نَقْبًا ﴿٩٧﴾﴾.\nقال القرطبي (في الآية دليل على اتخاذ السجون وحبس أهل الفساد فيها).",
           fr: "Allah dit : « Puis, lorsqu'il en eut comblé l'espace entre les deux montagnes, il dit : \"Soufflez !\" … ni l'ébrécher non plus » (18:96-97).\nAl-Qurṭubī a dit : « Il y a dans l'āyah une preuve de l'usage des prisons et de l'emprisonnement des corrupteurs. »",
           ayat: "96, 97",
           refAr: "القرطبي",
-          refFr: "Al-Qurṭubī (selon le livre)",
+          refFr: "Al-Qurṭubī (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "اتخاذ المساجد على القبور، والصلاة فيها، والبناء عليها؛ ممنوع لا يجوز، والأدلة على ذلك كثيرة:",

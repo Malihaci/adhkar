@@ -125,7 +125,7 @@ const fiche: SourateFicheLivre = {
           fr: "Le serviteur doit accepter la vérité de n'importe qui, même de quelqu'un d'une autre religion : Allah, exalté soit-Il, a confirmé la parole de Bilqīs alors qu'elle était mécréante, quand elle a dit : « En vérité, quand les rois entrent dans une cité ils la corrompent, et font de ses honorables citoyens des humiliés » ; et Il a dit, gloire à Lui : « Et c'est ainsi qu'ils agissent » (27:34).",
           ayat: "34",
           refAr: "ابن كثير",
-          refFr: "Ibn Kathīr (selon le livre)",
+          refFr: "Ibn Kathīr (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "إذا مَنَّ اللهُ عليك بنعمة، مِنْ نِعَم الدنيا أو الآخرة، فادع الله بهذا الدعاء المبارك، فَيكفيك أن الله ذَكرُهُ في القرآن مرتين، تنويهاً بفضله:\n﴿رَبِّ أَوْزِعْنِىٓ أَنْ أَشْكُرَ نِعْمَتَكَ ٱلَّتِىٓ أَنْعَمْتَ عَلَىَّ وَعَلَىٰ وَٰلِدَىَّ وَأَنْ أَعْمَلَ صَـٰلِحًا تَرْضَىٰهُ وَأَدْخِلْنِى بِرَحْمَتِكَ فِى عِبَادِكَ ٱلصَّـٰلِحِينَ ﴿١٩﴾﴾ (النمل ١٩)\n﴿رَبِّ أَوْزِعْنِىٓ أَنْ أَشْكُرَ نِعْمَتَكَ ٱلَّتِىٓ أَنْعَمْتَ عَلَىَّ وَعَلَىٰ وَٰلِدَىَّ وَأَنْ أَعْمَلَ صَـٰلِحًا تَرْضَىٰهُ وَأَصْلِحْ لِى فِى ذُرِّيَّتِىٓ ۖ إِنِّى تُبْتُ إِلَيْكَ وَإِنِّى مِنَ ٱلْمُسْلِمِينَ ﴿١٥﴾﴾ (الأحقاف ١٥)",

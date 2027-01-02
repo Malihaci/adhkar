@@ -82,7 +82,7 @@ const fiche: SourateFicheLivre = {
           fr: "Ces nobles āyāt réunissent les qualités des croyants, avec perfection et dans un ordre merveilleux : adorations, actes du cœur, caractère ; pour que le croyant ait une personnalité aussi complète que possible. Le hadith dit : « Allah aime les choses nobles et déteste les choses viles. »",
           ayat: "22-34",
           refAr: "رواه الطبراني (صحيح الجامع: ٢٧٧١)",
-          refFr: "Hadith : rapporté par aṭ-Ṭabarānī ; Ṣaḥīḥ al-Jāmiʿ n° 2771 (selon le livre)",
+          refFr: "Hadith : rapporté par aṭ-Ṭabarānī ; Ṣaḥīḥ al-Jāmiʿ n° 2771 (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "من معاني (المعارج):\nأ – الدرجات التي أعدها الله لأهل الجنة.\nب – النِعم والفضل، لأنه مُرتَّب ومُقَسَّم على الخَلْق.",

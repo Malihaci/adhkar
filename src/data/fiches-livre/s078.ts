@@ -4,7 +4,7 @@ const fiche: SourateFicheLivre = {
   surah: 78,
   pages: "272-273",
   headerAr: "السورة (مدنية) عدد آياتها (٤٠)",
-  headerFr: "Le livre indique « médinoise » ; elle est mecquoise selon l'avis courant. 40 āyāt.",
+  headerFr: "ʿĀdil Muḥammad Khalīl indique « médinoise » ; elle est mecquoise selon l'avis courant. 40 āyāt.",
   sections: [
     {
       titleAr: "أسماء السورة المباركة",
@@ -87,11 +87,11 @@ const fiche: SourateFicheLivre = {
           fr: "La sourate contient la menace la plus dure du Coran : « Goûtez-donc. Nous n'augmenterons pour vous que le châtiment » (78:30)",
           ayat: "30",
           refAr: "رواه ابن أبي حاتم عن أبي برزة الأسلمي",
-          refFr: "Rapporté par Ibn Abī Ḥātim d'Abū Barza al-Aslamī (selon le livre)",
+          refFr: "Rapporté par Ibn Abī Ḥātim d'Abū Barza al-Aslamī (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "قال ﷺ: «لتؤدن الحقوق إلى أهلها يوم القيامة، حتى يقاد للشاة الجلحاء من الشاة القرناء» (رواه مسلم).\nوقال أبو هريرة (رضي الله عنه): إذا فرغ الله تعالى من الحكم بينهما (الشاة القرناء والشاة الجلحاء) قال لها: كوني تراباً، حينها يقول الكافر: ﴿يَـٰلَيْتَنِى كُنتُ تُرَٰبًۢا ﴿٤٠﴾﴾. (رواه ابن أبي حاتم عن أبي هريرة).",
-          fr: "Le Prophète ﷺ a dit : « Les droits seront rendus à leurs propriétaires le Jour de la Résurrection, au point que la brebis sans cornes obtiendra réparation de la brebis à cornes. » (Muslim)\nAbū Hurayra (qu'Allah l'agrée) a dit : quand Allah aura fini de juger entre elles (la brebis à cornes et la brebis sans cornes), Il leur dira : « Soyez poussière ! » ; alors le mécréant dira : « Comme j'aurais aimé n'être que poussière ! » (78:40) (rapporté par Ibn Abī Ḥātim d'Abū Hurayra, selon le livre).",
+          fr: "Le Prophète ﷺ a dit : « Les droits seront rendus à leurs propriétaires le Jour de la Résurrection, au point que la brebis sans cornes obtiendra réparation de la brebis à cornes. » (Muslim)\nAbū Hurayra (qu'Allah l'agrée) a dit : quand Allah aura fini de juger entre elles (la brebis à cornes et la brebis sans cornes), Il leur dira : « Soyez poussière ! » ; alors le mécréant dira : « Comme j'aurais aimé n'être que poussière ! » (78:40) (rapporté par Ibn Abī Ḥātim d'Abū Hurayra, selon ʿĀdil Muḥammad Khalīl).",
           ayat: "40",
           refAr: "رواه مسلم",
           refFr: "Hadith : Ṣaḥīḥ Muslim n° 2582",
@@ -101,7 +101,7 @@ const fiche: SourateFicheLivre = {
           fr: "Allah dit : « alors que Nous avons dénombré toutes choses en écrit » (78:29)\nSon sens : toute chose, petite ou grande, « Nous l'avons dénombrée en écrit », c'est-à-dire inscrite dans la Table gardée. Que les criminels ne craignent donc pas d'être châtiés pour des péchés qu'ils n'ont pas commis, et qu'ils ne pensent pas que quelque chose de leurs actes sera perdu ou qu'un poids d'atome en sera oublié.",
           ayat: "29",
           refAr: "تفسير ابن سعدي",
-          refFr: "As-Saʿdī, dans son tafsīr (selon le livre)",
+          refFr: "As-Saʿdī, dans son tafsīr (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

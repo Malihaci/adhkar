@@ -118,7 +118,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "قال تعالى ﴿وَلَقَدْ أَرْسَلْنَا مُوسَىٰ بِـَٔايَـٰتِنَآ﴾ (٥).\nينبغي للعبد أن يعتني بالتاريخ، حيث فيه الكثير من العِبَر والعِظات، من إنْعام الله تعالى على الأمم، وانتقامه من أمم أخرى، وقد قال علي (رضي الله عنه): استدل بما كان على ما لم يكن، فإن الأمور اشتباه.",
-          fr: "Allah dit : « Nous avons certes, envoyé Moïse avec Nos signes » (14:5).\nLe serviteur doit s'intéresser à l'histoire, car elle contient beaucoup de leçons et d'exhortations : les bienfaits d'Allah, exalté soit-Il, envers des communautés, et Son châtiment envers d'autres. ʿAlī (qu'Allah l'agrée) a dit : « Déduis ce qui n'est pas encore arrivé de ce qui est arrivé, car les choses se ressemblent. » (Parole rapportée par le livre, sans référence.)",
+          fr: "Allah dit : « Nous avons certes, envoyé Moïse avec Nos signes » (14:5).\nLe serviteur doit s'intéresser à l'histoire, car elle contient beaucoup de leçons et d'exhortations : les bienfaits d'Allah, exalté soit-Il, envers des communautés, et Son châtiment envers d'autres. ʿAlī (qu'Allah l'agrée) a dit : « Déduis ce qui n'est pas encore arrivé de ce qui est arrivé, car les choses se ressemblent. » (Parole rapportée par ʿĀdil Muḥammad Khalīl, sans référence.)",
           ayat: "5",
         },
       ],

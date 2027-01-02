@@ -128,7 +128,7 @@ const fiche: SourateFicheLivre = {
           fr: "Ibn ʿAbbās (qu'Allah les agrée) a dit : « Allah n'a créé, ni produit, ni façonné aucune âme plus noble à Ses yeux que Muḥammad ﷺ, et je n'ai jamais entendu Allah jurer par la vie de quelqu'un d'autre que lui. » Allah dit : « Par ta vie ! ils se confondaient dans leur délire » (15:72)",
           ayat: "72",
           refAr: "تفسير ابن كثير",
-          refFr: "Rapporté dans Tafsīr Ibn Kathīr (selon le livre)",
+          refFr: "Rapporté dans Tafsīr Ibn Kathīr (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

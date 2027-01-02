@@ -91,7 +91,7 @@ const fiche: SourateFicheLivre = {
           fr: "Allah dit : « Dis : \"Il m'a été révélé qu'un groupe de djinns prêtèrent l'oreille, puis dirent : \"Nous avons certes entendu une Lecture [le Coran] merveilleuse qui guide vers la droiture. Nous y avons cru, et nous n'associerons jamais personne à notre Seigneur » (72:1-2)\nAr-Rāzī (qu'Allah lui fasse miséricorde) a dit que cette āyah contient des enseignements :\n1. qu'ils sachent que le Prophète ﷺ a été envoyé aux djinns comme il a été envoyé aux humains ;\n2. que Quraysh sache que les djinns, malgré leur rébellion, ont reconnu le caractère inimitable du Coran quand ils l'ont entendu, et ont cru au Messager ;\n3. que les gens sachent que les djinns sont soumis aux obligations comme les humains ;\n4. que l'on sache que les djinns écoutent nos paroles et comprennent nos langues ;\n5. qu'il apparaisse que le croyant parmi les djinns appelle les autres de sa tribu à la foi.",
           ayat: "1-2",
           refAr: "التفسير الكبير",
-          refFr: "Ar-Rāzī, at-Tafsīr al-Kabīr (selon le livre)",
+          refFr: "Ar-Rāzī, at-Tafsīr al-Kabīr (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

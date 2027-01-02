@@ -34,7 +34,7 @@ const fiche: SourateFicheLivre = {
           ar: "الجامعة: لعلها أول سورة جمعت ذِكْر الرسل أصحاب الشرائع المعلومة إلى الرسالة المحمدية.",
           fr: "Al-Jāmiʿa : peut-être parce que c'est la première sourate qui a rassemblé la mention des messagers porteurs de lois connues, jusqu'au message de Muḥammad.",
           refAr: "ابن عاشور",
-          refFr: "Ibn ʿĀshūr (selon le livre)",
+          refFr: "Ibn ʿĀshūr (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

@@ -84,7 +84,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       }
     ],
     "provenance": [
-      "Les phrases à dire et les situations sont des propositions de l'application, pas des textes du livre ni des hadiths."
+      "Les phrases à dire et les situations sont des propositions de l'application, pas des textes de cheikh ash-Shaʿʿāl ni des hadiths."
     ],
     "eviter": [
       {
@@ -200,7 +200,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       }
     ],
     "provenance": [
-      "Les phrases à dire et les situations sont des propositions de l'application, pas des textes du livre ni des hadiths."
+      "Les phrases à dire et les situations sont des propositions de l'application, pas des textes de cheikh ash-Shaʿʿāl ni des hadiths."
     ],
     "action": "Lire les conseils de Luqmān avec les enfants.",
     "savants": [
@@ -2285,11 +2285,11 @@ export const FICHES_ENFANTS: Fiche[] = [
       }
     ],
     "provenance": [
-      "Les phrases à dire et les situations sont des propositions de l'application, pas des textes du livre ni des hadiths."
+      "Les phrases à dire et les situations sont des propositions de l'application, pas des textes de Yazan al-Ghānim ni des hadiths."
     ],
     "action": "Raconter une histoire et demander : « qu'as-tu retenu ? »",
     "notes": [
-      "ʿUmar ibn al-Khaṭṭāb est le dixième : l'histoire proposée par le livre n'a pas de degré établi, elle n'est pas reprise pour l'instant."
+      "ʿUmar ibn al-Khaṭṭāb est le dixième : l'histoire proposée par Yazan al-Ghānim n'a pas de degré établi, elle n'est pas reprise pour l'instant."
     ]
   }
 ];

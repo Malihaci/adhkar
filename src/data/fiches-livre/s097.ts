@@ -52,7 +52,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "من علامات ليلة القدر:\n- قال رسول الله ﷺ: «ليلةُ القدر، ليلةٌ سمحةٌ طلقة، لا حارة ولا بـاردة، تصبح الشمس صبيحتها ضعيفة حمراء». رواه البيهقي (صحيح الجامع: ٥٤٧٥).\n- قال رسول الله ﷺ: «تطلع الشمس صبيحة تلك الليلة، ليس لها شعاع، مثل الطست حتى ترتفع». (رواه مسلم).",
-          fr: "Parmi les signes de la nuit du Destin :\n– Le Messager d'Allah ﷺ a dit : « La nuit du Destin est une nuit douce et sereine, ni chaude ni froide ; le matin qui suit, le soleil se lève faible et rougeâtre. » (rapporté par al-Bayhaqī ; Ṣaḥīḥ al-Jāmiʿ n° 5475, selon le livre)\n– Le Messager d'Allah ﷺ a dit : « Le matin de cette nuit-là, le soleil se lève sans rayons, comme un bassin, jusqu'à ce qu'il s'élève. » (Muslim n° 762)",
+          fr: "Parmi les signes de la nuit du Destin :\n– Le Messager d'Allah ﷺ a dit : « La nuit du Destin est une nuit douce et sereine, ni chaude ni froide ; le matin qui suit, le soleil se lève faible et rougeâtre. » (rapporté par al-Bayhaqī ; Ṣaḥīḥ al-Jāmiʿ n° 5475, selon ʿĀdil Muḥammad Khalīl)\n– Le Messager d'Allah ﷺ a dit : « Le matin de cette nuit-là, le soleil se lève sans rayons, comme un bassin, jusqu'à ce qu'il s'élève. » (Muslim n° 762)",
           ayat: "1-5",
         },
         {

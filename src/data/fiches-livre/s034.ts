@@ -93,14 +93,14 @@ const fiche: SourateFicheLivre = {
           fr: "Quand l'ordre d'Allah, exalté soit-Il, de remercier fut descendu sur la famille de Dāwūd, il ne passait pas un moment sans que, dans leurs maisons, quelqu'un ne soit debout en prière pour Allah.",
           ayat: "13",
           refAr: "رواه ابن أبي حاتم عن ثابت البُناني",
-          refFr: "Rapporté par Ibn Abī Ḥātim d'après Thābit al-Bunānī (selon le livre)",
+          refFr: "Rapporté par Ibn Abī Ḥātim d'après Thābit al-Bunānī (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "قال (أبو حازم) رحمه الله: عجبت لِمَن يدَّخر مالاً بعد سَماعه هذه الآية.",
           fr: "Abū Ḥāzim (qu'Allah lui fasse miséricorde) a dit : « Je m'étonne de celui qui amasse de l'argent après avoir entendu cette āyah. »",
           ayat: "39",
           refAr: "أبو حازم",
-          refFr: "Abū Ḥāzim (selon le livre)",
+          refFr: "Abū Ḥāzim (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "قال الله في جزاء المؤمنين ﴿وَفِيهَا مَا تَشْتَهِيهِ ٱلْأَنفُسُ﴾ الزخرف ﴿٧١﴾.\nوقال تعالى في جزاء الكافرين ﴿وَحِيلَ بَيْنَهُمْ وَبَيْنَ مَا يَشْتَهُونَ﴾ سبأ ﴿٥٤﴾.\nفانظر كيف كان الإيمان سبب في حصول أهله على ما يشتهون في الآخرة، وكيف كان الكفر سبب لحرمان أهله مما يشتهون في الآخرة.",

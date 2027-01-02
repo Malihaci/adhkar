@@ -33,7 +33,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "وختمت السورة بتقرير أن الله مالك السموات والأرض\n﴿وَقَالُوٓا۟ ءَأَـٰلِهَتُنَا خَيْرٌ أَمْ هُوَ ۚ مَا ضَرَبُوهُ لَكَ إِلَّا جَدَلًۢا ۚ بَلْ هُمْ قَوْمٌ خَصِمُونَ ﴿٥٨﴾﴾.\nوذلك لدعوة العباد إلى توحيد وعبادة الخالق والمالك لهذا الكون.",
-          fr: "Elle se termine en établissant qu'Allah est le Possesseur des cieux et de la terre ; le livre cite ici : « en disant : \"Nos dieux sont-ils meilleurs, ou bien lui ?\" Ce n'est que par polémique qu'ils te le citent comme exemple. Ce sont plutôt des gens chicaniers » (43:58).\nCela, pour appeler les serviteurs à reconnaître l'unicité du Créateur et Possesseur de cet univers et à L'adorer.",
+          fr: "Elle se termine en établissant qu'Allah est le Possesseur des cieux et de la terre ; ʿĀdil Muḥammad Khalīl cite ici : « en disant : \"Nos dieux sont-ils meilleurs, ou bien lui ?\" Ce n'est que par polémique qu'ils te le citent comme exemple. Ce sont plutôt des gens chicaniers » (43:58).\nCela, pour appeler les serviteurs à reconnaître l'unicité du Créateur et Possesseur de cet univers et à L'adorer.",
           ayat: "58",
         },
       ],
@@ -116,7 +116,7 @@ const fiche: SourateFicheLivre = {
           fr: "« Quoi ! Cet être (la fille) élevé au milieu des parures et qui, dans la dispute, est incapable de se défendre par une argumentation claire et convaincante » (43:18)\nLe sens : la femme a un manque qu'elle comble par le port de parures dès l'enfance ; et quand elle se dispute, c'est-à-dire quand elle débat, elle est faible, incapable de se défendre, c'est-à-dire de bien exposer son argument même si elle a raison. C'est pourquoi la recommandation envers les femmes fut l'une des dernières recommandations du Prophète ﷺ avant sa mort.",
           ayat: "18",
           refAr: "ابن كثير بتصرف يسير",
-          refFr: "D'après Ibn Kathīr, légèrement adapté par l'auteur du livre",
+          refFr: "D'après Ibn Kathīr, légèrement adapté par ʿĀdil Muḥammad Khalīl",
         },
       ],
     },

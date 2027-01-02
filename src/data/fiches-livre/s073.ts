@@ -92,7 +92,7 @@ const fiche: SourateFicheLivre = {
           fr: "L'éloignement digne : un éloignement sans aucun mal.\nLe pardon digne : un pardon sans aucun reproche.\nLa patience digne : une patience sans aucune plainte.",
           ayat: "10",
           refAr: "مجموع الفتاوى لابن تيمية",
-          refFr: "Ibn Taymiyya, Majmūʿ al-Fatāwā (selon le livre)",
+          refFr: "Ibn Taymiyya, Majmūʿ al-Fatāwā (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "خير ما يختم به الأعمال الصالحة (الاستغفار)، وأمثلة هذا كثيرة في القرآن والسنة ﴿٢٠﴾.",
@@ -101,7 +101,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "وَقَفْتُ على عبارةٍ، عجيبة، ولطيفة، لأحد العلماء، في قوله تعالى ﴿إِنَّ لَكَ فِى ٱلنَّهَارِ سَبْحًا طَوِيلًا ﴿٧﴾﴾\nقال: السَّبَّاحُ إذا تَوَقَّف غرق.\nيشير إلى أنَّ العبد، إذا تَوَقَّف عن الذكر، انْتَكَس قَلْبُه.",
-          fr: "L'auteur dit : j'ai trouvé une expression étonnante et fine d'un savant (non nommé dans le livre), sur la parole d'Allah : « Tu as, dans la journée, à vaquer à de longues occupations » (73:7)\nIl a dit : « Le nageur, s'il s'arrête, se noie. »\nIl veut dire que le serviteur qui cesse de mentionner Allah voit son cœur se renverser.",
+          fr: "L'auteur dit : j'ai trouvé une expression étonnante et fine d'un savant (non nommé par ʿĀdil Muḥammad Khalīl), sur la parole d'Allah : « Tu as, dans la journée, à vaquer à de longues occupations » (73:7)\nIl a dit : « Le nageur, s'il s'arrête, se noie. »\nIl veut dire que le serviteur qui cesse de mentionner Allah voit son cœur se renverser.",
           ayat: "7",
         },
         {

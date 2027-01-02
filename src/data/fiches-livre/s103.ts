@@ -55,11 +55,11 @@ const fiche: SourateFicheLivre = {
           ar: "عن أبي مَدينة الـدرامي (رضـي الله عنه) قـال: «كان الرجلان من أصحاب النبي ﷺ إذا التقيا، لم يفترقا، حتى يقرأ أحدهما على الآخر ﴿وَٱلْعَصْرِ ﴿١﴾ إِنَّ ٱلْإِنسَـٰنَ لَفِى خُسْرٍ ﴿٢﴾﴾، ثم يُسلِّم أحدهما على الآخر». رواه الطبراني (الصحيحة: ٢٦٤٨).",
           fr: "D'après Abū Madīna ad-Dārimī (qu'Allah l'agrée) : « Quand deux hommes parmi les Compagnons du Prophète ﷺ se rencontraient, ils ne se séparaient pas avant que l'un ait récité à l'autre : « Par le Temps L'homme est certes, en perdition » (103:1-2), puis l'un saluait l'autre. »",
           refAr: "رواه الطبراني (الصحيحة: ٢٦٤٨)",
-          refFr: "Rapporté par aṭ-Ṭabarānī ; as-Silsila aṣ-Ṣaḥīḥa n° 2648 (selon le livre)",
+          refFr: "Rapporté par aṭ-Ṭabarānī ; as-Silsila aṣ-Ṣaḥīḥa n° 2648 (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "قال الإمام الشافعي (رحمه الله): لَوْ ما أَنْزل الله على خَلْقه حُجَّة إلاّ هذه السورة، لَكَفَتْه. وقال: إن الناس لَفِي غَفْلةٍ عَنْ هذه السورة.",
-          fr: "L'imam ash-Shāfiʿī (qu'Allah lui fasse miséricorde) a dit : « Si Allah n'avait révélé à Ses créatures aucune autre preuve que cette sourate, elle lui aurait suffi. » Il a dit aussi : « Les gens sont inattentifs à cette sourate. » (selon le livre)",
+          fr: "L'imam ash-Shāfiʿī (qu'Allah lui fasse miséricorde) a dit : « Si Allah n'avait révélé à Ses créatures aucune autre preuve que cette sourate, elle lui aurait suffi. » Il a dit aussi : « Les gens sont inattentifs à cette sourate. » (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "تَأَمَّل، صِيغَة الجَمْع، ﴿ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ ﴿٣﴾﴾\n- يؤكد، على فضيلة الاجتماع، وأثره، على المسلم.",

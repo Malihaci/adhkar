@@ -84,7 +84,7 @@ const fiche: SourateFicheLivre = {
           fr: "La majorité des savants considèrent qu'on ne doit toucher le Mushaf qu'en état d'ablution.",
           ayat: "79",
           refAr: "المغني لابن قدامة – المجموع للنووي",
-          refFr: "Le livre renvoie à al-Mughnī d'Ibn Qudāma et al-Majmūʿ d'an-Nawawī",
+          refFr: "ʿĀdil Muḥammad Khalīl renvoie à al-Mughnī d'Ibn Qudāma et al-Majmūʿ d'an-Nawawī",
         },
         {
           ar: "يقسم الله تعالى بأسمائه وصفاته أو أحد مخلوقاته، وكلها عظيمة جليلة.",
@@ -96,14 +96,14 @@ const fiche: SourateFicheLivre = {
           fr: "Les rapprochés d'Allah seront peu nombreux le Jour de la Résurrection, surtout parmi les derniers, c'est-à-dire la fin de la communauté du Prophète ﷺ.\nPourtant il ﷺ a dit : « Dans chaque génération de ma communauté, il y a des devanciers. » Ô Allah, ne nous prive pas de Ta grâce et fais de nous l'un d'eux.",
           ayat: "13, 14",
           refAr: "رواه أبو نعيم (صحيح الجامع: ٤٢٦٧)",
-          refFr: "Hadith rapporté par Abū Nuʿaym ; le livre renvoie à Ṣaḥīḥ al-Jāmiʿ d'al-Albānī, n° 4267",
+          refFr: "Hadith rapporté par Abū Nuʿaym ; ʿĀdil Muḥammad Khalīl renvoie à Ṣaḥīḥ al-Jāmiʿ d'al-Albānī, n° 4267",
         },
         {
           ar: "قال تعالى: ﴿نَحْنُ جَعَلْنَـٰهَا تَذْكِرَةً وَمَتَـٰعًا لِّلْمُقْوِينَ ﴿٧٣﴾﴾ أي (نار الدنيا).\nخَصّ الله تعالى (المُقْوِين): (المسافرين) بالذكر هنا (مع أن منفعة النار للمقيمين وللمسافرين)؛ تنبيهاً لعباده على أنهم مسافرون في هذه الدنيا، ليسوا مقيمين ولا مستوطنين.",
           fr: "Allah dit : « Nous en avons fait un rappel (de l'Enfer), et un élément utile pour ceux qui en ont besoin » (56:73), c'est-à-dire le feu de ce monde.\nAllah mentionne spécialement « al-muqwīn », les voyageurs (alors que le feu profite aux résidents comme aux voyageurs), pour rappeler à Ses serviteurs qu'ils sont des voyageurs en ce monde, ni résidents ni établis.",
           ayat: "73",
           refAr: "ابن القيم / طريق الهجرتين",
-          refFr: "Le livre renvoie à Ibn al-Qayyim, Ṭarīq al-Hijratayn",
+          refFr: "ʿĀdil Muḥammad Khalīl renvoie à Ibn al-Qayyim, Ṭarīq al-Hijratayn",
         },
         {
           ar: "لمَّا ذكر الله عز وجل ما أَعدَّه للمُقرَّبين، ولأصحاب اليمين، مِنْ أهل الجنَّة، لَمْ يذكر سبب تكريمه لهم، كما في الآيات ﴿١١: ٤٠﴾، لكن لمَّا ذكر سبحانه، ما أَعدَّه لأصحاب الشمال، مِنْ أهل النار، مِنْ عذابٍ، وعقابٍ، ذكر الأسباب، كما في الآيات ﴿٤٥: ٤٧﴾.\nوهذه سُنَّةُ القرآنِ الكريمِ، أنْ يَذْكُرَ أَسْبابَ العقابِ، ولا يَذْكُرَ أسبابَ الثوابِ، لأن الثواب فضل، لا يمكن أنْ يُتَوَهَّم القَدْح في المُحْسِنِ، والمُتَفَضِّلِ بِهِ، وأما العقاب، فمقام عَدْلٍ، لا بد مِنْ توضيح أسبابه، حتى لا يُظَنَّ بِالقائِم بِهِ ظُلْماً أَوْ جوراً.",

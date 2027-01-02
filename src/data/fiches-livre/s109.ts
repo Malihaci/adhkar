@@ -59,7 +59,7 @@ const fiche: SourateFicheLivre = {
           ar: "«مَنْ قَرأ سورة الكافرون عِند مَنامِهِ، كانت له براءة من الشِّرْك» رواه البيهقي (صحيح الجامع: ٥٢٨).",
           fr: "« Celui qui récite la sourate al-Kāfirūn en se couchant, elle est pour lui un désaveu de l'association. »",
           refAr: "رواه البيهقي (صحيح الجامع: ٥٢٨)",
-          refFr: "Rapporté par al-Bayhaqī ; Ṣaḥīḥ al-Jāmiʿ n° 528 (selon le livre)",
+          refFr: "Rapporté par al-Bayhaqī ; Ṣaḥīḥ al-Jāmiʿ n° 528 (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "﴿لَآ أَعْبُدُ مَا تَعْبُدُونَ ﴿٢﴾﴾ مهما كـان حولـك، من السلبيات، والمنكرات، والأخطاء، فلا يُبَرِّرُ لكَ ذلك، الوقوع فيها، فَكُنْ، قوياً ثابتاً.",

@@ -68,7 +68,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "﴿أَلْهَىٰكُمُ ٱلتَّكَاثُرُ ﴿١﴾﴾ لَمْ يذكر، المُتكاثَر بـه، وأصنافه، وألـوانه، لِيَشْـمَل ذلك، كل مـا يَتكاثَـرُ به المتـكاثرون، ويفتخر به المفتخرون. (السعدي)",
-          fr: "« La course aux richesses vous distrait » (102:1) Allah ne mentionne pas ce dans quoi on rivalise, ni ses sortes ni ses formes, pour inclure tout ce dans quoi les gens rivalisent et dont ils se vantent. (as-Saʿdī, selon le livre)",
+          fr: "« La course aux richesses vous distrait » (102:1) Allah ne mentionne pas ce dans quoi on rivalise, ni ses sortes ni ses formes, pour inclure tout ce dans quoi les gens rivalisent et dont ils se vantent. (as-Saʿdī, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "1",
         },
         {

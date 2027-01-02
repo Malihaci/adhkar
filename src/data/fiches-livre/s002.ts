@@ -67,7 +67,7 @@ const fiche: SourateFicheLivre = {
           fr: "Celui qui la récite après chaque prière obligatoire, rien ne l'empêche d'entrer au Paradis sauf la mort.",
           ayat: "255",
           refAr: "رواه النسائي (صحيح الترغيب والترهيب: ١٥٩٥)",
-          refFr: "Rapporté par an-Nasāʾī ; Ṣaḥīḥ at-Targhīb wa-t-Tarhīb n° 1595 (selon le livre)",
+          refFr: "Rapporté par an-Nasāʾī ; Ṣaḥīḥ at-Targhīb wa-t-Tarhīb n° 1595 (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },
@@ -77,10 +77,10 @@ const fiche: SourateFicheLivre = {
       items: [
         {
           ar: "قال رسول الله ﷺ: «من قرأ بالآيتين من آخر سورة البقرة في ليلة كَفَتاه». (رواه البخاري، عن ابن مسعود).\nقال ابن حجر (كفتاه شر الإنس والجن – كفتاه قيام الليل – كفتاه ثواباً وأجراً). (فتح الباري).",
-          fr: "Le Messager d'Allah ﷺ a dit : « Celui qui récite les deux dernières āyāt de la sourate al-Baqara pendant une nuit, elles lui suffisent. »\nIbn Ḥajar a dit : elles lui suffisent contre le mal des humains et des djinns ; elles lui suffisent comme prière de nuit ; elles lui suffisent en récompense. (Fatḥ al-Bārī, selon le livre)",
+          fr: "Le Messager d'Allah ﷺ a dit : « Celui qui récite les deux dernières āyāt de la sourate al-Baqara pendant une nuit, elles lui suffisent. »\nIbn Ḥajar a dit : elles lui suffisent contre le mal des humains et des djinns ; elles lui suffisent comme prière de nuit ; elles lui suffisent en récompense. (Fatḥ al-Bārī, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "285-286",
           refAr: "رواه البخاري، عن ابن مسعود",
-          refFr: "Hadith : Ṣaḥīḥ al-Bukhārī n° 5009, Muslim n° 808 ; le livre écrit « Ibn Masʿūd », le rapporteur est Abū Masʿūd al-Badrī",
+          refFr: "Hadith : Ṣaḥīḥ al-Bukhārī n° 5009, Muslim n° 808 ; ʿĀdil Muḥammad Khalīl écrit « Ibn Masʿūd », le rapporteur est Abū Masʿūd al-Badrī",
         },
       ],
     },
@@ -216,12 +216,12 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "قال تعالى: ﴿وَلَمَّا جَآءَهُمْ رَسُولٌ مِّنْ عِندِ ٱللَّهِ مُصَدِّقٌ لِّمَا مَعَهُمْ نَبَذَ فَرِيقٌ مِّنَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَـٰبَ كِتَـٰبَ ٱللَّهِ وَرَآءَ ظُهُورِهِمْ كَأَنَّهُمْ لَا يَعْلَمُونَ ﴿١٠١﴾﴾ ﴿وَٱتَّبَعُوا۟ مَا تَتْلُوا۟ ٱلشَّيَـٰطِينُ﴾.\nقال ابن سعدي (رحمه الله):\n- من ترك عبادة الرحمن ... ابتلى بعبادة الأوثان.\n- من لم ينفق ماله في طاعة الله ... أنفقه في طاعة الشيطان.\n- من ترك الذل لربه ... ابتلى بالذل للعبيد.\n- من ترك الحق ... ابتلى بالباطل.\n- كذلك اليهود لما نبذوا كتاب الله ... اتبعوا ما تتلوا الشياطين (وهذه سنة قدرية وحكمة إلهية).",
-          fr: "Allah dit : « Et quand leur vint d'Allah un Messager confirmant ce qu'il y avait déjà avec eux, certains à qui le Livre avait été donné, jetèrent derrière leur dos le Livre d'Allah comme s'ils ne savaient pas. Et ils suivirent ce que les diables racontent… » (2:101-102).\nAs-Saʿdī (qu'Allah lui fasse miséricorde) a dit :\n– celui qui délaisse l'adoration du Tout Miséricordieux est éprouvé par l'adoration des idoles ;\n– celui qui ne dépense pas ses biens dans l'obéissance à Allah les dépense dans l'obéissance au diable ;\n– celui qui refuse de s'humilier devant son Seigneur est éprouvé par l'humiliation devant les esclaves ;\n– celui qui délaisse la vérité est éprouvé par le faux ;\n– de même, les Juifs, quand ils ont jeté le Livre d'Allah, ont suivi ce que racontaient les diables. (C'est une loi du décret divin et une sagesse divine.) (selon le livre)",
+          fr: "Allah dit : « Et quand leur vint d'Allah un Messager confirmant ce qu'il y avait déjà avec eux, certains à qui le Livre avait été donné, jetèrent derrière leur dos le Livre d'Allah comme s'ils ne savaient pas. Et ils suivirent ce que les diables racontent… » (2:101-102).\nAs-Saʿdī (qu'Allah lui fasse miséricorde) a dit :\n– celui qui délaisse l'adoration du Tout Miséricordieux est éprouvé par l'adoration des idoles ;\n– celui qui ne dépense pas ses biens dans l'obéissance à Allah les dépense dans l'obéissance au diable ;\n– celui qui refuse de s'humilier devant son Seigneur est éprouvé par l'humiliation devant les esclaves ;\n– celui qui délaisse la vérité est éprouvé par le faux ;\n– de même, les Juifs, quand ils ont jeté le Livre d'Allah, ont suivi ce que racontaient les diables. (C'est une loi du décret divin et une sagesse divine.) (selon ʿĀdil Muḥammad Khalīl)",
           ayat: "101-102",
         },
         {
           ar: "﴿يَـٰٓأَيُّهَا ٱلنَّاسُ ٱعْبُدُوا۟ رَبَّكُمُ﴾... (٢٠).\nهذه الآية الكريمة تضمنت دعوة الخلق إلى عبادة الله بطريقين:\nأحدهما: إقامة البراهين بِخِلْقتهم وخَـلْق السموات والأرض والمطر.\nوالآخر: ملاطفة جميلة بِذِكْر ما لِلَّه عليهم من الحقوق ومن الإنْعام.\n- فذكر أولاً ربوبيته لهم ولآبائهم، لأن الخالق يستحق أن يُعْبد، ثم ذكر ما أنعم اللهُ به عليهم لأن المُنْعِم يستحق أن يُعْبد ويُشْكر.\n- وتأمل قوله: (جعل لكم، رزقاً لكم) تشعر باللُّطفِ والوُدِّ بينك وبين الرحمن سبحانه.\n- المقصود الأعظم من هذه الآية: الأمر بتوحيد الله. ﴿٢١﴾ (ابن جُزَى)",
-          fr: "« Ô hommes ! Adorez votre Seigneur » (2:21)…\nCette noble āyah appelle les créatures à adorer Allah de deux façons :\nla première : en établissant des preuves par leur propre création, et par la création des cieux, de la terre et de la pluie ;\nla seconde : par une belle douceur, en rappelant les droits d'Allah sur eux et Ses bienfaits.\n– Il mentionne d'abord qu'Il est leur Seigneur et celui de leurs ancêtres, car le Créateur mérite d'être adoré ; puis Il mentionne Ses bienfaits envers eux, car Celui qui donne mérite d'être adoré et remercié.\n– Et médite Sa parole : « Il vous a fait… », « …pour vous nourrir » : tu sens la douceur et l'affection entre toi et le Tout Miséricordieux.\n– Le but principal de cette āyah : l'ordre de croire en l'unicité d'Allah. (Ibn Juzayy, selon le livre)",
+          fr: "« Ô hommes ! Adorez votre Seigneur » (2:21)…\nCette noble āyah appelle les créatures à adorer Allah de deux façons :\nla première : en établissant des preuves par leur propre création, et par la création des cieux, de la terre et de la pluie ;\nla seconde : par une belle douceur, en rappelant les droits d'Allah sur eux et Ses bienfaits.\n– Il mentionne d'abord qu'Il est leur Seigneur et celui de leurs ancêtres, car le Créateur mérite d'être adoré ; puis Il mentionne Ses bienfaits envers eux, car Celui qui donne mérite d'être adoré et remercié.\n– Et médite Sa parole : « Il vous a fait… », « …pour vous nourrir » : tu sens la douceur et l'affection entre toi et le Tout Miséricordieux.\n– Le but principal de cette āyah : l'ordre de croire en l'unicité d'Allah. (Ibn Juzayy, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "21-22",
         },
       ],

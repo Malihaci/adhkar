@@ -168,7 +168,7 @@ export const SOURATE_GUIDES_EXTRA: Record<number, SourateGuide> = {
     },
     {
       "ar": "قال تعالى في سورة الأعلى: ﴿فَذَكِّرْ إِن نَّفَعَتِ الذِّكْرَىٰ﴾، وقال تعالى في سورة الغاشية ﴿فَذَكِّرْ إِنَّمَا أَنتَ مُذَكِّرٌ﴾، ولذلك فإن النبي ﷺ كان يقرأهما (الأعلى – الغاشية) كل جمعة. (رواه مسلم).",
-      "fr": "Les deux sourates se complètent : « Rappelle, car le rappel profite » (87) et « Rappelle : tu n'es qu'un rappeleur » (88). Le Prophète ﷺ les récitait chaque vendredi, selon le livre qui cite Muslim.",
+      "fr": "Les deux sourates se complètent : « Rappelle, car le rappel profite » (87) et « Rappelle : tu n'es qu'un rappeleur » (88). Le Prophète ﷺ les récitait chaque vendredi, selon ʿĀdil Muḥammad Khalīl, qui cite Muslim.",
       "ayat": "",
       "source": "أول مرة أتدبر القرآن (عادل محمد خليل) ، ص. 293"
     },
@@ -180,7 +180,7 @@ export const SOURATE_GUIDES_EXTRA: Record<number, SourateGuide> = {
     },
     {
       "ar": "الفرق بين (أتى) و(جاء) في القرآن الكريم: (أتى) تستخدم في الشيء الذي فيه يُسر وسهولة، (جاء) تستخدم في الشيء الذي فيه مشقّة وصعوبة. ﴿فَإِذَا جَاءَتِ الطَّامَّةُ الْكُبْرَىٰ﴾ (النازعات 34)، ﴿فَإِذَا جَاءَتِ الصَّاخَّةُ﴾ (عبس 33)؛ عبرت الآيات السابقة عن يوم القيامة بـ(جاءت)، وحضوره. ﴿هَلْ أَتَاكَ حَدِيثُ الْغَاشِيَةِ﴾: عبَّرت الآية عن الكلام حول يوم القيامة، والكلام يسير، ولم تُعبَّر عن الحضور أو الوقوع، ولذلك عبَّرت بـ(أتاك).",
-      "fr": "Le livre distingue « atā » et « jāʾa » : « atā » pour ce qui est aisé, « jāʾa » pour ce qui est pénible. Les versets sur le Jour dernier emploient « jāʾat » parce que l'événement est présent et survient ; « hal atāka ḥadīthu al-ghāshiya » emploie « atāka » parce que c'est un récit facile.",
+      "fr": "ʿĀdil Muḥammad Khalīl distingue « atā » et « jāʾa » : « atā » pour ce qui est aisé, « jāʾa » pour ce qui est pénible. Les versets sur le Jour dernier emploient « jāʾat » parce que l'événement est présent et survient ; « hal atāka ḥadīthu al-ghāshiya » emploie « atāka » parce que c'est un récit facile.",
       "ayat": "1",
       "source": "أول مرة أتدبر القرآن (عادل محمد خليل) ، ص. 293"
     }

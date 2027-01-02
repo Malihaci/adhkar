@@ -112,7 +112,7 @@ const fiche: SourateFicheLivre = {
           fr: "« Allah est Celui qui a élevé les cieux sans piliers que vous voyiez » (13:2).\nSur « sans piliers que vous voyiez », il y a deux avis :\nle premier : ils sont élevés sans aucun pilier ;\nle second : ils sont élevés sur des piliers, mais que nous ne voyons pas.\nLe plus proche est le premier, car Allah, exalté soit-Il, dit : « Il retient le ciel de tomber sur la terre, sauf quand Il le permettra » (22:65).",
           ayat: "2",
           refAr: "أضواء البيان",
-          refFr: "Aḍwāʾ al-Bayān (ash-Shinqīṭī, selon le livre)",
+          refFr: "Aḍwāʾ al-Bayān (ash-Shinqīṭī, selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

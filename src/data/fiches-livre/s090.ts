@@ -48,7 +48,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "سئل الإمام أحمد بن حنبل (رحمه الله) متى الراحة يا إمام؟ قال: عند أول قدم توضع في الجنة. (طبقات الحنابلة)",
-          fr: "On demanda à l'imam Aḥmad ibn Ḥanbal (qu'Allah lui fasse miséricorde) : « Quand vient le repos, ô imam ? » Il dit : « Au premier pas posé au Paradis. » (Ṭabaqāt al-Ḥanābila, selon le livre)",
+          fr: "On demanda à l'imam Aḥmad ibn Ḥanbal (qu'Allah lui fasse miséricorde) : « Quand vient le repos, ô imam ? » Il dit : « Au premier pas posé au Paradis. » (Ṭabaqāt al-Ḥanābila, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "4",
         },
         {
@@ -63,7 +63,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "﴿يَتِيمًا ذَا مَقْرَبَةٍ ﴿١٥﴾﴾ تعليم من الله، أنَّ الصدقة على القرابة، أفضل منها على غير القرابة. (القرطبي)",
-          fr: "« un orphelin proche parent » (90:15) C'est un enseignement d'Allah : l'aumône aux proches est meilleure que l'aumône à ceux qui ne sont pas des proches. (al-Qurṭubī, selon le livre)",
+          fr: "« un orphelin proche parent » (90:15) C'est un enseignement d'Allah : l'aumône aux proches est meilleure que l'aumône à ceux qui ne sont pas des proches. (al-Qurṭubī, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "15",
         },
         {

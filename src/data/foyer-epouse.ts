@@ -229,7 +229,7 @@ export const FICHES_EPOUSE: Fiche[] = [
         "type": "hadith",
         "fr": "Si la femme prie ses cinq prières, jeûne son mois, préserve sa chasteté et obéit à son mari, elle entre par la porte du Paradis qu'elle veut.",
         "ref": "Ibn Ḥibbān 4163",
-        "grade": "ḥasan li-ghayrih (al-Albānī, cité dans le livret, p. 10)",
+        "grade": "ḥasan li-ghayrih (al-Albānī, cité par al-Badr, p. 10)",
         "ar": "إِذَا صَلَّتِ المَرْأَةُ خَمْسَهَا، وَصَامَتْ شَهْرَهَا، وَحَصَّنَتْ فَرْجَهَا، وَأَطَاعَتْ بَعْلَهَا، دَخَلَتْ مِنْ أَيِّ أَبْوَابِ الجَنَّةِ شَاءَتْ"
       },
       {
@@ -682,7 +682,7 @@ export const FICHES_EPOUSE: Fiche[] = [
       }
     ],
     "provenance": [
-      "La précision sur les violences est ajoutée par l'application, elle ne vient pas du livret."
+      "La précision sur les violences est ajoutée par l'application, elle ne vient pas de cheikh al-Badr."
     ],
     "chapitre": "Faire la joie de son mari"
   },
@@ -709,7 +709,7 @@ export const FICHES_EPOUSE: Fiche[] = [
         "ar": "خَيْرُ نِسَائِكُمُ الوَدُودُ الوَلُودُ المُوَاتِيَةُ المُوَاسِيَةُ، إِذَا اتَّقَيْنَ اللهَ، وَشَرُّ نِسَائِكُمُ المُتَبَرِّجَاتُ المُتَخَيِّلَاتُ، وَهُنَّ المُنَافِقَاتُ، لَا يَدْخُلُ الجَنَّةَ مِنْهُنَّ إِلَّا مِثْلُ الغُرَابِ الأَعْصَمِ",
         "fr": "La meilleure de vos femmes est l'affectueuse, féconde, conciliante, qui soutient, si elles craignent Allah. Et les pires de vos femmes sont celles qui exhibent leurs parures, les orgueilleuses : ce sont les hypocrites, et il n'entre au Paradis parmi elles qu'aussi peu qu'il y a de corbeaux à patte blanche.",
         "ref": "al-Bayhaqī 7/82",
-        "grade": "ṣaḥīḥ (al-Albānī, cité dans le livret, p. 19)"
+        "grade": "ṣaḥīḥ (al-Albānī, cité par al-Badr, p. 19)"
       },
       {
         "type": "coran",
@@ -831,7 +831,7 @@ export const FICHES_EPOUSE: Fiche[] = [
         "ar": "أَنَّ عَمَّةً لَهُ أَتَتِ النَّبِيَّ صلى الله عليه وسلم فِي حَاجَةٍ، فَفَرَغَتْ مِنْ حَاجَتِهَا، فَقَالَ لَهَا النَّبِيُّ صلى الله عليه وسلم: أَذَاتُ زَوْجٍ أَنْتِ؟ قَالَتْ: نَعَمْ، قَالَ: كَيْفَ أَنْتِ لَهُ؟ قَالَتْ: مَا آلُوهُ إِلَّا مَا عَجَزْتُ عَنْهُ، قَالَ: فَانْظُرِي أَيْنَ أَنْتِ مِنْهُ، فَإِنَّمَا هُوَ جَنَّتُكِ وَنَارُكِ",
         "fr": "Ḥuṣayn ibn Miḥṣan rapporte qu'une de ses tantes vint voir le Prophète ﷺ pour une affaire. Quand elle eut fini, il lui demanda : « As-tu un mari ? » — « Oui. » — « Comment es-tu avec lui ? » — « Je ne néglige rien envers lui, sauf ce que je ne peux pas faire. » Il dit : « Regarde où tu en es avec lui, car il est ton Paradis et ton Feu.",
         "ref": "an-Nasāʾī (al-Kubrā) 8913, Aḥmad 19003",
-        "grade": "ṣaḥīḥ (al-Albānī, cité dans le livret, p. 25)"
+        "grade": "ṣaḥīḥ (al-Albānī, cité par al-Badr, p. 25)"
       },
       {
         "type": "hadith",
@@ -989,7 +989,7 @@ export const FICHES_EPOUSE: Fiche[] = [
       },
       {
         "t": "Tromper sur son apparence",
-        "detail": "Une femme petite mit des sandales de bois pour paraître grande. Une fatwa citée dans le livret juge de même les hauts talons non permis (risque de chute et tromperie).",
+        "detail": "Une femme petite mit des sandales de bois pour paraître grande. Une fatwa citée par cheikh al-Badr juge de même les hauts talons non permis (risque de chute et tromperie).",
         "ref": "Muslim 2252",
         "page": "p. 26-27"
       },
@@ -1677,7 +1677,7 @@ export const FICHES_EPOUSE: Fiche[] = [
       }
     ],
     "notes": [
-      "Service à la maison : le livre rapporte, d'après Ibn Taymiyya (citation relayée, p. 47-48), que l'épouse assure le service habituel pour une femme de sa condition et de sa santé. Il ajoute que le mari doit aider quand cela dépasse ses capacités (p. 83)."
+      "Service à la maison : ʿĀdil Fatḥī ʿAbd-Allāh rapporte, d'après Ibn Taymiyya (citation relayée, p. 47-48), que l'épouse assure le service habituel pour une femme de sa condition et de sa santé. Il ajoute que le mari doit aider quand cela dépasse ses capacités (p. 83)."
     ],
     "action": "Choisir un de ces gestes et le faire chaque jour.",
     "sources": [
@@ -1687,7 +1687,7 @@ export const FICHES_EPOUSE: Fiche[] = [
       }
     ],
     "provenance": [
-      "Chaque point renvoie au procédé et à la page du livre, résumé avec d'autres mots."
+      "Chaque point renvoie au procédé et à la page chez ʿĀdil Fatḥī ʿAbd-Allāh, résumé avec d'autres mots."
     ],
     "chapitre": "Les procédés pour raffermir l'amour",
     "savants": [

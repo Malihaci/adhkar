@@ -118,7 +118,7 @@ const fiche: SourateFicheLivre = {
           fr: "Al-Qurṭubī (qu'Allah lui fasse miséricorde) a dit : « Les savants ne divergent pas sur le fait que le commun des gens doit suivre ses savants, et que ce sont eux qui sont visés par la parole d'Allah, à Lui la puissance et la majesté : “Demandez donc aux érudits du Livre, si vous ne savez pas” (21:7). Ils sont unanimes : l'aveugle doit suivre quelqu'un en qui il a confiance quand la direction de la qibla lui est incertaine ; de même, celui qui ne connaît pas ce qu'Allah veut doit suivre un savant digne de confiance. »\nEt Muḥammad ibn Sīrīn (qu'Allah lui fasse miséricorde) a dit :\n« Regardez de qui vous prenez votre religion, car c'est une affaire de religion. »",
           ayat: "7",
           refAr: "القرطبي؛ ابن سيرين",
-          refFr: "Al-Qurṭubī ; Ibn Sīrīn (selon le livre)",
+          refFr: "Al-Qurṭubī ; Ibn Sīrīn (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

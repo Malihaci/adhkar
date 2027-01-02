@@ -99,7 +99,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "﴿يَوْمَ تُبْلَى ٱلسَّرَآئِرُ ﴿٩﴾﴾\n- قال ابن المبارك (رحمه الله): ما رأيتُ أحداً، ارتفع (ارْتَفَعَتْ مَنْزِلَتُه ومَكانَتُه) مِثْل مالك، (إمام المدينة)، لَيْس له كثير صلاةٍ، ولا صيام، إلاَّ أن تكون له سريرة. (سير أعلام النبلاء)\n- أَحْسِنْ سَرِيرَتَك (نيَّتَك) يَعْلُو شأنُك.",
-          fr: "« Le jour où les cœurs dévoileront leurs secrets » (86:9)\n– Ibn al-Mubārak (qu'Allah lui fasse miséricorde) a dit : « Je n'ai vu personne s'élever (en rang et en estime) comme Mālik, l'imām de Médine ; il ne faisait pas beaucoup de prières ni de jeûnes, mais il avait un secret intérieur [sincère]. » (Siyar Aʿlām an-Nubalāʾ, selon le livre)\n– Améliore ton intérieur (ton intention), ton rang s'élèvera.",
+          fr: "« Le jour où les cœurs dévoileront leurs secrets » (86:9)\n– Ibn al-Mubārak (qu'Allah lui fasse miséricorde) a dit : « Je n'ai vu personne s'élever (en rang et en estime) comme Mālik, l'imām de Médine ; il ne faisait pas beaucoup de prières ni de jeûnes, mais il avait un secret intérieur [sincère]. » (Siyar Aʿlām an-Nubalāʾ, selon ʿĀdil Muḥammad Khalīl)\n– Améliore ton intérieur (ton intention), ton rang s'élèvera.",
           ayat: "9",
         },
       ],

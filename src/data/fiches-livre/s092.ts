@@ -58,12 +58,12 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "نزلت هذه الآيات المباركات في أبي بكر الصديق (رضي الله عنه)، لمَّا كان يشتري العبيد الذين كانت تعذبهم قريش، ثم يعتقهم لوجه الله. (رواه ابن أبي حاتم).",
-          fr: "Ces āyāt bénies ont été révélées au sujet d'Abū Bakr aṣ-Ṣiddīq (qu'Allah l'agrée), quand il achetait les esclaves que Quraysh torturait, puis les affranchissait pour la Face d'Allah. (rapporté par Ibn Abī Ḥātim, selon le livre)",
+          fr: "Ces āyāt bénies ont été révélées au sujet d'Abū Bakr aṣ-Ṣiddīq (qu'Allah l'agrée), quand il achetait les esclaves que Quraysh torturait, puis les affranchissait pour la Face d'Allah. (rapporté par Ibn Abī Ḥātim, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "17-21",
         },
         {
           ar: "هذه الآيات جمعت أسباب السعادة\n﴿أَعْطَىٰ﴾: فعل المأمور.\n﴿وَٱتَّقَىٰ ﴿٥﴾﴾: ترك المحظور.\n﴿وَصَدَّقَ بِٱلْحُسْنَىٰ ﴿٦﴾﴾: تصديق الوحي. (ابن سعدي)",
-          fr: "Ces āyāt réunissent les causes du bonheur :\n« donne » : faire ce qui est ordonné ;\n« et craint » : laisser ce qui est interdit ;\n« et déclare véridique la plus belle récompense » : croire à la révélation. (as-Saʿdī, selon le livre)",
+          fr: "Ces āyāt réunissent les causes du bonheur :\n« donne » : faire ce qui est ordonné ;\n« et craint » : laisser ce qui est interdit ;\n« et déclare véridique la plus belle récompense » : croire à la révélation. (as-Saʿdī, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "5-6",
         },
         {

@@ -81,7 +81,7 @@ const fiche: SourateFicheLivre = {
           fr: "Il est recommandé, en terminant cette sourate bénie dans une prière surérogatoire ou en la lisant dans le Mushaf, de dire : « Subḥānaka fa-balā » (Gloire à Toi, mais si !), c'est-à-dire : « Ô Allah, oui. » Cela est rapporté d'Ibn ʿAbbās, comme sa propre parole et comme parole du Prophète ﷺ.",
           ayat: "40",
           refAr: "رواه ابن أبي حاتم",
-          refFr: "Rapporté par Ibn Abī Ḥātim (selon le livre)",
+          refFr: "Rapporté par Ibn Abī Ḥātim (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

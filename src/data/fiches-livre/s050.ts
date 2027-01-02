@@ -127,7 +127,7 @@ const fiche: SourateFicheLivre = {
           ar: "كان قتادة (رحمه الله) إذا فرغ من قراءة سورة (ق) قال: اللهم اجعلنا ممن يخاف وعيدك، ويرجو موعودك يا بارٌّ يا رحيم.",
           fr: "Quand Qatāda (qu'Allah lui fasse miséricorde) terminait la récitation de la sourate Qāf, il disait : « Ô Allah, fais de nous de ceux qui craignent Ta menace et espèrent Ta promesse, ô Bienfaisant, ô Très Miséricordieux. »",
           refAr: "تفسير ابن كثير",
-          refFr: "Rapporté par Ibn Kathīr dans son Tafsīr (selon le livre)",
+          refFr: "Rapporté par Ibn Kathīr dans son Tafsīr (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

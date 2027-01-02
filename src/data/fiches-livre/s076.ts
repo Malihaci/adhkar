@@ -110,7 +110,7 @@ const fiche: SourateFicheLivre = {
           fr: "Allah dit : « et offrent la nourriture, malgré son amour, au pauvre, à l'orphelin et au prisonnier (disant) : \"C'est pour le visage d'Allah que nous vous nourrissons : nous ne voulons de vous ni récompense ni gratitude » (76:8-9)\nIbn Taymiyya a dit : celui qui demande aux pauvres une invocation ou un éloge après leur avoir donné sort du cadre de cette āyah. C'est pourquoi ʿĀʾisha (qu'Allah l'agrée), quand elle envoyait un cadeau à des gens, disait au messager : « Écoute ce qu'ils invoquent pour nous, afin que nous invoquions pour eux la même chose, et que notre récompense reste auprès d'Allah. »",
           ayat: "8-9",
           refAr: "مجموع الفتاوى",
-          refFr: "Ibn Taymiyya, Majmūʿ al-Fatāwā (selon le livre)",
+          refFr: "Ibn Taymiyya, Majmūʿ al-Fatāwā (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "مَع كَثْرة مَهَامِّه ﷺ، قال له رَبُّه ﴿وَمِنَ ٱلَّيْلِ فَٱسْجُدْ لَهُۥ وَسَبِّحْهُ لَيْلًا طَوِيلًا ﴿٢٦﴾﴾ فهي أكثرُ ما يُعِينُ العَبْد على التوفيق والثبات.",

@@ -40,7 +40,7 @@ const fiche: SourateFicheLivre = {
           ar: "«كان رسول الله ﷺ لا ينام حتى يقرأ بني إسرائيل، والزمر».",
           fr: "« Le Messager d'Allah ﷺ ne dormait pas avant d'avoir récité Banī Isrāʾīl et az-Zumar. »",
           refAr: "رواه أحمد (صحيح الجامع: ٤٨٧٤)",
-          refFr: "Rapporté par Aḥmad ; Ṣaḥīḥ al-Jāmiʿ n° 4874 (selon le livre)",
+          refFr: "Rapporté par Aḥmad ; Ṣaḥīḥ al-Jāmiʿ n° 4874 (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },
@@ -132,7 +132,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "خير الأمور (القَصْد)، وكان من دعائه ﷺ: وأسألك القَصْد في الفقر والغنى.",
-          fr: "La meilleure des choses est la modération (al-qaṣd). Parmi les invocations du Prophète ﷺ : « Et je Te demande la modération dans la pauvreté et dans la richesse. » (Le livre ne donne pas de référence pour cette invocation.)",
+          fr: "La meilleure des choses est la modération (al-qaṣd). Parmi les invocations du Prophète ﷺ : « Et je Te demande la modération dans la pauvreté et dans la richesse. » (ʿĀdil Muḥammad Khalīl ne donne pas de référence pour cette invocation.)",
           ayat: "29",
         },
         {
@@ -145,7 +145,7 @@ const fiche: SourateFicheLivre = {
           fr: "Le rassemblement des Enfants d'Israël en un seul lieu à l'approche de l'Heure, pour qu'il soit facile d'en finir avec eux.\nLe Messager d'Allah ﷺ a dit, en parlant de l'épreuve de l'Antéchrist (ad-Dajjāl) : « … Puis Allah donne aux musulmans le dessus sur lui : ils le tuent et tuent ses partisans, au point que le juif se cachera sous un arbre ou une pierre, et la pierre ou l'arbre dira au musulman : “Voici un juif sous moi, tue-le.” »",
           ayat: "104",
           refAr: "رواه أحمد وأصله في الصحيحين",
-          refFr: "Rapporté par Aḥmad ; son origine est dans les deux Ṣaḥīḥ (selon le livre ; cf. al-Bukhārī n° 2926)",
+          refFr: "Rapporté par Aḥmad ; son origine est dans les deux Ṣaḥīḥ (selon ʿĀdil Muḥammad Khalīl ; cf. al-Bukhārī n° 2926)",
         },
       ],
     },

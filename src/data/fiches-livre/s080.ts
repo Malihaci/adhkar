@@ -25,7 +25,7 @@ const fiche: SourateFicheLivre = {
           fr: "Parce qu'elle a été révélée à cause de l'événement survenu au Prophète ﷺ avec ʿAbdallāh ibn Umm Maktūm (qu'Allah l'agrée).",
           ayat: "1-10",
           refAr: "الصحيح المسند من أسباب النزول للوادعي",
-          refFr: "Le livre renvoie à aṣ-Ṣaḥīḥ al-Musnad min Asbāb an-Nuzūl d'al-Wādiʿī",
+          refFr: "ʿĀdil Muḥammad Khalīl renvoie à aṣ-Ṣaḥīḥ al-Musnad min Asbāb an-Nuzūl d'al-Wādiʿī",
         },
       ],
     },
@@ -79,7 +79,7 @@ const fiche: SourateFicheLivre = {
           fr: "Les dix premières āyāt de cette sourate ont été révélées parce que le Prophète ﷺ, occupé à appeler les grands de Quraysh, n'a pas enseigné ʿAbdallāh ibn Umm Maktūm et s'est détourné de lui à ce moment…",
           ayat: "1-10",
           refAr: "رواه الترمذي وابن حبان والحاكم عن عائشة",
-          refFr: "Rapporté par at-Tirmidhī, Ibn Ḥibbān et al-Ḥākim, d'après ʿĀʾisha (selon le livre)",
+          refFr: "Rapporté par at-Tirmidhī, Ibn Ḥibbān et al-Ḥākim, d'après ʿĀʾisha (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "علو منزلة القرآن، وعلو شأن الصحف التي كتب فيها، وعلو شأن الملائكة التي تحملها، أدلة كافية لكل مؤمن ألا ينشغل عن القرآن، إذا أراد منزلة عالية عند ربه ﴿١١: ١٦﴾.",

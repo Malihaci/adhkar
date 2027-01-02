@@ -84,7 +84,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "لايزال الله يفتح باب التوبة للمذنبين، وإن عَظُمَت ذنوبهم ﴿١٠﴾.\n- قال الحسن البصري (انظروا إلى هذا الكرم والجود، قتلوا أولياءه وهو يدعوهم إلى التوبة والمغفرة). (ابن كثير).",
-          fr: "Allah ne cesse d'ouvrir la porte du repentir aux pécheurs, même si leurs péchés sont énormes.\nAl-Ḥasan al-Baṣrī a dit : « Regardez cette générosité et cette largesse : ils ont tué Ses alliés, et Lui les appelle au repentir et au pardon. » (rapporté par Ibn Kathīr, selon le livre)",
+          fr: "Allah ne cesse d'ouvrir la porte du repentir aux pécheurs, même si leurs péchés sont énormes.\nAl-Ḥasan al-Baṣrī a dit : « Regardez cette générosité et cette largesse : ils ont tué Ses alliés, et Lui les appelle au repentir et au pardon. » (rapporté par Ibn Kathīr, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "10",
         },
         {
@@ -97,7 +97,7 @@ const fiche: SourateFicheLivre = {
           fr: "D'après Abū Hurayra (qu'Allah l'agrée), le Messager d'Allah ﷺ a dit au sujet de cette āyah : « et par le témoin et ce dont on témoigne » (85:3)\n« Le témoin : le vendredi ;\nce dont on témoigne : le jour de ʿArafa ;\nle jour promis : le Jour de la Résurrection. »",
           ayat: "2-3",
           refAr: "رواه أحمد",
-          refFr: "Hadith : rapporté par Aḥmad (selon le livre)",
+          refFr: "Hadith : rapporté par Aḥmad (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

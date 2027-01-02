@@ -65,7 +65,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "﴿وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ ﴿٤﴾﴾ فيها عِبْـرة، لكل مُتعاوِنين على الإثْم أو على إثْمٍ ما أو على عُدوانٍ ما. (ابن تيمية)",
-          fr: "« de même sa femme, la porteuse de bois » (111:4) Il y a là une leçon pour tous ceux qui s'entraident dans le péché ou dans une agression. (Ibn Taymiyya, selon le livre)",
+          fr: "« de même sa femme, la porteuse de bois » (111:4) Il y a là une leçon pour tous ceux qui s'entraident dans le péché ou dans une agression. (Ibn Taymiyya, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "4",
         },
       ],

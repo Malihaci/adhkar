@@ -44,7 +44,7 @@ const fiche: SourateFicheLivre = {
           ar: "قال رسول الله ﷺ: «من أخذ السبع الطوال فهو حَبْرٌ»\nوالسبع الطوال هُنَّ: البقرة – آل عمران – النساء – (المائدة) – الأنعام – الأعراف – التوبة.",
           fr: "Le Messager d'Allah ﷺ a dit : « Celui qui prend les sept longues est un savant. »\nLes sept longues sont : al-Baqara, Āl ʿImrān, an-Nisāʾ, al-Māʾida, al-Anʿām, al-Aʿrāf, at-Tawba.",
           refAr: "رواه أحمد (الصحيحة: ٢٣٠٥)",
-          refFr: "Rapporté par Aḥmad ; as-Silsila aṣ-Ṣaḥīḥa n° 2305 (selon le livre)",
+          refFr: "Rapporté par Aḥmad ; as-Silsila aṣ-Ṣaḥīḥa n° 2305 (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },
@@ -126,7 +126,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "قال ابن مسعود (رضي الله عنه): إذا سمعت ﴿يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟﴾ فأَرْعِ لها سَمْعك، فإنه خير تُؤْمر به أو شر تُنْهى عنه... (ابن أبي حاتم).",
-          fr: "Ibn Masʿūd (qu'Allah l'agrée) a dit : « Quand tu entends “Ô les croyants !”, prête-lui bien l'oreille : c'est un bien qu'on t'ordonne, ou un mal qu'on t'interdit… » (Ibn Abī Ḥātim, selon le livre)",
+          fr: "Ibn Masʿūd (qu'Allah l'agrée) a dit : « Quand tu entends “Ô les croyants !”, prête-lui bien l'oreille : c'est un bien qu'on t'ordonne, ou un mal qu'on t'interdit… » (Ibn Abī Ḥātim, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "1",
         },
         {
@@ -146,7 +146,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "قال ابن عقيل: يا من يجد في قلبه قسوة، احذر أن تكون نقضت عهداً، فإن الله يقول ﴿فَبِمَا نَقْضِهِم مِّيثَـٰقَهُمْ لَعَنَّـٰهُمْ وَجَعَلْنَا قُلُوبَهُمْ قَـٰسِيَةً﴾ (ابن رجب / أسباب قسوة القلب).",
-          fr: "Ibn ʿAqīl a dit : « Ô toi qui trouves de la dureté dans ton cœur, prends garde : tu as peut-être rompu un engagement, car Allah dit : “Et puis, à cause de leur violation de l'engagement, Nous les avons maudits et endurci leurs cœurs” (5:13). » (rapporté par Ibn Rajab, selon le livre)",
+          fr: "Ibn ʿAqīl a dit : « Ô toi qui trouves de la dureté dans ton cœur, prends garde : tu as peut-être rompu un engagement, car Allah dit : “Et puis, à cause de leur violation de l'engagement, Nous les avons maudits et endurci leurs cœurs” (5:13). » (rapporté par Ibn Rajab, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "13",
         },
         {

@@ -103,7 +103,7 @@ const fiche: SourateFicheLivre = {
           ar: "قد تقابل في حياتك أناساً، يحفظون بعض القرآن، مع أنهم غير مسلمين، فلا تستعجب، فقد ذكر الله، صنفاً منهم، في القرآن نفسه، ﴿وَإِذَا عَلِمَ مِنْ ءَايَـٰتِنَا شَيْـًٔا ٱتَّخَذَهَا هُزُوًا﴾ (٩)\nقال ابن كثير: أي: إذا حفظ شيئاً مِنَ القرآن، كَفَر به، واتخذه سخرياً، وهزواً. أ.هـ\n- ومِنْ هؤلاء في زماننا، مَنْ يحفظون لِيجادِلُوا به المسلمين، ولِيَلْبِسُوا عليهم دِينَهُم، لكن هيهات، فإن الله حَافِظٌ دينه... نسأل الله الثبات.",
           fr: "Tu rencontreras peut-être des gens qui connaissent par cœur une partie du Coran sans être musulmans ; ne t'en étonne pas : Allah a mentionné une catégorie d'entre eux dans le Coran même : « S'il a connaissance de quelques-uns de Nos versets, il les tourne en dérision » (45:9).\nIbn Kathīr dit : c'est-à-dire, s'il apprend quelque chose du Coran, il le renie et le prend en moquerie et en dérision.\nIl y a de nos jours des gens qui l'apprennent pour en disputer avec les musulmans et semer la confusion dans leur religion ; mais en vain, car Allah préserve Sa religion. Nous demandons à Allah la fermeté.",
           ayat: "9",
-          refFr: "Explication d'Ibn Kathīr citée par l'auteur du livre",
+          refFr: "Explication d'Ibn Kathīr citée par ʿĀdil Muḥammad Khalīl",
         },
       ],
     },

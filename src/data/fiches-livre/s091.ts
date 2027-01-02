@@ -54,7 +54,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "قال تعالى: ﴿فَكَذَّبُوهُ فَعَقَرُوهَا﴾ أضاف الله تعالى (العَقْر) إلى الكل، ولم يُضِفْه إلى الفاعل فقط، لأن الجميع رضوا بفعله. (تفسير القرطبي)",
-          fr: "Allah dit : « Mais, ils le traitèrent de menteur, et la tuèrent » (91:14). Allah attribue le meurtre de la chamelle à tous, et pas seulement à celui qui l'a commis, parce que tous ont approuvé son acte. (Tafsīr al-Qurṭubī, selon le livre)",
+          fr: "Allah dit : « Mais, ils le traitèrent de menteur, et la tuèrent » (91:14). Allah attribue le meurtre de la chamelle à tous, et pas seulement à celui qui l'a commis, parce que tous ont approuvé son acte. (Tafsīr al-Qurṭubī, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "14",
         },
         {
@@ -64,7 +64,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "﴿وَٱلشَّمْسِ وَضُحَىٰهَا ﴿١﴾ وَٱلْقَمَرِ إِذَا تَلَىٰهَا ﴿٢﴾ وَٱلنَّهَارِ إِذَا جَلَّىٰهَا ﴿٣﴾ وَٱلَّيْلِ إِذَا يَغْشَىٰهَا ﴿٤﴾﴾ حاصل هذه الأقسام الأربعة يرجع إلى الشمس في الحقيقة لأن بوجودها يكون النهار ويشتد الضحى وبغروبها يكون الليل ويتبعها القمر.. (لباب التأويل)",
-          fr: "« Par le soleil et par sa clarté Et par la lune quand elle le suit Et par le jour quand il l'éclaire Et par la nuit quand elle l'enveloppe » (91:1-4) En réalité, ces quatre serments reviennent tous au soleil : par sa présence vient le jour et la clarté s'intensifie ; par son coucher vient la nuit, et la lune le suit. (Lubāb at-Taʾwīl d'al-Khāzin, selon le livre)",
+          fr: "« Par le soleil et par sa clarté Et par la lune quand elle le suit Et par le jour quand il l'éclaire Et par la nuit quand elle l'enveloppe » (91:1-4) En réalité, ces quatre serments reviennent tous au soleil : par sa présence vient le jour et la clarté s'intensifie ; par son coucher vient la nuit, et la lune le suit. (Lubāb at-Taʾwīl d'al-Khāzin, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "1-4",
         },
         {
@@ -72,7 +72,7 @@ const fiche: SourateFicheLivre = {
           fr: "« et lui a alors inspiré son immoralité, de même que sa piété A réussi, certes celui qui la purifie » (91:8-9)\nParmi les invocations du Prophète ﷺ :\n« Ô Allah, donne à mon âme sa piété, et purifie-la : Tu es le meilleur à la purifier ; Tu es son protecteur et son maître. »",
           ayat: "8-9",
           refAr: "رواه أحمد",
-          refFr: "Hadith : le livre cite Aḥmad ; il est aussi dans Ṣaḥīḥ Muslim n° 2722",
+          refFr: "Hadith : ʿĀdil Muḥammad Khalīl cite Aḥmad ; il est aussi dans Ṣaḥīḥ Muslim n° 2722",
         },
       ],
     },

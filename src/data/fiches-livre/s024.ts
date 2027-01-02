@@ -106,7 +106,7 @@ const fiche: SourateFicheLivre = {
           fr: "L'āyah « Allah est la Lumière des cieux et de la terre » (24:35) vient après les āyāt sur le fait de baisser le regard, pour indiquer que celui qui baisse son regard, Allah illumine son cœur et sa clairvoyance…",
           ayat: "30, 31, 35",
           refAr: "ابن تيمية",
-          refFr: "Ibn Taymiyya (selon le livre)",
+          refFr: "Ibn Taymiyya (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "فرض الله تعالى أربع واجبات على المجتمع إذا ظهرت شائعة تخص الأعراض (حُسن الظن بإخواننا – التكذيب المباشر الصريح – المطالبة بالدليل – عدم العجلة في الكلام فيها).",

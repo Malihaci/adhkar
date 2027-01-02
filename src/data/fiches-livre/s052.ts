@@ -108,7 +108,7 @@ const fiche: SourateFicheLivre = {
           fr: "Al-Qāsim a dit : « Le matin, je commençais par la maison de ʿĀʾisha (qu'Allah l'agrée) pour la saluer. Un matin, je la trouvai debout en prière, récitant « Puis Allah nous a favorisés et protégés du châtiment du Samûm » (52:27), invoquant, pleurant et répétant ce verset. J'attendis jusqu'à m'en lasser, j'allai au marché pour mes affaires, puis revins : elle était toujours debout, priant et pleurant… »",
           ayat: "27",
           refAr: "صفة الصفوة",
-          refFr: "Récit rapporté par Ibn al-Jawzī dans Ṣifat aṣ-Ṣafwa (cité par le livre)",
+          refFr: "Récit rapporté par Ibn al-Jawzī dans Ṣifat aṣ-Ṣafwa (cité par ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

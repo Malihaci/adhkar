@@ -93,7 +93,7 @@ const fiche: SourateFicheLivre = {
           fr: "Le Prophète ﷺ épousa Umm Ḥabība, fille d'Abū Sufyān, alors que celui-ci était encore associateur.",
           ayat: "7",
           refAr: "الرحيق المختوم للمباركفوري",
-          refFr: "Le livre renvoie à ar-Raḥīq al-Makhtūm d'al-Mubārakfūrī",
+          refFr: "ʿĀdil Muḥammad Khalīl renvoie à ar-Raḥīq al-Makhtūm d'al-Mubārakfūrī",
         },
         {
           ar: "لم يبايع النبي ﷺ النساء باليد، وإنما بايعهن بالقول فقط، كما قالت عائشة رضي الله عنها ﴿١٢﴾.",
@@ -112,7 +112,7 @@ const fiche: SourateFicheLivre = {
           fr: "Allah dit : « Seigneur, ne fais pas de nous [un sujet] de tentation pour ceux qui ont mécru » (60:5).\nIbn ʿAbbās : c'est-à-dire, ne leur donne pas le dessus sur nous, de sorte qu'ils nous détournent de notre religion.\nQatāda : c'est-à-dire, ne leur donne pas la victoire sur nous, de sorte qu'ils pensent être dans le vrai.",
           ayat: "5",
           refAr: "ابن كثير",
-          refFr: "Rapporté par Ibn Kathīr (selon le livre)",
+          refFr: "Rapporté par Ibn Kathīr (selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "قالت الحكماء: (الغَيْرَةُ وَقودُ القَلْبِ)، وليس في قلبِ المؤمن، أَغْلَى، ولا أَهَمُّ، مِنْ عقيدته، ولذلك هَيَّجَت الآيـات، في قلوب المؤمنين، الذكريـات المرتبطة بعقيدتهم، والتي حاربهم المشركون، مِنْ أَجْلِها، لا مِنْ أَجْلِ سبب آخر، وتأمَّل معي:\n﴿لَا تَتَّخِذُوا۟ عَدُوِّى﴾ قدم الله عداوة المشركين له على عداوتهم للمؤمنين لأنها أشد قُبْحاً.\n﴿وَعَدُوَّكُمْ﴾\n﴿وَقَدْ كَفَرُوا۟ بِمَا جَآءَكُم مِّنَ ٱلْحَقِّ﴾ أي كفروا بالإسلام.\n﴿يُخْرِجُونَ ٱلرَّسُولَ﴾ من أرضه وداره وأهله.\n﴿وَإِيَّاكُمْ﴾ من أرضكم ودياركم وأهليكم.",

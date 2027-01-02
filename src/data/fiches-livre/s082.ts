@@ -69,7 +69,7 @@ const fiche: SourateFicheLivre = {
       items: [
         {
           ar: "مما قيل في تفسير هذه الآية الكريمة ﴿عَلِمَتْ نَفْسٌ مَّا قَدَّمَتْ وَأَخَّرَتْ ﴿٥﴾﴾.\n- ما قدمت: من أعمال صالحة وسيئة.\n- ما أخرت: أي ما سنَّته من أعمال صالحة أو سيئة، فيقتدي بها الناس بعد موته. (تفسير التستري).\n- فينبغي للمؤمن أن يحرص دوماً على الخير، ويجتنب الشر ما استطاع.",
-          fr: "Parmi ce qui a été dit dans l'explication de cette noble āyah : « toute âme saura alors ce qu'elle a accompli et ce qu'elle a remis de faire à plus tard » (82:5)\n– « ce qu'elle a accompli » : ses œuvres bonnes et mauvaises ;\n– « ce qu'elle a remis à plus tard » : les pratiques bonnes ou mauvaises qu'elle a instaurées et que les gens imitent après sa mort (tafsīr d'at-Tustarī, selon le livre).\nLe croyant doit donc toujours rechercher le bien et éviter le mal autant qu'il le peut.",
+          fr: "Parmi ce qui a été dit dans l'explication de cette noble āyah : « toute âme saura alors ce qu'elle a accompli et ce qu'elle a remis de faire à plus tard » (82:5)\n– « ce qu'elle a accompli » : ses œuvres bonnes et mauvaises ;\n– « ce qu'elle a remis à plus tard » : les pratiques bonnes ou mauvaises qu'elle a instaurées et que les gens imitent après sa mort (tafsīr d'at-Tustarī, selon ʿĀdil Muḥammad Khalīl).\nLe croyant doit donc toujours rechercher le bien et éviter le mal autant qu'il le peut.",
           ayat: "5",
         },
         {

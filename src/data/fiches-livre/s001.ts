@@ -45,7 +45,7 @@ const fiche: SourateFicheLivre = {
           ar: "الشافية: لقول النبي ﷺ: «وما يُدريك أنها رُقْية» رواه البخاري",
           fr: "Ash-Shāfiya : à cause de la parole du Prophète ﷺ : « Comment as-tu su que c'est une incantation de guérison (ruqya) ? »",
           refAr: "رواه البخاري",
-          refFr: "Hadith : Ṣaḥīḥ al-Bukhārī (selon le livre)",
+          refFr: "Hadith : Ṣaḥīḥ al-Bukhārī (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },
@@ -63,7 +63,7 @@ const fiche: SourateFicheLivre = {
           ar: "قال رسول الله ﷺ: «والذي نفسي بيده ما أُنزل في التوراة، ولا في الإنجيل، ولا في الزبور، ولا في الفرقان مِثْلُها، وإنها لَسَبْعٌ من المثاني، والقرآن العظيم الذي أعطيتُه».",
           fr: "Le Messager d'Allah ﷺ a dit : « Par Celui qui tient mon âme en Sa main, il n'a pas été révélé dans la Torah, ni dans l'Évangile, ni dans les Psaumes, ni dans le Coran une sourate semblable. Ce sont les Sept répétées et le Coran sublime qui m'a été donné. »",
           refAr: "رواه الترمذي (صحيح الجامع: ٧٠٧٩)",
-          refFr: "Rapporté par at-Tirmidhī ; Ṣaḥīḥ al-Jāmiʿ n° 7079 (selon le livre)",
+          refFr: "Rapporté par at-Tirmidhī ; Ṣaḥīḥ al-Jāmiʿ n° 7079 (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },
@@ -73,7 +73,7 @@ const fiche: SourateFicheLivre = {
       items: [
         {
           ar: "بدأت السورة بالحمد ﴿ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ ﴿٢﴾﴾.\n- وختمت بالدعاء ﴿ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ ﴿٦﴾ صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ ﴿٧﴾﴾ وكلاهما موافق للآخر حيث إن (الحمد) دعاء كما جاء في الحديث «أفضل الذكر: لا إله إلا الله، وأفضل الدعاء: الحمد لله» رواه الترمذي وابن ماجه (صحيح الترغيب والترهيب ١٥٢٦).\nوذلك لأن من بدأ دعاءه بالحمد والثناء على الله، كان أَحْرى بالإجابة والقبول.",
-          fr: "La sourate commence par la louange : « Louange à Allah, Seigneur de l'Univers » (1:2).\nEt elle se termine par l'invocation : « Guide-nous dans le droit chemin Le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés » (1:6-7) Les deux s'accordent, car la louange est une invocation, comme le dit le hadith : « La meilleure mention d'Allah est “Lā ilāha illā-llāh”, et la meilleure invocation est “Al-ḥamdu li-llāh”. » (at-Tirmidhī et Ibn Mājah ; Ṣaḥīḥ at-Targhīb wa-t-Tarhīb n° 1526, selon le livre)\nCar celui qui commence son invocation par la louange et l'éloge d'Allah a plus de chances d'être exaucé et accepté.",
+          fr: "La sourate commence par la louange : « Louange à Allah, Seigneur de l'Univers » (1:2).\nEt elle se termine par l'invocation : « Guide-nous dans le droit chemin Le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés » (1:6-7) Les deux s'accordent, car la louange est une invocation, comme le dit le hadith : « La meilleure mention d'Allah est “Lā ilāha illā-llāh”, et la meilleure invocation est “Al-ḥamdu li-llāh”. » (at-Tirmidhī et Ibn Mājah ; Ṣaḥīḥ at-Targhīb wa-t-Tarhīb n° 1526, selon ʿĀdil Muḥammad Khalīl)\nCar celui qui commence son invocation par la louange et l'éloge d'Allah a plus de chances d'être exaucé et accepté.",
           ayat: "2, 6-7",
         },
       ],
@@ -106,7 +106,7 @@ const fiche: SourateFicheLivre = {
       items: [
         {
           ar: "بدأت (بالحمد) حيث أن الله يبدأ عباده وخلقه بالمَنِّ والعطاء قبل أن يسألوه، فاستوجب الحمد منهم ونَبَّهَهُم عليه ليكثروا منه، وفي الحديث: «أما إنّ ربك يحب المحامد» رواه أحمد والنسائي (السلسلة الصحيحة ٣١٧٩).",
-          fr: "Elle commence par la louange, car Allah commence par donner à Ses serviteurs et à Ses créatures avant même qu'ils Lui demandent ; Il mérite donc leur louange, et Il les y a rendus attentifs pour qu'ils la multiplient. Le hadith dit : « Ton Seigneur aime certes les louanges. » (Aḥmad et an-Nasāʾī ; as-Silsila aṣ-Ṣaḥīḥa n° 3179, selon le livre)",
+          fr: "Elle commence par la louange, car Allah commence par donner à Ses serviteurs et à Ses créatures avant même qu'ils Lui demandent ; Il mérite donc leur louange, et Il les y a rendus attentifs pour qu'ils la multiplient. Le hadith dit : « Ton Seigneur aime certes les louanges. » (Aḥmad et an-Nasāʾī ; as-Silsila aṣ-Ṣaḥīḥa n° 3179, selon ʿĀdil Muḥammad Khalīl)",
           ayat: "2",
         },
         {
@@ -131,7 +131,7 @@ const fiche: SourateFicheLivre = {
         },
         {
           ar: "بدأ الله تعالى القرآن (بالحمد) وإليك بعض فضائل الحمد لتعي أهميته في حياة العبد:\n- أفضل عباد الله الحمَّادون. (صحيح الجامع ١٥٧١)\n- أفضل الدعاء (الحمد لله). (صحيح الترغيب والترهيب ١٥٢٦)\n- أحب الكلام إلى الله (سبحان الله وبحمده)... (صحيح مسلم)\n- الحمد سببُ ثبات النعمة على العبد وسببُ زيادتها.",
-          fr: "Allah commence le Coran par la louange. Voici quelques mérites de la louange, pour que tu comprennes son importance dans la vie du serviteur :\n– Les meilleurs serviteurs d'Allah sont ceux qui Le louent beaucoup (Ṣaḥīḥ al-Jāmiʿ n° 1571, selon le livre).\n– La meilleure invocation est « Al-ḥamdu li-llāh » (Ṣaḥīḥ at-Targhīb n° 1526, selon le livre).\n– La parole la plus aimée d'Allah est « Subḥāna-llāhi wa bi-ḥamdih »… (Ṣaḥīḥ Muslim).\n– La louange fait durer le bienfait sur le serviteur et le fait augmenter.",
+          fr: "Allah commence le Coran par la louange. Voici quelques mérites de la louange, pour que tu comprennes son importance dans la vie du serviteur :\n– Les meilleurs serviteurs d'Allah sont ceux qui Le louent beaucoup (Ṣaḥīḥ al-Jāmiʿ n° 1571, selon ʿĀdil Muḥammad Khalīl).\n– La meilleure invocation est « Al-ḥamdu li-llāh » (Ṣaḥīḥ at-Targhīb n° 1526, selon ʿĀdil Muḥammad Khalīl).\n– La parole la plus aimée d'Allah est « Subḥāna-llāhi wa bi-ḥamdih »… (Ṣaḥīḥ Muslim).\n– La louange fait durer le bienfait sur le serviteur et le fait augmenter.",
           ayat: "2",
         },
         {

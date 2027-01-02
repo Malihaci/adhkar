@@ -491,7 +491,7 @@ export const FICHES_EPOUX: Fiche[] = [
       },
       {
         "t": "Complimenter son repas et son apparence",
-        "detail": "Le livre rapporte que le Prophète ﷺ a toléré l'embellissement des paroles entre époux.",
+        "detail": "ʿĀdil Fatḥī ʿAbd-Allāh rapporte que le Prophète ﷺ a toléré l'embellissement des paroles entre époux.",
         "page": "p. 27"
       },
       {
@@ -755,7 +755,7 @@ export const FICHES_EPOUX: Fiche[] = [
       },
       {
         "t": "Croire « suivre une femme détruit le foyer »",
-        "detail": "Le livre signale que le hadith « consultez-les puis faites le contraire » est sans origine.",
+        "detail": "ʿĀdil Fatḥī ʿAbd-Allāh signale que le hadith « consultez-les puis faites le contraire » est sans origine.",
         "page": "p. 40-41"
       }
     ],

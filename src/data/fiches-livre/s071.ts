@@ -105,7 +105,7 @@ const fiche: SourateFicheLivre = {
           fr: "Le mérite de l'invocation pour les croyants et les croyantes est immense. Le Prophète ﷺ a dit : « Celui qui demande pardon pour les croyants, il lui est inscrit une bonne action pour chaque croyant. »",
           ayat: "28",
           refAr: "رواه الطبراني (صحيح الجامع: ٦٠٢٦)",
-          refFr: "Hadith : rapporté par aṭ-Ṭabarānī ; Ṣaḥīḥ al-Jāmiʿ n° 6026 (selon le livre)",
+          refFr: "Hadith : rapporté par aṭ-Ṭabarānī ; Ṣaḥīḥ al-Jāmiʿ n° 6026 (selon ʿĀdil Muḥammad Khalīl)",
         },
       ],
     },

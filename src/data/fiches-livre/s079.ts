@@ -77,7 +77,7 @@ const fiche: SourateFicheLivre = {
           fr: "Allah dit : « Et quant à la terre, après cela, Il l'a étendue » (79:30) Cela suppose que la terre a été créée après le ciel.\nEt Allah dit : « Il S'est ensuite occupé du ciel qui était alors fumée » (41:11, Fuṣṣilat), ce qui suppose que le ciel a été créé après la terre.\nEn apparence les deux āyāt se contredisent. Pour les concilier, Ibn ʿAbbās (qu'Allah les agrée) a dit : Allah a d'abord créé la terre sous forme de boule, puis Il a créé le ciel et l'a formé harmonieusement, puis Il a étendu la terre après cela.",
           ayat: "30",
           refAr: "رواه البخاري",
-          refFr: "Rapporté par al-Bukhārī (dans le Livre du tafsīr, sourate Fuṣṣilat, selon le livre)",
+          refFr: "Rapporté par al-Bukhārī (dans le Livre du tafsīr, sourate Fuṣṣilat, selon ʿĀdil Muḥammad Khalīl)",
         },
         {
           ar: "طريق الجنة (الخوف من الله ومخالفة الهوى) ﴿٤٠، ٤١﴾.",
