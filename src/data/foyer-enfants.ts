@@ -93,7 +93,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 90, 91, 92, 93, 94, 95, 97, 99, 100, 101, 102, 103, 107, 108, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 124, 126, 127, 130, 131, 132, 139, 140, 141, 181, 184, 186, 187, 188, 191, 291, 295, 296, 303"
+        "pages": "p. 90, 91, 92, 93, 94, 95, 97, 99, 100, 101, 102, 103, 107, 108, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 124, 126, 127, 130, 131, 132, 139, 140, 141, 181, 184, 186, 187, 188, 191, 198, 199, 200, 203, 210, 211, 212, 213, 219, 220, 221, 222, 291, 295, 296, 303"
       }
     ],
     "provenance": [
@@ -336,6 +336,62 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "Suwayd ouvre le chapitre sur la correction par la douceur du foyer.",
             "page": "p. NS 181",
             "ref": "Muslim 2594"
+          }
+        ]
+      },
+      {
+        "titre": "Les limites à ne jamais franchir",
+        "points": [
+          {
+            "t": "Le Prophète ﷺ n'a frappé personne",
+            "detail": "ʿĀʾisha : il n'a jamais rien frappé de sa main, ni femme ni serviteur.",
+            "page": "p. NS 181",
+            "ref": "Muslim 2328"
+          },
+          {
+            "t": "Jamais le visage",
+            "detail": "Le Prophète ﷺ a ordonné d'éviter le visage.",
+            "page": "p. NS 198",
+            "ref": "al-Bukhārī 2559"
+          },
+          {
+            "t": "Jamais sous la colère",
+            "detail": "« Ne te mets pas en colère », répété plusieurs fois. Suwayd en fait une règle : pas de coup quand on est fâché.",
+            "page": "p. NS 199-200",
+            "ref": "al-Bukhārī 6116"
+          },
+          {
+            "t": "Ni insultes ni surnoms humiliants",
+            "detail": "Suwayd : reprendre l'enfant sans l'injurier ni le rabaisser.",
+            "page": "p. NS 200"
+          }
+        ]
+      },
+      {
+        "titre": "La foi, chez Suwayd",
+        "points": [
+          {
+            "t": "L'enfant naît sur la saine nature",
+            "detail": "Ce sont ses parents qui l'orientent : la responsabilité commence à la maison.",
+            "page": "p. NS 203",
+            "ref": "al-Bukhārī 1385"
+          },
+          {
+            "t": "Lui faire dire « lā ilāha illā Llāh »",
+            "detail": "Suwayd : que ce soit parmi ses premières paroles, puis lui en expliquer le sens peu à peu.",
+            "page": "p. NS 210-212"
+          },
+          {
+            "t": "L'attacher à Allah",
+            "detail": "Enseigner les paroles à Ibn ʿAbbās : « Préserve Allah, Il te préservera. Si tu demandes, demande à Allah. »",
+            "page": "p. NS 213",
+            "ref": "Tirmidhī 2516"
+          },
+          {
+            "t": "Lui faire aimer le Prophète ﷺ",
+            "detail": "Lui raconter sa vie. Anas : « Tu seras avec ceux que tu aimes. »",
+            "page": "p. NS 219-222",
+            "ref": "al-Bukhārī 3688"
           }
         ]
       }
@@ -1579,7 +1635,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 90, 122, 128, 129, 130, 134, 137, 138, 139, 145, 150, 161, 162, 167, 168, 169, 193, 258, 275, 277, 278, 305"
+        "pages": "p. 90, 122, 128, 129, 130, 134, 137, 138, 139, 145, 150, 161, 162, 167, 168, 169, 193, 232, 233, 234, 235, 236, 237, 238, 253, 254, 255, 256, 257, 258, 261, 262, 263, 265, 266, 267, 268, 269, 270, 275, 277, 278, 305"
       }
     ],
     "sermons": [
@@ -1727,6 +1783,52 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "L'invocation du père ou de la mère pour son enfant est exaucée : invoquer pour lui, et lui apprendre à invoquer pour ses parents.",
             "page": "p. NS 167",
             "ref": "Abū Dāwūd 1536"
+          }
+        ]
+      },
+      {
+        "titre": "La prière et le Coran, chez Suwayd",
+        "points": [
+          {
+            "t": "Ordonner la prière à sept ans",
+            "detail": "Puis insister à partir de dix ans et séparer les lits.",
+            "page": "p. NS 253-257",
+            "ref": "Abū Dāwūd 495"
+          },
+          {
+            "t": "Lui montrer les ablutions et la prière",
+            "detail": "Suwayd : voir faire un grand, puis le corriger, vaut mieux qu'un long discours.",
+            "page": "p. NS 255-256"
+          },
+          {
+            "t": "Lui apprendre à invoquer",
+            "detail": "Saʿd enseignait à ses enfants des invocations apprises du Prophète ﷺ.",
+            "page": "p. NS 256",
+            "ref": "al-Bukhārī 6365"
+          },
+          {
+            "t": "La mosquée et les rangs",
+            "detail": "L'y emmener et lui apprendre le calme ; Anas pria derrière le Prophète ﷺ avec un orphelin.",
+            "page": "p. NS 261-263",
+            "ref": "al-Bukhārī 380"
+          },
+          {
+            "t": "Lui apprendre le Coran",
+            "detail": "« Les meilleurs d'entre vous sont ceux qui apprennent le Coran et l'enseignent. » Commencer par les sourates courtes, avec un mot d'explication.",
+            "page": "p. NS 232-238",
+            "ref": "al-Bukhārī 5027"
+          },
+          {
+            "t": "L'entraîner au jeûne en douceur",
+            "detail": "Les Compagnons donnaient aux petits un jouet de laine pour les faire patienter jusqu'à la rupture.",
+            "page": "p. NS 265-266",
+            "ref": "al-Bukhārī 1960"
+          },
+          {
+            "t": "Le pèlerinage et la zakāt al-fiṭr",
+            "detail": "L'enfant qui fait le pèlerinage est récompensé, et ses parents aussi ; la zakāt al-fiṭr est due aussi pour les petits.",
+            "page": "p. NS 266-270",
+            "ref": "Muslim 1336 ; al-Bukhārī 1503"
           }
         ]
       }
@@ -1969,7 +2071,7 @@ export const FICHES_ENFANTS: Fiche[] = [
       },
       {
         "livre": "NS",
-        "pages": "p. 191, 192, 193, 194, 272, 280, 295, 344, 345"
+        "pages": "p. 191, 192, 193, 194, 243, 244, 245, 272, 280, 295, 344, 345"
       }
     ],
     "sermons": [
@@ -2064,6 +2166,22 @@ export const FICHES_ENFANTS: Fiche[] = [
             "detail": "Ibn ʿAbbās passa la nuit chez sa tante Maymūna et y apprit la prière de nuit.",
             "page": "p. NS 280",
             "ref": "al-Bukhārī 183"
+          }
+        ]
+      },
+      {
+        "titre": "Les histoires de courage, chez Suwayd",
+        "points": [
+          {
+            "t": "Le jeune homme et le roi",
+            "detail": "Raconter le récit des gens du fossé : un enfant y tient bon sur sa foi.",
+            "page": "p. NS 243-245",
+            "ref": "Muslim 3005"
+          },
+          {
+            "t": "Le témoigner par l'exemple",
+            "detail": "Suwayd : la fermeté dans la foi s'apprend par les récits et par la conduite des parents.",
+            "page": "p. NS 243"
           }
         ]
       }
