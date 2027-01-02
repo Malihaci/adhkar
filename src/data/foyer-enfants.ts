@@ -301,7 +301,7 @@ export const FICHES_ENFANTS: Fiche[] = [
           },
           {
             "t": "Avancer par étapes",
-            "detail": "Pour la prière : d'abord il voit ses parents prier, puis on lui demande, et seulement après on insiste.",
+            "detail": "Pour la prière, Suwayd distingue trois temps : il voit ses parents prier, puis on lui ordonne dès sept ans, et à partir de dix ans vient la correction physique s'il la délaisse.",
             "page": "p. NS 140-141",
             "ref": "Abū Dāwūd 495"
           },
@@ -2003,7 +2003,7 @@ export const FICHES_ENFANTS: Fiche[] = [
         "points": [
           {
             "t": "Ordonner la prière à sept ans",
-            "detail": "Puis insister à partir de dix ans et séparer les lits.",
+            "detail": "Le hadith dit : ordonnez la prière à sept ans, « frappez-les » pour elle à dix ans, et séparez les lits. Jamais au visage ni sous la colère (al-Bukhārī 2559, 6116).",
             "page": "p. NS 253-257",
             "ref": "Abū Dāwūd 495"
           },
